@@ -1,4 +1,48 @@
 {
-  "approvals": [],
+  "approvals": [
+    {
+      "gate": "definition",
+      "actor": "0xLeif",
+      "timestamp": 1795874473,
+      "digest": "1da7c0e835859f315a7d7e52b219a1c4e80fa9ded501d98e5854c2f36ff47028",
+      "note": null,
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "leak-guard-repo-relative-paths-flagged-as-host-name-leaks",
+        "title": "Leak guard: repo-relative paths flagged as host-name leaks",
+        "description": "leak guard: repo-relative paths flagged as host-name leaks",
+        "kind": "bug_fix",
+        "affected_specs": [
+          "records"
+        ],
+        "affected_paths": [
+          "src/leaks.rs"
+        ],
+        "no_spec_change": false,
+        "no_spec_change_rationale": null,
+        "acceptance_criteria": [
+          "For a machine whose host name equals the project's own name: a repo-relative source path in a record value (e.g. a source file path inside the project's source tree, in state.json affected_paths or a case definition) produces NO host-name finding and redacts nothing; an absolute machine path that contains the host name (e.g. a home-directory path) still produces the finding and redacts; chough doctor reaches zero findings on a repo whose source paths embed the host name; the ownership check on affected_paths still passes; tests cover relative vs absolute path matching."
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "no",
+          "public_contract": "yes"
+        }
+      },
+      "approved_delta_digests": {
+        "records": "3250ddb0d4ce14f4397d40e28e85fcbf2e521f49ac9e22afc3a13cde6bf6fbd8"
+      },
+      "approved_delta_bases": {
+        "records: SPEC SECTION Invariants": "3162b6b3df7eca9268f757039a65955095e5495c4199941baa2fcc1d66eda4b9"
+      },
+      "relayed_by": {
+        "decided_by": "0xLeif",
+        "words": "Tob, can we fanout a subagent to work on that also? ... Dispatch now (Recommended) — Leif's go-ahead on the absolute-path design, 2026-11-28 pi chat t14z; standing on his recorded ruling in bug 2026-11-22-leak-guard-flags-the-repo-s-own-directory-name-in-declared: 'tob' is the project's own name in its own repo, not a host leak; restore the literals",
+        "where": "pi chat t14z 2026-11-28, multiple-choice answer 'Dispatch now (Recommended)'",
+        "recorded_by": "t14z"
+      }
+    }
+  ],
   "reopenings": []
 }

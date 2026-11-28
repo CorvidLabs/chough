@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
-  "workflow_version": 2,
+  "workflow_version": 3,
   "workflow_origin_version": 2,
   "id": "leak-guard-repo-relative-paths-flagged-as-host-name-leaks",
   "slug": "leak-guard-repo-relative-paths-flagged-as-host-name-leaks",
   "title": "Leak guard: repo-relative paths flagged as host-name leaks",
   "description": "leak guard: repo-relative paths flagged as host-name leaks",
   "kind": "bug_fix",
-  "state": "draft",
+  "state": "approved",
   "base_commit": "050e2c35b5f4f1f7c16d45e66ca697597803fb80",
   "created_at": 1795874258,
-  "updated_at": 1795874267,
+  "updated_at": 1795874473,
   "affected_specs": [
     "records"
   ],
