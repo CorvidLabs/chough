@@ -171,6 +171,11 @@ or redacting every value before it is written.
 6. A session's front matter holds `no_native_change`, the reason its work needs no
    native change, only once the session recorded it (REQ-cli-007), and never together
    with a native change; an archived story keeps it.
+7. The host-name leak scan reads a match inside a path as a leak only when the path is
+   absolute (a leading `/`, `\`, drive letter or `~`): a repo-relative source path that
+   carries the project's own name is the project's own name in its own repo, not a host
+   leak, and matches nothing; absolute machine paths, scp-style targets, URL hosts and
+   `@host` still match.
 
 ## Behavioral Examples
 

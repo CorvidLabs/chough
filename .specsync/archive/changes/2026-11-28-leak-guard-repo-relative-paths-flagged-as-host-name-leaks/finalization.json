@@ -1,0 +1,12 @@
+{
+  "schema_version": 2,
+  "change_id": "leak-guard-repo-relative-paths-flagged-as-host-name-leaks",
+  "implementation_commit": "a92cc83516be5255cf8ced789520a45ada3af5d3",
+  "implementation_tree": "d6b6f0c1233f9284b06c4cb72176ab09cca46777",
+  "contract_digest": "1da7c0e835859f315a7d7e52b219a1c4e80fa9ded501d98e5854c2f36ff47028",
+  "workspace_digest": "caf7a1fced98cb6c48ad98177ae6b3cc6b085c433135cd95a9a1c5cd794bb183",
+  "closing_digest": "c32581931c80aa935edc78b425cb360d96daa8140ba71829e5288a723c593e8a",
+  "review_digest": "7b5b61972d1dd43f34706e88b824476f490bb21e74c5152679b5ff89f00a1139",
+  "finalization_digest": "9475f5e416be478eea39ce145b937c2ae534a98602fffb6196fbee45116421ff",
+  "timestamp": 1795879382
+}
