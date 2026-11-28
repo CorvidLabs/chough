@@ -1,6 +1,6 @@
 ---
 id: leak-guard-repo-relative-paths-flagged-as-host-name-leaks
-state: approved
+state: implementing
 type: bug_fix
 base_commit: 050e2c35b5f4f1f7c16d45e66ca697597803fb80
 ---

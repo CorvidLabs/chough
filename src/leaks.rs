@@ -606,9 +606,12 @@ fn urls(value: &str) -> Vec<(usize, usize)> {
 /// after the name is not a separator, since in TOML or JSON it escapes a quote. An scp-style
 /// remote path, `<host>:/<absolute path>`, names the host and the absolute path it names on
 /// it, so the host is in context there like it is in a path (REQ-records-006).
+/// A name inside a path is a host leak only when that path is absolute — a leading `/`, `\`,
+/// a drive letter or `~`: a repo-relative source path that carries the project's own name is
+/// the project's own name in its own repo, not a host (SPEC SECTION Invariants 7).
 fn names_a_host(bytes: &[u8], start: usize, end: usize, urls: &[(usize, usize)]) -> bool {
-    let in_path =
-        (start > 0 && matches!(bytes[start - 1], b'/' | b'\\')) || bytes.get(end) == Some(&b'/');
+    let in_path = (start > 0 && matches!(bytes[start - 1], b'/' | b'\\' | b'~'))
+        && in_absolute_path(bytes, end);
     let at_host = start >= 2 && bytes[start - 1] == b'@' && name_byte(bytes[start - 2]);
     let in_url = urls.iter().any(|(from, to)| *from <= start && end <= *to);
     let scp = bytes.get(end) == Some(&b':')
@@ -725,7 +728,7 @@ fn user_names(user: &str, value: &str, all: &mut Vec<Match>) {
 }
 
 /// Whether the path token around `at` is an absolute path: it starts with `/` or `\`, or
-/// with a drive such as `C:\`, and is no URL (#379).
+/// with a drive such as `C:\`, or with a home `~`, and is no URL (#379).
 fn in_absolute_path(bytes: &[u8], at: usize) -> bool {
     let mut start = at;
     while start > 0
@@ -756,7 +759,7 @@ fn in_absolute_path(bytes: &[u8], at: usize) -> bool {
         [drive, b':', b'/' | b'\\', ..] => drive.is_ascii_alphabetic(),
         // An scp-style remote path, `<host>:/<absolute path>`, carries an absolute path
         // after its colon (REQ-records-006).
-        _ => token.windows(2).any(|window| window == b":/"),
+        _ => token.windows(2).any(|window| window == b":/") || token.first() == Some(&b'~'),
     }
 }
 
@@ -1279,7 +1282,6 @@ mod tests {
 
         for placed in [
             "mount /srv/pebble/data",
-            "notes in pebble/notes.md",
             r"share \\pebble\docs",
             "open https://pebble:8080/status",
             "see https://example.com/search?q=pebble",
@@ -1562,5 +1564,57 @@ mod tests {
         assert_eq!(kinds("paths {/opt/dev/x}"), ["user-name"]);
         // A web URL is still no local path.
         assert!(kinds("see https://example.com/dev/guide").is_empty());
+    }
+
+    /// The approved design (SPEC SECTION Invariants 7): a host name inside a path is a leak
+    /// only when that path is absolute, so a repo-relative source path that carries the
+    /// project's own name is the project's own name in its own repo, not a host, while an
+    /// absolute machine path, a home path after a `~` and an scp-style remote path still are.
+    /// Every host name here is synthetic, never this machine's.
+    #[test]
+    fn a_host_name_in_a_repo_relative_source_path_is_no_leak_but_an_absolute_path_is() {
+        let short = Local::new(Some("SYNTHETICuser"), Some("pebble.local"));
+        let local = Local::new(Some("SYNTHETICuser"), Some("brp"));
+        let kinds = |local: &Local, value: &str| -> Vec<&'static str> {
+            find(local, value)
+                .iter()
+                .map(|found| found.kind.name())
+                .collect()
+        };
+
+        // A repo-relative source path holds the project's own name, not a host: no match,
+        // so the write proceeds, doctor's scan reports nothing and `--redact` redacts nothing.
+        for value in [
+            "src/pebble/leaks.rs",
+            "notes in pebble/notes.md",
+            "./pebble/x",
+            "pebble/notes.md",
+        ] {
+            let found = kinds(&short, value);
+            assert!(found.is_empty(), "{value:?} held {found:?}");
+            assert_eq!(redact(&short, value), (value.to_string(), 0));
+        }
+
+        // An absolute machine path that carries the short name is a host leak, and so is
+        // the same name after a home `~` or deeper in an absolute path; a repo-relative one
+        // is not a host.
+        assert_eq!(kinds(&short, "mount /srv/pebble/data"), ["host-name"]);
+        assert!(names_a_host(
+            b"see ~/pebble/data",
+            6,
+            12,
+            &urls("see ~/pebble/data")
+        ));
+        assert!(!names_a_host(
+            b"notes in pebble/notes.md",
+            9,
+            15,
+            &urls("notes in pebble/notes.md")
+        ));
+        // The scp-style remote path keeps its host.
+        assert_eq!(kinds(&local, "brp:/srv/data"), ["host-name"]);
+
+        // A case definition may still name a temporary path without a finding.
+        assert!(find_in_case_definition(&short, "XDG_DATA_HOME = \"/tmp/case-data\"").is_empty());
     }
 }
