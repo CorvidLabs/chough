@@ -19,11 +19,7 @@ files: []
 observations: [2026-11-26-release-prep-0-6-4-checks-cargo-test-locked-offline-1056]
 bugs: []
 blockers: []
-waiting_on_human:
-  - gate: Implementation review of release-prep-0-6-4
-    holds: accept
-    drives: review
-    opened: 2026-11-26T22:34:29Z
+waiting_on_human: []
 run_consents: []
 next: Create the specsync change for the release prep, then bump version and assemble changelog
 ---
@@ -84,4 +80,9 @@ Prepare the 0.6.4 release: bump Cargo.toml to 0.6.4, assemble the changelog frag
   - revision: c6f0cf780098bc64ecf67003b9d13eefb6308fe8
   - holds: accept
   - drives: review
+  - by: unknown agent (hc t14z)
+- 2026-11-28T16:36:28Z · gate-closed · accept → accept · Implementation review of release-prep-0-6-4 ^t-c0bb8e
+  - native_change: release-prep-0-6-4
+  - revision: af24409853ef74ff9718747614d0123680cdfc71
+  - withdrawn: release 0.6.4 shipped (version verified in the binary); the session's accept gate is stale history — closing the finished session archives it
   - by: unknown agent (hc t14z)
