@@ -80,6 +80,68 @@
         }
       ],
       "requirement_ids": []
+    },
+    {
+      "timestamp": 1795879356,
+      "commit": "a92cc83516be5255cf8ced789520a45ada3af5d3",
+      "contract_digest": "1da7c0e835859f315a7d7e52b219a1c4e80fa9ded501d98e5854c2f36ff47028",
+      "execution_digest": "425d68bbdb667e713de7ed7e8c31da268d5d6c871dfd1810af44e3f609992c97",
+      "workspace_digest": "caf7a1fced98cb6c48ad98177ae6b3cc6b085c433135cd95a9a1c5cd794bb183",
+      "acceptance_input_digest": "47b8959978bd65584de3a54d0d7ee7177a9d9b916640ff2edd2524d737c0c755",
+      "acceptance_manifest": {
+        "schema_version": 1,
+        "entries": [
+          {
+            "path": "specs/records/history/leak-guard-repo-relative-paths-flagged-as-host-name-leaks.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "1e907103b5aea45e42a4eb734c627819c18f38cba0e103c7ba39839d47894ccf",
+            "entry_digest": "0751a6ea34ba641aae54993c35480c7fc7a1507ae0c44520190c4d8887216efc",
+            "owners": [
+              "records"
+            ]
+          },
+          {
+            "path": "specs/records/records.spec.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "e151328c975cf815f81955f69fbd62ee7e56cc88fb0297da9ba2b0ccb2e9669a",
+            "entry_digest": "0928903b2269dc60d943984af7a8a35f047bd70c286be0dd30a9b0ddcfd5fed0",
+            "owners": [
+              "records"
+            ]
+          },
+          {
+            "path": "specs/records/requirements.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "7617b0b516dfd346a56298c5a295a26f8a51b9ededb6a70c92c85bc3be80378f",
+            "entry_digest": "3f86cfc422ba58abd25e34bccbb3e67a3c2a541de3bf77710e5f78ac68d1c15f",
+            "owners": [
+              "records"
+            ]
+          },
+          {
+            "path": "src/leaks.rs",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "e23cba6de8676ed29b5c9d2e93d3a2272d0d458413063f826fa959eec65d32fc",
+            "entry_digest": "b91e745bb3be3ef2ad6d13c4f28892f16a85311942b6a2b6b33abd8c573f52a6",
+            "owners": [
+              "records"
+            ]
+          }
+        ]
+      },
+      "passed": true,
+      "commands": [
+        {
+          "command": "specsync check --spec records",
+          "success": true,
+          "exit_code": 0
+        }
+      ],
+      "requirement_ids": []
     }
   ]
 }

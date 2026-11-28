@@ -79,8 +79,14 @@
       "approved_delta_bases": {
         "records: SPEC SECTION Invariants": "3162b6b3df7eca9268f757039a65955095e5495c4199941baa2fcc1d66eda4b9"
       }
+    },
+    {
+      "gate": "finalization",
+      "actor": "specsync:finalization",
+      "timestamp": 1795879381,
+      "digest": "c32581931c80aa935edc78b425cb360d96daa8140ba71829e5288a723c593e8a",
+      "note": "Same-PR finalization closing digest"
     }
   ],
   "reopenings": []
 }
-
