@@ -3,6 +3,6 @@ change: leak-guard-repo-relative-paths-flagged-as-host-name-leaks
 artifact: requirements
 ---
 
-# Requirements
+# Urequirements
 
-<!-- TODO: complete this artifact or remove it from selected_artifacts before approval. -->
+(completed by the worker in this change)

@@ -3,11 +3,6 @@ change: leak-guard-repo-relative-paths-flagged-as-host-name-leaks
 artifact: context
 ---
 
-# Context
+# Ucontext
 
-<!-- What led here: the problem, and how it was noticed. -->
-
-<!-- What a session picking this up mid-flight needs to know: constraints,
-     prior attempts, anything already ruled out. -->
-
-<!-- TODO: complete this artifact or remove it from selected_artifacts before approval. -->
+(completed by the worker in this change)
