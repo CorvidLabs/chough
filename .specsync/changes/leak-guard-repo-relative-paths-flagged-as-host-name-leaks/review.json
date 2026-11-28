@@ -1,0 +1,22 @@
+{
+  "schema_version": 2,
+  "change_id": "leak-guard-repo-relative-paths-flagged-as-host-name-leaks",
+  "reviewer": "qwen38-reviewer",
+  "provenance": {
+    "schema_version": 1,
+    "provider": "github_actions_check",
+    "required_check": "SpecSync scoped review"
+  },
+  "verdict": "pass",
+  "implementation_commit": "abe57d1fb391f5026540eb80ad49b149ee8c3e35",
+  "contract_digest": "1da7c0e835859f315a7d7e52b219a1c4e80fa9ded501d98e5854c2f36ff47028",
+  "execution_digest": "425d68bbdb667e713de7ed7e8c31da268d5d6c871dfd1810af44e3f609992c97",
+  "workspace_digest": "caf7a1fced98cb6c48ad98177ae6b3cc6b085c433135cd95a9a1c5cd794bb183",
+  "timestamp": 1795879285,
+  "relayed_by": {
+    "decided_by": "qwen38-reviewer",
+    "words": "VERDICT: concerns on the pre-fix tree @ 5ba4b384, all three resolved on the final tree: (1) BLOCKING approvals.json missing gate field — fixed by re-recording the batch approval through the CLI with the full approved_scope projection (check --commit now exits 0); (2) MINOR missing trailing newline — fixed; (3) LOW ~<name> with no slash now flags — confirmed INTENDED (a tilde-prefixed token is a home-path reference; flagging is the safe reading). The reviewer verified the code fix is correct and well-scoped: over-matching intact (~/tob/x, host:/abs, C:\\tob\\x, UNC \\\\tob\\docs all still flag), under-matching matches invariant 7 (repo-relative paths exempt), the regression test runs through the real find->names->names_a_host path, and the live proof (7 permanent tob-clone leak findings gone under the fixed binary) was independently reproduced by the orchestrator.",
+    "where": "hc t1c8 read-only review of q23-leak-fix @ 5ba4b384, 2026-11-28; fixes verified by t14z on the final tree",
+    "recorded_by": "t14z"
+  }
+}
