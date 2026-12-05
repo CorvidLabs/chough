@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "reviews": [
+    {
+      "schema_version": 2,
+      "change_id": "delta-requirement-id-resolution-accepts-specsync-s-canonical-heading-case-chough-s-added-and-modified-parses-only-added",
+      "reviewer": "0xLeif",
+      "provenance": {
+        "schema_version": 1,
+        "provider": "github_actions_check",
+        "required_check": "SpecSync scoped review"
+      },
+      "verdict": "pass",
+      "implementation_commit": "c1fd3c27bbbf94aef570b232f48222805360c1ad",
+      "contract_digest": "6a2fa88357ad03af48969fe42f66ca13ed44e3ce85d09415d84c95f210c2bf68",
+      "execution_digest": "2030449ec280be4cb1e732921daba8a45f1abd7d74fc8496f22787edd847fcc3",
+      "workspace_digest": "6f8ee81ff41bcd3a1480dc421e99f0b4ff5d6e8f8095282f61bb28f3bc46fe93",
+      "timestamp": 1796432380,
+      "relayed_by": {
+        "decided_by": "0xLeif",
+        "words": "omg.. we need to fix this!! chough needs to work and use the entire chough stage cycles and all",
+        "where": "pi chat, 2026-12-04",
+        "recorded_by": "pi-t14z"
+      }
+    }
+  ]
+}
