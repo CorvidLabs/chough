@@ -53,7 +53,7 @@ template under `integrations/`:
   `git config --local merge.chough-bug.driver "chough bug merge %O %A %B"` and
   `git config --local merge.chough-generated.driver "chough library merge %O %A %B"`, and
   register SpecSync's requirements driver the same way:
-  `git config --local merge.specsync.driver "specsync merge %O %A %B"` (#291). Do NOT run
+  `git config --local merge.specsync.driver "specsync merge-file %O %A %B %P"` (#291). Do NOT run
   `specsync merge --install`: in SpecSync 6.4.0 it also writes a
   `specs/**/*.spec.md merge=specsync` line that #404 deliberately removed. A module's spec
   file needs no driver: SpecSync 6.4.0 records each change in its own history fragment,

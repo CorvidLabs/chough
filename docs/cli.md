@@ -812,7 +812,7 @@ specs/**/requirements.md merge=specsync
 
 `chough init` declares Chough's three lines for you. The `specs/` line routes
 `requirements.md` to SpecSync's own ancestor-aware driver; register it once per clone with
-`git config --local merge.specsync.driver "specsync merge %O %A %B"` (#291) — never
+`git config --local merge.specsync.driver "specsync merge-file %O %A %B %P"` (#291) — never
 `specsync merge --install`, which in 6.4.0 also adds a `*.spec.md` driver line #404
 removed. A module's spec file needs no driver:
 SpecSync 6.4.0 records each change in its own history fragment,
