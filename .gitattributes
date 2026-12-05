@@ -16,9 +16,11 @@ CHANGELOG.md merge=union
 knowledge/index.md merge=chough-generated
 knowledge/journal/feed.xml merge=chough-generated
 
-# Requirements merge through SpecSync's ancestor-aware driver (#291, DRIVE-12); run
-# `specsync merge --install` once per clone to register it. A module's spec file needs
-# no driver: SpecSync 6.4.0 records each change in its own history fragment (#404).
+# Requirements merge through SpecSync's ancestor-aware driver (#291, DRIVE-12); register
+# it once per clone with `git config --local merge.specsync.driver "specsync merge-file %O %A %B %P"`
+# (never `specsync merge --install` — in 6.4.0 it also adds a *.spec.md driver line #404
+# removed). A module's spec file needs no driver: SpecSync 6.4.0 records each change in its
+# own history fragment (#404).
 # GitHub's merge button runs no custom driver, so this helps local merges and branch
 # updates.
 specs/**/requirements.md merge=specsync

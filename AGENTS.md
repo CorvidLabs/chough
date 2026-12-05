@@ -51,11 +51,13 @@ template under `integrations/`:
   `.chough/cases/<module>.<change-topic>.cases.toml`, not in the shared module file.
 - Set up Chough's two merge drivers once per clone:
   `git config --local merge.chough-bug.driver "chough bug merge %O %A %B"` and
-  `git config --local merge.chough-generated.driver "chough library merge %O %A %B"`.
-  Also run `specsync merge --install` once, so `specs/**/requirements.md` merges
-  through SpecSync's driver (#291). A module's spec file needs none: SpecSync 6.4.0
-  records each change in its own history fragment, `specs/<module>/history/<id>.md`,
-  in place of a Change Log row and a `version:` bump (#404).
+  `git config --local merge.chough-generated.driver "chough library merge %O %A %B"`, and
+  register SpecSync's requirements driver the same way:
+  `git config --local merge.specsync.driver "specsync merge-file %O %A %B %P"` (#291). Do NOT run
+  `specsync merge --install`: in SpecSync 6.4.0 it also writes a
+  `specs/**/*.spec.md merge=specsync` line that #404 deliberately removed. A module's spec
+  file needs no driver: SpecSync 6.4.0 records each change in its own history fragment,
+  `specs/<module>/history/<id>.md`, in place of a Change Log row and a `version:` bump (#404).
   Sessions need no merge driver: each is its own folder.
 - Rebuild the generated `knowledge/index.md` and its feed with `chough library index`
   and commit `knowledge/` when preparing a release, before the version bump is tagged;

@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "reviews": [
+    {
+      "schema_version": 2,
+      "change_id": "fix-431-agents-md-still-tells-clones-to-run-specsync-merge-install-which-adds-back-the-spec-merge-line-404-removed",
+      "reviewer": "leif",
+      "provenance": {
+        "schema_version": 1,
+        "provider": "github_actions_check",
+        "required_check": "SpecSync scoped review"
+      },
+      "verdict": "pass",
+      "implementation_commit": "487378e199f9063000ec12253701e64d6e6edfeb",
+      "contract_digest": "2dcbf11a3d447e9d0a77e34fbe130471130fb67226ec3f9abd667bc003481fe0",
+      "execution_digest": "2b93f9f9a68a69e3a9c624f1697beb8c75fdd9199f0deaaf8f952097518a5f43",
+      "workspace_digest": "d4450e4e5d7064da85a188649be21102268a6ba46e4f2d6439556c0d3e43cdd1",
+      "timestamp": 1796487804,
+      "relayed_by": {
+        "decided_by": "leif",
+        "words": "all of it now fan out",
+        "where": "pi chat (pi harness session t14z), 2026-12-05 ~09:00 UTC, directing the hygiene batch",
+        "recorded_by": "pi-t14z"
+      }
+    }
+  ]
+}
