@@ -1,0 +1,44 @@
+{
+  "approvals": [
+    {
+      "gate": "definition",
+      "actor": "0xLeif",
+      "timestamp": 1796487737,
+      "digest": "2dcbf11a3d447e9d0a77e34fbe130471130fb67226ec3f9abd667bc003481fe0",
+      "note": "the selection approved closing #404 and the triage-recommended hygiene work (#431 fix, six stale-issue closures); option text: 'The triage verified the pin move, history fragments, and the .gitattributes cleanup — all three substantive items done.'",
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "fix-431-agents-md-still-tells-clones-to-run-specsync-merge-install-which-adds-back-the-spec-merge-line-404-removed",
+        "title": "Fix-431-agents-md-still-tells-clones-to-run-specsync-merge-install-which-adds-back-the-spec-merge-line-404-removed",
+        "description": "fix-431-agents-md-still-tells-clones-to-run-specsync-merge-install-which-adds-back-the-spec-merge-line-404-removed",
+        "kind": "bug_fix",
+        "affected_specs": [],
+        "affected_paths": [
+          ".gitattributes",
+          "AGENTS.md",
+          "docs/cli.md"
+        ],
+        "no_spec_change": true,
+        "no_spec_change_rationale": "AGENTS.md (the first file every agent reads) still instructs 'specsync merge --install', which in SpecSync 6.4.0 adds back the 'specs/**/*.spec.md merge=specsync' attribute line #404 deliberately removed; the .gitattributes comment and docs/cli.md repeat it. Fresh clones dirty .gitattributes and fail the merge-driver test. Docs-only; no requirement text moves.",
+        "acceptance_criteria": [
+          "AGENTS.md's clone-setup section gives the two git config merge.driver commands and no longer mentions 'specsync merge --install'; the .gitattributes comment and docs/cli.md agree (requirements.md keeps the merge driver; *.spec.md needs none, history fragments record changes); the tree's .gitattributes is unchanged by following the docs (a fresh clone stays clean); specsync check passes."
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "no",
+          "public_contract": "no"
+        }
+      },
+      "approved_delta_digests": {},
+      "approved_delta_bases": {},
+      "relayed_by": {
+        "decided_by": "0xLeif",
+        "words": "Close #404 as done (Recommended)",
+        "where": "pi chat (pi harness session t14z), structured-question selection, 2026-12-05 ~09:20 UTC, with 'all of it now fan out' directing the triage's session-1 hygiene batch",
+        "recorded_by": "pi-t14z"
+      }
+    }
+  ],
+  "reopenings": []
+}
