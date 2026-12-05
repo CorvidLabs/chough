@@ -1,6 +1,6 @@
 ---
 id: prepare-the-0-6-5-release-set-the-package-version-to-0-6-5-and-date-the-change-log-section-for-0-6-5
-state: verifying
+state: archived
 type: documentation
 base_commit: d15e56f774a30e61ee72f4a52f76b212ca35fedc
 ---

@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "workflow_version": 3,
+  "workflow_origin_version": 2,
+  "id": "prepare-the-0-6-5-release-set-the-package-version-to-0-6-5-and-date-the-change-log-section-for-0-6-5",
+  "slug": "prepare-the-0-6-5-release-set-the-package-version-to-0-6-5-and-date-the-change-log-section-for-0-6-5",
+  "title": "Prepare-the-0-6-5-release-set-the-package-version-to-0-6-5-and-date-the-change-log-section-for-0-6-5",
+  "description": "prepare-the-0-6-5-release-set-the-package-version-to-0-6-5-and-date-the-change-log-section-for-0-6-5",
+  "kind": "documentation",
+  "state": "archived",
+  "canonical_applied": true,
+  "base_commit": "d15e56f774a30e61ee72f4a52f76b212ca35fedc",
+  "created_at": 1796442034,
+  "updated_at": 1796444415,
+  "affected_specs": [],
+  "affected_paths": [
+    "Cargo.toml",
+    "Cargo.lock",
+    "CHANGELOG.md",
+    "knowledge/index.md",
+    "knowledge/journal/feed.xml",
+    "README.md"
+  ],
+  "no_spec_change": true,
+  "no_spec_change_rationale": "A patch release changes no requirement text: the crate version becomes 0.6.5, the 0.6.5 CHANGELOG section dates the already-merged REQ-cli-073 parser fix, the leak-guard path fix and the archive housekeeping, and the generated knowledge index is rebuilt.",
+  "acceptance_criteria": [
+    "Cargo.toml and Cargo.lock say 0.6.5; CHANGELOG.md has a 0.6.5 section dated 2026-12-05 with the REQ-cli-073 delta-parser fix (#456), the leak-guard absolute-path fix (#454) and the archive housekeeping (#455), and its release link; fledge run release-check passes; cargo build --locked and cargo test --locked pass. Nothing is tagged or published."
+  ],
+  "selected_artifacts": [
+    "context",
+    "docs",
+    "design",
+    "tasks",
+    "requirements"
+  ],
+  "dependencies": [],
+  "answers": {
+    "architecture_risk": "no",
+    "public_contract": "no"
+  }
+}

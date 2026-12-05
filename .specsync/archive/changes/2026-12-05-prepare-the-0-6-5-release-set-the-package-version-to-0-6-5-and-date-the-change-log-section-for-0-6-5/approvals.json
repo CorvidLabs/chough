@@ -83,6 +83,13 @@
         "where": "pi chat (pi harness session t14z), structured-question selection, 2026-12-05 ~03:30 UTC",
         "recorded_by": "pi-t14z"
       }
+    },
+    {
+      "gate": "finalization",
+      "actor": "specsync:finalization",
+      "timestamp": 1796444412,
+      "digest": "9bd108a7111b34a304b8d7e768bf6335ad64528fb7a77619d67a29c8e3e30e35",
+      "note": "Same-PR finalization closing digest"
     }
   ],
   "reopenings": []

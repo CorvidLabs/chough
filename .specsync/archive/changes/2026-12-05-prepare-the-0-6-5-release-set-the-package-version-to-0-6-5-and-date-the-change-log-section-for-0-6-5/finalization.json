@@ -1,0 +1,12 @@
+{
+  "schema_version": 2,
+  "change_id": "prepare-the-0-6-5-release-set-the-package-version-to-0-6-5-and-date-the-change-log-section-for-0-6-5",
+  "implementation_commit": "17226488465e60c7db9142426736838c575e8bef",
+  "implementation_tree": "4a18bcc6ec4726d92b4e81b0346b0f17dba5f964",
+  "contract_digest": "6cf548834925a43127e86a9ce765e73bb96638566fbdb0e0a1988d6db8f56a4b",
+  "workspace_digest": "0a46d1f27733f01ffac8369b280614b923d8b9245e0905b365e24d30dfd0e841",
+  "closing_digest": "9bd108a7111b34a304b8d7e768bf6335ad64528fb7a77619d67a29c8e3e30e35",
+  "review_digest": "7fbfcfcde2970768a4ea04f57471ee947d731c42352d89830676a0137b7f9ef4",
+  "finalization_digest": "1b742b72766c0507940b422c72c7f1d8fe60a7acdb35d4051af362befbe137b5",
+  "timestamp": 1796444412
+}
