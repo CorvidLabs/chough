@@ -1018,7 +1018,8 @@ pub(super) fn added_and_modified(text: &str) -> (BTreeSet<String>, BTreeSet<Stri
             // SpecSync's canonical semantic-delta headings are `## Added` /
             // `## Modified` / `## Removed` (docs/HLD.md:882); the older
             // all-caps spelling stays accepted (REQ-cli-073).
-            let canonical = section.eq_ignore_ascii_case("added") || section.eq_ignore_ascii_case("modified");
+            let canonical =
+                section.eq_ignore_ascii_case("added") || section.eq_ignore_ascii_case("modified");
             if canonical {
                 if section.eq_ignore_ascii_case("added") {
                     added.insert(id.to_string());
@@ -3085,12 +3086,24 @@ mod tests {
     fn added_and_modified_accepts_canonical_heading_case() {
         let canonical = "## Added\n\n### REQUIREMENT REQ-core-50\n\nThe slice SHALL ship.\n\n## Modified\n\n### REQUIREMENT REQ-cli-071\n\nThe wrapper SHALL record it.\n";
         let (added, modified) = added_and_modified(canonical);
-        assert!(added.contains("REQ-core-50"), "canonical ## Added resolves: {added:?}");
-        assert!(modified.contains("REQ-cli-071"), "canonical ## Modified resolves: {modified:?}");
+        assert!(
+            added.contains("REQ-core-50"),
+            "canonical ## Added resolves: {added:?}"
+        );
+        assert!(
+            modified.contains("REQ-cli-071"),
+            "canonical ## Modified resolves: {modified:?}"
+        );
         let legacy = "## ADDED\n\n### REQUIREMENT REQ-core-50\n\nThe slice SHALL ship.\n\n## MODIFIED\n\n### REQUIREMENT REQ-cli-071\n\nThe wrapper SHALL record it.\n";
         let (added, modified) = added_and_modified(legacy);
-        assert!(added.contains("REQ-core-50"), "legacy ## ADDED still resolves: {added:?}");
-        assert!(modified.contains("REQ-cli-071"), "legacy ## MODIFIED still resolves: {modified:?}");
+        assert!(
+            added.contains("REQ-core-50"),
+            "legacy ## ADDED still resolves: {added:?}"
+        );
+        assert!(
+            modified.contains("REQ-cli-071"),
+            "legacy ## MODIFIED still resolves: {modified:?}"
+        );
         // A requirement under neither operation section resolves as nothing.
         let removed = "## Removed\n\n### REQUIREMENT REQ-old-1\n\nGone.\n";
         let (added, modified) = added_and_modified(removed);
