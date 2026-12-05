@@ -1,0 +1,12 @@
+{
+  "schema_version": 2,
+  "change_id": "fix-431-agents-md-still-tells-clones-to-run-specsync-merge-install-which-adds-back-the-spec-merge-line-404-removed",
+  "implementation_commit": "487378e199f9063000ec12253701e64d6e6edfeb",
+  "implementation_tree": "e361369993075dc0810866dd082ee6805b48dd00",
+  "contract_digest": "2dcbf11a3d447e9d0a77e34fbe130471130fb67226ec3f9abd667bc003481fe0",
+  "workspace_digest": "d4450e4e5d7064da85a188649be21102268a6ba46e4f2d6439556c0d3e43cdd1",
+  "closing_digest": "47568c8ae9b780de3520886c87b463cdaf9574a3c2b3a27b2a526187716c8e88",
+  "review_digest": "933c120648c0c5666d85feaf6ecd39b17f128cde26feed75a557b1df5455b648",
+  "finalization_digest": "463e2fe436a0963a3632434311b5f3b035ff03a31a56a7613be35af4d589dae9",
+  "timestamp": 1796487817
+}

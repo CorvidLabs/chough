@@ -38,6 +38,13 @@
         "where": "pi chat (pi harness session t14z), structured-question selection, 2026-12-05 ~09:20 UTC, with 'all of it now fan out' directing the triage's session-1 hygiene batch",
         "recorded_by": "pi-t14z"
       }
+    },
+    {
+      "gate": "finalization",
+      "actor": "specsync:finalization",
+      "timestamp": 1796487817,
+      "digest": "47568c8ae9b780de3520886c87b463cdaf9574a3c2b3a27b2a526187716c8e88",
+      "note": "Same-PR finalization closing digest"
     }
   ],
   "reopenings": []

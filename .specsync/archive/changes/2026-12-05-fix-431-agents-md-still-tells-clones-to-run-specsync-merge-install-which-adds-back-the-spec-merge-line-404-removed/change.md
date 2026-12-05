@@ -1,6 +1,6 @@
 ---
 id: fix-431-agents-md-still-tells-clones-to-run-specsync-merge-install-which-adds-back-the-spec-merge-line-404-removed
-state: verifying
+state: archived
 type: bug_fix
 base_commit: aba8f1424d6bbd7ab37b2b0a971c38f8d4790dd4
 ---
