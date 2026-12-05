@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "workflow_version": 3,
+  "workflow_origin_version": 2,
+  "id": "delta-requirement-id-resolution-accepts-specsync-s-canonical-heading-case-chough-s-added-and-modified-parses-only-added",
+  "slug": "delta-requirement-id-resolution-accepts-specsync-s-canonical-heading-case-chough-s-added-and-modified-parses-only-added",
+  "title": "Delta requirement-ID resolution accepts SpecSync's canonical heading case: chough's added_and_modified parses only ## ADDED/## MODIFIED while specsync's documented semantic delta format is ## Added/## Modified (docs/HLD.md:882), so a canonical delta's added requirement fails requirement-link validation in cases and evidence (seen live in tob REQ-core-50: 'its core delta does not add or modify REQ-core-50')",
+  "description": "delta requirement-ID resolution accepts SpecSync's canonical heading case: chough's added_and_modified parses only ## ADDED/## MODIFIED while specsync's documented semantic delta format is ## Added/## Modified (docs/HLD.md:882), so a canonical delta's added requirement fails requirement-link validation in cases and evidence (seen live in tob REQ-core-50: 'its core delta does not add or modify REQ-core-50')",
+  "kind": "bug_fix",
+  "state": "archived",
+  "canonical_applied": true,
+  "base_commit": "1eafa7889fe2a8f3b86ebb4cbe50ccb0e7686b16",
+  "created_at": 1796430013,
+  "updated_at": 1796432396,
+  "affected_specs": [
+    "cli"
+  ],
+  "affected_paths": [
+    "src/stage.rs",
+    "tests/delta_requirements.rs"
+  ],
+  "no_spec_change": false,
+  "no_spec_change_rationale": null,
+  "acceptance_criteria": [
+    "a canonical ## Added delta resolves case/evidence requirement links; legacy ## ADDED still resolves; cargo test green; the tob REQ-core-50 scenario validates"
+  ],
+  "selected_artifacts": [
+    "context",
+    "testing",
+    "tasks"
+  ],
+  "dependencies": [],
+  "answers": {
+    "architecture_risk": "no",
+    "constraints": "Broadens chough's parser to specsync's documented format; no specsync change; no behavior regression.",
+    "public_contract": "no"
+  }
+}

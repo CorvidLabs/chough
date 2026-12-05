@@ -1,6 +1,6 @@
 ---
 id: delta-requirement-id-resolution-accepts-specsync-s-canonical-heading-case-chough-s-added-and-modified-parses-only-added
-state: verifying
+state: archived
 type: bug_fix
 base_commit: 1eafa7889fe2a8f3b86ebb4cbe50ccb0e7686b16
 ---
