@@ -1,0 +1,96 @@
+{
+  "approvals": [
+    {
+      "gate": "definition",
+      "actor": "0xLeif",
+      "timestamp": 1796442406,
+      "digest": "6cf548834925a43127e86a9ce765e73bb96638566fbdb0e0a1988d6db8f56a4b",
+      "note": null,
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "prepare-the-0-6-5-release-set-the-package-version-to-0-6-5-and-date-the-change-log-section-for-0-6-5",
+        "title": "Prepare-the-0-6-5-release-set-the-package-version-to-0-6-5-and-date-the-change-log-section-for-0-6-5",
+        "description": "prepare-the-0-6-5-release-set-the-package-version-to-0-6-5-and-date-the-change-log-section-for-0-6-5",
+        "kind": "documentation",
+        "affected_specs": [],
+        "affected_paths": [
+          "CHANGELOG.md",
+          "Cargo.lock",
+          "Cargo.toml",
+          "README.md",
+          "knowledge/index.md",
+          "knowledge/journal/feed.xml"
+        ],
+        "no_spec_change": true,
+        "no_spec_change_rationale": "A patch release changes no requirement text: the crate version becomes 0.6.5, the 0.6.5 CHANGELOG section dates the already-merged REQ-cli-073 parser fix, the leak-guard path fix and the archive housekeeping, and the generated knowledge index is rebuilt.",
+        "acceptance_criteria": [
+          "Cargo.toml and Cargo.lock say 0.6.5; CHANGELOG.md has a 0.6.5 section dated 2026-12-05 with the REQ-cli-073 delta-parser fix (#456), the leak-guard absolute-path fix (#454) and the archive housekeeping (#455), and its release link; fledge run release-check passes; cargo build --locked and cargo test --locked pass. Nothing is tagged or published."
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "no",
+          "public_contract": "no"
+        }
+      },
+      "approved_delta_digests": {},
+      "approved_delta_bases": {},
+      "relayed_by": {
+        "decided_by": "0xLeif",
+        "words": "Prep 0.6.5 now (Recommended) — Leif's selection in pi chat, 2026-12-05",
+        "where": "pi chat t14z, 2026-12-05",
+        "recorded_by": "pi-t14z"
+      }
+    },
+    {
+      "gate": "definition",
+      "actor": "0xLeif",
+      "timestamp": 1796443904,
+      "digest": "6cf548834925a43127e86a9ce765e73bb96638566fbdb0e0a1988d6db8f56a4b",
+      "note": "verbatim option label selected by Leif in the ask_user questionnaire; option description: run the release-prep change now, assemble the changelog, stop at the human steps (tag, publish, GitHub release) per docs/releasing.md",
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "prepare-the-0-6-5-release-set-the-package-version-to-0-6-5-and-date-the-change-log-section-for-0-6-5",
+        "title": "Prepare-the-0-6-5-release-set-the-package-version-to-0-6-5-and-date-the-change-log-section-for-0-6-5",
+        "description": "prepare-the-0-6-5-release-set-the-package-version-to-0-6-5-and-date-the-change-log-section-for-0-6-5",
+        "kind": "documentation",
+        "affected_specs": [],
+        "affected_paths": [
+          "CHANGELOG.md",
+          "Cargo.lock",
+          "Cargo.toml",
+          "README.md",
+          "knowledge/index.md",
+          "knowledge/journal/feed.xml"
+        ],
+        "no_spec_change": true,
+        "no_spec_change_rationale": "A patch release changes no requirement text: the crate version becomes 0.6.5, the 0.6.5 CHANGELOG section dates the already-merged REQ-cli-073 parser fix, the leak-guard path fix and the archive housekeeping, and the generated knowledge index is rebuilt.",
+        "acceptance_criteria": [
+          "Cargo.toml and Cargo.lock say 0.6.5; CHANGELOG.md has a 0.6.5 section dated 2026-12-05 with the REQ-cli-073 delta-parser fix (#456), the leak-guard absolute-path fix (#454) and the archive housekeeping (#455), and its release link; fledge run release-check passes; cargo build --locked and cargo test --locked pass. Nothing is tagged or published."
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "no",
+          "public_contract": "no"
+        }
+      },
+      "approved_delta_digests": {},
+      "approved_delta_bases": {},
+      "relayed_by": {
+        "decided_by": "0xLeif",
+        "words": "Prep 0.6.5 now (Recommended)",
+        "where": "pi chat (pi harness session t14z), structured-question selection, 2026-12-05 ~03:30 UTC",
+        "recorded_by": "pi-t14z"
+      }
+    },
+    {
+      "gate": "finalization",
+      "actor": "specsync:finalization",
+      "timestamp": 1796444412,
+      "digest": "9bd108a7111b34a304b8d7e768bf6335ad64528fb7a77619d67a29c8e3e30e35",
+      "note": "Same-PR finalization closing digest"
+    }
+  ],
+  "reopenings": []
+}

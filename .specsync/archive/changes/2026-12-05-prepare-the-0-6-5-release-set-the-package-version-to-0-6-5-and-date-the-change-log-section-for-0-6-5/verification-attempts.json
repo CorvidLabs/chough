@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "attempts": [
+    {
+      "timestamp": 1796442793,
+      "commit": "6784c37a23bdd435781ea8b011c2fef2d71fcdbc",
+      "contract_digest": "6cf548834925a43127e86a9ce765e73bb96638566fbdb0e0a1988d6db8f56a4b",
+      "execution_digest": "ac8805e4fc577683b5129cae0e90c4c2c57717d113ea590c0a1e77e104d447ab",
+      "workspace_digest": "0a46d1f27733f01ffac8369b280614b923d8b9245e0905b365e24d30dfd0e841",
+      "passed": true,
+      "commands": [
+        {
+          "command": "specsync check (no spec in scope)",
+          "success": true,
+          "exit_code": 0
+        }
+      ],
+      "requirement_ids": []
+    },
+    {
+      "timestamp": 1796442796,
+      "commit": "0d4aea51e0e9c9af0050383129bc4cb5ff945c4f",
+      "contract_digest": "6cf548834925a43127e86a9ce765e73bb96638566fbdb0e0a1988d6db8f56a4b",
+      "execution_digest": "ac8805e4fc577683b5129cae0e90c4c2c57717d113ea590c0a1e77e104d447ab",
+      "workspace_digest": "0a46d1f27733f01ffac8369b280614b923d8b9245e0905b365e24d30dfd0e841",
+      "passed": true,
+      "commands": [
+        {
+          "command": "specsync check (no spec in scope)",
+          "success": true,
+          "exit_code": 0
+        }
+      ],
+      "requirement_ids": []
+    },
+    {
+      "timestamp": 1796443922,
+      "commit": "15feef65818ad8f92a874b35de95af814b9cb331",
+      "contract_digest": "6cf548834925a43127e86a9ce765e73bb96638566fbdb0e0a1988d6db8f56a4b",
+      "execution_digest": "ac8805e4fc577683b5129cae0e90c4c2c57717d113ea590c0a1e77e104d447ab",
+      "workspace_digest": "0a46d1f27733f01ffac8369b280614b923d8b9245e0905b365e24d30dfd0e841",
+      "passed": true,
+      "commands": [
+        {
+          "command": "specsync check (no spec in scope)",
+          "success": true,
+          "exit_code": 0
+        }
+      ],
+      "requirement_ids": []
+    },
+    {
+      "timestamp": 1796443925,
+      "commit": "1ad8cbc50d6e866e9385d0cd898efaf8a6fddac6",
+      "contract_digest": "6cf548834925a43127e86a9ce765e73bb96638566fbdb0e0a1988d6db8f56a4b",
+      "execution_digest": "ac8805e4fc577683b5129cae0e90c4c2c57717d113ea590c0a1e77e104d447ab",
+      "workspace_digest": "0a46d1f27733f01ffac8369b280614b923d8b9245e0905b365e24d30dfd0e841",
+      "passed": true,
+      "commands": [
+        {
+          "command": "specsync check (no spec in scope)",
+          "success": true,
+          "exit_code": 0
+        }
+      ],
+      "requirement_ids": []
+    },
+    {
+      "timestamp": 1796443925,
+      "commit": "17226488465e60c7db9142426736838c575e8bef",
+      "contract_digest": "6cf548834925a43127e86a9ce765e73bb96638566fbdb0e0a1988d6db8f56a4b",
+      "execution_digest": "ac8805e4fc577683b5129cae0e90c4c2c57717d113ea590c0a1e77e104d447ab",
+      "workspace_digest": "0a46d1f27733f01ffac8369b280614b923d8b9245e0905b365e24d30dfd0e841",
+      "acceptance_input_digest": "f10045e9d0fb062b6546208b2924d68ae1588079472ad46cb4cb7fe099bb7198",
+      "acceptance_manifest": {
+        "schema_version": 1,
+        "entries": [
+          {
+            "path": "CHANGELOG.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "2a903849b2edb575ea7327e7e491e62460804030f1609c3f3de8e13024e67fde",
+            "entry_digest": "a69666279549784e0bf97bf3d5c9368e086bf652fe91b66f41a3d18d21afb94e",
+            "owners": [
+              "@exact:delivery"
+            ]
+          },
+          {
+            "path": "Cargo.lock",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "f554ddc8f3de752f420e5344a4ea074a8006abb77678de4e49d06ad7e79696e7",
+            "entry_digest": "a8f24701f9231f099cfdbc058c2896ba21500e32fa74c68cff14f9cc919f987a",
+            "owners": [
+              "@exact:delivery"
+            ]
+          },
+          {
+            "path": "Cargo.toml",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "efc80fe4c56b3f4d2fb1f3ef360918100e7b3aed00b1ad2fe7f7b69f2fb4ac9d",
+            "entry_digest": "0a688b47caa3135306415b8a52b9d1c9a272fdf4b93f2dfe6067ceec49e6dc5e",
+            "owners": [
+              "@exact:delivery"
+            ]
+          },
+          {
+            "path": "README.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "fab8d89e4e1b3299e4607683e438a17d64b5ba6606718fb995ab20981f2af7fd",
+            "entry_digest": "3bca9c10a664f121863f436481144a6b1964f8c5ec3820c3956e7b0ecdd53558",
+            "owners": [
+              "@exact:delivery"
+            ]
+          },
+          {
+            "path": "knowledge/index.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "0a390d7555fe46a1d91869d1e06f8bfddd114576405c628bbe4ab2f1d43eec79",
+            "entry_digest": "53f442b5a646b37e9b5aaa258519c0c9b589446d3a6e25e28027bcdeede1d211",
+            "owners": [
+              "@exact:delivery"
+            ]
+          },
+          {
+            "path": "knowledge/journal/feed.xml",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "c0d84826bf75b4a91667bd809af4a897b1840254a257557e8546b09a06b11a56",
+            "entry_digest": "00bf89f83cbe332dd8aa66a30ba87106459324ad1ad7da5bfb63a447b0ea5b12",
+            "owners": [
+              "@exact:delivery"
+            ]
+          }
+        ]
+      },
+      "passed": true,
+      "commands": [
+        {
+          "command": "specsync check (no spec in scope)",
+          "success": true,
+          "exit_code": 0
+        }
+      ],
+      "requirement_ids": []
+    }
+  ]
+}

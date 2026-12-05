@@ -6,6 +6,24 @@ All notable changes to Chough are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.6.5] - 2026-12-05
+
+- Delta requirement-ID resolution accepts SpecSync's canonical heading case
+  (REQ-cli-073): semantic-delta files written in the documented format
+  (docs/HLD.md:882) use `## Added` / `## Modified`, while chough's
+  `added_and_modified` accepted only `## ADDED` / `## MODIFIED` — so canonical
+  deltas were refused with "does not add or modify REQ-x" in `chough cases`
+  and `chough evidence add`. Found live in tob, where REQ-core-50's case and
+  evidence links were refused until the deltas were rewritten in the legacy
+  spelling; headings now match case-insensitively, with a unit test covering
+  canonical, legacy and removed spellings (#456).
+- The leak guard no longer flags a host-name match inside a path that merely
+  contains the host name as a substring when the path is relative; an
+  absolute path is still required before a path is treated as identifying a
+  machine (#454).
+- Housekeeping: the finished release-prep-0-6-4 and w-leakfix session
+  archives and their journal posts are committed (#455).
+
 ## [0.6.4] - 2026-11-26
 
 - The chough-workflow skill routes every lifecycle writer through chough
@@ -1540,6 +1558,7 @@ Release steps are in [docs/releasing.md](docs/releasing.md).
 
 See [Known limitations](README.md#known-limitations) in the README.
 
+[0.6.5]: https://github.com/CorvidLabs/chough/releases/tag/v0.6.5
 [0.6.4]: https://github.com/CorvidLabs/chough/releases/tag/v0.6.4
 [0.6.3]: https://github.com/CorvidLabs/chough/releases/tag/v0.6.3
 [0.6.2]: https://github.com/CorvidLabs/chough/releases/tag/v0.6.2
