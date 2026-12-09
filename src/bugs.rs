@@ -2119,6 +2119,21 @@ pub(super) fn open_blocking(
     Ok(SessionBlocking { stops, warns })
 }
 
+/// The ids in `ids` whose bug is `fix-pending-verification` (#384, s1-F1). A bug that
+/// is not in the backlog is left out. The caller still treats every id in `ids` as
+/// blocking; this only splits the ones waiting to be verified from the ones that
+/// still need a fix.
+pub(super) fn fix_pending_among(root: &Path, ids: &[String]) -> Result<Vec<String>> {
+    let wanted: BTreeSet<&str> = ids.iter().map(String::as_str).collect();
+    let mut pending = vec![];
+    for bug in read_all(root)? {
+        if wanted.contains(bug.id()) && bug.status() == "fix-pending-verification" {
+            pending.push(bug.id().to_string());
+        }
+    }
+    Ok(pending)
+}
+
 pub(super) fn open_backlog_section(root: &Path, as_json: bool) -> Result<Section> {
     let open = open_backlog(root)?;
     // REQ-cli-002 (F10d): as JSON for `--json`, otherwise one Markdown item per bug.

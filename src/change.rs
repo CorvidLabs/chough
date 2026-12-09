@@ -356,8 +356,246 @@ fn status(root: &Path, arguments: &[String], rerun: &str) -> Result<i32> {
             deadline.as_secs()
         );
     }
-    pass_through(&output.stdout, &output.stderr)?;
+    let stdout = with_approval_basis(&output.stdout);
+    pass_through(&stdout, &output.stderr)?;
     Ok(exit_code(output.exit_code, output.signal))
+}
+
+/// A definition approval as `chough change status`, `chough next` and `chough change
+/// ready` show it (#442): `relayed` when the claim carries `relayed_by`, otherwise
+/// `direct`. `approved_by` is the claim's name. `relayed_by` is the recorder.
+pub(crate) struct ApprovalBasis {
+    pub(crate) basis: &'static str,
+    pub(crate) approved_by: String,
+    pub(crate) relayed_by: Option<String>,
+}
+
+impl ApprovalBasis {
+    /// The readable form. A relayed approval is exactly
+    /// `Approved by <name>, relayed by <recorder>`.
+    pub(crate) fn phrase(&self) -> String {
+        match &self.relayed_by {
+            Some(recorder) => {
+                format!("Approved by {}, relayed by {recorder}", self.approved_by)
+            }
+            None => format!("Approved by {} (direct)", self.approved_by),
+        }
+    }
+}
+
+/// The definition approval in a SpecSync status document's `recorded_claims`, if it
+/// names one. A review claim is not an approval.
+pub(crate) fn approval_basis(status: &serde_json::Value) -> Option<ApprovalBasis> {
+    let claims = status.get("recorded_claims")?.as_array()?;
+    let claim = claims.iter().find(|claim| {
+        claim.get("gate").and_then(serde_json::Value::as_str) == Some("definition")
+    })?;
+    let approved_by = claim
+        .get("name")
+        .and_then(serde_json::Value::as_str)
+        .filter(|name| !name.is_empty())?
+        .to_string();
+    match claim.get("relayed_by").filter(|value| value.is_object()) {
+        Some(relay) => {
+            let recorder = relay
+                .get("recorded_by")
+                .and_then(serde_json::Value::as_str)
+                .filter(|name| !name.is_empty())?;
+            Some(ApprovalBasis {
+                basis: "relayed",
+                approved_by,
+                relayed_by: Some(recorder.to_string()),
+            })
+        }
+        None => Some(ApprovalBasis {
+            basis: "direct",
+            approved_by,
+            relayed_by: None,
+        }),
+    }
+}
+
+/// SpecSync's status JSON with `summary.approval_basis` and
+/// `summary.approval_relayed_by` added when a definition claim is present (#442).
+/// Every other byte stays as SpecSync wrote it: a refusal, a document with no
+/// definition claim, and output that is not one JSON value pass through unchanged.
+fn with_approval_basis(stdout: &[u8]) -> Vec<u8> {
+    let Ok(text) = std::str::from_utf8(stdout) else {
+        return stdout.to_vec();
+    };
+    let Ok(value) = serde_json::from_str::<serde_json::Value>(text) else {
+        return stdout.to_vec();
+    };
+    if value
+        .pointer("/summary/approval_basis")
+        .and_then(serde_json::Value::as_str)
+        .is_some()
+    {
+        return stdout.to_vec();
+    }
+    let Some(basis) = approval_basis(&value) else {
+        return stdout.to_vec();
+    };
+    if !value
+        .get("summary")
+        .is_some_and(serde_json::Value::is_object)
+    {
+        return stdout.to_vec();
+    }
+    insert_summary_fields(text, &basis)
+        .map(String::into_bytes)
+        .unwrap_or_else(|| stdout.to_vec())
+}
+
+/// Insert the two summary fields before the summary object's closing brace, leaving
+/// every other byte of `text` as it was.
+fn insert_summary_fields(text: &str, basis: &ApprovalBasis) -> Option<String> {
+    let span = summary_object_span(text)?;
+    let object = &text[span.clone()];
+    let body = &object[1..object.len() - 1];
+    let pretty = body.contains('\n');
+    let basis_json = serde_json::to_string(basis.basis).ok()?;
+    let relay_json = match &basis.relayed_by {
+        Some(name) => serde_json::to_string(name).ok()?,
+        None => "null".to_string(),
+    };
+    let new_object = if body.trim().is_empty() {
+        if pretty {
+            format!(
+                "{{\n  \"approval_basis\": {basis_json},\n  \"approval_relayed_by\": {relay_json}\n}}"
+            )
+        } else {
+            format!("{{\"approval_basis\":{basis_json},\"approval_relayed_by\":{relay_json}}}")
+        }
+    } else if pretty {
+        let brace_indent = text[..span.end]
+            .rfind('\n')
+            .map(|newline| {
+                text[newline + 1..span.end - 1]
+                    .chars()
+                    .take_while(|character| *character == ' ')
+                    .count()
+            })
+            .unwrap_or(0);
+        let field_indent = " ".repeat(brace_indent + 2);
+        let close_indent = " ".repeat(brace_indent);
+        let kept = body.trim_end();
+        format!(
+            "{{{kept},\n{field_indent}\"approval_basis\": {basis_json},\n{field_indent}\"approval_relayed_by\": {relay_json}\n{close_indent}}}"
+        )
+    } else {
+        format!(
+            "{{{},\"approval_basis\":{basis_json},\"approval_relayed_by\":{relay_json}}}",
+            body.trim()
+        )
+    };
+    let mut updated = String::with_capacity(text.len() + new_object.len());
+    updated.push_str(&text[..span.start]);
+    updated.push_str(&new_object);
+    updated.push_str(&text[span.end..]);
+    Some(updated)
+}
+
+/// The byte range of the top-level `summary` object, including its braces.
+fn summary_object_span(text: &str) -> Option<std::ops::Range<usize>> {
+    let bytes = text.as_bytes();
+    let mut index = 0;
+    let mut depth = 0i32;
+    while index < bytes.len() {
+        match bytes[index] {
+            b'"' => {
+                let (end, value) = read_json_string(bytes, index)?;
+                if depth == 1 && value == "summary" {
+                    let mut cursor = end;
+                    while cursor < bytes.len() && bytes[cursor].is_ascii_whitespace() {
+                        cursor += 1;
+                    }
+                    if cursor < bytes.len() && bytes[cursor] == b':' {
+                        cursor += 1;
+                        while cursor < bytes.len() && bytes[cursor].is_ascii_whitespace() {
+                            cursor += 1;
+                        }
+                        if cursor < bytes.len() && bytes[cursor] == b'{' {
+                            let close = matching_brace(bytes, cursor)?;
+                            return Some(cursor..close + 1);
+                        }
+                        return None;
+                    }
+                }
+                index = end;
+            }
+            b'{' | b'[' => {
+                depth += 1;
+                index += 1;
+            }
+            b'}' | b']' => {
+                depth -= 1;
+                index += 1;
+            }
+            _ => index += 1,
+        }
+    }
+    None
+}
+
+/// The index after a JSON string that starts at `open` (the opening quote), and the
+/// unescaped contents. Enough to compare the key `summary`.
+fn read_json_string(bytes: &[u8], open: usize) -> Option<(usize, String)> {
+    let mut index = open + 1;
+    let mut value = String::new();
+    while index < bytes.len() {
+        match bytes[index] {
+            b'\\' => {
+                index += 1;
+                if index >= bytes.len() {
+                    return None;
+                }
+                value.push(bytes[index] as char);
+                index += 1;
+            }
+            b'"' => return Some((index + 1, value)),
+            byte => {
+                value.push(byte as char);
+                index += 1;
+            }
+        }
+    }
+    None
+}
+
+/// The index of the `}` that closes the `{` at `open`.
+fn matching_brace(bytes: &[u8], open: usize) -> Option<usize> {
+    let mut depth = 0i32;
+    let mut index = open;
+    let mut in_string = false;
+    let mut escape = false;
+    while index < bytes.len() {
+        let byte = bytes[index];
+        if in_string {
+            if escape {
+                escape = false;
+            } else if byte == b'\\' {
+                escape = true;
+            } else if byte == b'"' {
+                in_string = false;
+            }
+            index += 1;
+            continue;
+        }
+        match byte {
+            b'"' => in_string = true,
+            b'{' => depth += 1,
+            b'}' => {
+                depth -= 1;
+                if depth == 0 {
+                    return Some(index);
+                }
+            }
+            _ => {}
+        }
+        index += 1;
+    }
+    None
 }
 
 /// `chough change ship` (REQ-cli-059): every check first, with nothing run or written;

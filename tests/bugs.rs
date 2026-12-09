@@ -375,6 +375,48 @@ fn an_open_blocking_bug_sends_work_back_to_build() {
     assert_eq!(fixture.session()["stage"]["current"], "accept");
 }
 
+/// #384 s1-F1: a blocking bug at fix-pending-verification is verified in place.
+/// Next does not send the session back to build, including after a later pass,
+/// and leaving test stays refused until the bug is verified.
+#[test]
+fn a_fix_pending_blocking_bug_is_verified_not_sent_back_to_build() {
+    let fixture = Fixture::new();
+    fixture.init();
+    for _ in 0..4 {
+        fixture.ok(&["stage", "advance", "--json"]);
+    }
+    let id = json(&add_bug(&fixture, &["--scope", "blocking"]))["id"]
+        .as_str()
+        .unwrap()
+        .to_string();
+    fixture.ok(&[
+        "bug",
+        "update",
+        &id,
+        "--status",
+        "fix-pending-verification",
+        "--note",
+        "the fix is in",
+    ]);
+    let next = fixture.ok(&["next", "--json"]);
+    let action = next["next_valid_action"]["action"].as_str().unwrap();
+    assert!(
+        action.contains("waiting for verification") && action.contains("Do not go back to build"),
+        "{action}"
+    );
+    assert_eq!(
+        next["next_valid_action"]["command"],
+        format!("chough bug update {id} --status verified")
+    );
+    let refused = fixture.fails(&["stage", "advance"]);
+    assert!(
+        refused.contains("refused:blocking-bugs")
+            && refused.contains("fix-pending-verification")
+            && refused.contains("Do not go back to build"),
+        "{refused}"
+    );
+}
+
 /// A blocking bug stops only a session that lists it, holds its evidence, or shares a
 /// criterion, requirement, or case. `chough bug add` lists the new bug in the active
 /// session (#329), so a bug that names none of the others stops only the session it was

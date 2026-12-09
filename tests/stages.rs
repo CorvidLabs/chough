@@ -2433,6 +2433,39 @@ fn finalized(fixture: &Fixture, id: &str, timestamp: u64) {
     );
 }
 
+/// #384 lead-F7: an open change workspace is recorded, not created again.
+#[cfg(unix)]
+#[test]
+fn an_open_change_is_recorded_instead_of_created_again() {
+    let fixture = Fixture::new();
+    fixture.stubs();
+    fixture.native("draft");
+    fixture.init();
+    fixture.ok(&[
+        "stage",
+        "reset",
+        "--json",
+        "--to",
+        "plan",
+        "--reason",
+        "Plan the change",
+    ]);
+    fixture.write(".specsync/changes/fix-442-and-384/state.json", "{}\n");
+    let next = fixture.ok(&["next", "--json"]);
+    let action = &next["next_valid_action"];
+    assert_eq!(
+        action["command"], "chough checkpoint --native-change fix-442-and-384",
+        "{next}"
+    );
+    let text = action["action"].as_str().unwrap();
+    assert!(
+        text.contains("fix-442-and-384 already exists")
+            && text.contains("Do not run specsync change new again"),
+        "{text}"
+    );
+    assert_eq!(next["native"]["change"], Value::Null);
+}
+
 /// Issue 76 item 2: at plan with SpecSync configured and no native change recorded, the
 /// refused gate names `specsync change new`, not a bare status read.
 #[cfg(unix)]

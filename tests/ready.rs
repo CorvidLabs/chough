@@ -359,6 +359,22 @@ fn a_changed_file_outside_the_declared_paths_is_named() {
     );
 }
 
+/// #442: the readable report names a relayed approval.
+#[test]
+fn a_relayed_approval_is_named_on_the_ready_report() {
+    let fixture = project(OLD_REQ, &["src/lib.rs"]);
+    fixture.write(
+        &format!(".specsync/changes/{ID}/approvals.json"),
+        "{\"approvals\":[{\"gate\":\"definition\",\"actor\":\"SYNTHETIC Human\",\"relayed_by\":{\"decided_by\":\"SYNTHETIC Human\",\"words\":\"yes\",\"where\":\"a test\",\"recorded_by\":\"agent-t1\"}}]}\n",
+    );
+    let output = fixture.run(&["change", "ready", ID]);
+    let text = String::from_utf8(output.stdout).unwrap();
+    assert!(
+        text.contains("Approved by SYNTHETIC Human, relayed by agent-t1"),
+        "{text}"
+    );
+}
+
 #[test]
 fn an_unknown_change_names_status() {
     let fixture = Fixture::new();

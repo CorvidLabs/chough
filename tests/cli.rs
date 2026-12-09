@@ -1062,6 +1062,117 @@ fn invalid_traceability_and_escaped_artifacts_are_rejected() {
     assert!(!fixture.root().join(".chough/evidence").exists());
 }
 
+/// #384 s1-F7: no commit yet is a Chough refusal, not git's fatal line.
+#[cfg(unix)]
+#[test]
+fn evidence_before_the_first_commit_does_not_print_gits_fatal() {
+    let fixture = Fixture::new();
+    fixture.native_fixtures();
+    fixture.init();
+    fixture.git(&["init"]);
+    let output = fixture.run(&[
+        "evidence",
+        "add",
+        "--criterion",
+        "LIFE-1",
+        "--kind",
+        "structural",
+        "--outcome",
+        "passed",
+        "--environment",
+        "local",
+        "--summary",
+        "before the first commit",
+    ]);
+    let stderr = String::from_utf8_lossy(&output.stderr);
+    assert!(!output.status.success());
+    assert!(stderr.contains("refused:no-commit"), "{stderr}");
+    assert!(
+        !stderr.contains("fatal:") && !stderr.contains("ambiguous argument"),
+        "{stderr}"
+    );
+}
+
+/// #384 s1-F8: an absolute path inside the project is a project artifact.
+#[cfg(unix)]
+#[test]
+fn an_absolute_artifact_inside_the_project_is_not_external() {
+    let fixture = Fixture::new();
+    fixture.evidence_fixture();
+    let absolute = fixture.root().join("src/input.txt");
+    let output = fixture.run(&[
+        "evidence",
+        "add",
+        "--criterion",
+        "LIFE-1",
+        "--kind",
+        "structural",
+        "--outcome",
+        "passed",
+        "--environment",
+        "local",
+        "--summary",
+        "in project artifact",
+        "--artifact",
+        absolute.to_str().unwrap(),
+    ]);
+    assert!(
+        output.status.success(),
+        "{}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    let session = fixture.session_file();
+    let id = fixture.session()["observations"]
+        .as_array()
+        .unwrap()
+        .last()
+        .unwrap()
+        .as_str()
+        .unwrap()
+        .to_string();
+    let entry = fixture.read(&format!(
+        "{}evidence/{id}.md",
+        session.trim_end_matches("session.md")
+    ));
+    assert!(entry.contains("src/input.txt"), "{entry}");
+    assert!(!entry.contains("external:"), "{entry}");
+    assert!(
+        !fixture
+            .root()
+            .join(".chough/local/external-artifacts.toml")
+            .exists()
+    );
+}
+
+/// #384 s1-F2: cases run references the case, so a failed run stops test to accept.
+#[cfg(unix)]
+#[test]
+fn a_case_run_references_the_case_and_a_failed_run_stops_accept() {
+    let fixture = Fixture::new();
+    fixture.evidence_fixture();
+    for _ in 0..4 {
+        fixture.ok(&["stage", "advance", "--json"]);
+    }
+    fixture.write(
+        ".chough/cases/cli.repro.cases.toml",
+        "profile = \"chough-testing/1\"\nmodule = \"cli\"\n\n[[case]]\nid = \"TC-cli-0001\"\ntitle = \"Probe\"\nstatus = \"active\"\ntrack = \"functional\"\nmethod = \"automated\"\ncriteria = [\"LIFE-1\"]\nrequirements = [\"REQ-cli-001\"]\nenvironments = [\"local\"]\nartifacts = [\"test-log\"]\nexpected = [\"Probe reports healthy\"]\n\n[case.bind]\nadapter = \"command\"\nargv = [\"sh\", \"-c\", \"echo no\"]\nexpect_output = [\"healthy: yes\"]\n",
+    );
+    let ran = fixture.run(&["cases", "run", "TC-cli-0001", "--environment", "local"]);
+    assert_eq!(
+        ran.status.code(),
+        Some(3),
+        "{}",
+        String::from_utf8_lossy(&ran.stderr)
+    );
+    let cases = fixture.session()["references"]["cases"].clone();
+    assert_eq!(cases, json!(["TC-cli-0001"]));
+    let advance = fixture.run(&["stage", "advance"]);
+    let error = String::from_utf8_lossy(&advance.stderr);
+    assert!(!advance.status.success());
+    assert!(error.contains("refused:unlinked-failure"), "{error}");
+    assert!(error.contains("TC-cli-0001"), "{error}");
+}
+
 #[cfg(unix)]
 #[test]
 fn missing_native_tools_remain_unknown() {

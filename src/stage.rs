@@ -1129,6 +1129,25 @@ const NEW_CYCLE_CHANGE: &str = "specsync change new \"<outcome>\" --spec <module
 const NEW_CYCLE_RECORD: &str =
     "chough checkpoint --native-change <id> --next-action \"<next step>\"";
 
+/// Open SpecSync changes: a directory under `.specsync/changes/` that holds
+/// `state.json`, named with a change id. Sorted, so the choice is stable.
+fn open_change_ids(root: &Path) -> Vec<String> {
+    let mut ids = vec![];
+    let Ok(entries) = std::fs::read_dir(root.join(".specsync/changes")) else {
+        return ids;
+    };
+    for entry in entries.flatten() {
+        let Some(name) = entry.file_name().to_str().map(str::to_string) else {
+            continue;
+        };
+        if crate::records::valid_change_id(&name) && entry.path().join("state.json").is_file() {
+            ids.push(name);
+        }
+    }
+    ids.sort();
+    ids
+}
+
 /// The full new cycle after a native change: reset, a new native change, record it.
 fn new_cycle() -> String {
     format!("{NEW_CYCLE_STEPS}, then {NEW_CYCLE_CHANGE}, then {NEW_CYCLE_RECORD}.")
@@ -1337,13 +1356,42 @@ pub(super) fn assess(
             command: None,
         }
     } else if !blocking.is_empty() && matches!(current, "test" | "accept") {
-        Action {
-            action: format!(
-                "Acceptance-blocking bugs are open ({}); go back to build and retest the affected cases.",
-                blocking.join(", ")
-            ),
-            reason: "Acceptance waits for every blocking bug related to this session to be verified or rescoped.".into(),
-            command: Some("chough stage back --to build --reason \"<why>\"".into()),
+        // s1-F1: a bug already at fix-pending-verification is waiting for a passing
+        // rerun and `bug update --status verified`, not another trip to build. A bug
+        // that still needs a fix keeps the way back. Leaving test stays refused until
+        // the bug is closed (REQ-cli-054).
+        let pending = crate::bugs::fix_pending_among(root, blocking).unwrap_or_default();
+        let needs_fix: Vec<&String> = blocking
+            .iter()
+            .filter(|id| !pending.iter().any(|pending| pending == *id))
+            .collect();
+        if needs_fix.is_empty() {
+            let command = match pending.as_slice() {
+                [id] => format!("chough bug update {id} --status verified"),
+                _ => "chough bug update <id> --status verified".into(),
+            };
+            Action {
+                action: format!(
+                    "Acceptance-blocking bugs are fixed and waiting for verification ({}). Rerun the affected cases if the latest run has not passed, then mark each verified with `{command}` once a later run passes. Do not go back to build.",
+                    pending.join(", ")
+                ),
+                reason: "A fix-pending bug is waiting to be verified, not sent back to build."
+                    .into(),
+                command: Some(command),
+            }
+        } else {
+            Action {
+                action: format!(
+                    "Acceptance-blocking bugs are open ({}); go back to build and retest the affected cases.",
+                    needs_fix
+                        .iter()
+                        .map(|id| id.as_str())
+                        .collect::<Vec<_>>()
+                        .join(", ")
+                ),
+                reason: "Acceptance waits for every blocking bug related to this session to be verified or rescoped.".into(),
+                command: Some("chough stage back --to build --reason \"<why>\"".into()),
+            }
         }
     } else if let Some(refusal) = (current == "test")
         .then(|| {
@@ -1517,18 +1565,37 @@ pub(super) fn assess(
                 command: Some(NEW_CYCLE_CHANGE.into()),
             }
         } else {
-            Action {
-                action: format!(
-                    "Gate not open ({}): {}",
-                    gate.label,
-                    action_detail(&gate.detail)
+            // lead-F7: after `chough change new` the workspace exists and the session
+            // still has no native change. Creating another change fails. Record the
+            // open one. With none open, the command stays `specsync change new`.
+            let open = (gate.label == "refused:no-native-change").then(|| open_change_ids(root));
+            let (detail, command) = match open.as_deref() {
+                Some([]) => (
+                    action_detail(&gate.detail).to_string(),
+                    NEW_CYCLE_CHANGE.into(),
                 ),
+                Some([id]) => (
+                    format!(
+                        "native change {id} already exists. Record it with `chough checkpoint --native-change {id}`. Do not run specsync change new again. When this work needs none, record why with `chough checkpoint --no-native-change \"<reason>\"`."
+                    ),
+                    format!("chough checkpoint --native-change {id}"),
+                ),
+                Some(many) => (
+                    format!(
+                        "open native changes already exist ({}). Record the one this session is for with `chough checkpoint --native-change <id>`. Do not run specsync change new again.",
+                        many.join(", ")
+                    ),
+                    "chough checkpoint --native-change <id>".into(),
+                ),
+                None => (
+                    action_detail(&gate.detail).to_string(),
+                    status_command(session.native_change.as_deref()),
+                ),
+            };
+            Action {
+                action: format!("Gate not open ({}): {detail}", gate.label),
                 reason: format!("Native state does not allow reaching {to} yet."),
-                command: Some(if gate.label == "refused:no-native-change" {
-                    NEW_CYCLE_CHANGE.into()
-                } else {
-                    status_command(session.native_change.as_deref())
-                }),
+                command: Some(command),
             }
         }
     } else if current == "test" {
@@ -2473,11 +2540,28 @@ fn forward_step(
     let (from, to) = route;
     if from == "test" && to == "accept" {
         let blocking = bugs::open_blocking(root, session)?;
-        ensure!(
-            blocking.stops.is_empty(),
-            "{kind} refused (refused:blocking-bugs): open acceptance-blocking bugs {}; go back to build, fix and retest",
-            blocking.stops.join(", ")
-        );
+        if !blocking.stops.is_empty() {
+            let pending = bugs::fix_pending_among(root, &blocking.stops).unwrap_or_default();
+            let needs_fix: Vec<&String> = blocking
+                .stops
+                .iter()
+                .filter(|id| !pending.iter().any(|pending| pending == *id))
+                .collect();
+            if needs_fix.is_empty() {
+                bail!(
+                    "{kind} refused (refused:blocking-bugs): acceptance-blocking bugs {} are fix-pending-verification. Rerun the affected cases, then mark each verified with `chough bug update <id> --status verified` once a later run passes. Do not go back to build.",
+                    pending.join(", ")
+                );
+            }
+            bail!(
+                "{kind} refused (refused:blocking-bugs): open acceptance-blocking bugs {}; go back to build, fix and retest",
+                needs_fix
+                    .iter()
+                    .map(|id| id.as_str())
+                    .collect::<Vec<_>>()
+                    .join(", ")
+            );
+        }
         if let Some(refusal) = unlinked_failure(root, session)? {
             bail!("{kind} refused (refused:unlinked-failure): {refusal}");
         }

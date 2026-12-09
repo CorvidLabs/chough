@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "workflow_version": 2,
+  "workflow_origin_version": 2,
+  "id": "fix-442-and-384",
+  "slug": "fix-442-and-384",
+  "title": "Fix 442 and 384",
+  "description": "fix 442 and 384",
+  "kind": "bug_fix",
+  "state": "draft",
+  "base_commit": "73ec41b57713f492f26dc00c6997b9cece72ff88",
+  "created_at": 1796833105,
+  "updated_at": 1796833180,
+  "affected_specs": [
+    "cli",
+    "records"
+  ],
+  "affected_paths": [
+    "src/change.rs",
+    "src/main.rs",
+    "src/ready.rs",
+    "src/stage.rs",
+    "src/evidence.rs",
+    "src/bugs.rs",
+    "tests/change.rs",
+    "tests/stages.rs",
+    "tests/bugs.rs",
+    "tests/cli.rs",
+    "tests/ready.rs",
+    "tests/next.rs",
+    "specs/cli/requirements.md",
+    "specs/records/requirements.md",
+    "docs/cli.md",
+    "changelog.d/2026-12-09-fix-442.md",
+    ".chough/cases/cli.fix-442.cases.toml"
+  ],
+  "no_spec_change": false,
+  "no_spec_change_rationale": null,
+  "acceptance_criteria": [
+    "chough change status shows summary.approval_basis and summary.approval_relayed_by beside approval_valid; chough next and chough change ready say Approved by name, relayed by recorder; after change new, next names checkpoint --native-change for the open change; a fix-pending blocking bug does not send next back to build; cases run references the case; evidence add before the first commit does not print git fatal ambiguous argument HEAD; an absolute in-project artifact is recorded as a project path."
+  ],
+  "selected_artifacts": [
+    "context",
+    "testing",
+    "tasks",
+    "design",
+    "requirements",
+    "docs"
+  ],
+  "dependencies": [],
+  "answers": {
+    "architecture_risk": "no",
+    "constraints": "none",
+    "public_contract": "yes"
+  }
+}

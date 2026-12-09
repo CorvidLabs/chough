@@ -1,0 +1,56 @@
+profile = "chough-testing/1"
+module = "cli"
+
+[[case]]
+id = "TC-cli-approval-basis"
+title = "Status shows a relayed approval basis"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["FLOW-23"]
+requirements = ["REQ-cli-074"]
+paths = ["src/change.rs", "tests/change.rs"]
+environments = ["local"]
+artifacts = ["test-log"]
+expected = ["status_adds_the_approval_basis_beside_approval_valid passes"]
+
+[case.bind]
+adapter = "cargo-test"
+test_target = "change"
+test = "status_adds_the_approval_basis_beside_approval_valid"
+
+[[case]]
+id = "TC-cli-open-change-next"
+title = "Next records an open change"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["LIFE-3"]
+requirements = ["REQ-cli-074"]
+paths = ["src/stage.rs", "tests/stages.rs"]
+environments = ["local"]
+artifacts = ["test-log"]
+expected = ["an_open_change_is_recorded_instead_of_created_again passes"]
+
+[case.bind]
+adapter = "cargo-test"
+test_target = "stages"
+test = "an_open_change_is_recorded_instead_of_created_again"
+
+[[case]]
+id = "TC-cli-fix-pending-next"
+title = "A fix-pending bug is verified in place"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["LIFE-3"]
+requirements = ["REQ-cli-074"]
+paths = ["src/stage.rs", "tests/bugs.rs"]
+environments = ["local"]
+artifacts = ["test-log"]
+expected = ["a_fix_pending_blocking_bug_is_verified_not_sent_back_to_build passes"]
+
+[case.bind]
+adapter = "cargo-test"
+test_target = "bugs"
+test = "a_fix_pending_blocking_bug_is_verified_not_sent_back_to_build"
