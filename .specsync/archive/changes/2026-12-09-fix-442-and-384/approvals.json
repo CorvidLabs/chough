@@ -63,6 +63,13 @@
         "where": "Cursor chat, 2026-12-09",
         "recorded_by": "grok"
       }
+    },
+    {
+      "gate": "finalization",
+      "actor": "specsync:finalization",
+      "timestamp": 1796836675,
+      "digest": "6a9cfb282867865c49cc102e80944c8425048baaeba0a0bb8d89f2d7da99a126",
+      "note": "Same-PR finalization closing digest"
     }
   ],
   "reopenings": []

@@ -1,6 +1,6 @@
 ---
 id: fix-442-and-384
-state: verifying
+state: archived
 type: bug_fix
 base_commit: 73ec41b57713f492f26dc00c6997b9cece72ff88
 ---

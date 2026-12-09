@@ -1,0 +1,451 @@
+{
+  "schema_version": 1,
+  "attempts": [
+    {
+      "timestamp": 1796836495,
+      "commit": "365adb40af278ba6fef3784e74dd4c62aa69e517",
+      "contract_digest": "",
+      "workspace_digest": "",
+      "passed": false,
+      "commands": [],
+      "requirement_ids": [],
+      "refusal": "verification cannot start: no requirement evidence for REQ-cli-074; add a row for it to the `## Requirement evidence` table in .specsync/changes/fix-442-and-384/testing.md"
+    },
+    {
+      "timestamp": 1796836557,
+      "commit": "365adb40af278ba6fef3784e74dd4c62aa69e517",
+      "contract_digest": "8b372b774024514af1955ae639e85fb4f17ef81bbd39403a90e38a5d620ff4d4",
+      "execution_digest": "69a3930b176572678dd8ed9baf6df32c58fb145cbe0fd06044bb7cbc48f46778",
+      "workspace_digest": "0cfaec21d709101cb8a8876882f25173669d6e35086e2f0a94cc39f8158fa421",
+      "passed": false,
+      "commands": [
+        {
+          "command": "specsync check --spec cli --spec records",
+          "success": true,
+          "exit_code": 0
+        },
+        {
+          "command": "specsync change check fix-442-and-384 (effective contract: cli)",
+          "success": false,
+          "exit_code": 1,
+          "output": "effective contract `cli`: 0/3 exports documented\neffective contract `cli`: Undocumented export 'ApprovalBasis' from src/change.rs\neffective contract `cli`: Undocumented export 'phrase' from src/change.rs\neffective contract `cli`: Undocumented export 'approval_basis' from src/change.rs"
+        }
+      ],
+      "requirement_ids": [
+        "REQ-cli-021",
+        "REQ-cli-057",
+        "REQ-cli-074",
+        "REQ-records-005"
+      ]
+    },
+    {
+      "timestamp": 1796836644,
+      "commit": "365adb40af278ba6fef3784e74dd4c62aa69e517",
+      "contract_digest": "8b372b774024514af1955ae639e85fb4f17ef81bbd39403a90e38a5d620ff4d4",
+      "execution_digest": "69a3930b176572678dd8ed9baf6df32c58fb145cbe0fd06044bb7cbc48f46778",
+      "workspace_digest": "5b8b8b6f60a8cd5c9ed51d76bdeb53126e7494ad439b117cb4d1a0c9eb8edd35",
+      "passed": true,
+      "commands": [
+        {
+          "command": "specsync check --spec cli --spec records",
+          "success": true,
+          "exit_code": 0
+        }
+      ],
+      "requirement_ids": [
+        "REQ-cli-021",
+        "REQ-cli-057",
+        "REQ-cli-074",
+        "REQ-records-005"
+      ]
+    },
+    {
+      "timestamp": 1796836650,
+      "commit": "ec682f26911096d847efb1e59ea948e100d8ef69",
+      "contract_digest": "8b372b774024514af1955ae639e85fb4f17ef81bbd39403a90e38a5d620ff4d4",
+      "execution_digest": "69a3930b176572678dd8ed9baf6df32c58fb145cbe0fd06044bb7cbc48f46778",
+      "workspace_digest": "158967cdda30f71e4694efbb65bc6a981b542e6a0bcbe82a429d4c766840b723",
+      "passed": true,
+      "commands": [
+        {
+          "command": "specsync check --spec cli --spec records",
+          "success": true,
+          "exit_code": 0
+        }
+      ],
+      "requirement_ids": [
+        "REQ-cli-021",
+        "REQ-cli-057",
+        "REQ-cli-074",
+        "REQ-records-005"
+      ]
+    },
+    {
+      "timestamp": 1796836650,
+      "commit": "c83a6a116b1951e535127cb8e325080192d875ba",
+      "contract_digest": "8b372b774024514af1955ae639e85fb4f17ef81bbd39403a90e38a5d620ff4d4",
+      "execution_digest": "69a3930b176572678dd8ed9baf6df32c58fb145cbe0fd06044bb7cbc48f46778",
+      "workspace_digest": "158967cdda30f71e4694efbb65bc6a981b542e6a0bcbe82a429d4c766840b723",
+      "acceptance_input_digest": "f8129e94495d3137e64d2b875fc5112bc07825ac65942c5e04cace1b16118dba",
+      "acceptance_manifest": {
+        "schema_version": 1,
+        "entries": [
+          {
+            "path": ".chough/cases/cli.fix-442.cases.toml",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "c80f5cb8950d55092222529a1064a4981249968875dd1c2b2d3ff887085d7737",
+            "entry_digest": "821dd93be22e3a6136d288d1695dcf29b1e470fd51c64b356cc2f9eb212fdfa4",
+            "owners": [
+              "@exact:delivery"
+            ]
+          },
+          {
+            "path": "changelog.d/2026-12-09-fix-442.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "6f61dc0fbf661a130b3e36bd30b6bd75436314b32579c1a754fa147c1f86b807",
+            "entry_digest": "bb820952c5f788d14eb3e305a6f15dd12ebd2bb508cf213a54a7e01f62d9e96f",
+            "owners": [
+              "@exact:delivery"
+            ]
+          },
+          {
+            "path": "docs/cli.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "0d5f52d67b50946532ac527ba97eebe3c4094c45baf2e0d273c4d8bbbc855b54",
+            "entry_digest": "4da3be9c8d47f94a4fc8152f0236a55e615b09b90950ed0df1c031355ee006a7",
+            "owners": [
+              "@exact:delivery"
+            ]
+          },
+          {
+            "path": "specs/cli/cli.3md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "35c0238b3221ca8b600366541d910327bd81b6a85cde2f9278bf38af5ae99074",
+            "entry_digest": "0ed50b4fc722a134345453943f6afc0e00078c6006f0a4df0843db3e745a7cd3",
+            "owners": [
+              "cli"
+            ]
+          },
+          {
+            "path": "specs/cli/cli.spec.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "da619f4d1bb26bdbe13f84d867011f3f383aa8fbd4d0161e7c1430d39837217b",
+            "entry_digest": "438e8c37c68f654de507765b81af294c0d0dfa246cab6fdee3da8416376bccf6",
+            "owners": [
+              "cli"
+            ]
+          },
+          {
+            "path": "specs/cli/context.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "8b46f365bff777029f5fdd15c4e1acbd5e21bc59020c42f5d7c3401641235588",
+            "entry_digest": "bdaff9b6032ceb643b10c08714e9b812e9d8ff9fa18b6f3317999e0afb112f0d",
+            "owners": [
+              "cli"
+            ]
+          },
+          {
+            "path": "specs/cli/history/a-fork-pull-request-does-not-fail-the-label-job-a-symlinked-session-is-not-read-and-a-matching-stage-label-is-not.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "5bd091fd0a63178389b4fa834323812516c1462aee2eb7c6a2e3c4268623c6a7",
+            "entry_digest": "79c24a12df12f178418cedf5e4117eccc8154490e544484b2e34def33c3ec9b6",
+            "owners": [
+              "cli"
+            ]
+          },
+          {
+            "path": "specs/cli/history/align-the-chough-workflow-skill-with-drive-20-route-every-lifecycle-writer-through-chough-subcommands-and-mark-direct.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "632188c955b755db552e4673e2d9770af0247a0584e0cf97ab829b2dc5603818",
+            "entry_digest": "f71da1552651d939cceac93d409f5048588ae719d32082852978ebacd6bf4647",
+            "owners": [
+              "cli"
+            ]
+          },
+          {
+            "path": "specs/cli/history/an-open-session-sets-the-stage-label-when-archived-sessions-are-also-on-the-pull-request.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "ca0c4a8e25c2a353e0286e98ec6d11dd67246d05a395685e7f7f89f4c51f5416",
+            "entry_digest": "e116eff5c94df0cea9e6b958b495cdbdf3308a25ac50c431ee902750721c23df",
+            "owners": [
+              "cli"
+            ]
+          },
+          {
+            "path": "specs/cli/history/chough-change-approve-relays-a-human-s-approval-of-a-change-definition-to-specsync-with-a-required-citation-req-cli-071.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "97666bc2d32406eebde22c1fc9ce5352af8e22ad9c8662344091e7cb08ec6774",
+            "entry_digest": "a89e66fa145b2c174285d14de826a0046aa2dc047a909eeca7a1aba2d2e681b5",
+            "owners": [
+              "cli"
+            ]
+          },
+          {
+            "path": "specs/cli/history/delta-requirement-id-resolution-accepts-specsync-s-canonical-heading-case-chough-s-added-and-modified-parses-only-added.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "e638fa278c70a0e0a07c1994f2f530ffd19f2297f4b89cd82f7a403b0bbad53d",
+            "entry_digest": "9d302a5557fdcdf641437f252320b2a8e333184a09e953c687e5b88f9ea6bb9f",
+            "owners": [
+              "cli"
+            ]
+          },
+          {
+            "path": "specs/cli/history/fix-439.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "abd4df656014e833debca197c64b3880ea21e2bc1824d71f88062f289b3fb0e7",
+            "entry_digest": "797234ecf11f8beed05375da249dcd75fa92c9ba468f0dcd65addf04d026d07b",
+            "owners": [
+              "cli"
+            ]
+          },
+          {
+            "path": "specs/cli/history/fix-442-and-384.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "5dcb652d527e65f4c4942ab11624caf41c0a41588df58681cfc3c01584538e48",
+            "entry_digest": "643741ece2a807c7019988e7002e6442cc0785643a499bd41a141a10af122f6a",
+            "owners": [
+              "cli"
+            ]
+          },
+          {
+            "path": "specs/cli/history/optional-github-template-labels-a-pull-request-with-the-seven-main-chough-stages.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "9844978e2d347d81a80568f48ec480f801c3c1a4ba7314535267697ced464bb9",
+            "entry_digest": "89e74a0d5459c1df34547e4c5d92263fd041d4e610ca595100e7cbfec84a6ad6",
+            "owners": [
+              "cli"
+            ]
+          },
+          {
+            "path": "specs/cli/history/specsync-6-4-0-change-ready-asks-the-approval-dry-run-and-spec-history-is-recorded-in-fragments.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "c4460cf634bd6efb4b367086d41ab1c9d53843c91478b26200850d6c45912248",
+            "entry_digest": "f74cadc9c763c6b131c904047e64afa7f11d94822089460e9cabc27565305d8e",
+            "owners": [
+              "cli"
+            ]
+          },
+          {
+            "path": "specs/cli/requirements.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "ccdbe259c78f9844d88f2f1ded338bdefc5603771b1c35f20c9427745a981fd2",
+            "entry_digest": "fe746c2c80435382bcdede07899227949cb7a630a4dd60711ff2da7da71aced8",
+            "owners": [
+              "cli"
+            ]
+          },
+          {
+            "path": "specs/cli/tasks.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "06f3a8c0850c62325383f36e79273eb2fd9d355ce4d83a543f3c306c43294c3d",
+            "entry_digest": "8f5dc063d921267ddba11b030ed5d923c31baaedd8368d9816a654c8bf950e56",
+            "owners": [
+              "cli"
+            ]
+          },
+          {
+            "path": "specs/cli/testing.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "483933ab74792a113e55a1b3bf4ab1bc2e36578229a52a89c5dbee82d5375eec",
+            "entry_digest": "8ff2dbf45ad083bbcbd7ab754fb4bf49d644ee8baea9f02dc8dd4f4c313ce848",
+            "owners": [
+              "cli"
+            ]
+          },
+          {
+            "path": "specs/records/history/fix-442-and-384.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "5dcb652d527e65f4c4942ab11624caf41c0a41588df58681cfc3c01584538e48",
+            "entry_digest": "7b3d676cb6a9ca81aeb9c1d7da8a3f00b4b58fd1becca784f80d1fdf89f75738",
+            "owners": [
+              "records"
+            ]
+          },
+          {
+            "path": "specs/records/history/leak-guard-repo-relative-paths-flagged-as-host-name-leaks.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "1e907103b5aea45e42a4eb734c627819c18f38cba0e103c7ba39839d47894ccf",
+            "entry_digest": "0751a6ea34ba641aae54993c35480c7fc7a1507ae0c44520190c4d8887216efc",
+            "owners": [
+              "records"
+            ]
+          },
+          {
+            "path": "specs/records/records.spec.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "e151328c975cf815f81955f69fbd62ee7e56cc88fb0297da9ba2b0ccb2e9669a",
+            "entry_digest": "0928903b2269dc60d943984af7a8a35f047bd70c286be0dd30a9b0ddcfd5fed0",
+            "owners": [
+              "records"
+            ]
+          },
+          {
+            "path": "specs/records/requirements.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "7565c5bebbb7b5ae35ae020fb7d26aed4def8028f19c358401488943279dd342",
+            "entry_digest": "9c2008c31bb39c325a1f1a9d0563009caefcd549e51a7e6e368a73915e00cf29",
+            "owners": [
+              "records"
+            ]
+          },
+          {
+            "path": "src/bugs.rs",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "0502e02f7c532e1de6568b87a9a916c11d1b8bbdf0edc1d8c35c4daf99ce9bd8",
+            "entry_digest": "da4f290c1569efa024c465bc644f7b135ce809d18c3a34b272d6a4f34ff79e03",
+            "owners": [
+              "cli"
+            ]
+          },
+          {
+            "path": "src/change.rs",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "ee121c47374450186a4fbc97f17c280dc47047cd72d0039e7b9f41297b9629a6",
+            "entry_digest": "04bce1dab3dc388620949e695465d59f8096d06e6d73b33f1dbcc1cfda4d5f63",
+            "owners": [
+              "cli"
+            ]
+          },
+          {
+            "path": "src/evidence.rs",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "5e5522fff2a3d70ca194d8acce63e106d646776511b30fa4b69ab4443c462222",
+            "entry_digest": "27e0cf6ce8e6c72f7e3dc70adf8b17efa695f0cac3f0ae6d45ec4e9669b7d211",
+            "owners": [
+              "cli"
+            ]
+          },
+          {
+            "path": "src/main.rs",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "73102e5de5ab01dc0639fce3b125ea9c6b2961a0ae0b1a0cfc9327d6cdecee63",
+            "entry_digest": "e0d108baff332b10fbd67a9f28a37930c9c861ea1d5d1c9521fc41f39862e6bb",
+            "owners": [
+              "cli"
+            ]
+          },
+          {
+            "path": "src/ready.rs",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "14f579e88cc973b733c0ab86a94ecb7b2fc86685bb295a38ac9f81817d62aa60",
+            "entry_digest": "ab31a10d6bdd4ad92e40866bb22c279054be3aec955f7670cd3c9b7477b59b0e",
+            "owners": [
+              "cli"
+            ]
+          },
+          {
+            "path": "src/stage.rs",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "850179e74b3272213dad23cbc862646931bf1efc1979d57bc55e15c4403805e7",
+            "entry_digest": "d80e0921af1347801744020ea901c5b320171c40224a33ef1e1cd906da02d7af",
+            "owners": [
+              "cli"
+            ]
+          },
+          {
+            "path": "tests/bugs.rs",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "a8cd39c25ba5c32bb1dd1eeae2f60bfd13fc8e5b2123029a4f340aa9129e109d",
+            "entry_digest": "c3f7d0257e8fb31d2bfd30db8a2f39a17ebe18f25f6bcbef1b5ee58a2e4d73a7",
+            "owners": [
+              "@exact:test"
+            ]
+          },
+          {
+            "path": "tests/change.rs",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "8d70c3a65522a79fb5fc7148d5fd1346cdea3ea91f91fc76d3da4353ff6ebd7c",
+            "entry_digest": "7008e8b92fb5df3562590491e5e34dbb836255ca3a117a4e1672aee4593ccca2",
+            "owners": [
+              "@exact:test"
+            ]
+          },
+          {
+            "path": "tests/cli.rs",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "74a7ae4d2b022534f6930f3832b803836715a0c5cf11f27b263dcc732efad860",
+            "entry_digest": "1353a598a496a312fe0c4a72641fdf19821404dcc52ff3d147ee09371b4b7760",
+            "owners": [
+              "@exact:test"
+            ]
+          },
+          {
+            "path": "tests/next.rs",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "6a960a9f584f474f03470ac738c696a1d7c16a8d139bc23be810d17a2a1fcd39",
+            "entry_digest": "bbe7e9c9e3c1e7befa8c916ab9c8dce9bfa35539ccf1906a7b7822d9d0537e26",
+            "owners": [
+              "@exact:test"
+            ]
+          },
+          {
+            "path": "tests/ready.rs",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "f2b92b64f9fe303a669d623590e86bf12d628b37824b49412261fd6d3ce6c315",
+            "entry_digest": "5dae8a9cc994963fcd859db3feade0bce075e0d4900276fe951c389e152037ea",
+            "owners": [
+              "@exact:test"
+            ]
+          },
+          {
+            "path": "tests/stages.rs",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "351aa155904bc2a5a24135a4b2cb17e199e0d34f16aa3d95bd2e504874b9904a",
+            "entry_digest": "9f8502d8c04a9c53468e41feea52ea6183cc92b08ca3990de645bff33e4c1bed",
+            "owners": [
+              "@exact:test"
+            ]
+          }
+        ]
+      },
+      "passed": true,
+      "commands": [
+        {
+          "command": "specsync check --spec cli --spec records",
+          "success": true,
+          "exit_code": 0
+        }
+      ],
+      "requirement_ids": [
+        "REQ-cli-021",
+        "REQ-cli-057",
+        "REQ-cli-074",
+        "REQ-records-005"
+      ]
+    }
+  ]
+}

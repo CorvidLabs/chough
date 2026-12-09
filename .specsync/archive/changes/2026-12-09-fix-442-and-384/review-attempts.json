@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "reviews": [
+    {
+      "schema_version": 2,
+      "change_id": "fix-442-and-384",
+      "reviewer": "grok",
+      "provenance": {
+        "schema_version": 1,
+        "provider": "github_actions_check",
+        "required_check": "SpecSync scoped review"
+      },
+      "verdict": "pass",
+      "implementation_commit": "c83a6a116b1951e535127cb8e325080192d875ba",
+      "contract_digest": "8b372b774024514af1955ae639e85fb4f17ef81bbd39403a90e38a5d620ff4d4",
+      "execution_digest": "69a3930b176572678dd8ed9baf6df32c58fb145cbe0fd06044bb7cbc48f46778",
+      "workspace_digest": "158967cdda30f71e4694efbb65bc6a981b542e6a0bcbe82a429d4c766840b723",
+      "timestamp": 1796836659,
+      "relayed_by": {
+        "decided_by": "grok",
+        "words": "make sure you address all of those PR change requests and all",
+        "where": "Cursor chat, 2026-12-09",
+        "recorded_by": "grok"
+      }
+    }
+  ]
+}
