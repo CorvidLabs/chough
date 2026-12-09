@@ -364,16 +364,16 @@ fn status(root: &Path, arguments: &[String], rerun: &str) -> Result<i32> {
 /// A definition approval as `chough change status`, `chough next` and `chough change
 /// ready` show it (#442): `relayed` when the claim carries `relayed_by`, otherwise
 /// `direct`. `approved_by` is the claim's name. `relayed_by` is the recorder.
-pub(crate) struct ApprovalBasis {
-    pub(crate) basis: &'static str,
-    pub(crate) approved_by: String,
-    pub(crate) relayed_by: Option<String>,
+pub(super) struct ApprovalBasis {
+    pub(super) basis: &'static str,
+    pub(super) approved_by: String,
+    pub(super) relayed_by: Option<String>,
 }
 
 impl ApprovalBasis {
     /// The readable form. A relayed approval is exactly
     /// `Approved by <name>, relayed by <recorder>`.
-    pub(crate) fn phrase(&self) -> String {
+    pub(super) fn phrase(&self) -> String {
         match &self.relayed_by {
             Some(recorder) => {
                 format!("Approved by {}, relayed by {recorder}", self.approved_by)
@@ -385,7 +385,7 @@ impl ApprovalBasis {
 
 /// The definition approval in a SpecSync status document's `recorded_claims`, if it
 /// names one. A review claim is not an approval.
-pub(crate) fn approval_basis(status: &serde_json::Value) -> Option<ApprovalBasis> {
+pub(super) fn approval_basis(status: &serde_json::Value) -> Option<ApprovalBasis> {
     let claims = status.get("recorded_claims")?.as_array()?;
     let claim = claims.iter().find(|claim| {
         claim.get("gate").and_then(serde_json::Value::as_str) == Some("definition")

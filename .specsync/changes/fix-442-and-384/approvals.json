@@ -1,4 +1,69 @@
 {
-  "approvals": [],
+  "approvals": [
+    {
+      "gate": "definition",
+      "actor": "grok",
+      "timestamp": 1796836474,
+      "digest": "8b372b774024514af1955ae639e85fb4f17ef81bbd39403a90e38a5d620ff4d4",
+      "note": "Approved by Leif at the Chough gate \"Approve the scope of fix-442-and-384\": \"make sure you address all of those PR change requests and all\" (Cursor chat, 2026-12-09). Relayed and recorded by grok at 2026-12-09T17:14:33Z through chough checkpoint --close-gate; a relayed claim, not authenticated.",
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "fix-442-and-384",
+        "title": "Fix 442 and 384",
+        "description": "fix 442 and 384",
+        "kind": "bug_fix",
+        "affected_specs": [
+          "cli",
+          "records"
+        ],
+        "affected_paths": [
+          ".chough/cases/cli.fix-442.cases.toml",
+          "changelog.d/2026-12-09-fix-442.md",
+          "docs/cli.md",
+          "specs/cli/requirements.md",
+          "specs/records/requirements.md",
+          "src/bugs.rs",
+          "src/change.rs",
+          "src/evidence.rs",
+          "src/main.rs",
+          "src/ready.rs",
+          "src/stage.rs",
+          "tests/bugs.rs",
+          "tests/change.rs",
+          "tests/cli.rs",
+          "tests/next.rs",
+          "tests/ready.rs",
+          "tests/stages.rs"
+        ],
+        "no_spec_change": false,
+        "no_spec_change_rationale": null,
+        "acceptance_criteria": [
+          "chough change status shows summary.approval_basis and summary.approval_relayed_by beside approval_valid; chough next and chough change ready say Approved by name, relayed by recorder; after change new, next names checkpoint --native-change for the open change; a fix-pending blocking bug does not send next back to build; cases run references the case; evidence add before the first commit does not print git fatal ambiguous argument HEAD; an absolute in-project artifact is recorded as a project path."
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "no",
+          "constraints": "none",
+          "public_contract": "yes"
+        }
+      },
+      "approved_delta_digests": {
+        "cli": "b03053bcd39c295036cd8a2ca43774f9032d408d69776697489597f8d8bb48ec",
+        "records": "5998beefbd9c058c552649e1380170b11996e987c60679331b93db98b9f095c3"
+      },
+      "approved_delta_bases": {
+        "cli: REQUIREMENT REQ-cli-021": "1ab57952def7b9f48e1d4de047192566aa71d4a80dc419f0ed45f10823d3f596",
+        "cli: REQUIREMENT REQ-cli-057": "328cd9998aa4abb4f3759fc72f6d7b5078244c6fe8515767ee94e39f9f16a30b",
+        "records: REQUIREMENT REQ-records-005": "8786f391966abeffb7c4a06856e81d22a92f8a0eb16ab49bb37a8beb7c8bbd37"
+      },
+      "relayed_by": {
+        "decided_by": "grok",
+        "words": "make sure you address all of those PR change requests and all",
+        "where": "Cursor chat, 2026-12-09",
+        "recorded_by": "grok"
+      }
+    }
+  ],
   "reopenings": []
 }

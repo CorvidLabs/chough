@@ -96,14 +96,19 @@ fn approval_line(root: &Path, id: &str) -> Option<String> {
         .get("actor")
         .and_then(Value::as_str)
         .filter(|name| !name.is_empty())?;
-    let status = serde_json::json!({
-        "recorded_claims": [{
-            "gate": "definition",
-            "name": name,
-            "relayed_by": approval.get("relayed_by").cloned().unwrap_or(Value::Null),
-        }],
-    });
-    crate::change::approval_basis(&status).map(|basis| basis.phrase())
+    // The same words as `change::approval_basis`, read from the ledger. `pub(super)`
+    // keeps that helper visible to the crate root only (D-015).
+    let phrase = match approval.get("relayed_by").filter(|value| value.is_object()) {
+        Some(relay) => {
+            let recorder = relay
+                .get("recorded_by")
+                .and_then(Value::as_str)
+                .filter(|name| !name.is_empty())?;
+            format!("Approved by {name}, relayed by {recorder}")
+        }
+        None => format!("Approved by {name} (direct)"),
+    };
+    Some(phrase)
 }
 
 /// Print the readiness report and return 0 when it is empty, 1 when it is not.

@@ -1,16 +1,17 @@
 {
   "schema_version": 1,
-  "workflow_version": 2,
+  "workflow_version": 3,
   "workflow_origin_version": 2,
   "id": "fix-442-and-384",
   "slug": "fix-442-and-384",
   "title": "Fix 442 and 384",
   "description": "fix 442 and 384",
   "kind": "bug_fix",
-  "state": "draft",
+  "state": "verifying",
+  "canonical_applied": true,
   "base_commit": "73ec41b57713f492f26dc00c6997b9cece72ff88",
   "created_at": 1796833105,
-  "updated_at": 1796833180,
+  "updated_at": 1796836645,
   "affected_specs": [
     "cli",
     "records"
