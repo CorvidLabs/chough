@@ -18,7 +18,8 @@ design: []
 files: []
 observations: []
 bugs: []
-blockers: []
+blockers:
+  - Build, test, and accept were not walked. The change was archived while this session was at plan, and chough stage advance refuses build for an archived change.
 waiting_on_human: []
 run_consents: []
 next: "Gate \"Approve the scope of fix-442-and-384\" closed (approved); run `chough stage advance` to move on."
@@ -30,6 +31,8 @@ next: "Gate \"Approve the scope of fix-442-and-384\" closed (approved); run `cho
 fix 442 and 384
 
 ## Where it stands
+
+- Stopped at plan. Design was already skipped. Reaching build is refused because fix-442-and-384 is archived and the pull request is merged.
 
 ## Decisions and why
 
