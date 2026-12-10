@@ -399,6 +399,41 @@ fn sigterm_to_change_check_stops_specsync() {
     }
 }
 
+/// #442: a definition claim adds the basis beside approval_valid. The rest of
+/// SpecSync's JSON, including recorded_claims, stays byte for byte. A reply with
+/// no definition claim is unchanged.
+#[test]
+fn status_adds_the_approval_basis_beside_approval_valid() {
+    let fixture = fixture();
+    let relayed = "{\n  \"summary\": {\n    \"approval_valid\": true,\n    \"state\": \"approved\"\n  },\n  \"recorded_claims\": [\n    {\n      \"gate\": \"definition\",\n      \"name\": \"SYNTHETIC Human\",\n      \"relayed_by\": {\n        \"decided_by\": \"SYNTHETIC Human\",\n        \"recorded_by\": \"agent-t1\",\n        \"where\": \"a test\",\n        \"words\": \"yes\"\n      }\n    }\n  ]\n}\n";
+    fixture.write(".stub-out", relayed);
+    let output = run_env(&fixture, &["change", "status", "free-shipping"], &[]);
+    assert!(output.status.success());
+    let text = String::from_utf8(output.stdout).unwrap();
+    assert!(text.contains("\"approval_basis\": \"relayed\""), "{text}");
+    assert!(
+        text.contains("\"approval_relayed_by\": \"agent-t1\""),
+        "{text}"
+    );
+    assert!(text.contains(&relayed[relayed.find("\"recorded_claims\"").unwrap()..]));
+    let value: serde_json::Value = serde_json::from_str(&text).unwrap();
+    assert_eq!(value["summary"]["approval_valid"], true);
+    assert_eq!(value["summary"]["approval_basis"], "relayed");
+    assert_eq!(value["summary"]["approval_relayed_by"], "agent-t1");
+
+    let direct = "{\n  \"summary\": {\n    \"approval_valid\": true\n  },\n  \"recorded_claims\": [\n    {\"gate\": \"definition\", \"name\": \"SYNTHETIC Human\"}\n  ]\n}\n";
+    fixture.write(".stub-out", direct);
+    let output = run_env(&fixture, &["change", "status"], &[]);
+    assert!(output.status.success());
+    let value: serde_json::Value = serde_json::from_slice(&output.stdout).unwrap();
+    assert_eq!(value["summary"]["approval_basis"], "direct");
+    assert!(value["summary"]["approval_relayed_by"].is_null());
+
+    fixture.write(".stub-out", "{\"summary\":{\"approval_valid\":true}}\n");
+    let output = run_env(&fixture, &["change", "status"], &[]);
+    assert_eq!(output.stdout, b"{\"summary\":{\"approval_valid\":true}}\n");
+}
+
 #[test]
 fn an_invalid_native_bound_refuses_status_naming_a_valid_retry() {
     let fixture = fixture();

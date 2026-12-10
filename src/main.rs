@@ -1388,13 +1388,16 @@ fn next(root: &Path, environment: Option<&str>, as_json: bool) -> Result<String>
     let change = checkpoint.and_then(|checkpoint| checkpoint.native_change.clone());
     // REQ-history-015: corrections, and the corrected text of what they correct.
     let corrections = checkpoint.map(history::corrections).unwrap_or_default();
-    let summary = assessment
+    let native_value = assessment
         .native
         .as_ref()
-        .and_then(|native| native.value.as_ref())
-        .and_then(|value| value.get("summary"));
+        .and_then(|native| native.value.as_ref());
+    let summary = native_value.and_then(|value| value.get("summary"));
     let field = |pointer: &str| summary.and_then(|summary| summary.pointer(pointer));
-    let native = json!({
+    // #442: the basis sits beside approval_valid. Absent when status names no
+    // definition approval, so a reply without recorded_claims stays as it was.
+    let basis = native_value.and_then(change::approval_basis);
+    let mut native = json!({
         "change": change,
         "read": assessment.native.as_ref().map_or("not-configured", |native| native.section.state.as_str()),
         "state": field("/state").and_then(Value::as_str).map(cut),
@@ -1404,6 +1407,14 @@ fn next(root: &Path, environment: Option<&str>, as_json: bool) -> Result<String>
         "next_action": field("/next_action").and_then(Value::as_str).map(|next| cut(&stage::shown_native_next(next))),
         "approved_deltas": assessment.deltas.as_deref().map(cut),
     });
+    if let Some(basis) = &basis {
+        native["approval_basis"] = json!(basis.basis);
+        native["approval_relayed_by"] = match &basis.relayed_by {
+            Some(recorder) => json!(recorder),
+            None => Value::Null,
+        };
+        native["approval_phrase"] = json!(basis.phrase());
+    }
 
     let current = evidence::snapshot(root);
     let reads = evidence::Reads::new(root);
@@ -1648,8 +1659,12 @@ fn next_text(view: &Value) -> String {
             None => lines.push("Native change: none recorded".into()),
         }
     } else {
+        let basis = native["approval_phrase"]
+            .as_str()
+            .map(|phrase| format!(" ({phrase})"))
+            .unwrap_or_default();
         lines.push(format!(
-            "Native change: {}: {} (read {}; approval_valid {}, correction_valid {}, terminal evidence {})",
+            "Native change: {}: {} (read {}; approval_valid {}{basis}, correction_valid {}, terminal evidence {})",
             text(&native["change"]),
             text(&native["state"]),
             text(&native["read"]),

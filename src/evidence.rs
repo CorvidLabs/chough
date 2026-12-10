@@ -549,6 +549,16 @@ pub(super) fn record(root: &Path, evidence: &Evidence, files: EntryFiles) -> Res
     if !session.observations.contains(&name) {
         session.observations.push(name.clone());
     }
+    // s1-F2: a case run is a reference to that case. Otherwise next keeps saying to
+    // run the cases, and a failed run the checkpoint does not reference does not
+    // stop the move from test to accept.
+    for case in &entry.cases {
+        if session.references.cases.iter().all(|id| id != &case.id)
+            && session.references.cases.len() < 200
+        {
+            session.references.cases.push(case.id.clone());
+        }
+    }
     crate::checkpoint::save_checkpoint(root, &mut session)?;
     // REQ-records-006 (#368): `--redact` says how many values it redacted, as every other
     // write does, once the whole write has succeeded.
@@ -710,11 +720,14 @@ fn bounded_tail(mut lines: Vec<String>) -> Vec<String> {
 }
 
 /// Fingerprint an `--artifact` path: absolute paths outside the project are
-/// fingerprinted in place and named by a neutral ID; project-relative paths keep their
-/// place and digest. Returns (external ID, project-local fingerprints).
+/// fingerprinted in place and named by a neutral ID; an absolute path inside the
+/// project is the project-relative path of that file (s1-F8). Project-relative paths
+/// keep their place and digest.
 pub(super) fn bind_artifacts(root: &Path, artifacts: &[String]) -> Result<BoundArtifacts> {
     let mut bound = BoundArtifacts::default();
-    for artifact in artifacts {
+    for given in artifacts {
+        let inside = project_relative_artifact(root, given);
+        let artifact = inside.as_deref().unwrap_or(given.as_str());
         if Path::new(artifact).is_absolute() {
             ensure!(
                 bound.external.is_none(),
@@ -726,10 +739,10 @@ pub(super) fn bind_artifacts(root: &Path, artifacts: &[String]) -> Result<BoundA
                 !artifact.chars().any(char::is_control),
                 "external artifact {artifact:?} has a control character in its path; rename or move it, then record it; nothing was recorded"
             );
-            bound.external = Some(bind_external(root, artifact)?);
+            bound.external = Some(bind_external(root, given)?);
         } else {
             ensure!(
-                canonical_path(artifact).as_deref() == Some(artifact.as_str()),
+                canonical_path(artifact).as_deref() == Some(artifact),
                 "artifact path must be spelled canonically (relative, `/`-separated, no empty, `.` or `..` parts, no trailing `/`): {artifact}"
             );
             ensure!(
@@ -741,13 +754,49 @@ pub(super) fn bind_artifacts(root: &Path, artifacts: &[String]) -> Result<BoundA
                 "duplicate artifact paths"
             );
             bound.fingerprints.insert(
-                artifact.clone(),
+                artifact.to_string(),
                 crate::records::file_digest(root, artifact)?,
             );
-            bound.paths.push(artifact.clone());
+            bound.paths.push(artifact.to_string());
         }
     }
     Ok(bound)
+}
+
+/// An absolute `--artifact` that is a file inside the project, as the canonical
+/// project-relative path. None when the path is relative, outside the project, or
+/// not a path this project can name. A missing file whose parent is inside the
+/// project is still inside, so the project-path check reports it missing.
+fn project_relative_artifact(root: &Path, artifact: &str) -> Option<String> {
+    let path = Path::new(artifact);
+    if !path.is_absolute() {
+        return None;
+    }
+    let root = root.canonicalize().ok()?;
+    let target = if path.exists() {
+        path.canonicalize().ok()?
+    } else {
+        let parent = path.parent()?.canonicalize().ok()?;
+        if !parent.starts_with(&root) {
+            return None;
+        }
+        parent.join(path.file_name()?)
+    };
+    if !target.starts_with(&root) {
+        return None;
+    }
+    let relative = target.strip_prefix(&root).ok()?;
+    if relative.as_os_str().is_empty() {
+        return None;
+    }
+    let text = relative.to_str()?.replace('\\', "/");
+    if text
+        .split('/')
+        .any(|part| part.is_empty() || part == "." || part == "..")
+    {
+        return None;
+    }
+    Some(text)
 }
 
 /// An entry's artifacts: the project-local paths in their order with their digests,
@@ -1766,6 +1815,13 @@ pub(super) fn snapshot(root: &Path) -> Result<Snapshot> {
         "{} is not where Git places this project; run chough from the project directory",
         root.display()
     );
+    // s1-F7: a repository with no commit makes `git rev-parse HEAD` print
+    // `fatal: ambiguous argument 'HEAD'`. Refuse in Chough's words instead.
+    if repository_has_no_commit(root) {
+        bail!(
+            "refused:no-commit: this repository has no commit yet, so evidence cannot record a Git revision. Make the first commit, then run the command again."
+        );
+    }
     let revision = String::from_utf8(git(root, &["rev-parse", "HEAD"])?.stdout)?
         .trim()
         .to_string();
@@ -2120,6 +2176,21 @@ fn validate_evidence_links(
         ));
     }
     Ok(())
+}
+
+/// Whether this repository has no commit yet. `git rev-list` prints nothing and
+/// succeeds; its stderr is not shown. A failure here is not "no commit", so the
+/// caller still runs `rev-parse HEAD` and reports that error.
+fn repository_has_no_commit(root: &Path) -> bool {
+    let Ok(output) = Command::new("git")
+        .args(["rev-list", "--max-count=1", "--all"])
+        .env("LC_ALL", "C")
+        .current_dir(root)
+        .output()
+    else {
+        return false;
+    };
+    output.status.success() && output.stdout.iter().all(u8::is_ascii_whitespace)
 }
 
 fn git(root: &Path, arguments: &[&str]) -> Result<Output> {

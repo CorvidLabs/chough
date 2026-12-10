@@ -80,6 +80,37 @@ struct Approval {
     approved_delta_bases: Option<BTreeMap<String, String>>,
 }
 
+/// The definition approval `chough change ready` prints (#442), from the change's
+/// ledger. The last definition record is the one SpecSync treats as effective when
+/// none was sent back. None when the ledger names no definition approval.
+fn approval_line(root: &Path, id: &str) -> Option<String> {
+    let text = fs::read_to_string(change_dir(root, id).join("approvals.json")).ok()?;
+    let value: Value = serde_json::from_str(&text).ok()?;
+    let approval = value
+        .get("approvals")?
+        .as_array()?
+        .iter()
+        .rev()
+        .find(|approval| approval.get("gate").and_then(Value::as_str) == Some("definition"))?;
+    let name = approval
+        .get("actor")
+        .and_then(Value::as_str)
+        .filter(|name| !name.is_empty())?;
+    // The same words as `change::approval_basis`, read from the ledger. `pub(super)`
+    // keeps that helper visible to the crate root only (D-015).
+    let phrase = match approval.get("relayed_by").filter(|value| value.is_object()) {
+        Some(relay) => {
+            let recorder = relay
+                .get("recorded_by")
+                .and_then(Value::as_str)
+                .filter(|name| !name.is_empty())?;
+            format!("Approved by {name}, relayed by {recorder}")
+        }
+        None => format!("Approved by {name} (direct)"),
+    };
+    Some(phrase)
+}
+
 /// Print the readiness report and return 0 when it is empty, 1 when it is not.
 pub(super) fn run(root: &Path, id: &str) -> Result<i32> {
     if !valid_id(id) || !change_dir(root, id).join("state.json").is_file() {
@@ -98,6 +129,10 @@ pub(super) fn run(root: &Path, id: &str) -> Result<i32> {
     let findings = collect(root, &change);
     let mut out = crate::records::Quiet(io::stdout().lock());
     writeln!(out, "chough change ready {}", change.id)?;
+    // #442: the same fact next prints beside approval_valid.
+    if let Some(line) = approval_line(root, &change.id) {
+        writeln!(out, "{line}")?;
+    }
     writeln!(out)?;
     if findings.is_empty() {
         writeln!(out, "Nothing is missing.")?;
