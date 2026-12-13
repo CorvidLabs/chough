@@ -1,0 +1,78 @@
+---
+kind: session
+id: 2026-12-13-linux-lane-leak-false-positive
+aliases: [linux-lane-leak-false-positive]
+objective: Fix the Linux verify lane leak-check false-positive by renaming the test container user (REQ-cli-058) to one that does not collide with the username the leak tests use as an example, and correcting the contract rationale that wrongly claims the name matches the macOS checkout account
+intent_scope: ""
+modules: [cli]
+stage: build
+stage_status: active
+iteration: 1
+callers: []
+native_change: the-linux-test-container-runs-as-a-user-that-does-not-collide-with-the-leak-tests-example-username-so-the-verify-lane-s
+pr: ""
+criteria: [DRIVE-22]
+requirements: []
+cases: []
+design: []
+files: []
+observations: []
+bugs: []
+blockers: []
+waiting_on_human: []
+run_consents: []
+next: Continue build
+---
+# Fix the Linux verify lane leak-check false-positive by renaming the test container user (REQ-cli-058) to one that does not collide with the username the leak tests use as an example, and correcting the contract rationale that wrongly claims the name matches the macOS checkout account
+
+## Goal
+
+Fix the Linux verify lane leak-check false-positive by renaming the test container user (REQ-cli-058) to one that does not collide with the username the leak tests use as an example, and correcting the contract rationale that wrongly claims the name matches the macOS checkout account
+
+## Where it stands
+
+## Decisions and why
+
+- 0xLeif decided "Scope approval for the Linux-lane leak false-positive fix: rename the test container user (REQ-cli-058) from dev to choughci, keeping uid 501, and correct the false rationale in tools/linux/Dockerfile and README that claims the name matches the macOS checkout account. Test-environment fix only; no product or leak-matcher change. The change is scoped and ready (delta, five artifacts, interview answered).": "Approve the scope" (pi chat 01a26b42-6458-764a-916d-e29f82d19fd6, 2026-12-13 about 23:23 UTC, scope-approval gate #1 (list 88fa89fa8e1d) for the Linux-lane leak false-positive fix, question-tool selection 'Approve the scope', relayed by pi); recorded by pi (Qwen4-35B-A3B-oQ6e-mtp, session 01a26b42); a relayed claim, not authenticated; ran specsync change approve the-linux-test-container-runs-as-a-user-that-does-not-collide-with-the-leak-tests-example-username-so-the-verify-lane-s as 0xLeif
+
+## What was verified
+
+## Open threads
+
+## Timeline
+
+- 2026-12-13T22:23:28Z · start · intent → intent · Fix the Linux verify lane leak-check false-positive by renaming the test container user (REQ-cli-058) to one that does not collide with the username the leak tests use as an example, and correcting the contract rationale that wrongly claims the name matches the macOS checkout account ^t-1f5d07
+  - revision: 5ac11a0e7b3c0b2b6ee3af729be5f04b3c28bb10
+  - by: unknown agent (hc t1vk)
+- 2026-12-13T23:07:49Z · gate-opened · intent → intent · Scope approval for the Linux-lane leak false-positive fix: rename the test container user (REQ-cli-058) from dev to choughci, keeping uid 501, and correct the false rationale in tools/linux/Dockerfile and README that claims the name matches the macOS checkout account. Test-environment fix only; no product or leak-matcher change. The change is scoped and ready (delta, five artifacts, interview answered). ^t-ca20fc
+  - native_change: the-linux-test-container-runs-as-a-user-that-does-not-collide-with-the-leak-tests-example-username-so-the-verify-lane-s
+  - revision: 5ac11a0e7b3c0b2b6ee3af729be5f04b3c28bb10
+  - holds: intent
+  - drives: approve
+  - by: unknown agent (hc t1vk)
+- 2026-12-13T23:25:02Z · gate-closed · intent → intent · Scope approval for the Linux-lane leak false-positive fix: rename the test container user (REQ-cli-058) from dev to choughci, keeping uid 501, and correct the false rationale in tools/linux/Dockerfile and README that claims the name matches the macOS checkout account. Test-environment fix only; no product or leak-matcher change. The change is scoped and ready (delta, five artifacts, interview answered). ^t-f6de0d
+  - native_change: the-linux-test-container-runs-as-a-user-that-does-not-collide-with-the-leak-tests-example-username-so-the-verify-lane-s
+  - revision: 5ac11a0e7b3c0b2b6ee3af729be5f04b3c28bb10
+  - relayed_by:
+    - decided_by: 0xLeif
+    - words: Approve the scope
+    - where: pi chat 01a26b42-6458-764a-916d-e29f82d19fd6, 2026-12-13 about 23:23 UTC, scope-approval gate #1 (list 88fa89fa8e1d) for the Linux-lane leak false-positive fix, question-tool selection 'Approve the scope', relayed by pi
+    - recorded_by: pi (Qwen4-35B-A3B-oQ6e-mtp, session 01a26b42)
+    - summary_digest: 1b5d427359384070063492c84ea45ea87aed79d0483b0df965ec7adcb45c85da
+    - list: 88fa89fa8e1d
+    - native: specsync change approve the-linux-test-container-runs-as-a-user-that-does-not-collide-with-the-leak-tests-example-username-so-the-verify-lane-s
+    - actor: 0xLeif
+  - by: unknown agent (hc t1vk)
+- 2026-12-13T23:26:33Z · advance · intent → design ·  ^t-fa9d4e
+  - native_change: the-linux-test-container-runs-as-a-user-that-does-not-collide-with-the-leak-tests-example-username-so-the-verify-lane-s
+  - revision: 5ac11a0e7b3c0b2b6ee3af729be5f04b3c28bb10
+  - by: unknown agent (hc t1vk)
+- 2026-12-13T23:27:10Z · advance · design → plan ·  ^t-8d1daf
+  - native_change: the-linux-test-container-runs-as-a-user-that-does-not-collide-with-the-leak-tests-example-username-so-the-verify-lane-s
+  - revision: 5ac11a0e7b3c0b2b6ee3af729be5f04b3c28bb10
+  - by: unknown agent (hc t1vk)
+- 2026-12-13T23:27:45Z · advance · plan → build · native:approved ^t-594d7e
+  - native_change: the-linux-test-container-runs-as-a-user-that-does-not-collide-with-the-leak-tests-example-username-so-the-verify-lane-s
+  - gate: native:approved
+  - revision: 5ac11a0e7b3c0b2b6ee3af729be5f04b3c28bb10
+  - by: unknown agent (hc t1vk)

@@ -1,0 +1,51 @@
+{
+  "approvals": [
+    {
+      "gate": "definition",
+      "actor": "0xLeif",
+      "timestamp": 1797204304,
+      "digest": "9000ae8a0288c2ff8416c027b023658090d9ab7c29f25d267e5224041b752f85",
+      "note": "Approved by 0xLeif at the Chough gate \"Scope approval for the Linux-lane leak false-positive fix: rename the test container user (REQ-cli-058) from dev to choughci, keeping uid 501, and correct the false rationale in tools/linux/Dockerfile and README that claims the name matches the macOS checkout account. Test-environment fix only; no product or leak-matcher change. The change is scoped and ready (delta, five artifacts, interview answered).\": \"Approve the scope\" (pi chat 01a26b42-6458-764a-916d-e29f82d19fd6, 2026-12-13 about 23:23 UTC, scope-approval gate #1 (list 88fa89fa8e1d) for the Linux-lane leak false-positive fix, question-tool selection 'Approve the scope', relayed by pi). Relayed and recorded by pi (Qwen4-35B-A3B-oQ6e-mtp, session 01a26b42) at 2026-12-13T23:25:02Z through chough gate record 88fa89fa8e1d; a relayed claim, not authenticated.",
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "the-linux-test-container-runs-as-a-user-that-does-not-collide-with-the-leak-tests-example-username-so-the-verify-lane-s",
+        "title": "The Linux test container runs as a user that does not collide with the leak tests' example username, so the verify lane's leak check no longer flags their own case files",
+        "description": "The Linux test container runs as a user that does not collide with the leak tests' example username, so the verify lane's leak check no longer flags their own case files",
+        "kind": "bug_fix",
+        "affected_specs": [
+          "cli"
+        ],
+        "affected_paths": [
+          "tools/linux/Dockerfile",
+          "tools/linux/README.md",
+          "tools/linux/image.sh"
+        ],
+        "no_spec_change": false,
+        "no_spec_change_rationale": null,
+        "acceptance_criteria": [
+          "fledge run linux-verify passes the leaks step with no user-name finding against the repository's own case files. The container user is choughci (uid 501) across Dockerfile, image.sh and README. cargo test --locked is unaffected. No product or leak-matcher behavior changes."
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "no",
+          "constraints": "Scope is bounded to the Linux test container recipe under tools/linux (Dockerfile, image.sh, README) and the REQ-cli-058 delta that names the new user. Do not change the product leak matcher (src/leaks.rs), any security-sensitive matcher, or test expectations; this is a test-environment fix only. Keep uid 501; only the username changes, and it must not collide with the example usernames the leak tests use. CI runs natively on ubuntu-latest and never consumes the Linux image, so the rename is CI-safe. Do not touch the frozen .auto/fixture spec copy or materialize specs/ beyond the approved delta. Per the 2026-10-31 lesson the delta is frozen at approval, and tasks.md carries no unchecked box at change check time, with human gates and post-verification steps as plain text.",
+          "public_contract": "yes"
+        }
+      },
+      "approved_delta_digests": {
+        "cli": "8db872ab8ab9b0128943101c45081aefb2d45a69499c488eed7079ebbd384c80"
+      },
+      "approved_delta_bases": {
+        "cli: REQUIREMENT REQ-cli-058": "9b442cd384a5946f3bd95294219e6d528a300f34ca042f2a6b3aa147c252c604"
+      },
+      "relayed_by": {
+        "decided_by": "0xLeif",
+        "words": "Approve the scope",
+        "where": "pi chat 01a26b42-6458-764a-916d-e29f82d19fd6, 2026-12-13 about 23:23 UTC, scope-approval gate #1 (list 88fa89fa8e1d) for the Linux-lane leak false-positive fix, question-tool selection 'Approve the scope', relayed by pi",
+        "recorded_by": "pi (Qwen4-35B-A3B-oQ6e-mtp, session 01a26b42)"
+      }
+    }
+  ],
+  "reopenings": []
+}

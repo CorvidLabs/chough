@@ -6,7 +6,7 @@ this directory (REQ-cli-058, DRIVE-22).
 | Image | What it adds |
 |---|---|
 | `chough-linux:1` | The toolchain, as root: Rust, git, jq, python3, procps, rustfmt, clippy, and the pinned `hi` (human-intent), `fledge` and `specsync`. |
-| `chough-linux:2` | A uid-501 `dev` user, matching the macOS account that owns the checkout. |
+| `chough-linux:2` | A uid-501 `choughci` user. The uid matches the macOS checkout owner's; the name avoids colliding with the example usernames the leak tests use. |
 | `chough-linux:3` | rsync, for runners that sync a worktree into a volume. |
 
 - `fledge run linux-image` builds all three. Run it after a Docker reset.
