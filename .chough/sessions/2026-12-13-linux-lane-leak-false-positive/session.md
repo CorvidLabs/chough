@@ -16,7 +16,7 @@ requirements: []
 cases: []
 design: []
 files: []
-observations: []
+observations: [2026-12-13-the-linux-verify-lane-passes-on-the-renamed-choughci-container]
 bugs: []
 blockers: []
 waiting_on_human: []
@@ -36,6 +36,8 @@ Fix the Linux verify lane leak-check false-positive by renaming the test contain
 - 0xLeif decided "Scope approval for the Linux-lane leak false-positive fix: rename the test container user (REQ-cli-058) from dev to choughci, keeping uid 501, and correct the false rationale in tools/linux/Dockerfile and README that claims the name matches the macOS checkout account. Test-environment fix only; no product or leak-matcher change. The change is scoped and ready (delta, five artifacts, interview answered).": "Approve the scope" (pi chat 01a26b42-6458-764a-916d-e29f82d19fd6, 2026-12-13 about 23:23 UTC, scope-approval gate #1 (list 88fa89fa8e1d) for the Linux-lane leak false-positive fix, question-tool selection 'Approve the scope', relayed by pi); recorded by pi (Qwen4-35B-A3B-oQ6e-mtp, session 01a26b42); a relayed claim, not authenticated; ran specsync change approve the-linux-test-container-runs-as-a-user-that-does-not-collide-with-the-leak-tests-example-username-so-the-verify-lane-s as 0xLeif
 
 ## What was verified
+
+- [The Linux verify lane passes on the renamed choughci container user: all 12 steps green and the leaks step returned findings:\[\] where it previously reported a user-name finding on the repository's own case files. Confirms the dev-to-choughci rename fixes the false positive with no product or leak-matcher change.](evidence/2026-12-13-the-linux-verify-lane-passes-on-the-renamed-choughci-container.md)
 
 ## Open threads
 
