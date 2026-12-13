@@ -1,0 +1,45 @@
+---
+kind: bug
+id: 2026-12-13-criterion-binding-accepts-fabricated-ids-and-dead-ends-without
+aliases: []
+title: criterion binding accepts fabricated IDs and dead-ends without HI
+status: open
+classification: unclassified
+scope: in-scope
+impact: "Moderate: the guarantee that work starts from human intent in HI is not enforced, so a session can claim to cover criteria that were never captured and onboarding pushes agents toward fabricating the reference. Weaker than the approval-fabrication bug because criteria are tracking references rather than merge gates, but it erodes the same intent-traceability the tool exists for."
+criteria: []
+requirements: []
+cases: []
+evidence: []
+receipts: []
+fixture: a fresh git repo with chough init and no hi/ criteria files
+environment: reproduced on macOS arm64 in a fresh temp repo; applies to any platform and to any repo without HI criteria
+revision: b5363697ff367db5d7b3dd2cf627218764dbb3fc
+found_by: unknown agent (hc t1vk) (manual report)
+session: 2026-12-13-audit-team-adoption
+actor:
+  - terminal: t1vk
+related: []
+created: 2026-12-13T18:02:53Z
+updated: 2026-12-13T18:02:53Z
+---
+# criterion binding accepts fabricated IDs and dead-ends without HI
+
+**What happened:** chough checkpoint --criterion accepts any well-formed ID without checking it exists in HI; in a repo with no hi/ criteria, chough next still tells a fresh agent to bind criteria, with no other path forward. A demonstrated FABRICATED-999 bound with no refusal.
+
+Actual: valid_criterion_id (src/records.rs:297) is a format check only, the hi_criterion_id pattern or a generic valid name, and no code reads hi/ to confirm a bound criterion exists. src/stage.rs:1423 makes chough next say: reference the criteria with chough checkpoint --criterion <id>, whenever the intent stage has no criteria and the session is fresh, with no branch for the case that HI defines none. So a zero-context agent in a repo without HI is told to bind criteria that do not exist, and chough accepts an invention.
+
+**Steps:** Trigger: In a fresh repo where hi check reports 0 criteria, run chough next, then chough checkpoint --criterion FABRICATED-999; or in any repo bind a criterion ID that is not present in hi/.
+1. mktemp -d, git init, then chough init --objective x
+2. hi check (reports 0 criteria), then chough next (tells you to bind a criterion)
+3. chough checkpoint --criterion FABRICATED-999 (accepted; chough status shows it bound)
+
+**Expected:** Criterion binding traceably references real human intent: either the ID is validated against hi/ (unknown IDs refused or warned), or a repo without HI criteria gets guidance to capture intent first or an explicit criteria-free path.
+
+**Why it matters:** Moderate: the guarantee that work starts from human intent in HI is not enforced, so a session can claim to cover criteria that were never captured and onboarding pushes agents toward fabricating the reference. Weaker than the approval-fabrication bug because criteria are tracking references rather than merge gates, but it erodes the same intent-traceability the tool exists for.
+
+**Fix:** Not fixed yet.
+
+## Log
+
+- 2026-12-13T18:02:53Z · Reported (manual report) · by unknown agent (hc t1vk)

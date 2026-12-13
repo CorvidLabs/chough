@@ -35,6 +35,7 @@ Review chough for team adoption by CorvidLabs cloud agents (Linux, daily dogfood
 - Area 3 governance: relayed gate approvals are unauthenticated by design and chough doctor never audits them; decided-by must resolve to a configured human (a real control) but the claim itself is unverifiable. Filed the bug.
 - Area 2 onboarding: init, session new and next are smooth; init installs the skill for six agent hosts. Minor friction: next asks for criterion binding with no guidance when no HI criterion matches ad-hoc review work.
 - Area 4 hardening: doctor works (flags finished_session); every documented command exists (no contradictions); error messages are detailed and actionable; slow hot-command paths are real on main and already addressed by the in-flight perf/hot-command-latency PR, so not a new finding.
+- Area 2/3: traced init-session-new-next in a fresh repo and confirmed criterion binding accepts fabricated IDs (format check only, records.rs:297) and dead-ends without HI (stage.rs:1423); filed the bug.
 
 ## Decisions and why
 
