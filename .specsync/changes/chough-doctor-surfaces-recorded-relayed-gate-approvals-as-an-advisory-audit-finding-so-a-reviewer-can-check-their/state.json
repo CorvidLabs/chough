@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "workflow_version": 3,
+  "workflow_origin_version": 2,
+  "id": "chough-doctor-surfaces-recorded-relayed-gate-approvals-as-an-advisory-audit-finding-so-a-reviewer-can-check-their",
+  "slug": "chough-doctor-surfaces-recorded-relayed-gate-approvals-as-an-advisory-audit-finding-so-a-reviewer-can-check-their",
+  "title": "Chough doctor surfaces recorded relayed gate approvals as an advisory audit finding so a reviewer can check their citations",
+  "description": "chough doctor surfaces recorded relayed gate approvals as an advisory audit finding so a reviewer can check their citations",
+  "kind": "feature",
+  "state": "verifying",
+  "canonical_applied": true,
+  "base_commit": "5ac11a0e7b3c0b2b6ee3af729be5f04b3c28bb10",
+  "created_at": 1797191992,
+  "updated_at": 1797195137,
+  "affected_specs": [
+    "cli"
+  ],
+  "affected_paths": [
+    "src/doctor.rs",
+    "tests/doctor.rs",
+    "docs/cli.md"
+  ],
+  "no_spec_change": false,
+  "no_spec_change_rationale": null,
+  "acceptance_criteria": [
+    "chough doctor reports an advisory relayed_approvals finding when a tree has gate approvals recorded as relayed claims: it counts them and names each approval's session and gate so a reviewer can check the citation. The finding is advisory and never makes chough doctor exit 1. Doctor records no human decision and makes no native read for it. A tree with no relayed approvals shows no relayed_approvals finding."
+  ],
+  "selected_artifacts": [
+    "context",
+    "requirements",
+    "plan",
+    "tasks",
+    "testing",
+    "docs"
+  ],
+  "dependencies": [],
+  "answers": {
+    "architecture_risk": "no",
+    "constraints": "Advisory only: the finding never makes chough doctor exit 1, like possible_conflict_separator (REQ-cli-055). Doctor records no human decision and makes no native read for it (REQ-cli-055). The finding must not try to authenticate or verify a citation, because chough has no access to the chat sessions a citation names. It surfaces recorded claims as claims, never as proof (FLOW-16). It is read-only: it scans already-recorded session decision records.",
+    "public_contract": "yes"
+  }
+}

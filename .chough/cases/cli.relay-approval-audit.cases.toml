@@ -1,0 +1,20 @@
+profile = "chough-testing/1"
+module = "cli"
+
+[[case]]
+id = "TC-cli-relay-approvals-doctor-surfaces-them-as-advisory"
+title = "Doctor surfaces recorded relayed gate approvals as one advisory finding that counts them and names each session and gate, authenticates nothing, reads no native state, and never fails on it"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["FLOW-16"]
+requirements = ["REQ-cli-075"]
+paths = ["src/doctor.rs"]
+environments = ["local", "local-linux-aarch64", "ci-linux"]
+artifacts = ["test-log"]
+expected = ["the doctor test doctor_surfaces_a_relayed_gate_approval_as_an_advisory_finding passes"]
+
+[case.bind]
+adapter = "cargo-test"
+test_target = "doctor"
+test = "doctor_surfaces_a_relayed_gate_approval_as_an_advisory_finding"

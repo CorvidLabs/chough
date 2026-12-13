@@ -1,0 +1,49 @@
+{
+  "approvals": [
+    {
+      "gate": "definition",
+      "actor": "0xLeif",
+      "timestamp": 1797193575,
+      "digest": "614716aae010b783acdece3d2e92222c595222bfbf3e0ddabdc1ba77836e483d",
+      "note": "Approved by 0xLeif at the Chough gate \"Approve the scope of chough-doctor-surfaces-recorded-relayed-gate-approvals-as-an-advisory-audit-finding-so-a-reviewer-can-check-their\": \"approved, proceed\" (pi chat 01a26b42-6458-764a-916d-e29f82d19fd6, 2026-12-13 about 20:21 UTC, his typed 'approved, proceed' answering my scope-approval gate for the relay-approval-audit change (new REQ-cli-075, advisory relayed_approvals doctor finding)). Relayed and recorded by pi (Qwen4-35B-A3B-oQ6e-mtp, session 01a26b42) at 2026-12-13T20:26:14Z through chough gate record 3778a1722fd9; a relayed claim, not authenticated.",
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "chough-doctor-surfaces-recorded-relayed-gate-approvals-as-an-advisory-audit-finding-so-a-reviewer-can-check-their",
+        "title": "Chough doctor surfaces recorded relayed gate approvals as an advisory audit finding so a reviewer can check their citations",
+        "description": "chough doctor surfaces recorded relayed gate approvals as an advisory audit finding so a reviewer can check their citations",
+        "kind": "feature",
+        "affected_specs": [
+          "cli"
+        ],
+        "affected_paths": [
+          "docs/cli.md",
+          "src/doctor.rs",
+          "tests/doctor.rs"
+        ],
+        "no_spec_change": false,
+        "no_spec_change_rationale": null,
+        "acceptance_criteria": [
+          "chough doctor reports an advisory relayed_approvals finding when a tree has gate approvals recorded as relayed claims: it counts them and names each approval's session and gate so a reviewer can check the citation. The finding is advisory and never makes chough doctor exit 1. Doctor records no human decision and makes no native read for it. A tree with no relayed approvals shows no relayed_approvals finding."
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "no",
+          "constraints": "Advisory only: the finding never makes chough doctor exit 1, like possible_conflict_separator (REQ-cli-055). Doctor records no human decision and makes no native read for it (REQ-cli-055). The finding must not try to authenticate or verify a citation, because chough has no access to the chat sessions a citation names. It surfaces recorded claims as claims, never as proof (FLOW-16). It is read-only: it scans already-recorded session decision records.",
+          "public_contract": "yes"
+        }
+      },
+      "approved_delta_digests": {
+        "cli": "bdfadf0134ad51f5854eb9f7bdcf589d81f476cc81bf7031c23fdeeee4e706a5"
+      },
+      "approved_delta_bases": {},
+      "relayed_by": {
+        "decided_by": "0xLeif",
+        "words": "approved, proceed",
+        "where": "pi chat 01a26b42-6458-764a-916d-e29f82d19fd6, 2026-12-13 about 20:21 UTC, his typed 'approved, proceed' answering my scope-approval gate for the relay-approval-audit change (new REQ-cli-075, advisory relayed_approvals doctor finding)",
+        "recorded_by": "pi (Qwen4-35B-A3B-oQ6e-mtp, session 01a26b42)"
+      }
+    }
+  ],
+  "reopenings": []
+}
