@@ -1,0 +1,44 @@
+---
+kind: bug
+id: 2026-12-13-linux-aarch64-has-no-hosted-ci-coverage
+aliases: []
+title: Linux aarch64 has no hosted CI coverage
+status: open
+classification: unclassified
+scope: in-scope
+impact: "Moderate for the adoption goal: if cloud agents run on ARM Linux, alignment, syscall or scheduling differences in the platform-specific code reach daily dogfood without a CI gate."
+criteria: []
+requirements: []
+cases: []
+evidence: []
+receipts: []
+fixture: any checkout of chough at origin/main
+environment: linux-aarch64
+revision: 5ac11a0e7b3c0b2b6ee3af729be5f04b3c28bb10
+found_by: unknown agent (hc t1vk) (manual report)
+session: 2026-12-13-audit-team-adoption
+actor:
+  - terminal: t1vk
+related: []
+created: 2026-12-13T17:54:57Z
+updated: 2026-12-13T17:54:57Z
+---
+# Linux aarch64 has no hosted CI coverage
+
+**What happened:** Hosted CI builds and tests only x86_64 (ubuntu-latest) and macOS. docs/integrations.md states the hosted jobs are x86_64 and Linux aarch64 has had local runs only, so an ARM Linux host runs a target no CI job covers.
+
+Actual: .github/workflows/ci.yml product and host-matrix-selftest matrices are os: [ubuntu-latest, macos-latest], both x86_64; there is no aarch64 runner. docs/integrations.md Platforms says the hosted jobs are x86_64 and Linux aarch64 has had local runs only. The cfg(target_os = linux) and unix code paths (process groups, the child subreaper, /proc descendants, renameat2, fs4 locking) are exercised on x86_64 only in CI.
+
+**Steps:** Trigger: Run the chough test suite or a release build on Linux aarch64 (for example an ARM cloud agent or a Graviton container); no CI job exercises that target.
+1. open .github/workflows/ci.yml and read strategy.matrix.os for the product and host-matrix-selftest jobs
+2. read docs/integrations.md Platforms and the note that aarch64 has had local runs only
+
+**Expected:** The supported-platform claim and CI cover the architectures the team cloud agents actually run, so architecture-specific regressions are caught before daily use.
+
+**Why it matters:** Moderate for the adoption goal: if cloud agents run on ARM Linux, alignment, syscall or scheduling differences in the platform-specific code reach daily dogfood without a CI gate.
+
+**Fix:** Not fixed yet.
+
+## Log
+
+- 2026-12-13T17:54:57Z · Reported (manual report) · by unknown agent (hc t1vk)

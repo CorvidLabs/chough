@@ -1,0 +1,49 @@
+---
+kind: session
+id: 2026-12-13-audit-team-adoption
+aliases: [audit-team-adoption]
+objective: "Review chough for team adoption by CorvidLabs cloud agents (Linux, daily dogfood, no private-vault access): hardening-only findings across Linux readiness, cold-start onboarding, multi-agent governance integrity and doctor/docs gaps; every finding filed as a chough bug or evidence with a repro or code citation; no new features; nothing merged. Source: Leif dispatch in pi chat session 01a26b42-6458-764a-916d-e29f82d19fd6, 2026-12-13."
+intent_scope: ""
+modules: []
+stage: intent
+stage_status: active
+iteration: 1
+callers: []
+native_change: ""
+pr: ""
+criteria: []
+requirements: []
+cases: []
+design: []
+files: []
+observations: []
+bugs: []
+blockers: []
+waiting_on_human: []
+run_consents: []
+next: Findings filed as two bugs on audit/team-adoption-hardening; present the audit summary to Leif; a deeper Area 2/4 pass or hardening fixes on request.
+---
+# Review chough for team adoption by CorvidLabs cloud agents (Linux, daily dogfood, no private-vault access): hardening-only findings across Linux readiness, cold-start onboarding, multi-agent governance integrity and doctor/docs gaps; every finding filed as a chough bug or evidence with a repro or code citation; no new features; nothing merged. Source: Leif dispatch in pi chat session 01a26b42-6458-764a-916d-e29f82d19fd6, 2026-12-13.
+
+## Goal
+
+Review chough for team adoption by CorvidLabs cloud agents (Linux, daily dogfood, no private-vault access): hardening-only findings across Linux readiness, cold-start onboarding, multi-agent governance integrity and doctor/docs gaps; every finding filed as a chough bug or evidence with a repro or code citation; no new features; nothing merged. Source: Leif dispatch in pi chat session 01a26b42-6458-764a-916d-e29f82d19fd6, 2026-12-13.
+
+## Where it stands
+
+- Area 1 Linux readiness: verified CI matrix (ubuntu x86_64 + macos), fs4 advisory locking on checkpoint.lock, renameat2 falling back to write_in_place O_EXCL, cross-platform stop_tree, FIFO O_NONBLOCK and exFAT handling, cross-platform tools and install docs. Solid. Filed the aarch64 CI-coverage gap.
+- Area 3 governance: relayed gate approvals are unauthenticated by design and chough doctor never audits them; decided-by must resolve to a configured human (a real control) but the claim itself is unverifiable. Filed the bug.
+- Area 2 onboarding: init, session new and next are smooth; init installs the skill for six agent hosts. Minor friction: next asks for criterion binding with no guidance when no HI criterion matches ad-hoc review work.
+- Area 4 hardening: doctor works (flags finished_session); every documented command exists (no contradictions); error messages are detailed and actionable; slow hot-command paths are real on main and already addressed by the in-flight perf/hot-command-latency PR, so not a new finding.
+
+## Decisions and why
+
+## What was verified
+
+## Open threads
+
+## Timeline
+
+- 2026-12-13T17:26:50Z · start · intent → intent · Review chough for team adoption by CorvidLabs cloud agents (Linux, daily dogfood, no private-vault access): hardening-only findings across Linux readiness, cold-start onboarding, multi-agent governance integrity and doctor/docs gaps; every finding filed as a chough bug or evidence with a repro or code citation; no new features; nothing merged. Source: Leif dispatch in pi chat session 01a26b42-6458-764a-916d-e29f82d19fd6, 2026-12-13. ^t-d4277d
+  - revision: 5ac11a0e7b3c0b2b6ee3af729be5f04b3c28bb10
+  - by: unknown agent (hc t1vk)
