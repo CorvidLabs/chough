@@ -1970,3 +1970,84 @@ fn doctor_skips_ignored_files_and_reports_a_committed_record_once() {
         "{report:#}"
     );
 }
+
+/// REQ-cli-075 (FLOW-16): gate approvals an agent recorded as relayed claims are surfaced
+/// by doctor as one advisory `relayed_approvals` finding that counts them and names each
+/// one's session and gate, so a reviewer can audit the citations. The finding authenticates
+/// nothing, records no decision, reads no native state, and never moves doctor's exit.
+#[cfg(unix)]
+#[test]
+fn doctor_surfaces_a_relayed_gate_approval_as_an_advisory_finding() {
+    let fixture = Fixture::new();
+    fixture.configure_human();
+    fixture.ok(&["init", "--objective", "Relay decisions", "--module", "cli"]);
+    fixture.commit("a session");
+    let (before, report) = doctor(&fixture, &[]);
+    assert!(
+        of_kind(&report, "relayed_approvals").is_empty(),
+        "a tree with no relayed approval shows no finding: {report:#}"
+    );
+
+    // Two human decisions relayed at gates: the agent records each on the human's behalf.
+    fixture.ok(&[
+        "checkpoint",
+        "--awaiting-human",
+        "Intent approval",
+        "--awaiting-human",
+        "Design approval",
+    ]);
+    for gate in ["Intent approval", "Design approval"] {
+        fixture.ok(&[
+            "checkpoint",
+            "--close-gate",
+            gate,
+            "--decided-by",
+            "SYNTHETIC-human",
+            "--words",
+            "approved, proceed",
+            "--where",
+            "pi chat 01a2, 2026-12-13 about 20:21 UTC, relayed by pi",
+            "--recorded-by",
+            "pi-test",
+        ]);
+    }
+    fixture.commit("two relayed approvals");
+
+    no_native_reads(&fixture);
+    let (after, report) = doctor(&fixture, &[]);
+    let found = of_kind(&report, "relayed_approvals");
+    assert_eq!(found.len(), 1, "{report:#}");
+    assert_eq!(found[0]["advisory"], true, "{report:#}");
+    assert_eq!(found[0]["count"], 2, "{report:#}");
+    let mut gates: Vec<&str> = found[0]["approvals"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|approval| approval["gate"].as_str().unwrap())
+        .collect();
+    gates.sort();
+    assert_eq!(
+        gates,
+        vec!["Design approval", "Intent approval"],
+        "{report:#}"
+    );
+    let active = fixture.active_id();
+    assert!(
+        found[0]["approvals"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .all(|approval| approval["session"].as_str() == Some(active.as_str())),
+        "each approval names its session: {report:#}"
+    );
+    // Advisory: the finding records nothing, never moves doctor's exit, and its scan
+    // reads no native state (REQ-cli-055).
+    assert_eq!(
+        after, before,
+        "an advisory finding changed doctor's exit: {report:#}"
+    );
+    assert!(
+        !fixture.exists(".native-calls"),
+        "doctor made a native read"
+    );
+}

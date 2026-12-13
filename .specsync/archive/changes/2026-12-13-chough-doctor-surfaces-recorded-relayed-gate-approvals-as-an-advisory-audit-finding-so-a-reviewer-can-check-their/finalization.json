@@ -1,0 +1,12 @@
+{
+  "schema_version": 2,
+  "change_id": "chough-doctor-surfaces-recorded-relayed-gate-approvals-as-an-advisory-audit-finding-so-a-reviewer-can-check-their",
+  "implementation_commit": "7310a9763c63afa7a16d507f226d5f24dc683f86",
+  "implementation_tree": "7c56785bba630af6fd6f3f0e3cb9a7872731705e",
+  "contract_digest": "614716aae010b783acdece3d2e92222c595222bfbf3e0ddabdc1ba77836e483d",
+  "workspace_digest": "0ddf89604351a9936bda6c8812c51b6ce4cb554999a1e544866ced951ded61bd",
+  "closing_digest": "e9276b93b5d1df317103eb3a4fbbf48485ee2293b35af50816b4441b9750539d",
+  "review_digest": "c5670373e33023e23fe645ab72b3beb681d044764ff9b38989c9cbbaff8d2029",
+  "finalization_digest": "c4243effe76fb1619b12be88a9c82dba23449e52319f2444901726fe7bfa6ba9",
+  "timestamp": 1797197573
+}
