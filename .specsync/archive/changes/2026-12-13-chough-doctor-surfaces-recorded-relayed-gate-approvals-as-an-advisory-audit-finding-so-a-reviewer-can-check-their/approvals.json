@@ -43,6 +43,13 @@
         "where": "pi chat 01a26b42-6458-764a-916d-e29f82d19fd6, 2026-12-13 about 20:21 UTC, his typed 'approved, proceed' answering my scope-approval gate for the relay-approval-audit change (new REQ-cli-075, advisory relayed_approvals doctor finding)",
         "recorded_by": "pi (Qwen4-35B-A3B-oQ6e-mtp, session 01a26b42)"
       }
+    },
+    {
+      "gate": "finalization",
+      "actor": "specsync:finalization",
+      "timestamp": 1797197572,
+      "digest": "e9276b93b5d1df317103eb3a4fbbf48485ee2293b35af50816b4441b9750539d",
+      "note": "Same-PR finalization closing digest"
     }
   ],
   "reopenings": []

@@ -1,6 +1,6 @@
 ---
 id: chough-doctor-surfaces-recorded-relayed-gate-approvals-as-an-advisory-audit-finding-so-a-reviewer-can-check-their
-state: verifying
+state: archived
 type: feature
 base_commit: 5ac11a0e7b3c0b2b6ee3af729be5f04b3c28bb10
 ---

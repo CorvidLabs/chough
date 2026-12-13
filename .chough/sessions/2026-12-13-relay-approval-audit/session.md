@@ -5,7 +5,7 @@ aliases: [relay-approval-audit]
 objective: "Add an informational chough doctor finding that surfaces recorded relayed gate approvals — relayed claims, not authenticated — so a reviewer can audit their citations; serves FLOW-16. Visibility only: chough has no chat access and cannot authenticate a relay."
 intent_scope: ""
 modules: []
-stage: build
+stage: accept
 stage_status: active
 iteration: 1
 callers: []
@@ -25,7 +25,7 @@ waiting_on_human:
     drives: review
     opened: 2026-12-13T21:01:04Z
 run_consents: []
-next: Continue build
+next: Continue accept
 ---
 # Add an informational chough doctor finding that surfaces recorded relayed gate approvals — relayed claims, not authenticated — so a reviewer can audit their citations; serves FLOW-16. Visibility only: chough has no chat access and cannot authenticate a relay.
 
@@ -85,4 +85,14 @@ Add an informational chough doctor finding that surfaces recorded relayed gate a
   - revision: 5ac11a0e7b3c0b2b6ee3af729be5f04b3c28bb10
   - holds: accept
   - drives: review
+  - by: unknown agent (hc t1vk)
+- 2026-12-13T21:32:09Z · advance · build → test · native:verifying ^t-e87e0e
+  - native_change: chough-doctor-surfaces-recorded-relayed-gate-approvals-as-an-advisory-audit-finding-so-a-reviewer-can-check-their
+  - gate: native:verifying
+  - revision: 7310a9763c63afa7a16d507f226d5f24dc683f86
+  - by: unknown agent (hc t1vk)
+- 2026-12-13T21:32:09Z · advance · test → accept · native:verifying ^t-03b9bc
+  - native_change: chough-doctor-surfaces-recorded-relayed-gate-approvals-as-an-advisory-audit-finding-so-a-reviewer-can-check-their
+  - gate: native:verifying
+  - revision: 7310a9763c63afa7a16d507f226d5f24dc683f86
   - by: unknown agent (hc t1vk)

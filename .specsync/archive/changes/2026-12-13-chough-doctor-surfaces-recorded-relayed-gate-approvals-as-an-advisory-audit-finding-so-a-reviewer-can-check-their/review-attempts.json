@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "reviews": [
+    {
+      "schema_version": 2,
+      "change_id": "chough-doctor-surfaces-recorded-relayed-gate-approvals-as-an-advisory-audit-finding-so-a-reviewer-can-check-their",
+      "reviewer": "0xLeif",
+      "provenance": {
+        "schema_version": 1,
+        "provider": "github_actions_check",
+        "required_check": "SpecSync scoped review"
+      },
+      "verdict": "pass",
+      "implementation_commit": "7310a9763c63afa7a16d507f226d5f24dc683f86",
+      "contract_digest": "614716aae010b783acdece3d2e92222c595222bfbf3e0ddabdc1ba77836e483d",
+      "execution_digest": "001c9bc1dfcf9c2285be05ca14fca4690d0dfbc1940020bd520cf3fe193580ce",
+      "workspace_digest": "0ddf89604351a9936bda6c8812c51b6ce4cb554999a1e544866ced951ded61bd",
+      "timestamp": 1797197560,
+      "relayed_by": {
+        "decided_by": "0xLeif",
+        "words": "ok test and I approve",
+        "where": "pi chat 01a26b42-6458-764a-916d-e29f82d19fd6, 2026-12-13 about 21:27 UTC, his typed 'ok test and I approve' plus his 'Approve + open the PR' selection, answering my implementation-review gate #1 for the relay-approval-audit change (ship the change and open the PR)",
+        "recorded_by": "pi (Qwen4-35B-A3B-oQ6e-mtp, session 01a26b42)"
+      }
+    }
+  ]
+}

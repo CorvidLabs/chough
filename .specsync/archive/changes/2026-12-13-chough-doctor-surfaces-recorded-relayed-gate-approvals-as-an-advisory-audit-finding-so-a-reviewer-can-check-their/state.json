@@ -7,11 +7,11 @@
   "title": "Chough doctor surfaces recorded relayed gate approvals as an advisory audit finding so a reviewer can check their citations",
   "description": "chough doctor surfaces recorded relayed gate approvals as an advisory audit finding so a reviewer can check their citations",
   "kind": "feature",
-  "state": "verifying",
+  "state": "archived",
   "canonical_applied": true,
   "base_commit": "5ac11a0e7b3c0b2b6ee3af729be5f04b3c28bb10",
   "created_at": 1797191992,
-  "updated_at": 1797195912,
+  "updated_at": 1797197576,
   "affected_specs": [
     "cli"
   ],
