@@ -21,7 +21,7 @@ actor:
   - terminal: t1vk
 related: []
 created: 2026-12-13T17:44:37Z
-updated: 2026-12-13T17:44:37Z
+updated: 2026-12-13T18:23:56Z
 ---
 # relayed gate approvals are unauthenticated and never audited
 
@@ -43,3 +43,4 @@ Actual: decided-by must resolve to exactly one configured human (src/humans.rs r
 ## Log
 
 - 2026-12-13T17:44:37Z · Reported (manual report) · by unknown agent (hc t1vk)
+- 2026-12-13T18:23:56Z · Verification (2026-12-13, team-adoption audit): reproduced end-to-end in a throwaway temp repo with a synthetic Demo Human. Opened a gate, then closed it with chough checkpoint --close-gate using --decided-by demo, --words approve, a --where citation that resolves to nothing, and --recorded-by rogue-agent. Chough recorded the decision attributing the approval to the configured human with no refusal, and chough doctor reported zero findings on it. Confirms relayed approvals are unauthenticated and unaudited. · by unknown agent (hc t1vk)

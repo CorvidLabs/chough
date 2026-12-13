@@ -21,7 +21,7 @@ actor:
   - terminal: t1vk
 related: []
 created: 2026-12-13T18:02:53Z
-updated: 2026-12-13T18:02:53Z
+updated: 2026-12-13T18:23:56Z
 ---
 # criterion binding accepts fabricated IDs and dead-ends without HI
 
@@ -43,3 +43,4 @@ Actual: valid_criterion_id (src/records.rs:297) is a format check only, the hi_c
 ## Log
 
 - 2026-12-13T18:02:53Z · Reported (manual report) · by unknown agent (hc t1vk)
+- 2026-12-13T18:23:56Z · Verification (2026-12-13, team-adoption audit): two results. First, fabrication confirmed — in a fresh repo where hi check reports 0 criteria, chough checkpoint --criterion FABRICATED-999 bound with no refusal; valid_criterion_id (records.rs:297) is a format check only. Second, the dead-end framing in this bug is an overstatement — chough stage advance from intent succeeds with no criterion bound (exit 0, intent to design), so the onboarding issue is misleading soft guidance, not a hard block. The core defect stands: criterion IDs are not validated against HI, so a session can claim criteria that were never captured. · by unknown agent (hc t1vk)
