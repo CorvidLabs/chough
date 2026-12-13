@@ -11,7 +11,7 @@
   "canonical_applied": true,
   "base_commit": "5ac11a0e7b3c0b2b6ee3af729be5f04b3c28bb10",
   "created_at": 1797191992,
-  "updated_at": 1797195137,
+  "updated_at": 1797195908,
   "affected_specs": [
     "cli"
   ],
