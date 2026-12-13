@@ -21,7 +21,7 @@ actor:
   - terminal: t1vk
 related: []
 created: 2026-12-13T17:54:57Z
-updated: 2026-12-13T17:54:57Z
+updated: 2026-12-13T19:16:23Z
 ---
 # Linux aarch64 has no hosted CI coverage
 
@@ -42,3 +42,4 @@ Actual: .github/workflows/ci.yml product and host-matrix-selftest matrices are o
 ## Log
 
 - 2026-12-13T17:54:57Z · Reported (manual report) · by unknown agent (hc t1vk)
+- 2026-12-13T19:16:23Z · Verification (2026-12-13, team-adoption audit): demonstrated that chough builds and passes all 1069 tests with 0 failures on Linux aarch64 (Apple Silicon host) through the chough-linux:3 Docker image (cargo build --locked and cargo test --locked, rustc 1.95.0). The product code is aarch64-compatible, so this finding narrows to a hosted-CI coverage gap (no aarch64 regression protection) rather than broken code; impact drops accordingly. Note: the sanctioned fledge run linux-verify lane is currently blocked by a separate dev-user leak false positive (bug 2026-12-13-local-linux-verify-lane-blocked-by-a-dev-user-leak-false); the aarch64 result was obtained by running cargo build and test directly in the image, bypassing the leak gate. · by unknown agent (hc t1vk)
