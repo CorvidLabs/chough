@@ -5,7 +5,7 @@ aliases: [relay-approval-audit]
 objective: "Add an informational chough doctor finding that surfaces recorded relayed gate approvals — relayed claims, not authenticated — so a reviewer can audit their citations; serves FLOW-16. Visibility only: chough has no chat access and cannot authenticate a relay."
 intent_scope: ""
 modules: []
-stage: accept
+stage: done
 stage_status: active
 iteration: 1
 callers: []
@@ -19,13 +19,9 @@ files: []
 observations: [2026-12-13-tc-cli-relay-approvals-doctor-surfaces-them-as-advisory]
 bugs: []
 blockers: []
-waiting_on_human:
-  - gate: Implementation review of chough-doctor-surfaces-recorded-relayed-gate-approvals-as-an-advisory-audit-finding-so-a-reviewer-can-check-their
-    holds: accept
-    drives: review
-    opened: 2026-12-13T21:01:04Z
+waiting_on_human: []
 run_consents: []
-next: Continue accept
+next: Continue done
 ---
 # Add an informational chough doctor finding that surfaces recorded relayed gate approvals — relayed claims, not authenticated — so a reviewer can audit their citations; serves FLOW-16. Visibility only: chough has no chat access and cannot authenticate a relay.
 
@@ -38,6 +34,7 @@ Add an informational chough doctor finding that surfaces recorded relayed gate a
 ## Decisions and why
 
 - 0xLeif decided "Approve the scope of chough-doctor-surfaces-recorded-relayed-gate-approvals-as-an-advisory-audit-finding-so-a-reviewer-can-check-their": "approved, proceed" (pi chat 01a26b42-6458-764a-916d-e29f82d19fd6, 2026-12-13 about 20:21 UTC, his typed 'approved, proceed' answering my scope-approval gate for the relay-approval-audit change (new REQ-cli-075, advisory relayed_approvals doctor finding)); recorded by pi (Qwen4-35B-A3B-oQ6e-mtp, session 01a26b42); a relayed claim, not authenticated; ran specsync change approve chough-doctor-surfaces-recorded-relayed-gate-approvals-as-an-advisory-audit-finding-so-a-reviewer-can-check-their as 0xLeif
+- 0xLeif decided "Implementation review of chough-doctor-surfaces-recorded-relayed-gate-approvals-as-an-advisory-audit-finding-so-a-reviewer-can-check-their": "ok test and I approve" (pi chat 01a26b42-6458-764a-916d-e29f82d19fd6, 2026-12-13 about 21:27 UTC, his typed 'ok test and I approve' plus his 'Approve + open the PR' selection, answering my implementation-review gate #1 for the relay-approval-audit change (ship the change and open the PR)); recorded by pi (Qwen4-35B-A3B-oQ6e-mtp, session 01a26b42); a relayed claim, not authenticated; ran specsync change review chough-doctor-surfaces-recorded-relayed-gate-approvals-as-an-advisory-audit-finding-so-a-reviewer-can-check-their as 0xLeif with verdict pass
 
 ## What was verified
 
@@ -95,4 +92,22 @@ Add an informational chough doctor finding that surfaces recorded relayed gate a
   - native_change: chough-doctor-surfaces-recorded-relayed-gate-approvals-as-an-advisory-audit-finding-so-a-reviewer-can-check-their
   - gate: native:verifying
   - revision: 7310a9763c63afa7a16d507f226d5f24dc683f86
+  - by: unknown agent (hc t1vk)
+- 2026-12-13T21:34:05Z · gate-closed · accept → accept · Implementation review of chough-doctor-surfaces-recorded-relayed-gate-approvals-as-an-advisory-audit-finding-so-a-reviewer-can-check-their ^t-277c07
+  - native_change: chough-doctor-surfaces-recorded-relayed-gate-approvals-as-an-advisory-audit-finding-so-a-reviewer-can-check-their
+  - revision: e675557eddfaaea49bdb9a12f4d818d54743d95c
+  - relayed_by:
+    - decided_by: 0xLeif
+    - words: ok test and I approve
+    - where: pi chat 01a26b42-6458-764a-916d-e29f82d19fd6, 2026-12-13 about 21:27 UTC, his typed 'ok test and I approve' plus his 'Approve + open the PR' selection, answering my implementation-review gate #1 for the relay-approval-audit change (ship the change and open the PR)
+    - recorded_by: pi (Qwen4-35B-A3B-oQ6e-mtp, session 01a26b42)
+    - summary_digest: cef83e61a39a11bef1f01b400f67289d41db1e5e8848ac5e937c7177b794612b
+    - list: 966807eb87a7
+    - native: specsync change review chough-doctor-surfaces-recorded-relayed-gate-approvals-as-an-advisory-audit-finding-so-a-reviewer-can-check-their
+    - actor: 0xLeif
+  - by: unknown agent (hc t1vk)
+- 2026-12-13T21:34:06Z · advance · accept → done · native:archived ^t-6bd4da
+  - native_change: chough-doctor-surfaces-recorded-relayed-gate-approvals-as-an-advisory-audit-finding-so-a-reviewer-can-check-their
+  - gate: native:archived
+  - revision: e675557eddfaaea49bdb9a12f4d818d54743d95c
   - by: unknown agent (hc t1vk)
