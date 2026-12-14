@@ -5,7 +5,7 @@ aliases: [chough-on-chough-affected-paths]
 objective: "Dogfood run 3, chough on chough: fix the affected-paths bootstrap loop filed 2026-12-14 (fresh chough init makes ~30 chough-owned bootstrap files report 'outside the declared paths' in chough change ready, and the ready() fix line grows on every retry). Full chough cycle in chough's own repo; observe and journal the friction of chough-on-chough. Leif's standing direction 2026-12-14 (pi chat 01a26abf): dogfood chough on itself and tob; observe and improve."
 intent_scope: ""
 modules: []
-stage: test
+stage: accept
 stage_status: active
 iteration: 1
 callers: []
@@ -21,7 +21,7 @@ bugs: []
 blockers: []
 waiting_on_human: []
 run_consents: []
-next: Continue test
+next: Continue accept
 ---
 # Dogfood run 3, chough on chough: fix the affected-paths bootstrap loop filed 2026-12-14 (fresh chough init makes ~30 chough-owned bootstrap files report 'outside the declared paths' in chough change ready, and the ready() fix line grows on every retry). Full chough cycle in chough's own repo; observe and journal the friction of chough-on-chough. Leif's standing direction 2026-12-14 (pi chat 01a26abf): dogfood chough on itself and tob; observe and improve.
 
@@ -79,4 +79,9 @@ Dogfood run 3, chough on chough: fix the affected-paths bootstrap loop filed 202
   - native_change: chough-owned-bootstrap-paths-are-exempt-from-the-affected-paths-outside-check-in-chough-change-ready
   - gate: native:approved
   - revision: a66a54116f43b3c96d9cc7e1caab6973e5a58e58
+  - by: unknown agent (hc t1t7)
+- 2026-12-14T03:02:58Z · advance · test → accept · native:approved ^t-3af79e
+  - native_change: chough-owned-bootstrap-paths-are-exempt-from-the-affected-paths-outside-check-in-chough-change-ready
+  - gate: native:approved
+  - revision: f06068e370411ed914af44363a5af235d4d76105
   - by: unknown agent (hc t1t7)
