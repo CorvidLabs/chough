@@ -434,7 +434,7 @@ fn native_state_gates_build_and_closing_without_inventing_it() {
     fixture.no_spec_approval("add-thing");
     let refused = fixture.fails(&["stage", "advance"]);
     assert!(refused.contains("refused:native-draft"), "{refused}");
-    assert!(refused.contains("specsync change status add-thing"));
+    assert!(refused.contains("chough change status add-thing"));
     let status = fixture.ok(&["status", "--json"]);
     assert_eq!(status["checkpoint"]["gate"]["allowed"], false);
     let next = fixture.ok(&["next", "--json"]);
@@ -503,7 +503,7 @@ fn native_state_gates_build_and_closing_without_inventing_it() {
 fn done_archived_change_recommends_new_cycle_and_preserves_precedence() {
     // After done the session is archived, so the next piece of work starts a new
     // session (REQ-cli-021, corrected in the 0.6.0 plan's Delta corrections).
-    const NEW_CYCLE: &str = "Start the next piece of work in a new session: chough session new <key> --objective \"<outcome>\", then specsync change new \"<outcome>\" --spec <module> --path <path>, then chough checkpoint --native-change <id> --next-action \"<next step>\".";
+    const NEW_CYCLE: &str = "Start the next piece of work in a new session: chough session new <key> --objective \"<outcome>\", then chough change new \"<outcome>\" --spec <module> --path <path>, then chough checkpoint --native-change <id> --next-action \"<next step>\".";
     const RESET: &str = "chough session new <key> --objective \"<outcome>\"";
 
     let fixture = Fixture::new();
@@ -1221,7 +1221,7 @@ fn done_with_an_archived_change_recommends_a_new_cycle_with_a_reason() {
         "{text}"
     );
     for part in [
-        "specsync change new \"<outcome>\" --spec <module> --path <path>",
+        "chough change new \"<outcome>\" --spec <module> --path <path>",
         "chough checkpoint --native-change <id> --next-action \"<next step>\"",
     ] {
         assert!(text.contains(part), "missing {part:?}: {text}");
@@ -1302,7 +1302,7 @@ fn reset_replaces_the_next_action_and_back_keeps_it() {
     ]);
     assert_eq!(
         fixture.session()["next_action"],
-        "New cycle from design after reset: Different work. Create or record the native change (specsync change new, then chough checkpoint --native-change <id>) and set the next action."
+        "New cycle from design after reset: Different work. Create or record the native change (chough change new, then chough checkpoint --native-change <id>) and set the next action."
     );
     let last = transitions(&fixture).pop().unwrap();
     assert_eq!(last["kind"], "reset");
@@ -1360,7 +1360,7 @@ fn done_without_a_native_change_or_with_sdd_disabled_recommends_the_reset() {
         action["action"]
             .as_str()
             .unwrap()
-            .contains("specsync change new"),
+            .contains("chough change new"),
         "{action}"
     );
     assert!(
@@ -1608,7 +1608,7 @@ fn a_changed_added_or_deleted_delta_refuses_every_route_with_native_delta_change
     for part in [
         "specsync change approve guarded-change --actor \"<agent>-<terminal>\" --note \"Approved under <the human's words> (<source>); covered scope: <scope>; limits: <limits>. Recorded by <agent> (<model>, hc <terminal>).\"",
         "--drives approve",
-        "specsync change check guarded-change",
+        "chough change check guarded-change",
         "specsync.approved-delta.v1",
     ] {
         assert!(refused.contains(part), "missing {part:?}: {refused}");
@@ -1711,7 +1711,7 @@ fn a_comparison_that_cannot_be_made_refuses_with_native_delta_unverifiable() {
     let ledger = format!(".specsync/changes/{id}/approvals.json");
     let approved = fixture.read(&ledger);
     let unverifiable = "refused:native-delta-unverifiable";
-    let status = format!("specsync change status {id}");
+    let status = format!("chough change status {id}");
     let digest = delta_digest("cli", DELTA.as_bytes());
     // An approval without digests can only be cleared by a new approval, so its
     // refusal names that rather than a status read.
@@ -2356,7 +2356,7 @@ fn native_next_action_is_shown_once_and_does_not_cut_the_next_line() {
         "{shown}"
     );
     assert!(
-        shown.contains("  Run: specsync change status add-thing"),
+        shown.contains("  Run: chough change status add-thing"),
         "{shown}"
     );
     let status = fixture.ok(&["status", "--json"]);
@@ -2383,7 +2383,7 @@ fn delta_guard_refusals_name_the_agent_actor_and_the_human_authority_note() {
             .unwrap_or_else(|| panic!("missing {approve:?}: {refused}"));
         assert!(gate < approval, "the scope gate comes first: {refused}");
         assert!(
-            refused.contains(&format!("specsync change check {id}")),
+            refused.contains(&format!("chough change check {id}")),
             "{refused}"
         );
         for stale in ["ask the human", "<their name>", "<agent-account>"] {
@@ -2422,7 +2422,7 @@ fn delta_guard_refusals_name_the_agent_actor_and_the_human_authority_note() {
     assert_eq!(records(&fixture), before);
 }
 
-const NEW_CHANGE: &str = "specsync change new \"<outcome>\" --spec <module> --path <path>";
+const NEW_CHANGE: &str = "chough change new \"<outcome>\" --spec <module> --path <path>";
 
 /// Write a SYNTHETIC archive record for `id` finalized at `timestamp`.
 #[cfg(unix)]
@@ -2467,7 +2467,7 @@ fn an_open_change_is_recorded_instead_of_created_again() {
 }
 
 /// Issue 76 item 2: at plan with SpecSync configured and no native change recorded, the
-/// refused gate names `specsync change new`, not a bare status read.
+/// refused gate names `chough change new`, not a bare status read.
 #[cfg(unix)]
 #[test]
 fn plan_without_a_native_change_names_change_new() {
@@ -2497,7 +2497,7 @@ fn plan_without_a_native_change_names_change_new() {
 
 /// Issue 76 item 5: after a reset from done, the archived change from before the reset
 /// is the previous cycle's, so `next` keeps the reset's guidance and names
-/// `specsync change new`, at plan directly and after advancing from intent, and never
+/// `chough change new`, at plan directly and after advancing from intent, and never
 /// the archived refusal or another reset.
 #[cfg(unix)]
 #[test]
@@ -3654,7 +3654,7 @@ fn a_move_refused_for_lacking_a_change_offers_both_paths() {
     assert!(action.contains(flag), "{action}");
     assert_eq!(
         next["next_valid_action"]["command"],
-        "specsync change new \"<outcome>\" --spec <module> --path <path>",
+        "chough change new \"<outcome>\" --spec <module> --path <path>",
         "{next}"
     );
     let text = fixture.ok_text(&["next"]);

@@ -1,0 +1,92 @@
+profile = "chough-testing/1"
+module = "cli"
+
+[[case]]
+id = "TC-cli-newcomer-output-clarity-stage-run-lines"
+title = "A change-carrying session gets a stage-aware Run: line at intent, design and build"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["CLI-1"]
+requirements = ["REQ-cli-076"]
+paths = ["src/stage.rs", "tests/next.rs"]
+environments = ["local-macos-arm64", "local-linux-aarch64", "ci-linux"]
+artifacts = ["test-log"]
+expected = ["the next test a_change_carrying_session_gets_a_stage_aware_run_line_at_intent_design_and_build passes"]
+
+[case.bind]
+adapter = "cargo-test"
+test_target = "next"
+test = "a_change_carrying_session_gets_a_stage_aware_run_line_at_intent_design_and_build"
+
+[[case]]
+id = "TC-cli-newcomer-output-clarity-passthrough-next-lines"
+title = "change new and answer print one stderr Next: line on exit 0 with stdout byte-identical"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["CLI-2"]
+requirements = ["REQ-cli-076"]
+paths = ["src/change.rs", "tests/change.rs"]
+environments = ["local-macos-arm64", "local-linux-aarch64", "ci-linux"]
+artifacts = ["test-log"]
+expected = ["the change test change_new_and_answer_print_one_stderr_next_line_on_success passes"]
+
+[case.bind]
+adapter = "cargo-test"
+test_target = "change"
+test = "change_new_and_answer_print_one_stderr_next_line_on_success"
+
+[[case]]
+id = "TC-cli-newcomer-output-clarity-ready-fix-rewrites"
+title = "ready's raw specsync answer and approve fix lines name the chough wrapper for both layers"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["CLI-3"]
+requirements = ["REQ-cli-076"]
+paths = ["src/ready.rs", "tests/ready.rs"]
+environments = ["local-macos-arm64", "local-linux-aarch64", "ci-linux"]
+artifacts = ["test-log"]
+expected = ["the ready test a_refusal_of_the_approval_dry_run_is_named_with_its_fix passes"]
+
+[case.bind]
+adapter = "cargo-test"
+test_target = "ready"
+test = "a_refusal_of_the_approval_dry_run_is_named_with_its_fix"
+
+[[case]]
+id = "TC-cli-newcomer-output-clarity-missing-delta-finding"
+title = "A missing or empty delta file is named with its exact path and heading grammar"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["CLI-3"]
+requirements = ["REQ-cli-076"]
+paths = ["src/ready.rs", "tests/ready.rs"]
+environments = ["local-macos-arm64", "local-linux-aarch64", "ci-linux"]
+artifacts = ["test-log"]
+expected = ["the ready test a_missing_delta_file_is_named_with_its_path_and_heading_grammar passes"]
+
+[case.bind]
+adapter = "cargo-test"
+test_target = "ready"
+test = "a_missing_delta_file_is_named_with_its_path_and_heading_grammar"
+
+[[case]]
+id = "TC-cli-newcomer-output-clarity-no-raw-change-new"
+title = "No chough-owned output recommends raw specsync change new"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["CLI-4"]
+requirements = ["REQ-cli-076"]
+paths = ["src/stage.rs", "src/change.rs", "src/ready.rs", "src/validate.rs", "src/checkpoint.rs", "tests/optional.rs"]
+environments = ["local-macos-arm64", "local-linux-aarch64", "ci-linux"]
+artifacts = ["test-log"]
+expected = ["the optional test no_chough_output_recommends_raw_specsync_change_new passes"]
+
+[case.bind]
+adapter = "cargo-test"
+test_target = "optional"
+test = "no_chough_output_recommends_raw_specsync_change_new"

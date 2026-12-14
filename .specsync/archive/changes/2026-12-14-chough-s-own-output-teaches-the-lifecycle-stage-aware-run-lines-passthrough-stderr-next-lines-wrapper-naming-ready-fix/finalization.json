@@ -1,0 +1,12 @@
+{
+  "schema_version": 2,
+  "change_id": "chough-s-own-output-teaches-the-lifecycle-stage-aware-run-lines-passthrough-stderr-next-lines-wrapper-naming-ready-fix",
+  "implementation_commit": "1b8e528f6180260d14dc6b65c85002b80850dea2",
+  "implementation_tree": "54188d6e8f669f25cc70be3b9e29044085875f72",
+  "contract_digest": "561d7215a894d3d6b01eccd720f3e959b941c9a0f6d0eee1e8f2409b9b4f6a1e",
+  "workspace_digest": "3222b0ffc2afec0c1828ac7b5ab8787efce7688fe5df109699e3b401ad857cb2",
+  "closing_digest": "c990574e4117aa45d835b714e05509a77311d50b84d03627588d0da6477b6ad4",
+  "review_digest": "0ce25a131e782691a70eef79cf9ef461e6461959f00c9e964b634219a2b209f0",
+  "finalization_digest": "96ffccdf75a4d650b42df601f72f0d498d2ed442289802fc29e72467d79ceb9d",
+  "timestamp": 1797260658
+}

@@ -1,0 +1,327 @@
+{
+  "approvals": [
+    {
+      "gate": "definition",
+      "actor": "0xLeif",
+      "timestamp": 1797221494,
+      "digest": "30e973704cb99109732e8277bbaf3278f4f6c1f6783d7e5fd3537e868d2605a9",
+      "note": "Approved by leif at the Chough gate \"Newcomer-output-clarity scope approval (gemini-proposed, program direction 'making chough amazing for any agent'): stage-aware Run: lines at intent/design/build; stderr Next: lines on change new/answer (stdout unchanged); ready fix lines naming the human wrapper vs self-driven actor; missing-delta finding with exact path + heading grammar; no raw specsync change new in chough output. Output-only, ~60-80 LOC + snapshot tests.\": \"yes\" (pi chat session 01a26abf-ffc9-7183-8cd3-baf23b3f5b45, 2026-12-14 ~21:20 local — Leif's 'yes' replying to my scope-gate ask for the newcomer-output-clarity change (stage-aware Run lines, passthrough stderr Next lines, wrapper-naming ready fix lines, missing-delta finding; output-only ~60-80 LOC). Recorded by the GLM orchestrator seat. Execution plan stated in the same message: qwen4-worker implements red-first, GLM second-family review, gemini stranger-lens check.). Relayed and recorded by pi agent (GLM-5.3-Flash orchestrator seat, newcomer-output-clarity) at 2026-12-14T04:11:33Z through chough gate record 03117b6431c7; a relayed claim, not authenticated.",
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "chough-s-own-output-teaches-the-lifecycle-stage-aware-run-lines-passthrough-stderr-next-lines-wrapper-naming-ready-fix",
+        "title": "Chough's own output teaches the lifecycle: stage-aware Run lines, passthrough stderr next lines, wrapper-naming ready fix lines, and a missing-delta finding",
+        "description": "chough's own output teaches the lifecycle: stage-aware Run lines, passthrough stderr next lines, wrapper-naming ready fix lines, and a missing-delta finding",
+        "kind": "bug_fix",
+        "affected_specs": [
+          "cli"
+        ],
+        "affected_paths": [
+          "INTENT.md",
+          "changelog.d",
+          "hi/cli.md",
+          "specs/cli",
+          "src/change.rs",
+          "src/ready.rs",
+          "src/stage.rs",
+          "tests"
+        ],
+        "no_spec_change": false,
+        "no_spec_change_rationale": null,
+        "acceptance_criteria": [
+          "AC1: chough next prints a stage-aware Run: line at intent (criteria referenced), design, and build for a change-carrying session with no open gate. AC2: chough change new and chough change answer print one stderr Next: line on exit 0 (stdout JSON unchanged) pointing at checkpoint --native-change / chough change answer / chough change ready and naming the human-decision wrapper. AC3: ready's fix lines for raw specsync answer/approve name the chough wrapper for human decisions and the agent's own actor for self-driven runs; a missing delta file is reported with its exact path and heading grammar. AC4: no chough-owned output recommends raw specsync change new."
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "no",
+          "constraints": "Gemini-4-neon design dialogue 2026-12-14 (proposals grounded in stage.rs:1640-1646, stage.rs:1128 NEW_CYCLE_CHANGE, change.rs:319-332, ready.rs:137-143, ready.rs:439-442, ready.rs:215-223); Leif's ruling that raw approve trusting --actor is by design (human gate = wrapper layer, agent self-driven steps record their own actor); bugs 2026-12-14 chough-change-ready-circular-fix and chough-next-prints-no-run-line; CLI-1..CLI-4",
+          "public_contract": "no"
+        }
+      },
+      "approved_delta_digests": {
+        "cli": "9b79182511aa1cb71641b674af13fe63b20e57f4fa387b0ed2253e2ebb263f77"
+      },
+      "approved_delta_bases": {
+        "cli: REQUIREMENT REQ-cli-teach-lifecycle-1": "e2850976da04c4fe868512c7d0e682a7587606ec28ed016902bb1fc48d8484ad"
+      },
+      "relayed_by": {
+        "decided_by": "0xLeif",
+        "words": "yes",
+        "where": "pi chat session 01a26abf-ffc9-7183-8cd3-baf23b3f5b45, 2026-12-14 ~21:20 local — Leif's 'yes' replying to my scope-gate ask for the newcomer-output-clarity change (stage-aware Run lines, passthrough stderr Next lines, wrapper-naming ready fix lines, missing-delta finding; output-only ~60-80 LOC). Recorded by the GLM orchestrator seat. Execution plan stated in the same message: qwen4-worker implements red-first, GLM second-family review, gemini stranger-lens check.",
+        "recorded_by": "pi agent (GLM-5.3-Flash orchestrator seat, newcomer-output-clarity)"
+      }
+    },
+    {
+      "gate": "definition",
+      "actor": "0xLeif",
+      "timestamp": 1797225567,
+      "digest": "58fbae05c1fa49e989e992e5de713d4f64cf96b358876ac59034c27ea177aa41",
+      "note": null,
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "chough-s-own-output-teaches-the-lifecycle-stage-aware-run-lines-passthrough-stderr-next-lines-wrapper-naming-ready-fix",
+        "title": "Chough's own output teaches the lifecycle: stage-aware Run lines, passthrough stderr next lines, wrapper-naming ready fix lines, and a missing-delta finding",
+        "description": "chough's own output teaches the lifecycle: stage-aware Run lines, passthrough stderr next lines, wrapper-naming ready fix lines, and a missing-delta finding",
+        "kind": "bug_fix",
+        "affected_specs": [
+          "cli"
+        ],
+        "affected_paths": [
+          ".chough/cases/cli-teach-lifecycle.newcomer-output-clarity.cases.toml",
+          "INTENT.md",
+          "changelog.d",
+          "hi/cli.md",
+          "specs/cli",
+          "src/change.rs",
+          "src/checkpoint.rs",
+          "src/ready.rs",
+          "src/stage.rs",
+          "src/validate.rs",
+          "tests"
+        ],
+        "no_spec_change": false,
+        "no_spec_change_rationale": null,
+        "acceptance_criteria": [
+          "AC1: chough next prints a stage-aware Run: line at intent (criteria referenced), design, and build for a change-carrying session with no open gate. AC2: chough change new and chough change answer print one stderr Next: line on exit 0 (stdout JSON unchanged) pointing at checkpoint --native-change / chough change answer / chough change ready and naming the human-decision wrapper. AC3: ready's fix lines for raw specsync answer/approve name the chough wrapper for human decisions and the agent's own actor for self-driven runs; a missing delta file is reported with its exact path and heading grammar. AC4: no chough-owned output recommends raw specsync change new or raw specsync change status/check where chough wrappers exist."
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "no",
+          "constraints": "Gemini-4-neon design dialogue 2026-12-14 (exact proposals grounded in stage.rs/change.rs/ready.rs) plus run C's design review (six additional raw-specsync sites: stage.rs:497, native_check.rs:57, checkpoint.rs:1037, doctor.rs:1392/1425, evidence.rs:2993, validate.rs:577); Leif's ruling that raw approve trusting --actor is by design; CLI-1..CLI-4",
+          "public_contract": "no"
+        }
+      },
+      "approved_delta_digests": {
+        "cli": "93259c5380c2dde8f1857974ccb290c8129ab2b8940182ef2d539a7a512b4081"
+      },
+      "approved_delta_bases": {}
+    },
+    {
+      "gate": "definition",
+      "actor": "0xLeif",
+      "timestamp": 1797229592,
+      "digest": "63890fc8c7652ec7812b14dd8feb4b2a49fe5b9475727c68bd6e114ccd4447a4",
+      "note": null,
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "chough-s-own-output-teaches-the-lifecycle-stage-aware-run-lines-passthrough-stderr-next-lines-wrapper-naming-ready-fix",
+        "title": "Chough's own output teaches the lifecycle: stage-aware Run lines, passthrough stderr next lines, wrapper-naming ready fix lines, and a missing-delta finding",
+        "description": "chough's own output teaches the lifecycle: stage-aware Run lines, passthrough stderr next lines, wrapper-naming ready fix lines, and a missing-delta finding",
+        "kind": "bug_fix",
+        "affected_specs": [
+          "cli"
+        ],
+        "affected_paths": [
+          ".chough/cases/cli.newcomer-output-clarity.cases.toml",
+          "INTENT.md",
+          "changelog.d",
+          "hi/cli.md",
+          "specs/cli",
+          "src/change.rs",
+          "src/checkpoint.rs",
+          "src/ready.rs",
+          "src/stage.rs",
+          "src/validate.rs",
+          "tests"
+        ],
+        "no_spec_change": false,
+        "no_spec_change_rationale": null,
+        "acceptance_criteria": [
+          "AC1: chough next prints a stage-aware Run: line at intent (criteria referenced), design, and build for a change-carrying session with no open gate. AC2: chough change new and chough change answer print one stderr Next: line on exit 0 (stdout JSON unchanged) pointing at checkpoint --native-change / chough change answer / chough change ready and naming the human-decision wrapper. AC3: ready's fix lines for raw specsync answer/approve name the chough wrapper for human decisions and the agent's own actor for self-driven runs; a missing delta file is reported with its exact path and heading grammar. AC4: no chough-owned output recommends raw specsync change new or raw specsync change status/check where chough wrappers exist."
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "no",
+          "constraints": "Gemini-4-neon design dialogue 2026-12-14 (exact proposals grounded in stage.rs/change.rs/ready.rs) plus run C's design review (six additional raw-specsync sites: stage.rs:497, native_check.rs:57, checkpoint.rs:1037, doctor.rs:1392/1425, evidence.rs:2993, validate.rs:577); Leif's ruling that raw approve trusting --actor is by design; CLI-1..CLI-4",
+          "public_contract": "no"
+        }
+      },
+      "approved_delta_digests": {
+        "cli": "86c7e1dc436d639da877f29b02fff3e1882e3ac3b16b74c69d2fc6ba701fa94c"
+      },
+      "approved_delta_bases": {}
+    },
+    {
+      "gate": "definition",
+      "actor": "0xLeif",
+      "timestamp": 1797259161,
+      "digest": "561d7215a894d3d6b01eccd720f3e959b941c9a0f6d0eee1e8f2409b9b4f6a1e",
+      "note": "Approved by leif at the Chough gate \"Scope approval (round 2) for chough-s-own-output-teaches-the-lifecycle-stage-aware-run-lines-passthrough-stderr-next-lines-wrapper-naming-ready-fix — extended AC4 (raw specsync status/check sites), send-back re-scope\": \"yes\" (pi chat (this session), message 'Merge 464, yes, and ship 1175' — the 'yes' answered the clarity round-2 scope ask, 2026-12-14). Relayed and recorded by GLM-5.3-Flash orchestrator (pi, omlx) at 2026-12-14T14:39:20Z through chough gate record 04d6932783f6; a relayed claim, not authenticated.",
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "chough-s-own-output-teaches-the-lifecycle-stage-aware-run-lines-passthrough-stderr-next-lines-wrapper-naming-ready-fix",
+        "title": "Chough's own output teaches the lifecycle: stage-aware Run lines, passthrough stderr next lines, wrapper-naming ready fix lines, and a missing-delta finding",
+        "description": "chough's own output teaches the lifecycle: stage-aware Run lines, passthrough stderr next lines, wrapper-naming ready fix lines, and a missing-delta finding",
+        "kind": "bug_fix",
+        "affected_specs": [
+          "cli"
+        ],
+        "affected_paths": [
+          ".chough/cases/cli.newcomer-output-clarity.cases.toml",
+          "INTENT.md",
+          "changelog.d",
+          "hi/cli.md",
+          "specs/cli",
+          "src/change.rs",
+          "src/checkpoint.rs",
+          "src/doctor.rs",
+          "src/evidence.rs",
+          "src/native_check.rs",
+          "src/ready.rs",
+          "src/stage.rs",
+          "src/validate.rs",
+          "tests"
+        ],
+        "no_spec_change": false,
+        "no_spec_change_rationale": null,
+        "acceptance_criteria": [
+          "AC1: chough next prints a stage-aware Run: line at intent (criteria referenced), design, and build for a change-carrying session with no open gate. AC2: chough change new and chough change answer print one stderr Next: line on exit 0 (stdout JSON unchanged) pointing at checkpoint --native-change / chough change answer / chough change ready and naming the human-decision wrapper. AC3: ready's fix lines for raw specsync answer/approve name the chough wrapper for human decisions and the agent's own actor for self-driven runs; a missing delta file is reported with its exact path and heading grammar. AC4: no chough-owned output recommends raw specsync change new or raw specsync change status/check where chough wrappers exist."
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "no",
+          "constraints": "Gemini-4-neon design dialogue 2026-12-14 (exact proposals grounded in stage.rs/change.rs/ready.rs) plus run C's design review (six additional raw-specsync sites: stage.rs:497, native_check.rs:57, checkpoint.rs:1037, doctor.rs:1392/1425, evidence.rs:2993, validate.rs:577); Leif's ruling that raw approve trusting --actor is by design; CLI-1..CLI-4",
+          "public_contract": "no"
+        }
+      },
+      "approved_delta_digests": {
+        "cli": "2b34c87c307b0c2ccd812053129e6c31b7bb254087350ee7840baaa6f3de6539"
+      },
+      "approved_delta_bases": {},
+      "relayed_by": {
+        "decided_by": "0xLeif",
+        "words": "yes",
+        "where": "pi chat (this session), message 'Merge 464, yes, and ship 1175' — the 'yes' answered the clarity round-2 scope ask, 2026-12-14",
+        "recorded_by": "GLM-5.3-Flash orchestrator (pi, omlx)"
+      }
+    },
+    {
+      "gate": "definition",
+      "actor": "0xLeif",
+      "timestamp": 1797259166,
+      "digest": "561d7215a894d3d6b01eccd720f3e959b941c9a0f6d0eee1e8f2409b9b4f6a1e",
+      "note": null,
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "chough-s-own-output-teaches-the-lifecycle-stage-aware-run-lines-passthrough-stderr-next-lines-wrapper-naming-ready-fix",
+        "title": "Chough's own output teaches the lifecycle: stage-aware Run lines, passthrough stderr next lines, wrapper-naming ready fix lines, and a missing-delta finding",
+        "description": "chough's own output teaches the lifecycle: stage-aware Run lines, passthrough stderr next lines, wrapper-naming ready fix lines, and a missing-delta finding",
+        "kind": "bug_fix",
+        "affected_specs": [
+          "cli"
+        ],
+        "affected_paths": [
+          ".chough/cases/cli.newcomer-output-clarity.cases.toml",
+          "INTENT.md",
+          "changelog.d",
+          "hi/cli.md",
+          "specs/cli",
+          "src/change.rs",
+          "src/checkpoint.rs",
+          "src/doctor.rs",
+          "src/evidence.rs",
+          "src/native_check.rs",
+          "src/ready.rs",
+          "src/stage.rs",
+          "src/validate.rs",
+          "tests"
+        ],
+        "no_spec_change": false,
+        "no_spec_change_rationale": null,
+        "acceptance_criteria": [
+          "AC1: chough next prints a stage-aware Run: line at intent (criteria referenced), design, and build for a change-carrying session with no open gate. AC2: chough change new and chough change answer print one stderr Next: line on exit 0 (stdout JSON unchanged) pointing at checkpoint --native-change / chough change answer / chough change ready and naming the human-decision wrapper. AC3: ready's fix lines for raw specsync answer/approve name the chough wrapper for human decisions and the agent's own actor for self-driven runs; a missing delta file is reported with its exact path and heading grammar. AC4: no chough-owned output recommends raw specsync change new or raw specsync change status/check where chough wrappers exist."
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "no",
+          "constraints": "Gemini-4-neon design dialogue 2026-12-14 (exact proposals grounded in stage.rs/change.rs/ready.rs) plus run C's design review (six additional raw-specsync sites: stage.rs:497, native_check.rs:57, checkpoint.rs:1037, doctor.rs:1392/1425, evidence.rs:2993, validate.rs:577); Leif's ruling that raw approve trusting --actor is by design; CLI-1..CLI-4",
+          "public_contract": "no"
+        }
+      },
+      "approved_delta_digests": {
+        "cli": "2b34c87c307b0c2ccd812053129e6c31b7bb254087350ee7840baaa6f3de6539"
+      },
+      "approved_delta_bases": {}
+    },
+    {
+      "gate": "finalization",
+      "actor": "specsync:finalization",
+      "timestamp": 1797260658,
+      "digest": "c990574e4117aa45d835b714e05509a77311d50b84d03627588d0da6477b6ad4",
+      "note": "Same-PR finalization closing digest"
+    }
+  ],
+  "reopenings": [],
+  "send_backs": [
+    {
+      "schema_version": 1,
+      "change_id": "chough-s-own-output-teaches-the-lifecycle-stage-aware-run-lines-passthrough-stderr-next-lines-wrapper-naming-ready-fix",
+      "actor": "0xLeif",
+      "reason": "implementation revealed the fix needs three more files the approved scope didn't declare: src/checkpoint.rs, src/validate.rs (gemini-found raw-specsync string sites, same AC4 scope) and .chough/cases/cli.newcomer-output-clarity.cases.toml (the pins' case file); additive scope correction, delta body unchanged; fresh approval being asked 2026-12-14",
+      "timestamp": 1797225117,
+      "from_state": "approved",
+      "to_state": "draft",
+      "cancelled_approvals": 1,
+      "cancelled_review_attempts": 0,
+      "canonical_applied": false
+    },
+    {
+      "schema_version": 1,
+      "change_id": "chough-s-own-output-teaches-the-lifecycle-stage-aware-run-lines-passthrough-stderr-next-lines-wrapper-naming-ready-fix",
+      "actor": "0xLeif",
+      "reason": "records fix: requirement ID REQ-cli-teach-lifecycle-1 derives case-owner 'cli-teach-lifecycle' which is not a spec module, breaking cases check and spec_split; rename to topic-form REQ-cli-teach-lifecycle per existing convention (worker option A); delta body otherwise unchanged; fresh approval to be asked 2026-12-14",
+      "timestamp": 1797227057,
+      "from_state": "verifying",
+      "to_state": "draft",
+      "cancelled_approvals": 2,
+      "cancelled_review_attempts": 0,
+      "canonical_applied": true,
+      "applied_items": [
+        {
+          "module": "cli",
+          "operation": "added",
+          "target": "requirement",
+          "key": "REQ-cli-teach-lifecycle-1",
+          "content": "Chough's own output SHALL teach the lifecycle to a newcomer agent: chough next prints a\nstage-aware Run: line at intent (criteria referenced), design and build for a\nchange-carrying session; chough change new and chough change answer emit one stderr\nNext: line on exit 0 (stdout passthrough unchanged) naming the chough-native next steps\nand the human-decision wrapper; chough change ready's fix lines for raw specsync\nanswer/approve paths name the chough wrapper for human decisions and the agent's own\nactor for authorized self-driven runs; a missing delta file is reported with its exact\npath and heading grammar; no chough-owned output recommends raw specsync change new.\n\n#### Acceptance Criteria\n\n- AC1: stage-aware Run: lines at intent/design/build.\n- AC2: stderr Next: lines on change new/answer, stdout unchanged.\n- AC3: wrapper-naming ready fix lines + missing-delta finding with path and grammar.\n- AC4: no chough-owned output recommends raw specsync change new."
+        }
+      ],
+      "applied_modules": [
+        "cli"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "change_id": "chough-s-own-output-teaches-the-lifecycle-stage-aware-run-lines-passthrough-stderr-next-lines-wrapper-naming-ready-fix",
+      "actor": "glm53-orchestrator-pi-t1t7",
+      "reason": "review finding 1 (qwen4-reviewer t1x0): the approved AC4 names raw specsync change status/check sites where chough wrappers exist, but the delta and implementation cover change new only; extend delta AC4 and fix the sites (checkpoint.rs 1037/1054/1060, stage.rs 497-498, native_check.rs 57, evidence.rs 2993, doctor.rs 1425) rather than descope; fresh approval to be asked",
+      "timestamp": 1797233093,
+      "from_state": "verifying",
+      "to_state": "draft",
+      "cancelled_approvals": 3,
+      "cancelled_review_attempts": 0,
+      "canonical_applied": true,
+      "applied_items": [
+        {
+          "module": "cli",
+          "operation": "added",
+          "target": "requirement",
+          "key": "REQ-cli-076",
+          "content": "Chough's own output SHALL teach the lifecycle to a newcomer agent: chough next prints a\nstage-aware Run: line at intent (criteria referenced), design and build for a\nchange-carrying session; chough change new and chough change answer emit one stderr\nNext: line on exit 0 (stdout passthrough unchanged) naming the chough-native next steps\nand the human-decision wrapper; chough change ready's fix lines for raw specsync\nanswer/approve paths name the chough wrapper for human decisions and the agent's own\nactor for authorized self-driven runs; a missing delta file is reported with its exact\npath and heading grammar; no chough-owned output recommends raw specsync change new.\n\n#### Acceptance Criteria\n\n- AC1: stage-aware Run: lines at intent/design/build.\n- AC2: stderr Next: lines on change new/answer, stdout unchanged.\n- AC3: wrapper-naming ready fix lines + missing-delta finding with path and grammar.\n- AC4: no chough-owned output recommends raw specsync change new."
+        }
+      ],
+      "applied_modules": [
+        "cli"
+      ]
+    }
+  ],
+  "corrections": [
+    {
+      "type": "correction",
+      "note": "Citation corrections appended 2026-12-14 (reviewer t1x0 finding 3): (1) The definition approval recorded with actor 0xLeif after the first additive send-back cites Leif's typed yes in pi chat, message 'yes', 2026-12-14, recorded by the GLM-5.3-Flash orchestrator (pi, terminal t1t7). (2) The definition approval after the second send-back cites Leif's typed 'Yes, ship it, what's your overnight plan' in pi chat, 2026-12-14, recorded by the same. (3) The two send-backs earlier recorded with actor 0xLeif were in fact performed by the GLM-5.3-Flash orchestrator (terminal t1t7), not by Leif; their actor fields mis-recorded the true actor and this note is the correction of record. The later send-back (review round 2) is recorded with the agent actor."
+    }
+  ]
+}

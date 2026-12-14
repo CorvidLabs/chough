@@ -147,7 +147,7 @@ fn next_says_when_the_native_check_has_not_passed_for_this_tree() {
     // REQ-cli-039 AC2 names both states (#126): each gets the same note, word for word,
     // and the command that shows SpecSync's reason.
     let expected = format!(
-        "The native check has not passed for this tree. SpecSync keeps no reason when it refuses before verifying (for example incomplete tasks or missing requirement evidence); run `specsync change check {CHANGE}` to see it."
+        "The native check has not passed for this tree. SpecSync keeps no reason when it refuses before verifying (for example incomplete tasks or missing requirement evidence); run `chough change check {CHANGE}` to see it."
     );
     for state in ["approved", "implementing"] {
         let fixture = project(state);
@@ -245,7 +245,7 @@ fn a_verifying_change_whose_tree_moved_has_not_passed_for_this_tree() {
     let note = check["note"].as_str().unwrap_or_default();
     assert!(
         note.contains("the tree moved after the last check")
-            && note.contains(&format!("specsync change check {CHANGE}")),
+            && note.contains(&format!("chough change check {CHANGE}")),
         "{note:?}"
     );
     assert!(text(&fixture).contains("the tree moved after the last check"));
@@ -270,7 +270,7 @@ fn a_verifying_change_without_readiness_reports_freshness_unknown() {
     assert_eq!(check["not_passed_for_tree"], false, "{next:#}");
     let note = check["note"].as_str().unwrap_or_default();
     assert!(
-        note.contains("unknown") && note.contains(&format!("specsync change check {CHANGE}")),
+        note.contains("unknown") && note.contains(&format!("chough change check {CHANGE}")),
         "{note:?}"
     );
 }
@@ -381,7 +381,7 @@ fn a_recorded_refusal_is_shown_in_the_not_passed_note() {
         "{note}"
     );
     assert!(
-        note.contains(&format!("specsync change check {CHANGE}")),
+        note.contains(&format!("chough change check {CHANGE}")),
         "{note}"
     );
     assert!(!note.contains("keeps no reason"), "{note}");
@@ -403,7 +403,7 @@ fn the_fallback_note_is_kept_when_no_refusal_is_recorded() {
     let check = &next["native_check"];
     assert_eq!(check["not_passed_for_tree"], true, "{next:#}");
     let expected = format!(
-        "The native check has not passed for this tree. SpecSync keeps no reason when it refuses before verifying (for example incomplete tasks or missing requirement evidence); run `specsync change check {CHANGE}` to see it."
+        "The native check has not passed for this tree. SpecSync keeps no reason when it refuses before verifying (for example incomplete tasks or missing requirement evidence); run `chough change check {CHANGE}` to see it."
     );
     assert_eq!(check["note"].as_str(), Some(expected.as_str()), "{next:#}");
     let shown = text(&fixture);
@@ -429,7 +429,7 @@ fn a_failed_attempt_without_a_refusal_field_keeps_the_fallback_note() {
     let check = &next["native_check"];
     assert_eq!(check["not_passed_for_tree"], true, "{next:#}");
     let expected = format!(
-        "The native check has not passed for this tree. SpecSync keeps no reason when it refuses before verifying (for example incomplete tasks or missing requirement evidence); run `specsync change check {CHANGE}` to see it."
+        "The native check has not passed for this tree. SpecSync keeps no reason when it refuses before verifying (for example incomplete tasks or missing requirement evidence); run `chough change check {CHANGE}` to see it."
     );
     assert_eq!(check["note"].as_str(), Some(expected.as_str()), "{next:#}");
 }

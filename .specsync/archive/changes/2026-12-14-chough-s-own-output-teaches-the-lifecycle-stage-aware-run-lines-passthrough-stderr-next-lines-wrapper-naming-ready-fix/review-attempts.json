@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "reviews": [
+    {
+      "schema_version": 2,
+      "change_id": "chough-s-own-output-teaches-the-lifecycle-stage-aware-run-lines-passthrough-stderr-next-lines-wrapper-naming-ready-fix",
+      "reviewer": "0xLeif",
+      "provenance": {
+        "schema_version": 1,
+        "provider": "github_actions_check",
+        "required_check": "SpecSync scoped review"
+      },
+      "verdict": "pass",
+      "implementation_commit": "1b8e528f6180260d14dc6b65c85002b80850dea2",
+      "contract_digest": "561d7215a894d3d6b01eccd720f3e959b941c9a0f6d0eee1e8f2409b9b4f6a1e",
+      "execution_digest": "fed8964968bb03662adb6a7a47781cf4932eb187c30bab53c0d153b1275a9050",
+      "workspace_digest": "3222b0ffc2afec0c1828ac7b5ab8787efce7688fe5df109699e3b401ad857cb2",
+      "timestamp": 1797260641,
+      "relayed_by": {
+        "decided_by": "0xLeif",
+        "words": "ship clarity and merge 1176",
+        "where": "pi chat (this session), message 'ship clarity and merge 1176', 2026-12-14",
+        "recorded_by": "GLM-5.3-Flash orchestrator (pi, omlx)"
+      }
+    }
+  ]
+}

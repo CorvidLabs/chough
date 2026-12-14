@@ -494,8 +494,8 @@ pub(super) fn native_state_from(
 
 fn status_command(change: Option<&str>) -> String {
     match change {
-        Some(change) => format!("specsync change status {change}"),
-        None => "specsync change status".into(),
+        Some(change) => format!("chough change status {change}"),
+        None => "chough change status".into(),
     }
 }
 
@@ -1125,7 +1125,7 @@ const NEW_CYCLE_RESET: &str = "chough stage reset --to intent --reason \"<why>\"
 /// The new-cycle steps, shared by the done stage and an archive left behind at an
 /// earlier main stage, so the wording cannot drift.
 const NEW_CYCLE_STEPS: &str = "Start a new cycle: chough stage reset --to intent --reason \"<why>\" (or --to plan when the approved intent already covers the new work)";
-const NEW_CYCLE_CHANGE: &str = "specsync change new \"<outcome>\" --spec <module> --path <path>";
+const NEW_CYCLE_CHANGE: &str = "chough change new \"<outcome>\" --spec <module> --path <path>";
 const NEW_CYCLE_RECORD: &str =
     "chough checkpoint --native-change <id> --next-action \"<next step>\"";
 
@@ -1567,7 +1567,7 @@ pub(super) fn assess(
         } else {
             // lead-F7: after `chough change new` the workspace exists and the session
             // still has no native change. Creating another change fails. Record the
-            // open one. With none open, the command stays `specsync change new`.
+            // open one. With none open, the command stays `NEW_CYCLE_CHANGE`, the chough wrapper.
             let open = (gate.label == "refused:no-native-change").then(|| open_change_ids(root));
             let (detail, command) = match open.as_deref() {
                 Some([]) => (
@@ -1637,6 +1637,8 @@ pub(super) fn assess(
                 command: Some("chough cases run <case-id> --environment <env>".into()),
             }
         }
+    } else if let Some(action) = change_stage_action(session) {
+        action
     } else {
         Action {
             action: continue_action(current, &session.next_action),
@@ -2120,6 +2122,44 @@ fn continue_action(stage: &str, next_action: &str) -> String {
     }
 }
 
+/// CLI-1 (REQ-cli-076): at intent, design and build, a change-carrying
+/// session with no open gate names the command that moves the lifecycle forward and the
+/// human decision that belongs to a person, so a newcomer never strands at
+/// `Continue <stage>` with no Run: line. Intent names the advance once its criteria are
+/// referenced; a session carrying no native change keeps the generic action.
+fn change_stage_action(session: &Checkpoint) -> Option<Action> {
+    session.native_change.as_ref()?;
+    let current = session.stage.current.as_str();
+    let next = if session.next_action.trim() == format!("Continue {current}") {
+        String::new()
+    } else {
+        sentence(&session.next_action)
+    };
+    let (tail, reason, command) = match current {
+        "intent" if !session.references.criteria.is_empty() => (
+            "When intent is ready, ask the human to approve it (`chough checkpoint --awaiting-human \"Approve intent\" --holds intent`), then advance to `plan` (`chough stage advance --to plan`) or `design` if visuals or interactions change (`chough stage advance`).",
+            "Human intent must be confirmed before planning; drive every stage in order so the trail stays in sync.",
+            "chough stage advance --to plan",
+        ),
+        "design" => (
+            "When the prototype and companion are ready, ask the human to approve them (`chough checkpoint --awaiting-human \"Approve design\" --holds design`), then advance to `plan` (`chough stage advance`).",
+            "Design changes need human approval of the prototype and companion together before entering plan.",
+            "chough stage advance",
+        ),
+        "build" => (
+            "Implement within approved scope, record self-driven steps under your own actor, and advance to `test` (`chough stage advance`) before checking or shipping.",
+            "Build ends at `test`, not at `check` or `ship`; drive every stage in order.",
+            "chough stage advance",
+        ),
+        _ => return None,
+    };
+    Some(Action {
+        action: format!("Continue {current}: {next}{tail}"),
+        reason: reason.into(),
+        command: Some(command.into()),
+    })
+}
+
 /// The human's decision to ship at accept, as `chough change ship` records it: the review
 /// as them, then the native ship, and the gate closed only after it (REQ-cli-059), so
 /// nothing under `.chough/` changes between `change check --commit` and finalize.
@@ -2224,7 +2264,7 @@ fn fresh(session: &Checkpoint) -> bool {
 /// (REQ-cli-029); never a command for the human to run.
 fn reapproval(change: &str) -> String {
     format!(
-        "open the scope gate with `chough checkpoint --awaiting-human \"Approve the changed scope of {change}\" --drives approve`, and when the human decides, record it with `{CLOSE_GATE_COMMAND}`, which runs the approval as them; on authority they gave in advance, record specsync change approve {change} --actor \"<agent>-<terminal>\" --note \"Approved under <the human's words> (<source>); covered scope: <scope>; limits: <limits>. Recorded by <agent> (<model>, hc <terminal>).\" instead. Then run specsync change check {change}."
+        "open the scope gate with `chough checkpoint --awaiting-human \"Approve the changed scope of {change}\" --drives approve`, and when the human decides, record it with `{CLOSE_GATE_COMMAND}`, which runs the approval as them; on authority they gave in advance, record specsync change approve {change} --actor \"<agent>-<terminal>\" --note \"Approved under <the human's words> (<source>); covered scope: <scope>; limits: <limits>. Recorded by <agent> (<model>, hc <terminal>).\" instead. Then run chough change check {change}."
     )
 }
 
@@ -2864,7 +2904,7 @@ fn move_back(
         // reason is kept on one line and cut so the next action stays within 4096 bytes;
         // the transition keeps it whole.
         let head = format!("New cycle from {from} after reset: ");
-        let tail = ". Create or record the native change (specsync change new, then chough checkpoint --native-change <id>) and set the next action.";
+        let tail = ". Create or record the native change (chough change new, then chough checkpoint --native-change <id>) and set the next action.";
         let room = 4_096 - head.len() - tail.len();
         let mut line = String::new();
         for character in reason

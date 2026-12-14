@@ -500,7 +500,7 @@ fn next_says_when_chough_writes_are_safe_and_init_gives_the_advice() {
     assert_eq!(next["chough_writes"]["state"], "commit-first", "{next:#}");
     let text = String::from_utf8_lossy(&fixture.run(&["next"]).stdout).into_owned();
     assert!(
-        text.contains("Chough writes: commit Chough's records before `specsync change check --commit` and write nothing under .chough/ until finalize"),
+        text.contains("Chough writes: commit Chough's records before `chough change check <id>` and write nothing under .chough/ until finalize"),
         "{text}"
     );
 

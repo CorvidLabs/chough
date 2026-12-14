@@ -224,6 +224,10 @@ fn a_draft_names_each_missing_fix_and_passes_once_they_are_fixed() {
         &fixture,
         &[
             (
+                "missing delta file .specsync/changes/demo/deltas/cli.md for affected spec cli",
+                "create .specsync/changes/demo/deltas/cli.md with ## Added | ## Modified | ## Removed and ### REQUIREMENT <REQ-id> | ### SPEC SECTION <name>, then run chough change ready demo",
+            ),
+            (
                 "unanswered question acceptance_criteria",
                 "chough change answer demo acceptance_criteria \"<answer>\"",
             ),
@@ -464,12 +468,20 @@ fn a_missing_specsync_names_the_install_command() {
     let output = fixture.run_with_env(&["change", "ready", ID], &[("PATH", "/usr/bin:/bin")]);
     let stdout = String::from_utf8(output.stdout).unwrap();
     let stderr = String::from_utf8(output.stderr).unwrap();
+    // CLI-3 (REQ-cli-076): the delta file this fixture deleted is named
+    // with its path and grammar even when specsync cannot report the missing module.
     assert_eq!(
         stdout,
-        report(&[(
-            "specsync cannot be started, so the approval, interview questions and undocumented exports were not checked",
-            "cargo install --locked specsync@6.4.0",
-        )]),
+        report(&[
+            (
+                "missing delta file .specsync/changes/demo/deltas/cli.md for affected spec cli",
+                "create .specsync/changes/demo/deltas/cli.md with ## Added | ## Modified | ## Removed and ### REQUIREMENT <REQ-id> | ### SPEC SECTION <name>, then run chough change ready demo",
+            ),
+            (
+                "specsync cannot be started, so the approval, interview questions and undocumented exports were not checked",
+                "cargo install --locked specsync@6.4.0",
+            ),
+        ]),
         "stderr:\n{stderr}"
     );
     assert!(stderr.is_empty(), "{stderr}");
@@ -802,23 +814,24 @@ fn refusing(check: &str, message: &str, fix: Option<&str>) -> String {
 }
 
 /// REQ-cli-067 (#406, #307), TC-cli-ready-names-the-approval-dry-run-s-refusals: a check
-/// SpecSync's approval dry run refuses is named in SpecSync's words with SpecSync's fix,
-/// shown and never run; a refused check without one names `chough change ready` again;
-/// a skipped check is not a finding.
+/// SpecSync's approval dry run refuses is named in SpecSync's words with its fix shown
+/// and never run; since REQ-cli-076 (CLI-3) a raw `specsync change
+/// answer` fix is shown as the chough wrapper; a refused check without a fix names
+/// `chough change ready` again; a skipped check is not a finding.
 #[test]
 fn a_refusal_of_the_approval_dry_run_is_named_with_its_fix() {
     let fixture = project(OLD_REQ, &["src/"]);
     let message = "no declared module canonically owns these affected paths: src/free.rs";
-    let fix = "specsync change answer demo affected_specs \"<modules>\"";
+    let raw = "specsync change answer demo affected_specs \"<modules>\"";
     fixture.write(
         &format!(".specsync/changes/{ID}/dry-run.json"),
-        &refusing("ownership", message, Some(fix)),
+        &refusing("ownership", message, Some(raw)),
     );
     assert_report(
         &fixture,
         &[(
             &format!("the approval's ownership check refuses: {message}"),
-            fix,
+            "chough change answer demo affected_specs \"<modules>\"",
         )],
     );
     let message = "the semantic delta for cli has no SHALL";
@@ -836,7 +849,10 @@ fn a_refusal_of_the_approval_dry_run_is_named_with_its_fix() {
 }
 
 /// REQ-cli-067 (#406, Q1 A), TC-cli-ready-leaves-the-delta-set-to-specsync: a missing
-/// delta is named once, by SpecSync's dry run; ready has no delta-set rule of its own.
+/// delta is named once, by SpecSync's dry run, and the module-set refusal stays
+/// SpecSync's alone: ready has no delta-set rule of its own. Since
+/// REQ-cli-076 (CLI-3) ready also names the missing file itself, with
+/// its exact path and heading grammar, beside SpecSync's refusal.
 #[test]
 fn a_missing_delta_is_named_by_specsync_alone() {
     let fixture = project(OLD_REQ, &["src/"]);
@@ -854,11 +870,39 @@ fn a_missing_delta_is_named_by_specsync_alone() {
     );
     assert_report(
         &fixture,
-        &[(
-            &format!("the approval's deltas check refuses: {message}"),
-            "chough change ready demo",
-        )],
+        &[
+            (
+                "missing delta file .specsync/changes/demo/deltas/cli.md for affected spec cli",
+                "create .specsync/changes/demo/deltas/cli.md with ## Added | ## Modified | ## Removed and ### REQUIREMENT <REQ-id> | ### SPEC SECTION <name>, then run chough change ready demo",
+            ),
+            (
+                &format!("the approval's deltas check refuses: {message}"),
+                "chough change ready demo",
+            ),
+        ],
     );
+}
+
+/// CLI-3 (REQ-cli-076), AC3: a missing delta file is named with its exact
+/// path and the heading grammar the delta parser accepts, so a newcomer never learns
+/// the schema by trial and error. The finding names the file; the module-set rule
+/// stays SpecSync's. An empty delta file names the same finding: it carries no delta.
+#[test]
+fn a_missing_delta_file_is_named_with_its_path_and_heading_grammar() {
+    let fixture = project(OLD_REQ, &["src/lib.rs"]);
+    std::fs::remove_file(
+        fixture
+            .root()
+            .join(format!(".specsync/changes/{ID}/deltas/cli.md")),
+    )
+    .unwrap();
+    let finding = (
+        "missing delta file .specsync/changes/demo/deltas/cli.md for affected spec cli",
+        "create .specsync/changes/demo/deltas/cli.md with ## Added | ## Modified | ## Removed and ### REQUIREMENT <REQ-id> | ### SPEC SECTION <name>, then run chough change ready demo",
+    );
+    assert_report(&fixture, &[finding]);
+    fixture.write(&format!(".specsync/changes/{ID}/deltas/cli.md"), "\n");
+    assert_report(&fixture, &[finding]);
 }
 
 /// REQ-cli-067 (#406), TC-cli-ready-without-a-dry-run-names-6-4-0: a SpecSync that gives

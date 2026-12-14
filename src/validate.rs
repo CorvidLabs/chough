@@ -574,7 +574,7 @@ fn continue_run(root: &Path, mut run: Run) -> Result<()> {
     let (initiation, _) = prefs::effective(root, "monitor-initiation")?;
     let proposal = (run.failures > 0 && initiation == "propose-change").then(|| {
         format!(
-            "Proposed only, not run: specsync change new \"Investigate {} failures in validation run {}\" --kind bug-fix",
+            "Proposed only, not run: chough change new \"Investigate {} failures in validation run {}\" --kind bug-fix",
             run.case, run.id
         )
     });
