@@ -5,7 +5,7 @@ aliases: [linux-lane-leak-false-positive]
 objective: Fix the Linux verify lane leak-check false-positive by renaming the test container user (REQ-cli-058) to one that does not collide with the username the leak tests use as an example, and correcting the contract rationale that wrongly claims the name matches the macOS checkout account
 intent_scope: ""
 modules: [cli]
-stage: build
+stage: accept
 stage_status: active
 iteration: 1
 callers: []
@@ -19,9 +19,13 @@ files: []
 observations: [2026-12-13-the-linux-verify-lane-passes-on-the-renamed-choughci-container]
 bugs: []
 blockers: []
-waiting_on_human: []
+waiting_on_human:
+  - gate: Implementation review of the Linux verify-lane leak false-positive fix (container user dev -> choughci, REQ-cli-058, DRIVE-22)
+    holds: accept
+    drives: review
+    opened: 2026-12-14T00:37:20Z
 run_consents: []
-next: Continue build
+next: Continue accept
 ---
 # Fix the Linux verify lane leak-check false-positive by renaming the test container user (REQ-cli-058) to one that does not collide with the username the leak tests use as an example, and correcting the contract rationale that wrongly claims the name matches the macOS checkout account
 
@@ -78,3 +82,19 @@ Fix the Linux verify lane leak-check false-positive by renaming the test contain
   - gate: native:approved
   - revision: 5ac11a0e7b3c0b2b6ee3af729be5f04b3c28bb10
   - by: unknown agent (hc t1vk)
+- 2026-12-14T00:37:20Z · gate-opened · build → build · Implementation review of the Linux verify-lane leak false-positive fix (container user dev -> choughci, REQ-cli-058, DRIVE-22) ^t-ad6845
+  - native_change: the-linux-test-container-runs-as-a-user-that-does-not-collide-with-the-leak-tests-example-username-so-the-verify-lane-s
+  - revision: c296ae938b45facca5cf2ee9c59020b2c65a515e
+  - holds: accept
+  - drives: review
+  - by: unknown agent (hc t1t7)
+- 2026-12-14T00:45:29Z · advance · build → test · native:verifying ^t-d485e2
+  - native_change: the-linux-test-container-runs-as-a-user-that-does-not-collide-with-the-leak-tests-example-username-so-the-verify-lane-s
+  - gate: native:verifying
+  - revision: c296ae938b45facca5cf2ee9c59020b2c65a515e
+  - by: unknown agent (hc t1t7)
+- 2026-12-14T00:45:29Z · advance · test → accept · native:verifying ^t-0075a4
+  - native_change: the-linux-test-container-runs-as-a-user-that-does-not-collide-with-the-leak-tests-example-username-so-the-verify-lane-s
+  - gate: native:verifying
+  - revision: c296ae938b45facca5cf2ee9c59020b2c65a515e
+  - by: unknown agent (hc t1t7)
