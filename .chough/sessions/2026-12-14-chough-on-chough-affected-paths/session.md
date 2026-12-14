@@ -5,7 +5,7 @@ aliases: [chough-on-chough-affected-paths]
 objective: "Dogfood run 3, chough on chough: fix the affected-paths bootstrap loop filed 2026-12-14 (fresh chough init makes ~30 chough-owned bootstrap files report 'outside the declared paths' in chough change ready, and the ready() fix line grows on every retry). Full chough cycle in chough's own repo; observe and journal the friction of chough-on-chough. Leif's standing direction 2026-12-14 (pi chat 01a26abf): dogfood chough on itself and tob; observe and improve."
 intent_scope: ""
 modules: []
-stage: accept
+stage: done
 stage_status: active
 iteration: 1
 callers: []
@@ -19,13 +19,9 @@ files: []
 observations: []
 bugs: []
 blockers: []
-waiting_on_human:
-  - gate: "Implementation review of chough-owned-bootstrap-paths-are-exempt-from-the-affected-paths-outside-check-in-chough-change-ready (REQ-cli-ready-bootstrap-1, CHECK-1/CHECK-2): exempt chough's own bootstrap paths from the ready outside-check; re-approved on your 'yes' after the additive tests/ready.rs correction; 1067 tests 0 failed, fmt + clippy clean; ships as a PR to chough main"
-    holds: accept
-    drives: review
-    opened: 2026-12-14T03:05:49Z
+waiting_on_human: []
 run_consents: []
-next: "Gate \"Re-approval after the additive affected_paths correction (tests/ready.rs declared; delta body unchanged): exempt chough's own bootstrap paths from the ready outside-check (REQ-cli-ready-bootstrap-1, CHECK-1/CHECK-2); 1067 tests 0 failed, fmt + clippy clean\" closed (approved); run `chough stage advance` to move on."
+next: Continue done
 ---
 # Dogfood run 3, chough on chough: fix the affected-paths bootstrap loop filed 2026-12-14 (fresh chough init makes ~30 chough-owned bootstrap files report 'outside the declared paths' in chough change ready, and the ready() fix line grows on every retry). Full chough cycle in chough's own repo; observe and journal the friction of chough-on-chough. Leif's standing direction 2026-12-14 (pi chat 01a26abf): dogfood chough on itself and tob; observe and improve.
 
@@ -39,6 +35,7 @@ Dogfood run 3, chough on chough: fix the affected-paths bootstrap loop filed 202
 
 - leif decided "chough-on-chough scope approval (dogfood run 3): exempt chough's own bootstrap paths (.agents, .chough, .specsync baseline, hi/, INTENT.md, knowledge/, .gitattributes) from the affected-paths outside check in chough change ready (REQ-cli-ready-bootstrap-1, CHECK-1/CHECK-2); the doctor stale-AGENTS.md warning stays a separate candidate; fix line completeness is preserved": "yes" (pi chat session 01a26abf-ffc9-7183-8cd3-baf23b3f5b45, 2026-12-14 ~20:35 local — Leif's numbered reply '2: yes' answering my scope-gate ask for the chough-on-chough affected-paths bootstrap exemption (REQ-cli-ready-bootstrap-1, CHECK-1/CHECK-2); this record closes only that gate. His '1: merge' covered tob PR #156; '3: yes' covered reconciling chough's diverged local main.); recorded by pi agent (GLM-5.3-Flash orchestrator seat, chough-on-chough run 3); a relayed claim, not authenticated; ran specsync change approve chough-owned-bootstrap-paths-are-exempt-from-the-affected-paths-outside-check-in-chough-change-ready as 0xLeif
 - leif decided "Re-approval after the additive affected_paths correction (tests/ready.rs declared; delta body unchanged): exempt chough's own bootstrap paths from the ready outside-check (REQ-cli-ready-bootstrap-1, CHECK-1/CHECK-2); 1067 tests 0 failed, fmt + clippy clean": "yes" (pi chat session 01a26abf-ffc9-7183-8cd3-baf23b3f5b45, 2026-12-14 ~20:55 local — Leif's fresh 'yes' replying to my one-line ask: 'your fresh yes to re-approve the run-3 change (same scope, tests/ready.rs added to declared paths)?'. This record closes only the re-approval gate after the additive affected_paths send-back; delta body unchanged; the amendment friction is filed as chough bug 2026-12-14-affected-paths-cannot-be-amended-after-approval.); recorded by pi agent (GLM-5.3-Flash orchestrator seat, chough-on-chough run 3); a relayed claim, not authenticated; ran specsync change approve chough-owned-bootstrap-paths-are-exempt-from-the-affected-paths-outside-check-in-chough-change-ready as 0xLeif
+- leif decided "Implementation review of chough-owned-bootstrap-paths-are-exempt-from-the-affected-paths-outside-check-in-chough-change-ready (REQ-cli-ready-bootstrap-1, CHECK-1/CHECK-2): exempt chough's own bootstrap paths from the ready outside-check; re-approved on your 'yes' after the additive tests/ready.rs correction; 1067 tests 0 failed, fmt + clippy clean; ships as a PR to chough main": "Yes, ship it" (pi chat (this session), message 'Yes, ship it, what's your overnight plan', 2026-12-14); recorded by GLM-5.3-Flash orchestrator (pi, omlx); a relayed claim, not authenticated; ran specsync change review chough-owned-bootstrap-paths-are-exempt-from-the-affected-paths-outside-check-in-chough-change-ready as 0xLeif with verdict pass
 
 ## What was verified
 
@@ -157,4 +154,34 @@ Dogfood run 3, chough on chough: fix the affected-paths bootstrap loop filed 202
   - revision: 5c962c357640f0aa98485ff1a8742833146893ff
   - holds: accept
   - drives: review
+  - by: unknown agent (hc t1t7)
+- 2026-12-14T06:29:10Z · direct-native-write · accept → accept · chough-owned-bootstrap-paths-are-exempt-from-the-affected-paths-outside-check-in-chough-change-ready's lifecycle records changed outside Chough: state.json changed, verification.json changed, verification-attempts.json changed; state approved → verifying ^t-3aa3f4
+  - native_change: chough-owned-bootstrap-paths-are-exempt-from-the-affected-paths-outside-check-in-chough-change-ready
+  - revision: f48c491839676735fd27d2bde6440b189be2a5ff
+  - direct_write:
+    - change: chough-owned-bootstrap-paths-are-exempt-from-the-affected-paths-outside-check-in-chough-change-ready
+    - files:
+      - state.json: changed
+      - verification.json: changed
+      - verification-attempts.json: changed
+    - before_state: approved
+    - after_state: verifying
+  - by: unknown agent (hc t1t7)
+- 2026-12-14T06:29:10Z · gate-closed · accept → accept · Implementation review of chough-owned-bootstrap-paths-are-exempt-from-the-affected-paths-outside-check-in-chough-change-ready (REQ-cli-ready-bootstrap-1, CHECK-1/CHECK-2): exempt chough's own bootstrap paths from the ready outside-check; re-approved on your 'yes' after the additive tests/ready.rs correction; 1067 tests 0 failed, fmt + clippy clean; ships as a PR to chough main ^t-ed711b
+  - native_change: chough-owned-bootstrap-paths-are-exempt-from-the-affected-paths-outside-check-in-chough-change-ready
+  - revision: f48c491839676735fd27d2bde6440b189be2a5ff
+  - relayed_by:
+    - decided_by: leif
+    - words: Yes, ship it
+    - where: pi chat (this session), message 'Yes, ship it, what's your overnight plan', 2026-12-14
+    - recorded_by: GLM-5.3-Flash orchestrator (pi, omlx)
+    - summary_digest: 9095c6c4c705f2e61f5fca48e16a5d58ebcbfd7e4ae1c794e639a7c1930a5391
+    - list: 98a258cf6c12
+    - native: specsync change review chough-owned-bootstrap-paths-are-exempt-from-the-affected-paths-outside-check-in-chough-change-ready
+    - actor: 0xLeif
+  - by: unknown agent (hc t1t7)
+- 2026-12-14T06:29:13Z · advance · accept → done · native:archived ^t-f618b3
+  - native_change: chough-owned-bootstrap-paths-are-exempt-from-the-affected-paths-outside-check-in-chough-change-ready
+  - gate: native:archived
+  - revision: f48c491839676735fd27d2bde6440b189be2a5ff
   - by: unknown agent (hc t1t7)
