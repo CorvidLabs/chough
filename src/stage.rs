@@ -494,8 +494,8 @@ pub(super) fn native_state_from(
 
 fn status_command(change: Option<&str>) -> String {
     match change {
-        Some(change) => format!("specsync change status {change}"),
-        None => "specsync change status".into(),
+        Some(change) => format!("chough change status {change}"),
+        None => "chough change status".into(),
     }
 }
 
@@ -2264,7 +2264,7 @@ fn fresh(session: &Checkpoint) -> bool {
 /// (REQ-cli-029); never a command for the human to run.
 fn reapproval(change: &str) -> String {
     format!(
-        "open the scope gate with `chough checkpoint --awaiting-human \"Approve the changed scope of {change}\" --drives approve`, and when the human decides, record it with `{CLOSE_GATE_COMMAND}`, which runs the approval as them; on authority they gave in advance, record specsync change approve {change} --actor \"<agent>-<terminal>\" --note \"Approved under <the human's words> (<source>); covered scope: <scope>; limits: <limits>. Recorded by <agent> (<model>, hc <terminal>).\" instead. Then run specsync change check {change}."
+        "open the scope gate with `chough checkpoint --awaiting-human \"Approve the changed scope of {change}\" --drives approve`, and when the human decides, record it with `{CLOSE_GATE_COMMAND}`, which runs the approval as them; on authority they gave in advance, record specsync change approve {change} --actor \"<agent>-<terminal>\" --note \"Approved under <the human's words> (<source>); covered scope: <scope>; limits: <limits>. Recorded by <agent> (<model>, hc <terminal>).\" instead. Then run chough change check {change}."
     )
 }
 

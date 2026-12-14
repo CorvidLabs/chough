@@ -969,7 +969,7 @@ fn a_requirement_of_another_module_names_the_cases_file_that_binds_it() {
 
 #[test]
 fn an_unresolved_requirement_is_refused_with_the_check_first_hint() {
-    let neutral = "it may be a typo, or a requirement an approved native change adds that is not yet materialized: run specsync change check <change> before running or recording cases that link it";
+    let neutral = "it may be a typo, or a requirement an approved native change adds that is not yet materialized: run chough change check <change> --no-commit before running or recording cases that link it";
     let fixture = Fixture::new();
     fixture.hi_stand_in();
     fixture.init();

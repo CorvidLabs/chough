@@ -1133,14 +1133,48 @@ fn init_with_the_claude_host_prints_the_claude_md_line_and_writes_none() {
     assert!(output["claude_md"].is_null(), "{output:#}");
 }
 
-/// CLI-4 (REQ-cli-teach-lifecycle-1): no chough-owned output recommends the raw
-/// `specsync change new`. The only raw mention left in a printed string is the
-/// prohibition "Do not run specsync change new again."; doc comments, which describe
-/// what `chough change new` runs internally and become `--help` text, are not output
-/// recommendations and are skipped.
+/// CLI-4 (REQ-cli-076): no chough-owned output recommends the raw
+/// `specsync change new`, and since the review send-back none recommends a raw
+/// `specsync change status` or `specsync change check` where a chough wrapper
+/// exists. Doc comments become `--help` text and describe what the `chough
+/// change` subcommands run internally, so they are skipped. The allowlist names
+/// the few non-comment strings that mention a raw command descriptively — they
+/// report what chough itself ran, time a native read, or warn about a native
+/// command's limits — each with the reason it is not a recommendation.
 #[test]
 fn no_chough_output_recommends_raw_specsync_change_new() {
     let manifest = Path::new(env!("CARGO_MANIFEST_DIR"));
+    // Descriptive, not recommendations. Each entry is a substring of the line it
+    // allows; the comment beside it says why that line names a raw command.
+    let allowed = [
+        // stages.rs: the prohibition itself, which tells agents not to run it.
+        "Do not run specsync change new again",
+        // change.rs: a timeout report for chough's own internal status read; the
+        // remedy it names is the chough rerun variable, not the raw command.
+        "specsync change status gave no response",
+        // main.rs: the source attribution of the status read chough itself ran.
+        "source: \"specsync change status --json\"",
+        // native.rs: trace text for the internal status read chough performed.
+        "authenticated archive reused",
+        // records.rs tests: they build and assert the internal attribution and
+        // trace strings chough records for its own native reads.
+        "format!(\"specsync change status",
+        "command=specsync change status",
+        // timing.rs: where the observed times come from — the native status read
+        // chough opens itself, not a command chough tells anyone to run.
+        "Times from `specsync change status",
+        // doctor.rs: describes the native --commit flow; the chough wrapper drops
+        // the --commit flag this sentence is about, so rewording would misstate it.
+        "written after `specsync change check --commit`",
+        // policy.rs: warns what a passing native check does not show and points at
+        // the chough wrappers for real evidence; it does not recommend the run.
+        "does not show that the project's tests ran",
+    ];
+    let phrases = [
+        "specsync change new",
+        "specsync change status",
+        "specsync change check",
+    ];
     let mut offenders = Vec::new();
     for entry in fs::read_dir(manifest.join("src")).unwrap() {
         let path = entry.unwrap().path();
@@ -1152,15 +1186,17 @@ fn no_chough_output_recommends_raw_specsync_change_new() {
             if line.trim_start().starts_with("//") {
                 continue;
             }
-            if line.contains("specsync change new")
-                && !line.contains("Do not run specsync change new again")
-            {
-                offenders.push(format!("{}:{}", path.display(), number + 1));
+            if !phrases.iter().any(|phrase| line.contains(phrase)) {
+                continue;
             }
+            if allowed.iter().any(|allow| line.contains(allow)) {
+                continue;
+            }
+            offenders.push(format!("{}:{}", path.display(), number + 1));
         }
     }
     assert!(
         offenders.is_empty(),
-        "chough output recommends raw specsync change new: {offenders:?}"
+        "chough output recommends a raw specsync change new, status or check: {offenders:?}"
     );
 }

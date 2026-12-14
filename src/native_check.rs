@@ -54,7 +54,7 @@ pub(super) fn view(root: &Path, change: Option<&str>, summary: Option<&Value>) -
     let readiness = handoff
         .and_then(|handoff| handoff.get("readiness"))
         .and_then(Value::as_str);
-    let check = format!("run `specsync change check {change}`");
+    let check = format!("run `chough change check {change}`");
     let (not_passed, note) = match (state, readiness) {
         (Some("approved" | "implementing"), _) => (
             true,

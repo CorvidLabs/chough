@@ -204,7 +204,7 @@ fn specsync_output_and_exit_code_pass_through_byte_for_byte() {
         b"Error: refused: the interview is unfinished\nrun `specsync change answer`";
     fs::write(fixture.root().join(".stub-out"), stdout).unwrap();
     fs::write(fixture.root().join(".stub-err"), stderr).unwrap();
-    // CLI-2 (REQ-cli-teach-lifecycle-1): on exit 0, `new` and `answer` add one stderr
+    // CLI-2 (REQ-cli-076): on exit 0, `new` and `answer` add one stderr
     // Next: line after SpecSync's bytes; stdout stays SpecSync's bytes for every step.
     // This stub's stdout holds no change id, so `new` names the placeholder.
     let next_new = "Next: Record this change with `chough checkpoint --native-change <id>`, answer questions with `chough change answer <id> <question> \"<answer>\"`, then run `chough change ready <id>`. For a human scope decision use `chough checkpoint --awaiting-human \"Approve the scope of <id>\" --drives approve`; on an authorized self-driven run, record your own actor.\n";
@@ -232,7 +232,7 @@ fn specsync_output_and_exit_code_pass_through_byte_for_byte() {
     }
 }
 
-/// CLI-2 (REQ-cli-teach-lifecycle-1): `chough change new` and `chough change answer`
+/// CLI-2 (REQ-cli-076): `chough change new` and `chough change answer`
 /// print one stderr Next: line on exit 0, naming the change's id, the chough-native
 /// next steps and the human-decision wrapper; stdout stays SpecSync's bytes, and a
 /// refusal prints no Next: line.

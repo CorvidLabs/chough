@@ -2990,7 +2990,7 @@ fn archived_id(directory: &str) -> Option<&str> {
     (dated && !id.is_empty()).then_some(id)
 }
 
-const UNRESOLVED_HINT: &str = "it may be a typo, or a requirement an approved native change adds that is not yet materialized: run specsync change check <change> before running or recording cases that link it";
+const UNRESOLVED_HINT: &str = "it may be a typo, or a requirement an approved native change adds that is not yet materialized: run chough change check <change> --no-commit before running or recording cases that link it";
 
 fn find_id(value: &Value, id: &str) -> bool {
     match value {

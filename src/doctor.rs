@@ -1422,7 +1422,7 @@ impl Exclusions {
             (
                 "commit-first",
                 format!(
-                    "commit Chough's records before `specsync change check --commit` and write nothing under .chough/ until finalize: {SDD_POLICY} does not leave {} out of verification (`chough doctor` explains)",
+                    "commit Chough's records before `chough change check <id>` and write nothing under .chough/ until finalize: {SDD_POLICY} does not leave {} out of verification (`chough doctor` explains)",
                     if self.missing.is_empty() {
                         RECORD_PREFIXES.join(", ")
                     } else {

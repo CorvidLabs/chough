@@ -2470,7 +2470,7 @@ fn status_gives_the_next_valid_action_whole() {
     );
 }
 
-/// CLI-1 (REQ-cli-teach-lifecycle-1): at intent, design and build a change-carrying
+/// CLI-1 (REQ-cli-076): at intent, design and build a change-carrying
 /// session with no open gate names the command that moves the lifecycle forward and the
 /// human decision that belongs to a person, so a newcomer never strands at
 /// `Continue <stage>` with no Run: line. A session carrying no native change keeps the

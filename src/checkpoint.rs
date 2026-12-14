@@ -1034,7 +1034,7 @@ fn ensure_native_change_known(root: &Path, change: &str) -> Result<()> {
     if response.value.is_none() {
         let section = &response.section;
         bail!(
-            "refused:native-change-unknown: SpecSync did not report native change {change}, so it was not recorded and the checkpoint is unchanged.\n{} ({}): {}\nRun `specsync change status {change}` or create the change with `chough change new`.",
+            "refused:native-change-unknown: SpecSync did not report native change {change}, so it was not recorded and the checkpoint is unchanged.\n{} ({}): {}\nRun `chough change status {change}` or create the change with `chough change new`.",
             section.source,
             section.state,
             section.content.trim_end()
@@ -1051,13 +1051,13 @@ fn ensure_native_change_known(root: &Path, change: &str) -> Result<()> {
         .collect();
     if named.is_empty() {
         bail!(
-            "refused:native-change-unknown: SpecSync's reply for native change {change} names no change ID, so it does not identify the change; it was not recorded and the checkpoint is unchanged.\nRun `specsync change status {change} --json` and check that it reports the change.",
+            "refused:native-change-unknown: SpecSync's reply for native change {change} names no change ID, so it does not identify the change; it was not recorded and the checkpoint is unchanged.\nRun `chough change status {change} --json` and check that it reports the change.",
         );
     }
     if named.iter().any(|id| *id != change) {
         let reported = named.join(" and ");
         bail!(
-            "refused:native-change-mismatch: SpecSync was asked for native change {change} but its reply names {reported}, so it was not recorded and the checkpoint is unchanged.\nRun `specsync change status {change} --json` and record the ID it reports.",
+            "refused:native-change-mismatch: SpecSync was asked for native change {change} but its reply names {reported}, so it was not recorded and the checkpoint is unchanged.\nRun `chough change status {change} --json` and record the ID it reports.",
         );
     }
     Ok(())

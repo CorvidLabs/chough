@@ -5,7 +5,7 @@
       "actor": "0xLeif",
       "timestamp": 1797221494,
       "digest": "30e973704cb99109732e8277bbaf3278f4f6c1f6783d7e5fd3537e868d2605a9",
-      "note": "Approved by leif at the Chough gate \"Newcomer-output-clarity scope approval (gemini-proposed, program direction 'making chough amazing for any agent'): stage-aware Run: lines at intent/design/build; stderr Next: lines on change new/answer (stdout unchanged); ready fix lines naming the human wrapper vs self-driven actor; missing-delta finding with exact path + heading grammar; no raw specsync change new in chough output. Output-only, ~60-80 LOC + snapshot tests.\": \"yes\" (pi chat session 01a26abf-ffc9-7183-8cd3-baf23b3f5b45, 2026-12-14 ~21:20 local — Leif's 'yes' replying to my scope-gate ask for the newcomer-output-clarity change (stage-aware Run lines, passthrough stderr Next lines, wrapper-naming ready fix lines, missing-delta finding; output-only ~60-80 LOC). Recorded by the GLM orchestrator seat. Execution plan stated in the same message: qwen4-worker implements red-first, GLM second-family review, gemini stranger-lens check.). Relayed and recorded by pi agent (GLM-5.3-Flash orchestrator seat, newcomer-output-clarity) at 2026-12-14T04:11:33Z through chough gate record 03117b6431c7; a relayed claim, not authenticated.",
+      "note": "Approved by leif at the Chough gate \"Newcomer-output-clarity scope approval (gemini-proposed, program direction 'making chough amazing for any agent'): stage-aware Run: lines at intent/design/build; stderr Next: lines on change new/answer (stdout unchanged); ready fix lines naming the human wrapper vs self-driven actor; missing-delta finding with exact path + heading grammar; no raw specsync change new in chough output. Output-only, ~60-80 LOC + snapshot tests.\": \"yes\" (pi chat session 01a26abf-ffc9-7183-8cd3-baf23b3f5b45, 2026-12-14 ~21:20 local \u2014 Leif's 'yes' replying to my scope-gate ask for the newcomer-output-clarity change (stage-aware Run lines, passthrough stderr Next lines, wrapper-naming ready fix lines, missing-delta finding; output-only ~60-80 LOC). Recorded by the GLM orchestrator seat. Execution plan stated in the same message: qwen4-worker implements red-first, GLM second-family review, gemini stranger-lens check.). Relayed and recorded by pi agent (GLM-5.3-Flash orchestrator seat, newcomer-output-clarity) at 2026-12-14T04:11:33Z through chough gate record 03117b6431c7; a relayed claim, not authenticated.",
       "approved_scope": {
         "schema_version": 1,
         "change_id": "chough-s-own-output-teaches-the-lifecycle-stage-aware-run-lines-passthrough-stderr-next-lines-wrapper-naming-ready-fix",
@@ -47,7 +47,7 @@
       "relayed_by": {
         "decided_by": "0xLeif",
         "words": "yes",
-        "where": "pi chat session 01a26abf-ffc9-7183-8cd3-baf23b3f5b45, 2026-12-14 ~21:20 local — Leif's 'yes' replying to my scope-gate ask for the newcomer-output-clarity change (stage-aware Run lines, passthrough stderr Next lines, wrapper-naming ready fix lines, missing-delta finding; output-only ~60-80 LOC). Recorded by the GLM orchestrator seat. Execution plan stated in the same message: qwen4-worker implements red-first, GLM second-family review, gemini stranger-lens check.",
+        "where": "pi chat session 01a26abf-ffc9-7183-8cd3-baf23b3f5b45, 2026-12-14 ~21:20 local \u2014 Leif's 'yes' replying to my scope-gate ask for the newcomer-output-clarity change (stage-aware Run lines, passthrough stderr Next lines, wrapper-naming ready fix lines, missing-delta finding; output-only ~60-80 LOC). Recorded by the GLM orchestrator seat. Execution plan stated in the same message: qwen4-worker implements red-first, GLM second-family review, gemini stranger-lens check.",
         "recorded_by": "pi agent (GLM-5.3-Flash orchestrator seat, newcomer-output-clarity)"
       }
     },
@@ -181,6 +181,36 @@
       "applied_modules": [
         "cli"
       ]
+    },
+    {
+      "schema_version": 1,
+      "change_id": "chough-s-own-output-teaches-the-lifecycle-stage-aware-run-lines-passthrough-stderr-next-lines-wrapper-naming-ready-fix",
+      "actor": "glm53-orchestrator-pi-t1t7",
+      "reason": "review finding 1 (qwen4-reviewer t1x0): the approved AC4 names raw specsync change status/check sites where chough wrappers exist, but the delta and implementation cover change new only; extend delta AC4 and fix the sites (checkpoint.rs 1037/1054/1060, stage.rs 497-498, native_check.rs 57, evidence.rs 2993, doctor.rs 1425) rather than descope; fresh approval to be asked",
+      "timestamp": 1797233093,
+      "from_state": "verifying",
+      "to_state": "draft",
+      "cancelled_approvals": 3,
+      "cancelled_review_attempts": 0,
+      "canonical_applied": true,
+      "applied_items": [
+        {
+          "module": "cli",
+          "operation": "added",
+          "target": "requirement",
+          "key": "REQ-cli-076",
+          "content": "Chough's own output SHALL teach the lifecycle to a newcomer agent: chough next prints a\nstage-aware Run: line at intent (criteria referenced), design and build for a\nchange-carrying session; chough change new and chough change answer emit one stderr\nNext: line on exit 0 (stdout passthrough unchanged) naming the chough-native next steps\nand the human-decision wrapper; chough change ready's fix lines for raw specsync\nanswer/approve paths name the chough wrapper for human decisions and the agent's own\nactor for authorized self-driven runs; a missing delta file is reported with its exact\npath and heading grammar; no chough-owned output recommends raw specsync change new.\n\n#### Acceptance Criteria\n\n- AC1: stage-aware Run: lines at intent/design/build.\n- AC2: stderr Next: lines on change new/answer, stdout unchanged.\n- AC3: wrapper-naming ready fix lines + missing-delta finding with path and grammar.\n- AC4: no chough-owned output recommends raw specsync change new."
+        }
+      ],
+      "applied_modules": [
+        "cli"
+      ]
+    }
+  ],
+  "corrections": [
+    {
+      "type": "correction",
+      "note": "Citation corrections appended 2026-12-14 (reviewer t1x0 finding 3): (1) The definition approval recorded with actor 0xLeif after the first additive send-back cites Leif's typed yes in pi chat, message 'yes', 2026-12-14, recorded by the GLM-5.3-Flash orchestrator (pi, terminal t1t7). (2) The definition approval after the second send-back cites Leif's typed 'Yes, ship it, what's your overnight plan' in pi chat, 2026-12-14, recorded by the same. (3) The two send-backs earlier recorded with actor 0xLeif were in fact performed by the GLM-5.3-Flash orchestrator (terminal t1t7), not by Leif; their actor fields mis-recorded the true actor and this note is the correction of record. The later send-back (review round 2) is recorded with the agent actor."
     }
   ]
 }

@@ -7,4 +7,4 @@
   human decisions and the run's own actor for authorized self-driven steps,
   and names a missing or empty delta file with its exact path and heading
   grammar; no chough-owned output recommends raw `specsync change new`
-  (REQ-cli-teach-lifecycle-1, CLI-1..CLI-4).
+  (REQ-cli-076, CLI-1..CLI-4).

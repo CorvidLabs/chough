@@ -1978,7 +1978,7 @@ fn evidence_add_names_the_contract_for_another_modules_requirement() {
             "REQ-cli-999",
             vec![
                 "requirement REQ-cli-999 not found in specs/cli/requirements.md",
-                "it may be a typo, or a requirement an approved native change adds that is not yet materialized: run specsync change check <change>",
+                "it may be a typo, or a requirement an approved native change adds that is not yet materialized: run chough change check <change> --no-commit",
             ],
             "belongs to module",
         ),

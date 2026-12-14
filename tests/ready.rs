@@ -411,7 +411,7 @@ fn a_missing_specsync_names_the_install_command() {
     let output = fixture.run_with_env(&["change", "ready", ID], &[("PATH", "/usr/bin:/bin")]);
     let stdout = String::from_utf8(output.stdout).unwrap();
     let stderr = String::from_utf8(output.stderr).unwrap();
-    // CLI-3 (REQ-cli-teach-lifecycle-1): the delta file this fixture deleted is named
+    // CLI-3 (REQ-cli-076): the delta file this fixture deleted is named
     // with its path and grammar even when specsync cannot report the missing module.
     assert_eq!(
         stdout,
@@ -758,7 +758,7 @@ fn refusing(check: &str, message: &str, fix: Option<&str>) -> String {
 
 /// REQ-cli-067 (#406, #307), TC-cli-ready-names-the-approval-dry-run-s-refusals: a check
 /// SpecSync's approval dry run refuses is named in SpecSync's words with its fix shown
-/// and never run; since REQ-cli-teach-lifecycle-1 (CLI-3) a raw `specsync change
+/// and never run; since REQ-cli-076 (CLI-3) a raw `specsync change
 /// answer` fix is shown as the chough wrapper; a refused check without a fix names
 /// `chough change ready` again; a skipped check is not a finding.
 #[test]
@@ -794,7 +794,7 @@ fn a_refusal_of_the_approval_dry_run_is_named_with_its_fix() {
 /// REQ-cli-067 (#406, Q1 A), TC-cli-ready-leaves-the-delta-set-to-specsync: a missing
 /// delta is named once, by SpecSync's dry run, and the module-set refusal stays
 /// SpecSync's alone: ready has no delta-set rule of its own. Since
-/// REQ-cli-teach-lifecycle-1 (CLI-3) ready also names the missing file itself, with
+/// REQ-cli-076 (CLI-3) ready also names the missing file itself, with
 /// its exact path and heading grammar, beside SpecSync's refusal.
 #[test]
 fn a_missing_delta_is_named_by_specsync_alone() {
@@ -826,7 +826,7 @@ fn a_missing_delta_is_named_by_specsync_alone() {
     );
 }
 
-/// CLI-3 (REQ-cli-teach-lifecycle-1), AC3: a missing delta file is named with its exact
+/// CLI-3 (REQ-cli-076), AC3: a missing delta file is named with its exact
 /// path and the heading grammar the delta parser accepts, so a newcomer never learns
 /// the schema by trial and error. The finding names the file; the module-set rule
 /// stays SpecSync's. An empty delta file names the same finding: it carries no delta.

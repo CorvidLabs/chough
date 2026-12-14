@@ -434,7 +434,7 @@ fn native_state_gates_build_and_closing_without_inventing_it() {
     fixture.no_spec_approval("add-thing");
     let refused = fixture.fails(&["stage", "advance"]);
     assert!(refused.contains("refused:native-draft"), "{refused}");
-    assert!(refused.contains("specsync change status add-thing"));
+    assert!(refused.contains("chough change status add-thing"));
     let status = fixture.ok(&["status", "--json"]);
     assert_eq!(status["checkpoint"]["gate"]["allowed"], false);
     let next = fixture.ok(&["next", "--json"]);
@@ -1608,7 +1608,7 @@ fn a_changed_added_or_deleted_delta_refuses_every_route_with_native_delta_change
     for part in [
         "specsync change approve guarded-change --actor \"<agent>-<terminal>\" --note \"Approved under <the human's words> (<source>); covered scope: <scope>; limits: <limits>. Recorded by <agent> (<model>, hc <terminal>).\"",
         "--drives approve",
-        "specsync change check guarded-change",
+        "chough change check guarded-change",
         "specsync.approved-delta.v1",
     ] {
         assert!(refused.contains(part), "missing {part:?}: {refused}");
@@ -1711,7 +1711,7 @@ fn a_comparison_that_cannot_be_made_refuses_with_native_delta_unverifiable() {
     let ledger = format!(".specsync/changes/{id}/approvals.json");
     let approved = fixture.read(&ledger);
     let unverifiable = "refused:native-delta-unverifiable";
-    let status = format!("specsync change status {id}");
+    let status = format!("chough change status {id}");
     let digest = delta_digest("cli", DELTA.as_bytes());
     // An approval without digests can only be cleared by a new approval, so its
     // refusal names that rather than a status read.
@@ -2356,7 +2356,7 @@ fn native_next_action_is_shown_once_and_does_not_cut_the_next_line() {
         "{shown}"
     );
     assert!(
-        shown.contains("  Run: specsync change status add-thing"),
+        shown.contains("  Run: chough change status add-thing"),
         "{shown}"
     );
     let status = fixture.ok(&["status", "--json"]);
@@ -2383,7 +2383,7 @@ fn delta_guard_refusals_name_the_agent_actor_and_the_human_authority_note() {
             .unwrap_or_else(|| panic!("missing {approve:?}: {refused}"));
         assert!(gate < approval, "the scope gate comes first: {refused}");
         assert!(
-            refused.contains(&format!("specsync change check {id}")),
+            refused.contains(&format!("chough change check {id}")),
             "{refused}"
         );
         for stale in ["ask the human", "<their name>", "<agent-account>"] {

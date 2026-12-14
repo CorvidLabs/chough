@@ -822,7 +822,7 @@ fn approving_the_scope_gate_replaces_the_next_action_it_left_stale() {
 /// F1 of the fourth fresh-eyes round (REQ-cli-021): a gate close's next action names the
 /// move its decision allows; once that move is made it is replaced with
 /// `Continue <stage>` for the stage reached. Since CLI-1
-/// (REQ-cli-teach-lifecycle-1) the build action names the work and the move, with the
+/// (REQ-cli-076) the build action names the work and the move, with the
 /// implementation first, so `chough next` in build never says to advance on its own.
 /// The same at intent, then design.
 #[cfg(unix)]

@@ -7,11 +7,10 @@
   "title": "Chough's own output teaches the lifecycle: stage-aware Run lines, passthrough stderr next lines, wrapper-naming ready fix lines, and a missing-delta finding",
   "description": "chough's own output teaches the lifecycle: stage-aware Run lines, passthrough stderr next lines, wrapper-naming ready fix lines, and a missing-delta finding",
   "kind": "bug_fix",
-  "state": "verifying",
-  "canonical_applied": true,
+  "state": "draft",
   "base_commit": "cea123b9286ff5db3b2390061c76f34f3263797e",
   "created_at": 1797221346,
-  "updated_at": 1797229661,
+  "updated_at": 1797233100,
   "affected_specs": [
     "cli"
   ],
@@ -21,6 +20,9 @@
     "src/ready.rs",
     "src/checkpoint.rs",
     "src/validate.rs",
+    "src/native_check.rs",
+    "src/evidence.rs",
+    "src/doctor.rs",
     "tests",
     ".chough/cases/cli.newcomer-output-clarity.cases.toml",
     "changelog.d",
