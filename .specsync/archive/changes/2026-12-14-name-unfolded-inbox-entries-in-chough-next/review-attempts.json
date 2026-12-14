@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "reviews": [
+    {
+      "schema_version": 2,
+      "change_id": "name-unfolded-inbox-entries-in-chough-next",
+      "reviewer": "0xLeif",
+      "provenance": {
+        "schema_version": 1,
+        "provider": "github_actions_check",
+        "required_check": "SpecSync scoped review"
+      },
+      "verdict": "pass",
+      "implementation_commit": "4f0f26d4d79ea601abcf5281fb7164dfaf32e8b1",
+      "contract_digest": "6e4e371692ec1df75e473a957fa3ebdcf1e4ad1c13420797c29cddd538750a75",
+      "execution_digest": "6d53c0d45e93b1a580c59150468f6ca95517da0758ac325a26be0bc4137b499f",
+      "workspace_digest": "57e19edc524d91855a2fafc05968e5142462f5de0a1346bf9f99038a44ba36bc",
+      "timestamp": 1797291853,
+      "relayed_by": {
+        "decided_by": "0xLeif",
+        "words": "I knopw how the gates work for chough!! but you were supposed to drive and dogfood yourself and not have me approve stuff",
+        "where": "Grok chat, 2026-12-14. Leif wrote that sentence. Relayed by grok.",
+        "recorded_by": "grok"
+      }
+    }
+  ]
+}

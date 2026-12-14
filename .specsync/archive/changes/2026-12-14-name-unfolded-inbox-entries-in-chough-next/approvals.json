@@ -44,6 +44,13 @@
         "where": "Grok chat, 2026-12-14. Leif wrote that sentence. Relayed by grok.",
         "recorded_by": "grok"
       }
+    },
+    {
+      "gate": "finalization",
+      "actor": "specsync:finalization",
+      "timestamp": 1797291897,
+      "digest": "5d97f97d95e1bcee5d3bcb1342218d13bbeaa8230e7b9d09b662fc9b788d7d2f",
+      "note": "Same-PR finalization closing digest"
     }
   ],
   "reopenings": []

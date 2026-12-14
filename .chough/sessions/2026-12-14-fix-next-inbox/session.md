@@ -5,7 +5,7 @@ aliases: [fix-next-inbox]
 objective: chough next names unfolded inbox entries so a second agent's report is visible before fold.
 intent_scope: ""
 modules: []
-stage: test
+stage: accept
 stage_status: active
 iteration: 1
 callers: []
@@ -19,9 +19,13 @@ files: []
 observations: []
 bugs: []
 blockers: []
-waiting_on_human: []
+waiting_on_human:
+  - gate: Review of name-unfolded-inbox-entries-in-chough-next
+    holds: accept
+    drives: review
+    opened: 2026-12-14T23:43:57Z
 run_consents: []
-next: Continue test
+next: Ship and close the review.
 ---
 # chough next names unfolded inbox entries so a second agent's report is visible before fold.
 
@@ -78,4 +82,15 @@ chough next names unfolded inbox entries so a second agent's report is visible b
   - native_change: name-unfolded-inbox-entries-in-chough-next
   - gate: native:approved
   - revision: 43b39b96a823c4fb999b028a696a3ee39aab0d09
+  - by: unknown agent (hc t1x6)
+- 2026-12-14T23:43:57Z · advance · test → accept · Verification is committed. ^t-51c0dd
+  - native_change: name-unfolded-inbox-entries-in-chough-next
+  - gate: native:verifying
+  - revision: 4f0f26d4d79ea601abcf5281fb7164dfaf32e8b1
+  - by: unknown agent (hc t1x6)
+- 2026-12-14T23:43:57Z · gate-opened · accept → accept · Review of name-unfolded-inbox-entries-in-chough-next ^t-25aaaa
+  - native_change: name-unfolded-inbox-entries-in-chough-next
+  - revision: 4f0f26d4d79ea601abcf5281fb7164dfaf32e8b1
+  - holds: accept
+  - drives: review
   - by: unknown agent (hc t1x6)
