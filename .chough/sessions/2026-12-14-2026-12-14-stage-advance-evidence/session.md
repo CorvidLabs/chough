@@ -1,0 +1,67 @@
+---
+kind: session
+id: 2026-12-14-2026-12-14-stage-advance-evidence
+aliases: [2026-12-14-stage-advance-evidence]
+objective: Stage advance test->accept refuses (or records a refused attempt) when the session holds no verification evidence for the change's requirements, closing the honesty hole where next says evidence is required but the advance succeeds anyway (bug 2026-12-14-stage-advance-test-accept-succeeds-with-zero-test-evidence, found by gemini stranger-lens run A)
+intent_scope: stage
+modules: []
+stage: design
+stage_status: active
+iteration: 1
+callers: []
+native_change: stage-advance-test-accept-refuses-when-the-session-holds-no-verification-evidence-for-the-changes-requirements
+pr: ""
+criteria: [CHECK-1, CHECK-3]
+requirements: []
+cases: []
+design: []
+files: []
+observations: []
+bugs: []
+blockers: []
+waiting_on_human: []
+run_consents: []
+next: Read scoped intent and native status, then choose the next action within the authorized scope.
+---
+# Stage advance test->accept refuses (or records a refused attempt) when the session holds no verification evidence for the change's requirements, closing the honesty hole where next says evidence is required but the advance succeeds anyway (bug 2026-12-14-stage-advance-test-accept-succeeds-with-zero-test-evidence, found by gemini stranger-lens run A)
+
+## Goal
+
+Stage advance test->accept refuses (or records a refused attempt) when the session holds no verification evidence for the change's requirements, closing the honesty hole where next says evidence is required but the advance succeeds anyway (bug 2026-12-14-stage-advance-test-accept-succeeds-with-zero-test-evidence, found by gemini stranger-lens run A)
+
+## Where it stands
+
+## Decisions and why
+
+- leif decided "Scope approval for stage-advance-test-accept-refuses-when-the-session-holds-no-verification-evidence-for-the-changes-requirements (stage-advance evidence gate, CHECK-3)": "yes" (pi chat (this session), message 'yes' answering 'start the stage-advance evidence-enforcement dogfood run', 2026-12-14); recorded by GLM-5.3-Flash orchestrator (pi, omlx); a relayed claim, not authenticated; ran specsync change approve stage-advance-test-accept-refuses-when-the-session-holds-no-verification-evidence-for-the-changes-requirements as 0xLeif
+
+## What was verified
+
+## Open threads
+
+## Timeline
+
+- 2026-12-14T23:37:57Z · start · intent → intent · Stage advance test->accept refuses (or records a refused attempt) when the session holds no verification evidence for the change's requirements, closing the honesty hole where next says evidence is required but the advance succeeds anyway (bug 2026-12-14-stage-advance-test-accept-succeeds-with-zero-test-evidence, found by gemini stranger-lens run A) ^t-926104
+  - revision: ac98726d7f2300e6673c682d00268a3f5aa3f432
+  - by: unknown agent (hc t1t7)
+- 2026-12-14T23:38:35Z · advance · intent → design ·  ^t-7e7eac
+  - revision: ac98726d7f2300e6673c682d00268a3f5aa3f432
+  - by: unknown agent (hc t1t7)
+- 2026-12-14T23:39:50Z · gate-opened · design → design · Scope approval for stage-advance-test-accept-refuses-when-the-session-holds-no-verification-evidence-for-the-changes-requirements (stage-advance evidence gate, CHECK-3) ^t-c0d716
+  - revision: ac98726d7f2300e6673c682d00268a3f5aa3f432
+  - holds: intent
+  - drives: approve
+  - by: unknown agent (hc t1t7)
+- 2026-12-14T23:39:57Z · gate-closed · design → design · Scope approval for stage-advance-test-accept-refuses-when-the-session-holds-no-verification-evidence-for-the-changes-requirements (stage-advance evidence gate, CHECK-3) ^t-02ebeb
+  - native_change: stage-advance-test-accept-refuses-when-the-session-holds-no-verification-evidence-for-the-changes-requirements
+  - revision: ac98726d7f2300e6673c682d00268a3f5aa3f432
+  - relayed_by:
+    - decided_by: leif
+    - words: yes
+    - where: pi chat (this session), message 'yes' answering 'start the stage-advance evidence-enforcement dogfood run', 2026-12-14
+    - recorded_by: GLM-5.3-Flash orchestrator (pi, omlx)
+    - summary_digest: 8f5169089473f784ad7b46fd92b361a556a30bed823e5c90f64bcc8ad5f5c590
+    - list: 7df6060caab0
+    - native: specsync change approve stage-advance-test-accept-refuses-when-the-session-holds-no-verification-evidence-for-the-changes-requirements
+    - actor: 0xLeif
+  - by: unknown agent (hc t1t7)

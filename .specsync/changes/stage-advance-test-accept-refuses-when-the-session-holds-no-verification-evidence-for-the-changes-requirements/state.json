@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "workflow_version": 3,
+  "workflow_origin_version": 2,
+  "id": "stage-advance-test-accept-refuses-when-the-session-holds-no-verification-evidence-for-the-changes-requirements",
+  "slug": "stage-advance-test-accept-refuses-when-the-session-holds-no-verification-evidence-for-the-changes-requirements",
+  "title": "Stage-advance-test-accept-refuses-when-the-session-holds-no-verification-evidence-for-the-changes-requirements",
+  "description": "stage-advance-test-accept-refuses-when-the-session-holds-no-verification-evidence-for-the-changes-requirements",
+  "kind": "feature",
+  "state": "approved",
+  "base_commit": "ac98726d7f2300e6673c682d00268a3f5aa3f432",
+  "created_at": 1797291516,
+  "updated_at": 1797291603,
+  "affected_specs": [
+    "cli"
+  ],
+  "affected_paths": [
+    "src/stage.rs",
+    "src/evidence.rs",
+    "tests",
+    "specs/cli",
+    "changelog.d",
+    "hi/check.md",
+    "INTENT.md"
+  ],
+  "no_spec_change": false,
+  "no_spec_change_rationale": null,
+  "acceptance_criteria": [
+    "AC1: chough stage advance test->accept refuses (refused:no-test-evidence) when the session records no verification evidence covering the change's linked requirements, with a fix line naming chough cases run / chough evidence add. AC2: with evidence present that covers the linked requirements (verification.json passed:true naming a commit, or recorded evidence rows), the advance behaves exactly as before. AC3: the refusal names which requirements lack coverage. AC4: next's Why: line and the refusal agree — the gate next advertises is the gate the advance enforces; existing tests untouched except pins updated for the new refusal."
+  ],
+  "selected_artifacts": [
+    "context",
+    "requirements",
+    "plan",
+    "tasks",
+    "testing",
+    "docs"
+  ],
+  "dependencies": [],
+  "answers": {
+    "architecture_risk": "no",
+    "constraints": "Bug file .chough/bugs/2026-12-14-stage-advance-test-accept-succeeds-with-zero-test-evidence.md (gemini stranger-lens run A finding, verified). AC-coverage design from gemini run C: the refusal should point at the exact evidence path (verification.json / chough evidence add). HI criterion CHECK-3. The dogfood program's direction: chough's output must teach and enforce the same gate.",
+    "public_contract": "no"
+  }
+}
