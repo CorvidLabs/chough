@@ -5,11 +5,11 @@ aliases: [newcomer-output-clarity]
 objective: "Make chough's own output teach the lifecycle to any newcomer agent (gemini-4-neon stranger-lens proposals, verified against chough 0.6.5 source): stage-aware Run:/Next: lines at intent/design/build, a stderr Next: line on chough change new/answer passthrough, ready fix-line rewrites that name the chough wrapper for human decisions vs the agent's own actor for self-driven steps, and a missing-delta finding that names the exact delta file path and heading grammar. Leif's program direction (pi chat 01a26abf, 2026-12-14 ~21:15): 'Continue working with Gemini and making Chough amazing for any agent you throw it at, Bonsai, Qwen, or GLM locally... use Gemini as your advice.' Leif also ruled raw approve trusting --actor is by design; these changes are output-only guidance."
 intent_scope: ""
 modules: []
-stage: intent
+stage: build
 stage_status: active
 iteration: 1
 callers: []
-native_change: ""
+native_change: chough-s-own-output-teaches-the-lifecycle-stage-aware-run-lines-passthrough-stderr-next-lines-wrapper-naming-ready-fix
 pr: ""
 criteria: [CLI-1, CLI-2, CLI-3, CLI-4]
 requirements: []
@@ -21,7 +21,7 @@ bugs: []
 blockers: []
 waiting_on_human: []
 run_consents: []
-next: Read scoped intent and native status, then choose the next action within the authorized scope.
+next: Continue build
 ---
 # Make chough's own output teach the lifecycle to any newcomer agent (gemini-4-neon stranger-lens proposals, verified against chough 0.6.5 source): stage-aware Run:/Next: lines at intent/design/build, a stderr Next: line on chough change new/answer passthrough, ready fix-line rewrites that name the chough wrapper for human decisions vs the agent's own actor for self-driven steps, and a missing-delta finding that names the exact delta file path and heading grammar. Leif's program direction (pi chat 01a26abf, 2026-12-14 ~21:15): 'Continue working with Gemini and making Chough amazing for any agent you throw it at, Bonsai, Qwen, or GLM locally... use Gemini as your advice.' Leif also ruled raw approve trusting --actor is by design; these changes are output-only guidance.
 
@@ -33,6 +33,8 @@ Make chough's own output teach the lifecycle to any newcomer agent (gemini-4-neo
 
 ## Decisions and why
 
+- leif decided "Newcomer-output-clarity scope approval (gemini-proposed, program direction 'making chough amazing for any agent'): stage-aware Run: lines at intent/design/build; stderr Next: lines on change new/answer (stdout unchanged); ready fix lines naming the human wrapper vs self-driven actor; missing-delta finding with exact path + heading grammar; no raw specsync change new in chough output. Output-only, ~60-80 LOC + snapshot tests.": "yes" (pi chat session 01a26abf-ffc9-7183-8cd3-baf23b3f5b45, 2026-12-14 ~21:20 local — Leif's 'yes' replying to my scope-gate ask for the newcomer-output-clarity change (stage-aware Run lines, passthrough stderr Next lines, wrapper-naming ready fix lines, missing-delta finding; output-only ~60-80 LOC). Recorded by the GLM orchestrator seat. Execution plan stated in the same message: qwen4-worker implements red-first, GLM second-family review, gemini stranger-lens check.); recorded by pi agent (GLM-5.3-Flash orchestrator seat, newcomer-output-clarity); a relayed claim, not authenticated; ran specsync change approve chough-s-own-output-teaches-the-lifecycle-stage-aware-run-lines-passthrough-stderr-next-lines-wrapper-naming-ready-fix as 0xLeif
+
 ## What was verified
 
 ## Open threads
@@ -41,4 +43,35 @@ Make chough's own output teach the lifecycle to any newcomer agent (gemini-4-neo
 
 - 2026-12-14T04:08:55Z · start · intent → intent · Make chough's own output teach the lifecycle to any newcomer agent (gemini-4-neon stranger-lens proposals, verified against chough 0.6.5 source): stage-aware Run:/Next: lines at intent/design/build, a stderr Next: line on chough change new/answer passthrough, ready fix-line rewrites that name the chough wrapper for human decisions vs the agent's own actor for self-driven steps, and a missing-delta finding that names the exact delta file path and heading grammar. Leif's program direction (pi chat 01a26abf, 2026-12-14 ~21:15): 'Continue working with Gemini and making Chough amazing for any agent you throw it at, Bonsai, Qwen, or GLM locally... use Gemini as your advice.' Leif also ruled raw approve trusting --actor is by design; these changes are output-only guidance. ^t-1af347
   - revision: cea123b9286ff5db3b2390061c76f34f3263797e
+  - by: unknown agent (hc t1t7)
+- 2026-12-14T04:09:42Z · gate-opened · intent → intent · Newcomer-output-clarity scope approval (gemini-proposed, program direction 'making chough amazing for any agent'): stage-aware Run: lines at intent/design/build; stderr Next: lines on change new/answer (stdout unchanged); ready fix lines naming the human wrapper vs self-driven actor; missing-delta finding with exact path + heading grammar; no raw specsync change new in chough output. Output-only, ~60-80 LOC + snapshot tests. ^t-39f180
+  - revision: 38c2b58cd1b5716d2f27fd45fe54081be0be0730
+  - holds: intent
+  - drives: approve
+  - by: unknown agent (hc t1t7)
+- 2026-12-14T04:11:33Z · gate-closed · intent → intent · Newcomer-output-clarity scope approval (gemini-proposed, program direction 'making chough amazing for any agent'): stage-aware Run: lines at intent/design/build; stderr Next: lines on change new/answer (stdout unchanged); ready fix lines naming the human wrapper vs self-driven actor; missing-delta finding with exact path + heading grammar; no raw specsync change new in chough output. Output-only, ~60-80 LOC + snapshot tests. ^t-b62a38
+  - native_change: chough-s-own-output-teaches-the-lifecycle-stage-aware-run-lines-passthrough-stderr-next-lines-wrapper-naming-ready-fix
+  - revision: 38c2b58cd1b5716d2f27fd45fe54081be0be0730
+  - relayed_by:
+    - decided_by: leif
+    - words: yes
+    - where: pi chat session 01a26abf-ffc9-7183-8cd3-baf23b3f5b45, 2026-12-14 ~21:20 local — Leif's 'yes' replying to my scope-gate ask for the newcomer-output-clarity change (stage-aware Run lines, passthrough stderr Next lines, wrapper-naming ready fix lines, missing-delta finding; output-only ~60-80 LOC). Recorded by the GLM orchestrator seat. Execution plan stated in the same message: qwen4-worker implements red-first, GLM second-family review, gemini stranger-lens check.
+    - recorded_by: pi agent (GLM-5.3-Flash orchestrator seat, newcomer-output-clarity)
+    - summary_digest: 94a7e50ef1ed40f909898f622cc89a18a8d4de30d10d9fb461823ca066e8886a
+    - list: 03117b6431c7
+    - native: specsync change approve chough-s-own-output-teaches-the-lifecycle-stage-aware-run-lines-passthrough-stderr-next-lines-wrapper-naming-ready-fix
+    - actor: 0xLeif
+  - by: unknown agent (hc t1t7)
+- 2026-12-14T04:11:37Z · advance · intent → design ·  ^t-9e0bec
+  - native_change: chough-s-own-output-teaches-the-lifecycle-stage-aware-run-lines-passthrough-stderr-next-lines-wrapper-naming-ready-fix
+  - revision: 38c2b58cd1b5716d2f27fd45fe54081be0be0730
+  - by: unknown agent (hc t1t7)
+- 2026-12-14T04:11:37Z · advance · design → plan ·  ^t-6b2289
+  - native_change: chough-s-own-output-teaches-the-lifecycle-stage-aware-run-lines-passthrough-stderr-next-lines-wrapper-naming-ready-fix
+  - revision: 38c2b58cd1b5716d2f27fd45fe54081be0be0730
+  - by: unknown agent (hc t1t7)
+- 2026-12-14T04:11:38Z · advance · plan → build · native:approved ^t-d913da
+  - native_change: chough-s-own-output-teaches-the-lifecycle-stage-aware-run-lines-passthrough-stderr-next-lines-wrapper-naming-ready-fix
+  - gate: native:approved
+  - revision: 38c2b58cd1b5716d2f27fd45fe54081be0be0730
   - by: unknown agent (hc t1t7)

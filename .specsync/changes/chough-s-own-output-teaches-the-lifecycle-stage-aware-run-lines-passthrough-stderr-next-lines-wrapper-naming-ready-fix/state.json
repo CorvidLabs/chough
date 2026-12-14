@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
-  "workflow_version": 2,
+  "workflow_version": 3,
   "workflow_origin_version": 2,
   "id": "chough-s-own-output-teaches-the-lifecycle-stage-aware-run-lines-passthrough-stderr-next-lines-wrapper-naming-ready-fix",
   "slug": "chough-s-own-output-teaches-the-lifecycle-stage-aware-run-lines-passthrough-stderr-next-lines-wrapper-naming-ready-fix",
   "title": "Chough's own output teaches the lifecycle: stage-aware Run lines, passthrough stderr next lines, wrapper-naming ready fix lines, and a missing-delta finding",
   "description": "chough's own output teaches the lifecycle: stage-aware Run lines, passthrough stderr next lines, wrapper-naming ready fix lines, and a missing-delta finding",
   "kind": "bug_fix",
-  "state": "draft",
+  "state": "approved",
   "base_commit": "cea123b9286ff5db3b2390061c76f34f3263797e",
   "created_at": 1797221346,
-  "updated_at": 1797221361,
+  "updated_at": 1797221494,
   "affected_specs": [
     "cli"
   ],

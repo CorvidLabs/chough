@@ -1,6 +1,6 @@
 ---
 id: chough-s-own-output-teaches-the-lifecycle-stage-aware-run-lines-passthrough-stderr-next-lines-wrapper-naming-ready-fix
-state: draft
+state: approved
 type: bug_fix
 base_commit: cea123b9286ff5db3b2390061c76f34f3263797e
 ---
