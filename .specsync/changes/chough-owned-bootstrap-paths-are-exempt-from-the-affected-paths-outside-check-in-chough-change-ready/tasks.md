@@ -9,6 +9,6 @@ artifact: tasks
 
 - [x] Session + criteria (CHECK-1/CHECK-2)
 - [x] Change + interview
-- [ ] Red-first pins
-- [ ] Implement exemption
-- [ ] Full checks green
+- [x] Red-first pins (chough_owned_bootstrap_files... FAILED red, then green)
+- [x] Implement exemption (CHOUGH_OWN_PREFIXES + unconditional SPECSYNC_OWN)
+- [x] Full checks green (fmt, clippy -D warnings, 1067 tests / 0 failed)
