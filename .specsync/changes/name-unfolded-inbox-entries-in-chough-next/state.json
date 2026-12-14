@@ -10,9 +10,10 @@
   "state": "draft",
   "base_commit": "ee8d259579e38257fd14738382061f49a54fa0ca",
   "created_at": 1797272514,
-  "updated_at": 1797272518,
+  "updated_at": 1797272536,
   "affected_specs": [
-    "cli"
+    "cli",
+    "history"
   ],
   "affected_paths": [
     "src/main.rs",

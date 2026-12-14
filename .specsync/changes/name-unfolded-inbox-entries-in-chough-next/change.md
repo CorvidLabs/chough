@@ -14,6 +14,7 @@ Name unfolded inbox entries in chough next
 ## Affected Canonical Specs
 
 - `cli`
+- `history`
 
 ## Acceptance Criteria
 
