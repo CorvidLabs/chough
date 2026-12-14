@@ -1,6 +1,6 @@
 ---
 id: chough-owned-bootstrap-paths-are-exempt-from-the-affected-paths-outside-check-in-chough-change-ready
-state: verifying
+state: archived
 type: bug_fix
 base_commit: cea123b9286ff5db3b2390061c76f34f3263797e
 ---

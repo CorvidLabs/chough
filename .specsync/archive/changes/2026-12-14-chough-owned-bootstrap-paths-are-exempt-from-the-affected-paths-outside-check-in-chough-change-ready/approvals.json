@@ -94,6 +94,13 @@
         "where": "pi chat session 01a26abf-ffc9-7183-8cd3-baf23b3f5b45, 2026-12-14 ~20:55 local — Leif's fresh 'yes' replying to my one-line ask: 'your fresh yes to re-approve the run-3 change (same scope, tests/ready.rs added to declared paths)?'. This record closes only the re-approval gate after the additive affected_paths send-back; delta body unchanged; the amendment friction is filed as chough bug 2026-12-14-affected-paths-cannot-be-amended-after-approval.",
         "recorded_by": "pi agent (GLM-5.3-Flash orchestrator seat, chough-on-chough run 3)"
       }
+    },
+    {
+      "gate": "finalization",
+      "actor": "specsync:finalization",
+      "timestamp": 1797229631,
+      "digest": "38849ab1eafc9ccbb351390bc648fdb932b4ea9a0d232a98daf6c5dc8d22d997",
+      "note": "Same-PR finalization closing digest"
     }
   ],
   "reopenings": [],
