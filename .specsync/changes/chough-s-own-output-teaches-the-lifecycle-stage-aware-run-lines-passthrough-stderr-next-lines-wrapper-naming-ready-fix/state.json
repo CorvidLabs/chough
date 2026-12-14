@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "workflow_version": 2,
+  "workflow_origin_version": 2,
+  "id": "chough-s-own-output-teaches-the-lifecycle-stage-aware-run-lines-passthrough-stderr-next-lines-wrapper-naming-ready-fix",
+  "slug": "chough-s-own-output-teaches-the-lifecycle-stage-aware-run-lines-passthrough-stderr-next-lines-wrapper-naming-ready-fix",
+  "title": "Chough's own output teaches the lifecycle: stage-aware Run lines, passthrough stderr next lines, wrapper-naming ready fix lines, and a missing-delta finding",
+  "description": "chough's own output teaches the lifecycle: stage-aware Run lines, passthrough stderr next lines, wrapper-naming ready fix lines, and a missing-delta finding",
+  "kind": "bug_fix",
+  "state": "draft",
+  "base_commit": "cea123b9286ff5db3b2390061c76f34f3263797e",
+  "created_at": 1797221346,
+  "updated_at": 1797221361,
+  "affected_specs": [
+    "cli"
+  ],
+  "affected_paths": [
+    "src/stage.rs",
+    "src/change.rs",
+    "src/ready.rs",
+    "tests",
+    "changelog.d",
+    "specs/cli",
+    "INTENT.md",
+    "hi/cli.md"
+  ],
+  "no_spec_change": false,
+  "no_spec_change_rationale": null,
+  "acceptance_criteria": [
+    "AC1: chough next prints a stage-aware Run: line at intent (criteria referenced), design, and build for a change-carrying session with no open gate. AC2: chough change new and chough change answer print one stderr Next: line on exit 0 (stdout JSON unchanged) pointing at checkpoint --native-change / chough change answer / chough change ready and naming the human-decision wrapper. AC3: ready's fix lines for raw specsync answer/approve name the chough wrapper for human decisions and the agent's own actor for self-driven runs; a missing delta file is reported with its exact path and heading grammar. AC4: no chough-owned output recommends raw specsync change new."
+  ],
+  "selected_artifacts": [
+    "context",
+    "testing",
+    "tasks"
+  ],
+  "dependencies": [],
+  "answers": {
+    "architecture_risk": "no",
+    "constraints": "Gemini-4-neon design dialogue 2026-12-14 (proposals grounded in stage.rs:1640-1646, stage.rs:1128 NEW_CYCLE_CHANGE, change.rs:319-332, ready.rs:137-143, ready.rs:439-442, ready.rs:215-223); Leif's ruling that raw approve trusting --actor is by design (human gate = wrapper layer, agent self-driven steps record their own actor); bugs 2026-12-14 chough-change-ready-circular-fix and chough-next-prints-no-run-line; CLI-1..CLI-4",
+    "public_contract": "no"
+  }
+}
