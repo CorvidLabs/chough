@@ -48,5 +48,31 @@
       }
     }
   ],
-  "reopenings": []
+  "reopenings": [],
+  "send_backs": [
+    {
+      "schema_version": 1,
+      "change_id": "chough-owned-bootstrap-paths-are-exempt-from-the-affected-paths-outside-check-in-chough-change-ready",
+      "actor": "0xLeif",
+      "reason": "tests/ready.rs (the red-first pins' home) was missing from affected_paths; discovered during build; additive scope correction, delta body unchanged; fresh approval asked 2026-12-14",
+      "timestamp": 1797217436,
+      "from_state": "verifying",
+      "to_state": "draft",
+      "cancelled_approvals": 1,
+      "cancelled_review_attempts": 0,
+      "canonical_applied": true,
+      "applied_items": [
+        {
+          "module": "cli",
+          "operation": "added",
+          "target": "requirement",
+          "key": "REQ-cli-ready-bootstrap-1",
+          "content": "chough change ready SHALL NOT report chough-owned bootstrap paths (the skill bundle\nunder .agents, chough records under .chough, the .specsync baseline files, hi/ intent\nfiles, INTENT.md, knowledge/ scaffolding, .gitattributes) as outside a change's declared\npaths; genuinely undeclared product paths are still reported with a correct fix line.\n\n#### Acceptance Criteria\n\n- AC1: a fresh-init-shaped tree yields no bootstrap findings in chough change ready.\n- AC2: an undeclared product path is still reported; the fix line stays complete.\n- AC3: red-first tests pin both.\n\n#### Source\n\nBug 2026-12-14-affected-paths-bootstrap-loop; dogfood runs 1-2 (2026-12-14); Leif's\nstanding direction (dogfood chough on itself, observe and improve)."
+        }
+      ],
+      "applied_modules": [
+        "cli"
+      ]
+    }
+  ]
 }

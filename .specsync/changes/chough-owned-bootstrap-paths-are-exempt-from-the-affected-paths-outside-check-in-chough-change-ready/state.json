@@ -7,17 +7,17 @@
   "title": "Chough-owned bootstrap paths are exempt from the affected-paths outside check in chough change ready",
   "description": "chough-owned bootstrap paths are exempt from the affected-paths outside check in chough change ready",
   "kind": "bug_fix",
-  "state": "verifying",
-  "canonical_applied": true,
+  "state": "draft",
   "base_commit": "cea123b9286ff5db3b2390061c76f34f3263797e",
   "created_at": 1797216514,
-  "updated_at": 1797217388,
+  "updated_at": 1797217437,
   "affected_specs": [
     "cli"
   ],
   "affected_paths": [
     "src/ready.rs",
     "tests/ids.rs",
+    "tests/ready.rs",
     "changelog.d",
     "specs/cli",
     "INTENT.md",
