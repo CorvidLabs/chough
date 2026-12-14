@@ -1051,13 +1051,13 @@ fn ensure_native_change_known(root: &Path, change: &str) -> Result<()> {
         .collect();
     if named.is_empty() {
         bail!(
-            "refused:native-change-unknown: SpecSync's reply for native change {change} names no change ID, so it does not identify the change; it was not recorded and the checkpoint is unchanged.\nRun `chough change status {change} --json` and check that it reports the change.",
+            "refused:native-change-unknown: SpecSync's reply for native change {change} names no change ID, so it does not identify the change; it was not recorded and the checkpoint is unchanged.\nRun `chough change status {change}` and check that it reports the change.",
         );
     }
     if named.iter().any(|id| *id != change) {
         let reported = named.join(" and ");
         bail!(
-            "refused:native-change-mismatch: SpecSync was asked for native change {change} but its reply names {reported}, so it was not recorded and the checkpoint is unchanged.\nRun `chough change status {change} --json` and record the ID it reports.",
+            "refused:native-change-mismatch: SpecSync was asked for native change {change} but its reply names {reported}, so it was not recorded and the checkpoint is unchanged.\nRun `chough change status {change}` and record the ID it reports.",
         );
     }
     Ok(())

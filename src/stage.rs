@@ -1567,7 +1567,7 @@ pub(super) fn assess(
         } else {
             // lead-F7: after `chough change new` the workspace exists and the session
             // still has no native change. Creating another change fails. Record the
-            // open one. With none open, the command stays `specsync change new`.
+            // open one. With none open, the command stays `NEW_CYCLE_CHANGE`, the chough wrapper.
             let open = (gate.label == "refused:no-native-change").then(|| open_change_ids(root));
             let (detail, command) = match open.as_deref() {
                 Some([]) => (
