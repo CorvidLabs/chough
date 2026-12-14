@@ -726,7 +726,8 @@ fn path_findings(root: &Path, change: &Change) -> Vec<Finding> {
         .filter(|path| !ignored.iter().any(|prefix| covers(path, prefix)))
         .filter(|path| !covers(path, &workspace))
         .filter(|path| !others.iter().any(|scope| covers(path, scope)))
-        .filter(|path| !specsync_own_untracked(root, path))
+        .filter(|path| !specsync_own(path))
+        .filter(|path| !chough_own(path))
         .collect();
     if outside.is_empty() {
         return Vec::new();
@@ -759,16 +760,44 @@ fn path_findings(root: &Path, change: &Change) -> Vec<Finding> {
         .collect()
 }
 
-/// SpecSync's own files that it leaves untracked in a project that never ran its
-/// adoption (#406): not the change's work while Git does not track them.
+/// SpecSync's own files (#406), exempt unconditionally since
+/// REQ-cli-ready-bootstrap-1: the first change's records commit tracks them
+/// mid-change, so a tracking condition re-flagged them and grew the fix line.
 const SPECSYNC_OWN: [&str; 2] = [
     ".specsync/change.lock",
     ".specsync/workflow-v2-baseline.json",
 ];
 
-fn specsync_own_untracked(root: &Path, path: &str) -> bool {
+/// Chough's own bootstrap surface (REQ-cli-ready-bootstrap-1): what `chough init` and
+/// the lifecycle write, never a change's product surface. The dogfood runs of
+/// 2026-12-14 hit the gap end to end — on a fresh init every one of these reported as
+/// outside the declared paths, and the ready() fix line grew on each retry. Prefixes:
+/// a path under one of these is exempt whether untracked or newly tracked since the
+/// change's base.
+const CHOUGH_OWN_PREFIXES: [&str; 6] = [
+    ".agents/",
+    ".chough/",
+    "hi/",
+    "knowledge/",
+    "INTENT.md",
+    ".gitattributes",
+];
+
+fn chough_own(path: &str) -> bool {
+    CHOUGH_OWN_PREFIXES.iter().any(|prefix| {
+        if prefix.ends_with('/') {
+            path.starts_with(prefix)
+        } else {
+            path == *prefix
+        }
+    })
+}
+
+fn specsync_own(path: &str) -> bool {
+    // REQ-cli-ready-bootstrap-1: exempt whether untracked or tracked — the records
+    // commit of the first change tracks both mid-change, and flagging them after that
+    // commit is the growth loop the dogfood runs hit. They are SpecSync's own writes.
     SPECSYNC_OWN.contains(&path)
-        && git_out(root, &["ls-files", "--", path]).is_some_and(|listed| listed.is_empty())
 }
 
 /// What the other active changes hold (#406): each one's own folder under

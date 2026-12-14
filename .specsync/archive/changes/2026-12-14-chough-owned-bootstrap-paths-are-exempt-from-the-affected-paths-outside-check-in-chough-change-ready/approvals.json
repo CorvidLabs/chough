@@ -1,0 +1,133 @@
+{
+  "approvals": [
+    {
+      "gate": "definition",
+      "actor": "0xLeif",
+      "timestamp": 1797216919,
+      "digest": "4123789edbd7d798d6211f689ebc2127376844df805cfe18347f43b0400c669b",
+      "note": "Approved by leif at the Chough gate \"chough-on-chough scope approval (dogfood run 3): exempt chough's own bootstrap paths (.agents, .chough, .specsync baseline, hi/, INTENT.md, knowledge/, .gitattributes) from the affected-paths outside check in chough change ready (REQ-cli-ready-bootstrap-1, CHECK-1/CHECK-2); the doctor stale-AGENTS.md warning stays a separate candidate; fix line completeness is preserved\": \"yes\" (pi chat session 01a26abf-ffc9-7183-8cd3-baf23b3f5b45, 2026-12-14 ~20:35 local — Leif's numbered reply '2: yes' answering my scope-gate ask for the chough-on-chough affected-paths bootstrap exemption (REQ-cli-ready-bootstrap-1, CHECK-1/CHECK-2); this record closes only that gate. His '1: merge' covered tob PR #156; '3: yes' covered reconciling chough's diverged local main.). Relayed and recorded by pi agent (GLM-5.3-Flash orchestrator seat, chough-on-chough run 3) at 2026-12-14T02:55:18Z through chough gate record cda5fbdd42af; a relayed claim, not authenticated.",
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "chough-owned-bootstrap-paths-are-exempt-from-the-affected-paths-outside-check-in-chough-change-ready",
+        "title": "Chough-owned bootstrap paths are exempt from the affected-paths outside check in chough change ready",
+        "description": "chough-owned bootstrap paths are exempt from the affected-paths outside check in chough change ready",
+        "kind": "bug_fix",
+        "affected_specs": [
+          "cli"
+        ],
+        "affected_paths": [
+          "INTENT.md",
+          "changelog.d",
+          "hi/check.md",
+          "specs/cli",
+          "src/ready.rs",
+          "tests/ids.rs"
+        ],
+        "no_spec_change": false,
+        "no_spec_change_rationale": null,
+        "acceptance_criteria": [
+          "AC1: on a freshly chough-init'd repo, chough change ready does not report chough's own bootstrap files (.agents skill tree, .chough records incl. sessions/archive/README, .specsync baseline files, hi/ files, INTENT.md, knowledge/ scaffolding, .gitattributes) as outside the declared paths, whether untracked or newly tracked since the change base. AC2: genuinely undeclared product paths are still reported, and the fix line stays correct and complete. AC3: pinned by red-first tests in the repo's test suite."
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "no",
+          "constraints": "Bug 2026-12-14-affected-paths-bootstrap-loop (symptom/trigger/expected filed from dogfood run 1); REQ-cli-067 (ready names each fix); the exemption covers only chough's own bootstrap surface, never product paths",
+          "public_contract": "no"
+        }
+      },
+      "approved_delta_digests": {
+        "cli": "20fba5f4039efb7aab5e77ce92d56c734bdad13205af72d53004aa7a1c8dd449"
+      },
+      "approved_delta_bases": {},
+      "relayed_by": {
+        "decided_by": "0xLeif",
+        "words": "yes",
+        "where": "pi chat session 01a26abf-ffc9-7183-8cd3-baf23b3f5b45, 2026-12-14 ~20:35 local — Leif's numbered reply '2: yes' answering my scope-gate ask for the chough-on-chough affected-paths bootstrap exemption (REQ-cli-ready-bootstrap-1, CHECK-1/CHECK-2); this record closes only that gate. His '1: merge' covered tob PR #156; '3: yes' covered reconciling chough's diverged local main.",
+        "recorded_by": "pi agent (GLM-5.3-Flash orchestrator seat, chough-on-chough run 3)"
+      }
+    },
+    {
+      "gate": "definition",
+      "actor": "0xLeif",
+      "timestamp": 1797217528,
+      "digest": "a768adb742a75b43e2362ad613b4b9c5344b46ef6c8f4fae424737cafcbe49ea",
+      "note": "Approved by leif at the Chough gate \"Re-approval after the additive affected_paths correction (tests/ready.rs declared; delta body unchanged): exempt chough's own bootstrap paths from the ready outside-check (REQ-cli-ready-bootstrap-1, CHECK-1/CHECK-2); 1067 tests 0 failed, fmt + clippy clean\": \"yes\" (pi chat session 01a26abf-ffc9-7183-8cd3-baf23b3f5b45, 2026-12-14 ~20:55 local — Leif's fresh 'yes' replying to my one-line ask: 'your fresh yes to re-approve the run-3 change (same scope, tests/ready.rs added to declared paths)?'. This record closes only the re-approval gate after the additive affected_paths send-back; delta body unchanged; the amendment friction is filed as chough bug 2026-12-14-affected-paths-cannot-be-amended-after-approval.). Relayed and recorded by pi agent (GLM-5.3-Flash orchestrator seat, chough-on-chough run 3) at 2026-12-14T03:05:27Z through chough gate record 53ea85c024db; a relayed claim, not authenticated.",
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "chough-owned-bootstrap-paths-are-exempt-from-the-affected-paths-outside-check-in-chough-change-ready",
+        "title": "Chough-owned bootstrap paths are exempt from the affected-paths outside check in chough change ready",
+        "description": "chough-owned bootstrap paths are exempt from the affected-paths outside check in chough change ready",
+        "kind": "bug_fix",
+        "affected_specs": [
+          "cli"
+        ],
+        "affected_paths": [
+          "INTENT.md",
+          "changelog.d",
+          "hi/check.md",
+          "specs/cli",
+          "src/ready.rs",
+          "tests/ids.rs",
+          "tests/ready.rs"
+        ],
+        "no_spec_change": false,
+        "no_spec_change_rationale": null,
+        "acceptance_criteria": [
+          "AC1: on a freshly chough-init'd repo, chough change ready does not report chough's own bootstrap files (.agents skill tree, .chough records incl. sessions/archive/README, .specsync baseline files, hi/ files, INTENT.md, knowledge/ scaffolding, .gitattributes) as outside the declared paths, whether untracked or newly tracked since the change base. AC2: genuinely undeclared product paths are still reported, and the fix line stays correct and complete. AC3: pinned by red-first tests in the repo's test suite."
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "no",
+          "constraints": "Bug 2026-12-14-affected-paths-bootstrap-loop (symptom/trigger/expected filed from dogfood run 1); REQ-cli-067 (ready names each fix); the exemption covers only chough's own bootstrap surface, never product paths",
+          "public_contract": "no"
+        }
+      },
+      "approved_delta_digests": {
+        "cli": "20fba5f4039efb7aab5e77ce92d56c734bdad13205af72d53004aa7a1c8dd449"
+      },
+      "approved_delta_bases": {},
+      "relayed_by": {
+        "decided_by": "0xLeif",
+        "words": "yes",
+        "where": "pi chat session 01a26abf-ffc9-7183-8cd3-baf23b3f5b45, 2026-12-14 ~20:55 local — Leif's fresh 'yes' replying to my one-line ask: 'your fresh yes to re-approve the run-3 change (same scope, tests/ready.rs added to declared paths)?'. This record closes only the re-approval gate after the additive affected_paths send-back; delta body unchanged; the amendment friction is filed as chough bug 2026-12-14-affected-paths-cannot-be-amended-after-approval.",
+        "recorded_by": "pi agent (GLM-5.3-Flash orchestrator seat, chough-on-chough run 3)"
+      }
+    },
+    {
+      "gate": "finalization",
+      "actor": "specsync:finalization",
+      "timestamp": 1797229631,
+      "digest": "38849ab1eafc9ccbb351390bc648fdb932b4ea9a0d232a98daf6c5dc8d22d997",
+      "note": "Same-PR finalization closing digest"
+    }
+  ],
+  "reopenings": [],
+  "send_backs": [
+    {
+      "schema_version": 1,
+      "change_id": "chough-owned-bootstrap-paths-are-exempt-from-the-affected-paths-outside-check-in-chough-change-ready",
+      "actor": "0xLeif",
+      "reason": "tests/ready.rs (the red-first pins' home) was missing from affected_paths; discovered during build; additive scope correction, delta body unchanged; fresh approval asked 2026-12-14",
+      "timestamp": 1797217436,
+      "from_state": "verifying",
+      "to_state": "draft",
+      "cancelled_approvals": 1,
+      "cancelled_review_attempts": 0,
+      "canonical_applied": true,
+      "applied_items": [
+        {
+          "module": "cli",
+          "operation": "added",
+          "target": "requirement",
+          "key": "REQ-cli-ready-bootstrap-1",
+          "content": "chough change ready SHALL NOT report chough-owned bootstrap paths (the skill bundle\nunder .agents, chough records under .chough, the .specsync baseline files, hi/ intent\nfiles, INTENT.md, knowledge/ scaffolding, .gitattributes) as outside a change's declared\npaths; genuinely undeclared product paths are still reported with a correct fix line.\n\n#### Acceptance Criteria\n\n- AC1: a fresh-init-shaped tree yields no bootstrap findings in chough change ready.\n- AC2: an undeclared product path is still reported; the fix line stays complete.\n- AC3: red-first tests pin both.\n\n#### Source\n\nBug 2026-12-14-affected-paths-bootstrap-loop; dogfood runs 1-2 (2026-12-14); Leif's\nstanding direction (dogfood chough on itself, observe and improve)."
+        }
+      ],
+      "applied_modules": [
+        "cli"
+      ]
+    }
+  ]
+}

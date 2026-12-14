@@ -14,7 +14,11 @@ Current-agent-first is the selected first version; Rune coordination is deferred
 ## Features
 
 <!-- hi:index -->
+<<<<<<< HEAD
 - [cli](hi/cli.md): CLI (4 criteria)
+=======
+- [check](hi/check.md): CHECK (2 criteria)
+>>>>>>> origin/main
 - [drive](hi/drive.md): DRIVE (28 criteria)
 - [flow](hi/flow.md): FLOW (24 criteria)
 - [knowledge](hi/knowledge.md): KNOW (17 criteria)

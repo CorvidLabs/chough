@@ -1,0 +1,12 @@
+{
+  "schema_version": 2,
+  "change_id": "chough-owned-bootstrap-paths-are-exempt-from-the-affected-paths-outside-check-in-chough-change-ready",
+  "implementation_commit": "201272d2ac854f1574eafb535aaca2bcaa0ed399",
+  "implementation_tree": "e2f17f4a7278c8ec9b16440cc5d4df95139d6f50",
+  "contract_digest": "a768adb742a75b43e2362ad613b4b9c5344b46ef6c8f4fae424737cafcbe49ea",
+  "workspace_digest": "a516c635e284d7e14c98c3d3da769ea1956f1227baffbb8f998a393937108c10",
+  "closing_digest": "38849ab1eafc9ccbb351390bc648fdb932b4ea9a0d232a98daf6c5dc8d22d997",
+  "review_digest": "1638e092bbf79a2faede987f7f3159bb7fe480e3da9b0ca62598103240114213",
+  "finalization_digest": "c0cbd3a7c6bb8875944decdd6c682f9d4ab6464094e5b08344950a84e9643ccf",
+  "timestamp": 1797229631
+}
