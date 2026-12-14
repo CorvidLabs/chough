@@ -437,7 +437,7 @@ fn approval_findings(root: &Path, change: &Change) -> Vec<Finding> {
                     crate::leaks::printable(message, true)
                 ),
                 // SpecSync's own fix is shown, never run: it may hold a placeholder.
-                // CLI-3 (REQ-cli-teach-lifecycle-1): a raw specsync answer/approve fix
+                // CLI-3 (REQ-cli-076): a raw specsync answer/approve fix
                 // is shown as the chough form, naming the wrapper for a human decision
                 // and the run's own actor for an authorized self-driven step.
                 fix: match check.get("fix").and_then(Value::as_str) {
@@ -449,7 +449,7 @@ fn approval_findings(root: &Path, change: &Change) -> Vec<Finding> {
         .collect()
 }
 
-/// CLI-3 (REQ-cli-teach-lifecycle-1): SpecSync's fix string shown as the chough form.
+/// CLI-3 (REQ-cli-076): SpecSync's fix string shown as the chough form.
 /// A raw `specsync change answer` names the chough wrapper; a raw `specsync change
 /// approve` names both layers, because a human decides the scope at the gate and an
 /// authorized self-driven run records its own actor (Leif's ruling: raw approve
@@ -467,7 +467,7 @@ fn wrapped_fix(fix: &str, id: &str) -> String {
     }
 }
 
-/// CLI-3 (REQ-cli-teach-lifecycle-1): a change that declares specs but holds no delta
+/// CLI-3 (REQ-cli-076): a change that declares specs but holds no delta
 /// file for one is named with the exact path and the heading grammar the delta parser
 /// accepts. The module-set rule stays SpecSync's (its approval dry run names missing
 /// and extra modules); this names the file a newcomer must write, so the schema is

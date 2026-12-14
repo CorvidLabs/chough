@@ -330,7 +330,7 @@ fn write(root: &Path, step: &str, arguments: &[String]) -> Result<i32> {
     }
     pass_through(&output.stdout, &output.stderr)?;
     let code = exit_code(output.status.code(), signal(&output.status));
-    // CLI-2 (REQ-cli-teach-lifecycle-1): on success, one stderr Next: line teaches the
+    // CLI-2 (REQ-cli-076): on success, one stderr Next: line teaches the
     // chough-native next steps and the human-decision wrapper. Stdout stays SpecSync's
     // bytes, so JSON callers never see it.
     if code == 0 && matches!(step, "new" | "answer") {
@@ -339,7 +339,7 @@ fn write(root: &Path, step: &str, arguments: &[String]) -> Result<i32> {
     Ok(code)
 }
 
-/// CLI-2 (REQ-cli-teach-lifecycle-1): the one stderr Next: line after a successful
+/// CLI-2 (REQ-cli-076): the one stderr Next: line after a successful
 /// `chough change new` or `chough change answer`. It names the chough-native next steps
 /// and the human-decision wrapper, and an authorized self-driven run's own actor; a
 /// failure names nothing, and stdout is never touched. A change id SpecSync did not
