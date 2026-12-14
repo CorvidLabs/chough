@@ -20,7 +20,7 @@ actor:
   - terminal: t1t7
 related: []
 created: 2026-12-14T03:52:32Z
-updated: 2026-12-14T03:52:32Z
+updated: 2026-12-14T04:07:38Z
 ---
 # chough change ready's circular Fix lines and one-error-at-a-time delta schema discovery strand a newcomer (stranger-lens dogfood)
 
@@ -39,3 +39,4 @@ Actual: Circular Fix lines + schema discovery by trial and error (5 refusals bef
 ## Log
 
 - 2026-12-14T03:52:32Z · Reported (manual report) · by unknown agent (hc t1t7)
+- 2026-12-14T04:07:38Z · GEMINI'S DESIGN PROPOSAL (stranger-lens dialogue, 2026-12-14, it read src/ready.rs in a scratch worktree): in approval_findings (ready.rs:439-442) rewrite raw SpecSync fix strings before printing — 'specsync change answer ...' becomes 'chough change answer <id> <question> "<answer>"'; 'specsync change approve ...' becomes 'chough checkpoint --awaiting-human "Approve the scope of <id>" --drives approve' (human decision) or 'specsync change approve <id> --actor "<your-agent-actor>"' (authorized self-driven run only). Plus the missing-delta finding: 'missing delta file .specsync/changes/<id>/deltas/<module>.md for affected spec <module>' with Fix naming the file and the heading grammar (## Added|Modified|Removed + ### REQUIREMENT <REQ-id>|### SPEC SECTION <Heading>). Gemini ranks the missing-delta finding FIRST to ship: smallest diff, largest newcomer-thrash reduction. Full proposal saved to the vault. · by unknown agent (hc t1t7)
