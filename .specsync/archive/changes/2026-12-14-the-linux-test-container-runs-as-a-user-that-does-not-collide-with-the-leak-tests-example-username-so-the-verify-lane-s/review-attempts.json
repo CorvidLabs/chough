@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "reviews": [
+    {
+      "schema_version": 2,
+      "change_id": "the-linux-test-container-runs-as-a-user-that-does-not-collide-with-the-leak-tests-example-username-so-the-verify-lane-s",
+      "reviewer": "0xLeif",
+      "provenance": {
+        "schema_version": 1,
+        "provider": "github_actions_check",
+        "required_check": "SpecSync scoped review"
+      },
+      "verdict": "pass",
+      "implementation_commit": "2a1afd284054d737516bee1013278d3a25bf4ce9",
+      "contract_digest": "9000ae8a0288c2ff8416c027b023658090d9ab7c29f25d267e5224041b752f85",
+      "execution_digest": "5df8474c3ad635149cadf5ff824252500b5a87aaf1b53f39bec52371da72f1e1",
+      "workspace_digest": "a2c8db9a5ed4344ded5899e5174ce967e55ce727278614e11d0c630d8f1cd0b3",
+      "timestamp": 1797209158,
+      "relayed_by": {
+        "decided_by": "0xLeif",
+        "words": "approve, ship it",
+        "where": "pi chat session 01a26abf-ffc9-7183-8cd3-baf23b3f5b45, 2026-12-14 ~00:20 local — Leif's typed reply to the orchestrator's implementation-review screen for the Linux verify-lane leak false-positive fix (REQ-cli-058, DRIVE-22), immediately after the screen showing the diff summary, chough gate list, and the linux-verify evidence; relayed and recorded by the GLM orchestrator seat (pi agent, handoff session 2026-12-13-linux-lane-leak-false-positive)",
+        "recorded_by": "pi agent (GLM-5.3-Flash orchestrator seat, terminal 01a26abf)"
+      }
+    }
+  ]
+}

@@ -11,6 +11,6 @@ set -- \
     --build-arg "HUMAN_INTENT_VERSION=$(pin human-intent)"
 echo "linux-image: $(printf '%s' "$pins" | tr '\n' ' ')"
 docker build "$@" --target toolchain -t chough-linux:1 "$here"
-docker build "$@" --target dev -t chough-linux:2 "$here"
+docker build "$@" --target choughci -t chough-linux:2 "$here"
 docker build "$@" --target runner -t chough-linux:3 "$here"
 echo "linux-image: built chough-linux:1, chough-linux:2 and chough-linux:3"
