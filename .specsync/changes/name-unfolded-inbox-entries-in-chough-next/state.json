@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "workflow_version": 2,
+  "workflow_origin_version": 2,
+  "id": "name-unfolded-inbox-entries-in-chough-next",
+  "slug": "name-unfolded-inbox-entries-in-chough-next",
+  "title": "Name unfolded inbox entries in chough next",
+  "description": "Name unfolded inbox entries in chough next",
+  "kind": "bug_fix",
+  "state": "draft",
+  "base_commit": "ee8d259579e38257fd14738382061f49a54fa0ca",
+  "created_at": 1797272514,
+  "updated_at": 1797272518,
+  "affected_specs": [
+    "cli"
+  ],
+  "affected_paths": [
+    "src/main.rs",
+    "src/sessions.rs",
+    "tests/next.rs",
+    "docs/cli.md",
+    "changelog.d/2026-12-14-next-names-unfolded-inbox.md"
+  ],
+  "no_spec_change": true,
+  "no_spec_change_rationale": "Open threads still come from a folded question. This only adds the unfolded count and senders to the next view.",
+  "acceptance_criteria": [
+    "With unfolded inbox entries, chough next text names the count, the sender, and chough inbox fold, and Open questions stays none until fold. With an empty inbox, next prints no Inbox line."
+  ],
+  "selected_artifacts": [
+    "context",
+    "testing",
+    "tasks",
+    "design"
+  ],
+  "dependencies": [],
+  "answers": {
+    "architecture_risk": "no",
+    "constraints": "specs/cli/cli.3md: tasks.md must not use unchecked boxes, because change check refuses them. Human gates stay plain text.",
+    "public_contract": "no"
+  }
+}
