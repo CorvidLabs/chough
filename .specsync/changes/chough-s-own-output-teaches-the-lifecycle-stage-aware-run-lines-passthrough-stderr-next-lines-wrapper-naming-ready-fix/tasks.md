@@ -9,6 +9,9 @@ artifact: tasks
 
 - [x] Session + criteria (CLI-1..CLI-4)
 - [x] Change + interview
-- [ ] Implement (worker)
-- [ ] Red-first pins + full suite
-- [ ] Review + ship
+- [x] Implement (worker)
+- [x] Red-first pins + full suite
+
+The implementation review, ship, CI, the push and the merge are human-gated and
+happen after verification; per the 2026-10-31 lesson they are plain text, not
+checkboxes.

@@ -329,7 +329,50 @@ fn write(root: &Path, step: &str, arguments: &[String]) -> Result<i32> {
         let _ = crate::direct_writes::created(root, &change);
     }
     pass_through(&output.stdout, &output.stderr)?;
-    Ok(exit_code(output.status.code(), signal(&output.status)))
+    let code = exit_code(output.status.code(), signal(&output.status));
+    // CLI-2 (REQ-cli-teach-lifecycle-1): on success, one stderr Next: line teaches the
+    // chough-native next steps and the human-decision wrapper. Stdout stays SpecSync's
+    // bytes, so JSON callers never see it.
+    if code == 0 && matches!(step, "new" | "answer") {
+        teach_next(step, arguments, &output.stdout);
+    }
+    Ok(code)
+}
+
+/// CLI-2 (REQ-cli-teach-lifecycle-1): the one stderr Next: line after a successful
+/// `chough change new` or `chough change answer`. It names the chough-native next steps
+/// and the human-decision wrapper, and an authorized self-driven run's own actor; a
+/// failure names nothing, and stdout is never touched. A change id SpecSync did not
+/// report is named by the placeholder.
+fn teach_next(step: &str, arguments: &[String], stdout: &[u8]) {
+    let id = if step == "new" {
+        serde_json::from_slice::<serde_json::Value>(stdout)
+            .ok()
+            .and_then(|value| {
+                value
+                    .pointer("/change/id")
+                    .and_then(|id| id.as_str())
+                    .map(String::from)
+            })
+            .unwrap_or_else(|| "<id>".to_string())
+    } else {
+        named_change(step, arguments).unwrap_or("<id>").to_string()
+    };
+    let steps = if step == "new" {
+        format!(
+            "Record this change with `chough checkpoint --native-change {id}`, answer questions with `chough change answer {id} <question> \"<answer>\"`, then run `chough change ready {id}`."
+        )
+    } else {
+        format!(
+            "Answer remaining questions with `chough change answer {id} <question> \"<answer>\"` or run `chough change ready {id}`."
+        )
+    };
+    let next = format!(
+        "{steps} For a human scope decision use `chough checkpoint --awaiting-human \"Approve the scope of {id}\" --drives approve`; on an authorized self-driven run, record your own actor."
+    );
+    let mut err = crate::records::Quiet(io::stderr().lock());
+    let _ = writeln!(err, "Next: {next}");
+    let _ = err.flush();
 }
 
 /// The status read, within the native read bound.

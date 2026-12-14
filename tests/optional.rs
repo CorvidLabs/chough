@@ -149,7 +149,7 @@ fn repeated_validation_needs_authority_honors_stop_and_persists_findings() {
         run["proposal"]
             .as_str()
             .unwrap()
-            .starts_with("Proposed only, not run: specsync change new")
+            .starts_with("Proposed only, not run: chough change new")
     );
     assert_eq!(run["captured_locally"].as_array().unwrap().len(), 1);
     let bug_id = run["captured_locally"][0].as_str().unwrap().to_string();
@@ -1131,4 +1131,36 @@ fn init_with_the_claude_host_prints_the_claude_md_line_and_writes_none() {
     let openai = Fixture::new();
     let output = openai.ok(&["init", "--objective", "An openai project"]);
     assert!(output["claude_md"].is_null(), "{output:#}");
+}
+
+/// CLI-4 (REQ-cli-teach-lifecycle-1): no chough-owned output recommends the raw
+/// `specsync change new`. The only raw mention left in a printed string is the
+/// prohibition "Do not run specsync change new again."; doc comments, which describe
+/// what `chough change new` runs internally and become `--help` text, are not output
+/// recommendations and are skipped.
+#[test]
+fn no_chough_output_recommends_raw_specsync_change_new() {
+    let manifest = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let mut offenders = Vec::new();
+    for entry in fs::read_dir(manifest.join("src")).unwrap() {
+        let path = entry.unwrap().path();
+        if path.extension().is_some_and(|ext| ext != "rs") {
+            continue;
+        }
+        let text = fs::read_to_string(&path).unwrap();
+        for (number, line) in text.lines().enumerate() {
+            if line.trim_start().starts_with("//") {
+                continue;
+            }
+            if line.contains("specsync change new")
+                && !line.contains("Do not run specsync change new again")
+            {
+                offenders.push(format!("{}:{}", path.display(), number + 1));
+            }
+        }
+    }
+    assert!(
+        offenders.is_empty(),
+        "chough output recommends raw specsync change new: {offenders:?}"
+    );
 }

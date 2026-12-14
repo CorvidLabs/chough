@@ -489,11 +489,11 @@ fn both_forms_stay_within_the_cap_with_totals_for_large_records() {
 // and the lesson pointer (REQ-cli-021, REQ-cli-002).
 
 /// done_action's new-cycle steps, shared by the archived-not-done action.
-const NEW_CYCLE: &str = "Start a new cycle: chough stage reset --to intent --reason \"<why>\" (or --to plan when the approved intent already covers the new work), then specsync change new \"<outcome>\" --spec <module> --path <path>, then chough checkpoint --native-change <id> --next-action \"<next step>\".";
+const NEW_CYCLE: &str = "Start a new cycle: chough stage reset --to intent --reason \"<why>\" (or --to plan when the approved intent already covers the new work), then chough change new \"<outcome>\" --spec <module> --path <path>, then chough checkpoint --native-change <id> --next-action \"<next step>\".";
 const RESET: &str = "chough stage reset --to intent --reason \"<why>\"";
 /// After done the session is archived, so the next piece of work starts a new session
 /// (REQ-cli-021, corrected in the 0.6.0 plan's Delta corrections).
-const NEXT_WORK: &str = "Start the next piece of work in a new session: chough session new <key> --objective \"<outcome>\", then specsync change new \"<outcome>\" --spec <module> --path <path>, then chough checkpoint --native-change <id> --next-action \"<next step>\".";
+const NEXT_WORK: &str = "Start the next piece of work in a new session: chough session new <key> --objective \"<outcome>\", then chough change new \"<outcome>\" --spec <module> --path <path>, then chough checkpoint --native-change <id> --next-action \"<next step>\".";
 const NEXT_SESSION: &str = "chough session new <key> --objective \"<outcome>\"";
 
 /// Split a suggested command into arguments, honoring double quotes.
@@ -702,7 +702,8 @@ fn set_mtime(path: &std::path::Path, seconds: u64) {
 /// After the suggested reset the archived rule does not suggest another reset, although
 /// the checkpoint still names the archived change until a new one is recorded: the
 /// reset's new-cycle next action shows at intent, and at plan too, with the command
-/// `specsync change new` rather than the archived gate refusal (issue 76 item 5).
+/// `chough change new` rather than the archived gate refusal (issue 76 item 5;
+/// CLI-4 names the chough wrapper, never the raw command).
 #[cfg(unix)]
 fn assert_after_reset(fixture: &Fixture, from: &str) {
     let next = fixture.ok(&["next", "--json"]);
@@ -718,7 +719,7 @@ fn assert_after_reset(fixture: &Fixture, from: &str) {
     if current != "intent" {
         assert_eq!(
             next["next_valid_action"]["command"],
-            "specsync change new \"<outcome>\" --spec <module> --path <path>",
+            "chough change new \"<outcome>\" --spec <module> --path <path>",
             "{next}"
         );
         assert!(!action.contains("refused:native-archived"), "{action}");
@@ -2467,6 +2468,83 @@ fn status_gives_the_next_valid_action_whole() {
         shown.ends_with(&format!(" [cut]{command}")) && shown.len() <= 512 + command.len(),
         "{shown}"
     );
+}
+
+/// CLI-1 (REQ-cli-teach-lifecycle-1): at intent, design and build a change-carrying
+/// session with no open gate names the command that moves the lifecycle forward and the
+/// human decision that belongs to a person, so a newcomer never strands at
+/// `Continue <stage>` with no Run: line. A session carrying no native change keeps the
+/// generic action (status_gives_the_next_valid_action_whole pins build without one).
+#[cfg(unix)]
+fn change_carrying_at(stage: &str) -> Fixture {
+    let fixture = Fixture::new();
+    fixture.stubs();
+    fixture.native("approved");
+    fixture.init();
+    fixture.ok(&[
+        "checkpoint",
+        "--native-change",
+        "view-change",
+        "--criterion",
+        "LIFE-1",
+    ]);
+    fixture.no_spec_approval("view-change");
+    match stage {
+        "intent" => {}
+        "design" => {
+            fixture.ok(&["stage", "advance", "--json"]);
+        }
+        "build" => {
+            fixture.ok(&["stage", "advance", "--json"]);
+            fixture.ok(&["stage", "skip", "--json", "--reason", "No visuals"]);
+            fixture.ok(&["stage", "advance", "--json"]);
+        }
+        other => panic!("unexpected stage {other}"),
+    }
+    fixture
+}
+
+#[cfg(unix)]
+#[test]
+fn a_change_carrying_session_gets_a_stage_aware_run_line_at_intent_design_and_build() {
+    for (stage, hint, why, command) in [
+        (
+            "intent",
+            "ask the human to approve it (`chough checkpoint --awaiting-human \"Approve intent\" --holds intent`)",
+            "Human intent must be confirmed before planning",
+            "chough stage advance --to plan",
+        ),
+        (
+            "design",
+            "ask the human to approve them (`chough checkpoint --awaiting-human \"Approve design\" --holds design`)",
+            "Design changes need human approval",
+            "chough stage advance",
+        ),
+        (
+            "build",
+            "Implement within approved scope, record self-driven steps under your own actor",
+            "Build ends at `test`, not at `check` or `ship`",
+            "chough stage advance",
+        ),
+    ] {
+        let fixture = change_carrying_at(stage);
+        let next = fixture.ok(&["next", "--json"]);
+        let action = next["next_valid_action"]["action"].as_str().unwrap();
+        assert!(
+            action.starts_with(&format!("Continue {stage}:")),
+            "{stage}: {action}"
+        );
+        assert!(action.contains(hint), "{stage}: {action}");
+        let reason = next["next_valid_action"]["reason"].as_str().unwrap();
+        assert!(reason.contains(why), "{stage}: {reason}");
+        assert_eq!(
+            next["next_valid_action"]["command"].as_str().unwrap(),
+            command,
+            "{stage}"
+        );
+        let shown = text(&fixture, &["next"]);
+        assert!(shown.contains(&format!("  Run: {command}\n")), "{shown}");
+    }
 }
 
 /// t37f's seed capture: after a migration, or once a session has finished, the latest

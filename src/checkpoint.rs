@@ -1034,7 +1034,7 @@ fn ensure_native_change_known(root: &Path, change: &str) -> Result<()> {
     if response.value.is_none() {
         let section = &response.section;
         bail!(
-            "refused:native-change-unknown: SpecSync did not report native change {change}, so it was not recorded and the checkpoint is unchanged.\n{} ({}): {}\nRun `specsync change status {change}` or create the change with `specsync change new`.",
+            "refused:native-change-unknown: SpecSync did not report native change {change}, so it was not recorded and the checkpoint is unchanged.\n{} ({}): {}\nRun `specsync change status {change}` or create the change with `chough change new`.",
             section.source,
             section.state,
             section.content.trim_end()

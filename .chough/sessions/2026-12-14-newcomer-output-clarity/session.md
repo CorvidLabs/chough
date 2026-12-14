@@ -5,7 +5,7 @@ aliases: [newcomer-output-clarity]
 objective: "Make chough's own output teach the lifecycle to any newcomer agent (gemini-4-neon stranger-lens proposals, verified against chough 0.6.5 source): stage-aware Run:/Next: lines at intent/design/build, a stderr Next: line on chough change new/answer passthrough, ready fix-line rewrites that name the chough wrapper for human decisions vs the agent's own actor for self-driven steps, and a missing-delta finding that names the exact delta file path and heading grammar. Leif's program direction (pi chat 01a26abf, 2026-12-14 ~21:15): 'Continue working with Gemini and making Chough amazing for any agent you throw it at, Bonsai, Qwen, or GLM locally... use Gemini as your advice.' Leif also ruled raw approve trusting --actor is by design; these changes are output-only guidance."
 intent_scope: ""
 modules: []
-stage: build
+stage: accept
 stage_status: active
 iteration: 1
 callers: []
@@ -15,13 +15,26 @@ criteria: [CLI-1, CLI-2, CLI-3, CLI-4]
 requirements: []
 cases: []
 design: []
-files: []
+files:
+  - src/stage.rs
+  - src/change.rs
+  - src/ready.rs
+  - src/validate.rs
+  - src/checkpoint.rs
+  - tests/next.rs
+  - tests/change.rs
+  - tests/ready.rs
+  - tests/stages.rs
+  - tests/optional.rs
+  - .chough/cases/cli.newcomer-output-clarity.cases.toml
+  - changelog.d/2026-12-14-chough-s-own-output-teaches-the-lifecycle-stage-aware-run-lines-passthrough-stderr-next-lines-wrapper-naming-ready-fix.md
+  - tests/humans.rs
 observations: []
 bugs: []
 blockers: []
 waiting_on_human: []
 run_consents: []
-next: Continue build
+next: Continue accept
 ---
 # Make chough's own output teach the lifecycle to any newcomer agent (gemini-4-neon stranger-lens proposals, verified against chough 0.6.5 source): stage-aware Run:/Next: lines at intent/design/build, a stderr Next: line on chough change new/answer passthrough, ready fix-line rewrites that name the chough wrapper for human decisions vs the agent's own actor for self-driven steps, and a missing-delta finding that names the exact delta file path and heading grammar. Leif's program direction (pi chat 01a26abf, 2026-12-14 ~21:15): 'Continue working with Gemini and making Chough amazing for any agent you throw it at, Bonsai, Qwen, or GLM locally... use Gemini as your advice.' Leif also ruled raw approve trusting --actor is by design; these changes are output-only guidance.
 
@@ -74,4 +87,36 @@ Make chough's own output teach the lifecycle to any newcomer agent (gemini-4-neo
   - native_change: chough-s-own-output-teaches-the-lifecycle-stage-aware-run-lines-passthrough-stderr-next-lines-wrapper-naming-ready-fix
   - gate: native:approved
   - revision: 38c2b58cd1b5716d2f27fd45fe54081be0be0730
+  - by: unknown agent (hc t1t7)
+- 2026-12-14T04:11:44Z · advance · build → test · native:approved ^t-7b1283
+  - native_change: chough-s-own-output-teaches-the-lifecycle-stage-aware-run-lines-passthrough-stderr-next-lines-wrapper-naming-ready-fix
+  - gate: native:approved
+  - revision: 4482ea9247a2986b19c68526db3f02dba271820c
+  - by: unknown agent (hc t1t7)
+- 2026-12-14T05:19:33Z · direct-native-write · test → test · chough-s-own-output-teaches-the-lifecycle-stage-aware-run-lines-passthrough-stderr-next-lines-wrapper-naming-ready-fix's lifecycle records changed outside Chough: state.json changed, approvals.json changed; state approved → draft ^t-20d65f
+  - native_change: chough-s-own-output-teaches-the-lifecycle-stage-aware-run-lines-passthrough-stderr-next-lines-wrapper-naming-ready-fix
+  - revision: 4482ea9247a2986b19c68526db3f02dba271820c
+  - direct_write:
+    - change: chough-s-own-output-teaches-the-lifecycle-stage-aware-run-lines-passthrough-stderr-next-lines-wrapper-naming-ready-fix
+    - files:
+      - state.json: changed
+      - approvals.json: changed
+    - before_state: approved
+    - after_state: draft
+  - by: unknown agent (hc t1t7)
+- 2026-12-14T05:19:33Z · direct-native-write · test → test · chough-s-own-output-teaches-the-lifecycle-stage-aware-run-lines-passthrough-stderr-next-lines-wrapper-naming-ready-fix's lifecycle records changed outside Chough: state.json changed, approvals.json changed; state draft → approved ^t-c75804
+  - native_change: chough-s-own-output-teaches-the-lifecycle-stage-aware-run-lines-passthrough-stderr-next-lines-wrapper-naming-ready-fix
+  - revision: 4482ea9247a2986b19c68526db3f02dba271820c
+  - direct_write:
+    - change: chough-s-own-output-teaches-the-lifecycle-stage-aware-run-lines-passthrough-stderr-next-lines-wrapper-naming-ready-fix
+    - files:
+      - state.json: changed
+      - approvals.json: changed
+    - before_state: draft
+    - after_state: approved
+  - by: unknown agent (hc t1t7)
+- 2026-12-14T05:19:33Z · advance · test → accept · native:approved ^t-aef162
+  - native_change: chough-s-own-output-teaches-the-lifecycle-stage-aware-run-lines-passthrough-stderr-next-lines-wrapper-naming-ready-fix
+  - gate: native:approved
+  - revision: 4482ea9247a2986b19c68526db3f02dba271820c
   - by: unknown agent (hc t1t7)

@@ -204,12 +204,25 @@ fn specsync_output_and_exit_code_pass_through_byte_for_byte() {
         b"Error: refused: the interview is unfinished\nrun `specsync change answer`";
     fs::write(fixture.root().join(".stub-out"), stdout).unwrap();
     fs::write(fixture.root().join(".stub-err"), stderr).unwrap();
+    // CLI-2 (REQ-cli-teach-lifecycle-1): on exit 0, `new` and `answer` add one stderr
+    // Next: line after SpecSync's bytes; stdout stays SpecSync's bytes for every step.
+    // This stub's stdout holds no change id, so `new` names the placeholder.
+    let next_new = "Next: Record this change with `chough checkpoint --native-change <id>`, answer questions with `chough change answer <id> <question> \"<answer>\"`, then run `chough change ready <id>`. For a human scope decision use `chough checkpoint --awaiting-human \"Approve the scope of <id>\" --drives approve`; on an authorized self-driven run, record your own actor.\n";
+    let next_answer = "Next: Answer remaining questions with `chough change answer free-shipping <question> \"<answer>\"` or run `chough change ready free-shipping`. For a human scope decision use `chough checkpoint --awaiting-human \"Approve the scope of free-shipping\" --drives approve`; on an authorized self-driven run, record your own actor.\n";
     for code in ["0", "1", "3"] {
         fixture.write(".stub-exit", code);
         for (chough, _) in steps() {
             let output = run_env(&fixture, &chough, &[]);
             assert_eq!(output.stdout, stdout, "{chough:?} stdout, exit {code}");
-            assert_eq!(output.stderr, stderr, "{chough:?} stderr, exit {code}");
+            let mut expected = stderr.to_vec();
+            if code == "0" {
+                match chough[1] {
+                    "new" => expected.extend_from_slice(next_new.as_bytes()),
+                    "answer" => expected.extend_from_slice(next_answer.as_bytes()),
+                    _ => {}
+                }
+            }
+            assert_eq!(output.stderr, expected, "{chough:?} stderr, exit {code}");
             assert_eq!(
                 output.status.code(),
                 Some(code.parse().unwrap()),
@@ -217,6 +230,59 @@ fn specsync_output_and_exit_code_pass_through_byte_for_byte() {
             );
         }
     }
+}
+
+/// CLI-2 (REQ-cli-teach-lifecycle-1): `chough change new` and `chough change answer`
+/// print one stderr Next: line on exit 0, naming the change's id, the chough-native
+/// next steps and the human-decision wrapper; stdout stays SpecSync's bytes, and a
+/// refusal prints no Next: line.
+#[test]
+fn change_new_and_answer_print_one_stderr_next_line_on_success() {
+    let fixture = fixture();
+    fs::write(
+        fixture.root().join(".stub-out"),
+        b"{\"change\":{\"id\":\"free-shipping\"}}\n",
+    )
+    .unwrap();
+    fs::write(fixture.root().join(".stub-err"), b"drafted\n").unwrap();
+    let output = run_env(
+        &fixture,
+        &["change", "new", "Free shipping", "--spec", "shipping"],
+        &[],
+    );
+    assert!(output.status.success());
+    assert_eq!(output.stdout, b"{\"change\":{\"id\":\"free-shipping\"}}\n");
+    assert_eq!(
+        output.stderr,
+        b"drafted\nNext: Record this change with `chough checkpoint --native-change free-shipping`, answer questions with `chough change answer free-shipping <question> \"<answer>\"`, then run `chough change ready free-shipping`. For a human scope decision use `chough checkpoint --awaiting-human \"Approve the scope of free-shipping\" --drives approve`; on an authorized self-driven run, record your own actor.\n"
+    );
+    // A refusal keeps SpecSync's stderr and adds no Next: line.
+    fixture.write(".stub-exit", "1");
+    let output = run_env(
+        &fixture,
+        &["change", "new", "Free shipping", "--spec", "shipping"],
+        &[],
+    );
+    assert_eq!(output.status.code(), Some(1));
+    assert_eq!(output.stderr, b"drafted\n");
+    fixture.write(".stub-exit", "0");
+    let output = run_env(
+        &fixture,
+        &[
+            "change",
+            "answer",
+            "free-shipping",
+            "constraints",
+            "No external services",
+        ],
+        &[],
+    );
+    assert!(output.status.success());
+    assert_eq!(output.stdout, b"{\"change\":{\"id\":\"free-shipping\"}}\n");
+    assert_eq!(
+        output.stderr,
+        b"drafted\nNext: Answer remaining questions with `chough change answer free-shipping <question> \"<answer>\"` or run `chough change ready free-shipping`. For a human scope decision use `chough checkpoint --awaiting-human \"Approve the scope of free-shipping\" --drives approve`; on an authorized self-driven run, record your own actor.\n"
+    );
 }
 
 #[test]

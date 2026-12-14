@@ -215,6 +215,7 @@ fn load(root: &Path, id: &str) -> Result<Change> {
 fn collect(root: &Path, change: &Change) -> Vec<Finding> {
     let mut findings = Vec::new();
     findings.extend(stale_findings(root, change));
+    findings.extend(delta_findings(root, change));
     findings.extend(specsync_findings(root, change));
     findings.extend(case_findings(root, change));
     findings.extend(path_findings(root, change));
@@ -436,11 +437,63 @@ fn approval_findings(root: &Path, change: &Change) -> Vec<Finding> {
                     crate::leaks::printable(message, true)
                 ),
                 // SpecSync's own fix is shown, never run: it may hold a placeholder.
+                // CLI-3 (REQ-cli-teach-lifecycle-1): a raw specsync answer/approve fix
+                // is shown as the chough form, naming the wrapper for a human decision
+                // and the run's own actor for an authorized self-driven step.
                 fix: match check.get("fix").and_then(Value::as_str) {
-                    Some(fix) => crate::leaks::printable(fix, true).into_owned(),
+                    Some(fix) => wrapped_fix(&crate::leaks::printable(fix, true), &change.id),
                     None => format!("chough change ready {}", change.id),
                 },
             }
+        })
+        .collect()
+}
+
+/// CLI-3 (REQ-cli-teach-lifecycle-1): SpecSync's fix string shown as the chough form.
+/// A raw `specsync change answer` names the chough wrapper; a raw `specsync change
+/// approve` names both layers, because a human decides the scope at the gate and an
+/// authorized self-driven run records its own actor (Leif's ruling: raw approve
+/// trusting `--actor` is by design for a self-driven run; the chough gate is the layer
+/// for human decisions).
+fn wrapped_fix(fix: &str, id: &str) -> String {
+    if let Some(rest) = fix.strip_prefix("specsync change answer") {
+        format!("chough change answer{rest}")
+    } else if fix.starts_with("specsync change approve") {
+        format!(
+            "chough checkpoint --awaiting-human \"Approve the scope of {id}\" --drives approve (human decision) or specsync change approve {id} --actor \"<your-agent-actor>\" (authorized self-driven run only)"
+        )
+    } else {
+        fix.to_string()
+    }
+}
+
+/// CLI-3 (REQ-cli-teach-lifecycle-1): a change that declares specs but holds no delta
+/// file for one is named with the exact path and the heading grammar the delta parser
+/// accepts. The module-set rule stays SpecSync's (its approval dry run names missing
+/// and extra modules); this names the file a newcomer must write, so the schema is
+/// never learned by trial and error. An empty delta file carries no delta either.
+fn delta_findings(root: &Path, change: &Change) -> Vec<Finding> {
+    if change.no_spec_change {
+        return Vec::new();
+    }
+    change
+        .affected_specs
+        .iter()
+        .filter(|module| {
+            let path = change_dir(root, &change.id)
+                .join("deltas")
+                .join(format!("{module}.md"));
+            !fs::read_to_string(&path).is_ok_and(|text| !text.trim().is_empty())
+        })
+        .map(|module| Finding {
+            text: format!(
+                "missing delta file .specsync/changes/{}/deltas/{module}.md for affected spec {module}",
+                change.id
+            ),
+            fix: format!(
+                "create .specsync/changes/{}/deltas/{module}.md with ## Added | ## Modified | ## Removed and ### REQUIREMENT <REQ-id> | ### SPEC SECTION <name>, then run chough change ready {}",
+                change.id, change.id
+            ),
         })
         .collect()
 }

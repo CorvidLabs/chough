@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "attempts": [
+    {
+      "timestamp": 1797224939,
+      "commit": "4482ea9247a2986b19c68526db3f02dba271820c",
+      "contract_digest": "",
+      "workspace_digest": "",
+      "passed": false,
+      "commands": [],
+      "requirement_ids": [],
+      "refusal": "tasks.md contains incomplete tasks: finish the 1 open task in `.specsync/changes/chough-s-own-output-teaches-the-lifecycle-stage-aware-run-lines-passthrough-stderr-next-lines-wrapper-naming-ready-fix/tasks.md` (line 14: \"Review + ship\") and mark it `[x]`, then re-run `specsync change check chough-s-own-output-teaches-the-lifecycle-stage-aware-run-lines-passthrough-stderr-next-lines-wrapper-naming-ready-fix`"
+    },
+    {
+      "timestamp": 1797225584,
+      "commit": "4482ea9247a2986b19c68526db3f02dba271820c",
+      "contract_digest": "58fbae05c1fa49e989e992e5de713d4f64cf96b358876ac59034c27ea177aa41",
+      "execution_digest": "12f47519ed8679140cdf3eb213c50592e19b7da91c826a89bcd6aebd15fa405b",
+      "workspace_digest": "b6dcaa11361ba4f4110c8cc24dce4707b3acbc23ff8e006e037833d379e4cef4",
+      "passed": true,
+      "commands": [
+        {
+          "command": "specsync check --spec cli --spec history --spec records --spec reporting",
+          "success": true,
+          "exit_code": 0
+        }
+      ],
+      "requirement_ids": [
+        "REQ-cli-teach-lifecycle-1"
+      ]
+    },
+    {
+      "timestamp": 1797229630,
+      "commit": "4482ea9247a2986b19c68526db3f02dba271820c",
+      "contract_digest": "",
+      "workspace_digest": "",
+      "passed": false,
+      "commands": [],
+      "requirement_ids": [],
+      "refusal": "verification cannot start: no requirement evidence for REQ-cli-076; add a row for it to the `## Requirement evidence` table in .specsync/changes/chough-s-own-output-teaches-the-lifecycle-stage-aware-run-lines-passthrough-stderr-next-lines-wrapper-naming-ready-fix/testing.md"
+    },
+    {
+      "timestamp": 1797229660,
+      "commit": "4482ea9247a2986b19c68526db3f02dba271820c",
+      "contract_digest": "63890fc8c7652ec7812b14dd8feb4b2a49fe5b9475727c68bd6e114ccd4447a4",
+      "execution_digest": "14fd1b44ca7ed9304cfada24c76d225e6bd8d64294a3a19ba9da125d56179834",
+      "workspace_digest": "1cbda8dec03092e5a42f80fadae284ad9527515e07fbc4f67c0fc50d7976bf2c",
+      "passed": true,
+      "commands": [
+        {
+          "command": "specsync check --spec cli --spec history --spec records --spec reporting",
+          "success": true,
+          "exit_code": 0
+        }
+      ],
+      "requirement_ids": [
+        "REQ-cli-076"
+      ]
+    }
+  ]
+}
