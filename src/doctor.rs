@@ -58,6 +58,7 @@ enum Kind {
     SkillOutdated,
     SkillUninspected,
     StaleBugLinks,
+    RelayedApprovals,
 }
 
 impl Kind {
@@ -84,6 +85,7 @@ impl Kind {
             Self::SkillOutdated => "skill_outdated",
             Self::SkillUninspected => "skill_uninspected",
             Self::StaleBugLinks => "stale_bug_links",
+            Self::RelayedApprovals => "relayed_approvals",
         }
     }
 }
@@ -1676,6 +1678,7 @@ fn findings(root: &Path, args: &DoctorArgs) -> Result<Vec<Finding>> {
         found.extend(session_findings(root, args)?);
         found.extend(timeline_findings(root));
         found.extend(alias_findings(root));
+        found.extend(relayed_approval_findings(root));
     }
     found.extend(oversize_findings(root, &files)?);
     if migrated {
@@ -1692,6 +1695,61 @@ fn findings(root: &Path, args: &DoctorArgs) -> Result<Vec<Finding>> {
     }
     found.extend(skill_outdated(root));
     Ok(found)
+}
+
+/// REQ-cli-075: gate approvals recorded as relayed claims. Doctor surfaces them as one
+/// advisory finding — a count and each approval's session and gate — so a reviewer can
+/// check the citations. It authenticates nothing, resolves no citation and records no
+/// decision: chough has no access to the sessions a citation names (FLOW-16). The scan
+/// is read-only over the decision records doctor already reads, in open sessions and
+/// archived stories alike; a tree with no relayed approval shows no finding.
+fn relayed_approval_findings(root: &Path) -> Vec<Finding> {
+    // The provenance every relayed decision line carries (checkpoint.rs `decision_text`).
+    const MARKER: &str = "a relayed claim, not authenticated";
+    let mut approvals: Vec<(String, String)> = vec![];
+    let records = records_in(root, sessions::DIR, true)
+        .into_iter()
+        .chain(records_in(root, STORIES, false));
+    for (path, record) in records {
+        let Some(decisions) = record.section(crate::session_md::DECISIONS) else {
+            continue;
+        };
+        let session = match record.scalar("id") {
+            Some(id) if !id.is_empty() => id.to_string(),
+            _ => path.clone(),
+        };
+        for line in decisions.lines() {
+            if !line.contains(MARKER) {
+                continue;
+            }
+            // `<who> decided "<gate>": "<words>" ...` — the gate follows `decided "`.
+            let gate = line
+                .split_once("decided \"")
+                .and_then(|(_, rest)| rest.split_once('"'))
+                .map(|(gate, _)| gate.trim().to_string())
+                .filter(|gate| !gate.is_empty())
+                .unwrap_or_else(|| "(gate not parsed)".to_string());
+            approvals.push((session.clone(), gate));
+        }
+    }
+    if approvals.is_empty() {
+        return vec![];
+    }
+    let mut finding = Finding::new(
+        Kind::RelayedApprovals,
+        ".chough",
+        "none: review each named citation to confirm the human decided it; the finding changes no record, as the other advisory findings do".to_string(),
+        false,
+    );
+    finding.advisory = true;
+    finding.detail = Some(json!({
+        "count": approvals.len(),
+        "approvals": approvals
+            .iter()
+            .map(|(session, gate)| json!({ "session": session, "gate": gate }))
+            .collect::<Vec<_>>(),
+    }));
+    vec![finding]
 }
 
 /// REQ-history-012 (#347): one finding per bug whose body links an evidence entry that
@@ -2103,7 +2161,8 @@ fn apply(root: &Path, finding: &Finding, _args: &DoctorArgs, reason: Option<&str
         | Kind::ConflictMarkers
         | Kind::GitOperation
         | Kind::PossibleConflictSeparator
-        | Kind::PossibleFencedConflict => {
+        | Kind::PossibleFencedConflict
+        | Kind::RelayedApprovals => {
             bail!("{} has no fix", finding.kind.name())
         }
         Kind::Leak => {
