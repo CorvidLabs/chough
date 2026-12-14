@@ -1,6 +1,6 @@
 ---
 id: the-linux-test-container-runs-as-a-user-that-does-not-collide-with-the-leak-tests-example-username-so-the-verify-lane-s
-state: verifying
+state: archived
 type: bug_fix
 base_commit: 5ac11a0e7b3c0b2b6ee3af729be5f04b3c28bb10
 ---

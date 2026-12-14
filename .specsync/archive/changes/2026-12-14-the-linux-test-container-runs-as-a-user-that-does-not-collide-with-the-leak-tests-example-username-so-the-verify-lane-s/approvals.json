@@ -45,6 +45,13 @@
         "where": "pi chat 01a26b42-6458-764a-916d-e29f82d19fd6, 2026-12-13 about 23:23 UTC, scope-approval gate #1 (list 88fa89fa8e1d) for the Linux-lane leak false-positive fix, question-tool selection 'Approve the scope', relayed by pi",
         "recorded_by": "pi (Qwen4-35B-A3B-oQ6e-mtp, session 01a26b42)"
       }
+    },
+    {
+      "gate": "finalization",
+      "actor": "specsync:finalization",
+      "timestamp": 1797209173,
+      "digest": "d30691d7247c855122fa7984565d4ceecc251dd7e36ae1c55845535689d61faa",
+      "note": "Same-PR finalization closing digest"
     }
   ],
   "reopenings": []
