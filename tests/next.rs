@@ -732,6 +732,44 @@ fn assert_after_reset(fixture: &Fixture, from: &str) {
     assert_eq!(status["next_valid_action"], action);
 }
 
+/// Unfolded inbox entries are not Open threads until `chough inbox fold`. `chough next`
+/// still names them, with the sender, so a second agent's report is not invisible.
+#[test]
+fn next_names_unfolded_inbox_entries_before_they_are_folded() {
+    let fixture = Fixture::new();
+    fixture.ok(&["session", "new", "alpha", "--objective", "Hear the inbox"]);
+    let before = text(&fixture, &["next"]);
+    assert!(!before.contains("Inbox:"), "{before}");
+    let id = fixture.id_of("alpha");
+    for (kind, body) in [
+        ("question", "SYNTHETIC question"),
+        ("completed", "SYNTHETIC done"),
+    ] {
+        fixture.ok(&[
+            "inbox",
+            "add",
+            "--session",
+            &id,
+            "--from",
+            "agent-2",
+            "--kind",
+            kind,
+            "--text",
+            body,
+        ]);
+    }
+    let shown = text(&fixture, &["next"]);
+    assert!(
+        shown.contains("Inbox: 2 unfolded from agent-2 (chough inbox fold)"),
+        "{shown}"
+    );
+    assert!(shown.contains("Open questions: none"), "{shown}");
+    let next = fixture.ok(&["next", "--json"]);
+    assert_eq!(next["inbox"]["unfolded"], 2, "{next}");
+    assert_eq!(next["inbox"]["from"][0], "agent-2", "{next}");
+    assert_eq!(next["inbox"]["from_total"], 1, "{next}");
+}
+
 #[cfg(unix)]
 #[test]
 fn an_archived_change_before_done_names_a_new_cycle_not_continue() {
