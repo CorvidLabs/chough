@@ -19,7 +19,11 @@ files: []
 observations: []
 bugs: []
 blockers: []
-waiting_on_human: []
+waiting_on_human:
+  - gate: "Implementation review of chough-owned-bootstrap-paths-are-exempt-from-the-affected-paths-outside-check-in-chough-change-ready (REQ-cli-ready-bootstrap-1, CHECK-1/CHECK-2): exempt chough's own bootstrap paths from the ready outside-check; scope gate approved on your '2: yes'; 1067 tests 0 failed; ships as a PR to chough main"
+    holds: accept
+    drives: review
+    opened: 2026-12-14T03:03:16Z
 run_consents: []
 next: Continue accept
 ---
@@ -84,4 +88,10 @@ Dogfood run 3, chough on chough: fix the affected-paths bootstrap loop filed 202
   - native_change: chough-owned-bootstrap-paths-are-exempt-from-the-affected-paths-outside-check-in-chough-change-ready
   - gate: native:approved
   - revision: f06068e370411ed914af44363a5af235d4d76105
+  - by: unknown agent (hc t1t7)
+- 2026-12-14T03:03:16Z · gate-opened · accept → accept · Implementation review of chough-owned-bootstrap-paths-are-exempt-from-the-affected-paths-outside-check-in-chough-change-ready (REQ-cli-ready-bootstrap-1, CHECK-1/CHECK-2): exempt chough's own bootstrap paths from the ready outside-check; scope gate approved on your '2: yes'; 1067 tests 0 failed; ships as a PR to chough main ^t-06ebae
+  - native_change: chough-owned-bootstrap-paths-are-exempt-from-the-affected-paths-outside-check-in-chough-change-ready
+  - revision: 350914480e54cdd3e25ac806c10c93a4c1aecde9
+  - holds: accept
+  - drives: review
   - by: unknown agent (hc t1t7)
