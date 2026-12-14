@@ -5,11 +5,11 @@ aliases: [chough-on-chough-affected-paths]
 objective: "Dogfood run 3, chough on chough: fix the affected-paths bootstrap loop filed 2026-12-14 (fresh chough init makes ~30 chough-owned bootstrap files report 'outside the declared paths' in chough change ready, and the ready() fix line grows on every retry). Full chough cycle in chough's own repo; observe and journal the friction of chough-on-chough. Leif's standing direction 2026-12-14 (pi chat 01a26abf): dogfood chough on itself and tob; observe and improve."
 intent_scope: ""
 modules: []
-stage: intent
+stage: test
 stage_status: active
 iteration: 1
 callers: []
-native_change: ""
+native_change: chough-owned-bootstrap-paths-are-exempt-from-the-affected-paths-outside-check-in-chough-change-ready
 pr: ""
 criteria: [CHECK-1, CHECK-2]
 requirements: []
@@ -21,7 +21,7 @@ bugs: []
 blockers: []
 waiting_on_human: []
 run_consents: []
-next: Read scoped intent and native status, then choose the next action within the authorized scope.
+next: Continue test
 ---
 # Dogfood run 3, chough on chough: fix the affected-paths bootstrap loop filed 2026-12-14 (fresh chough init makes ~30 chough-owned bootstrap files report 'outside the declared paths' in chough change ready, and the ready() fix line grows on every retry). Full chough cycle in chough's own repo; observe and journal the friction of chough-on-chough. Leif's standing direction 2026-12-14 (pi chat 01a26abf): dogfood chough on itself and tob; observe and improve.
 
@@ -33,6 +33,8 @@ Dogfood run 3, chough on chough: fix the affected-paths bootstrap loop filed 202
 
 ## Decisions and why
 
+- leif decided "chough-on-chough scope approval (dogfood run 3): exempt chough's own bootstrap paths (.agents, .chough, .specsync baseline, hi/, INTENT.md, knowledge/, .gitattributes) from the affected-paths outside check in chough change ready (REQ-cli-ready-bootstrap-1, CHECK-1/CHECK-2); the doctor stale-AGENTS.md warning stays a separate candidate; fix line completeness is preserved": "yes" (pi chat session 01a26abf-ffc9-7183-8cd3-baf23b3f5b45, 2026-12-14 ~20:35 local — Leif's numbered reply '2: yes' answering my scope-gate ask for the chough-on-chough affected-paths bootstrap exemption (REQ-cli-ready-bootstrap-1, CHECK-1/CHECK-2); this record closes only that gate. His '1: merge' covered tob PR #156; '3: yes' covered reconciling chough's diverged local main.); recorded by pi agent (GLM-5.3-Flash orchestrator seat, chough-on-chough run 3); a relayed claim, not authenticated; ran specsync change approve chough-owned-bootstrap-paths-are-exempt-from-the-affected-paths-outside-check-in-chough-change-ready as 0xLeif
+
 ## What was verified
 
 ## Open threads
@@ -41,4 +43,40 @@ Dogfood run 3, chough on chough: fix the affected-paths bootstrap loop filed 202
 
 - 2026-12-14T02:47:45Z · start · intent → intent · Dogfood run 3, chough on chough: fix the affected-paths bootstrap loop filed 2026-12-14 (fresh chough init makes ~30 chough-owned bootstrap files report 'outside the declared paths' in chough change ready, and the ready() fix line grows on every retry). Full chough cycle in chough's own repo; observe and journal the friction of chough-on-chough. Leif's standing direction 2026-12-14 (pi chat 01a26abf): dogfood chough on itself and tob; observe and improve. ^t-3df556
   - revision: cea123b9286ff5db3b2390061c76f34f3263797e
+  - by: unknown agent (hc t1t7)
+- 2026-12-14T02:49:28Z · gate-opened · intent → intent · chough-on-chough scope approval (dogfood run 3): exempt chough's own bootstrap paths (.agents, .chough, .specsync baseline, hi/, INTENT.md, knowledge/, .gitattributes) from the affected-paths outside check in chough change ready (REQ-cli-ready-bootstrap-1, CHECK-1/CHECK-2); the doctor stale-AGENTS.md warning stays a separate candidate; fix line completeness is preserved ^t-76aa9e
+  - revision: a66a54116f43b3c96d9cc7e1caab6973e5a58e58
+  - holds: intent
+  - drives: approve
+  - by: unknown agent (hc t1t7)
+- 2026-12-14T02:55:18Z · gate-closed · intent → intent · chough-on-chough scope approval (dogfood run 3): exempt chough's own bootstrap paths (.agents, .chough, .specsync baseline, hi/, INTENT.md, knowledge/, .gitattributes) from the affected-paths outside check in chough change ready (REQ-cli-ready-bootstrap-1, CHECK-1/CHECK-2); the doctor stale-AGENTS.md warning stays a separate candidate; fix line completeness is preserved ^t-4f365f
+  - native_change: chough-owned-bootstrap-paths-are-exempt-from-the-affected-paths-outside-check-in-chough-change-ready
+  - revision: a66a54116f43b3c96d9cc7e1caab6973e5a58e58
+  - relayed_by:
+    - decided_by: leif
+    - words: yes
+    - where: pi chat session 01a26abf-ffc9-7183-8cd3-baf23b3f5b45, 2026-12-14 ~20:35 local — Leif's numbered reply '2: yes' answering my scope-gate ask for the chough-on-chough affected-paths bootstrap exemption (REQ-cli-ready-bootstrap-1, CHECK-1/CHECK-2); this record closes only that gate. His '1: merge' covered tob PR #156; '3: yes' covered reconciling chough's diverged local main.
+    - recorded_by: pi agent (GLM-5.3-Flash orchestrator seat, chough-on-chough run 3)
+    - summary_digest: d5f4a3936864b1e6260477a1662efc25fe8a76c252696007e9f470fc81575136
+    - list: cda5fbdd42af
+    - native: specsync change approve chough-owned-bootstrap-paths-are-exempt-from-the-affected-paths-outside-check-in-chough-change-ready
+    - actor: 0xLeif
+  - by: unknown agent (hc t1t7)
+- 2026-12-14T02:55:22Z · advance · intent → design ·  ^t-e1b55b
+  - native_change: chough-owned-bootstrap-paths-are-exempt-from-the-affected-paths-outside-check-in-chough-change-ready
+  - revision: a66a54116f43b3c96d9cc7e1caab6973e5a58e58
+  - by: unknown agent (hc t1t7)
+- 2026-12-14T02:55:22Z · advance · design → plan ·  ^t-92c011
+  - native_change: chough-owned-bootstrap-paths-are-exempt-from-the-affected-paths-outside-check-in-chough-change-ready
+  - revision: a66a54116f43b3c96d9cc7e1caab6973e5a58e58
+  - by: unknown agent (hc t1t7)
+- 2026-12-14T02:55:23Z · advance · plan → build · native:approved ^t-5f442a
+  - native_change: chough-owned-bootstrap-paths-are-exempt-from-the-affected-paths-outside-check-in-chough-change-ready
+  - gate: native:approved
+  - revision: a66a54116f43b3c96d9cc7e1caab6973e5a58e58
+  - by: unknown agent (hc t1t7)
+- 2026-12-14T02:55:23Z · advance · build → test · native:approved ^t-a2f205
+  - native_change: chough-owned-bootstrap-paths-are-exempt-from-the-affected-paths-outside-check-in-chough-change-ready
+  - gate: native:approved
+  - revision: a66a54116f43b3c96d9cc7e1caab6973e5a58e58
   - by: unknown agent (hc t1t7)
