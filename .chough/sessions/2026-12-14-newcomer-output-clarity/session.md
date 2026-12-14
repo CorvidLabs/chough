@@ -47,6 +47,7 @@ Make chough's own output teach the lifecycle to any newcomer agent (gemini-4-neo
 ## Decisions and why
 
 - leif decided "Newcomer-output-clarity scope approval (gemini-proposed, program direction 'making chough amazing for any agent'): stage-aware Run: lines at intent/design/build; stderr Next: lines on change new/answer (stdout unchanged); ready fix lines naming the human wrapper vs self-driven actor; missing-delta finding with exact path + heading grammar; no raw specsync change new in chough output. Output-only, ~60-80 LOC + snapshot tests.": "yes" (pi chat session 01a26abf-ffc9-7183-8cd3-baf23b3f5b45, 2026-12-14 ~21:20 local — Leif's 'yes' replying to my scope-gate ask for the newcomer-output-clarity change (stage-aware Run lines, passthrough stderr Next lines, wrapper-naming ready fix lines, missing-delta finding; output-only ~60-80 LOC). Recorded by the GLM orchestrator seat. Execution plan stated in the same message: qwen4-worker implements red-first, GLM second-family review, gemini stranger-lens check.); recorded by pi agent (GLM-5.3-Flash orchestrator seat, newcomer-output-clarity); a relayed claim, not authenticated; ran specsync change approve chough-s-own-output-teaches-the-lifecycle-stage-aware-run-lines-passthrough-stderr-next-lines-wrapper-naming-ready-fix as 0xLeif
+- leif decided "Scope approval (round 2) for chough-s-own-output-teaches-the-lifecycle-stage-aware-run-lines-passthrough-stderr-next-lines-wrapper-naming-ready-fix — extended AC4 (raw specsync status/check sites), send-back re-scope": "yes" (pi chat (this session), message 'Merge 464, yes, and ship 1175' — the 'yes' answered the clarity round-2 scope ask, 2026-12-14); recorded by GLM-5.3-Flash orchestrator (pi, omlx); a relayed claim, not authenticated; ran specsync change approve chough-s-own-output-teaches-the-lifecycle-stage-aware-run-lines-passthrough-stderr-next-lines-wrapper-naming-ready-fix as 0xLeif
 
 ## What was verified
 
@@ -119,4 +120,66 @@ Make chough's own output teach the lifecycle to any newcomer agent (gemini-4-neo
   - native_change: chough-s-own-output-teaches-the-lifecycle-stage-aware-run-lines-passthrough-stderr-next-lines-wrapper-naming-ready-fix
   - gate: native:approved
   - revision: 4482ea9247a2986b19c68526db3f02dba271820c
+  - by: unknown agent (hc t1t7)
+- 2026-12-14T14:39:13Z · gate-opened · accept → accept · Scope approval (round 2) for chough-s-own-output-teaches-the-lifecycle-stage-aware-run-lines-passthrough-stderr-next-lines-wrapper-naming-ready-fix — extended AC4 (raw specsync status/check sites), send-back re-scope ^t-5dd4f2
+  - native_change: chough-s-own-output-teaches-the-lifecycle-stage-aware-run-lines-passthrough-stderr-next-lines-wrapper-naming-ready-fix
+  - revision: 3de36894f12237dd846ec76b9435bcb5f9bba2c0
+  - holds: intent
+  - drives: approve
+  - by: unknown agent (hc t1t7)
+- 2026-12-14T14:39:20Z · direct-native-write · accept → accept · chough-s-own-output-teaches-the-lifecycle-stage-aware-run-lines-passthrough-stderr-next-lines-wrapper-naming-ready-fix's lifecycle records changed outside Chough: state.json changed, approvals.json changed; state verifying → draft ^t-95db60
+  - native_change: chough-s-own-output-teaches-the-lifecycle-stage-aware-run-lines-passthrough-stderr-next-lines-wrapper-naming-ready-fix
+  - revision: 3de36894f12237dd846ec76b9435bcb5f9bba2c0
+  - direct_write:
+    - change: chough-s-own-output-teaches-the-lifecycle-stage-aware-run-lines-passthrough-stderr-next-lines-wrapper-naming-ready-fix
+    - files:
+      - state.json: changed
+      - approvals.json: changed
+    - before_state: verifying
+    - after_state: draft
+  - by: unknown agent (hc t1t7)
+- 2026-12-14T14:39:20Z · direct-native-write · accept → accept · chough-s-own-output-teaches-the-lifecycle-stage-aware-run-lines-passthrough-stderr-next-lines-wrapper-naming-ready-fix's lifecycle records changed outside Chough: state.json changed, approvals.json changed; state draft → approved ^t-0bb06f
+  - native_change: chough-s-own-output-teaches-the-lifecycle-stage-aware-run-lines-passthrough-stderr-next-lines-wrapper-naming-ready-fix
+  - revision: 3de36894f12237dd846ec76b9435bcb5f9bba2c0
+  - direct_write:
+    - change: chough-s-own-output-teaches-the-lifecycle-stage-aware-run-lines-passthrough-stderr-next-lines-wrapper-naming-ready-fix
+    - files:
+      - state.json: changed
+      - approvals.json: changed
+    - before_state: draft
+    - after_state: approved
+  - by: unknown agent (hc t1t7)
+- 2026-12-14T14:39:20Z · direct-native-write · accept → accept · chough-s-own-output-teaches-the-lifecycle-stage-aware-run-lines-passthrough-stderr-next-lines-wrapper-naming-ready-fix's lifecycle records changed outside Chough: state.json changed, approvals.json changed; state verifying → draft ^t-d4482d
+  - native_change: chough-s-own-output-teaches-the-lifecycle-stage-aware-run-lines-passthrough-stderr-next-lines-wrapper-naming-ready-fix
+  - revision: 3de36894f12237dd846ec76b9435bcb5f9bba2c0
+  - direct_write:
+    - change: chough-s-own-output-teaches-the-lifecycle-stage-aware-run-lines-passthrough-stderr-next-lines-wrapper-naming-ready-fix
+    - files:
+      - state.json: changed
+      - approvals.json: changed
+    - before_state: verifying
+    - after_state: draft
+  - by: unknown agent (hc t1t7)
+- 2026-12-14T14:39:20Z · direct-native-write · accept → accept · chough-s-own-output-teaches-the-lifecycle-stage-aware-run-lines-passthrough-stderr-next-lines-wrapper-naming-ready-fix's lifecycle records changed outside Chough: approvals.json changed; state stays draft ^t-8e8b32
+  - native_change: chough-s-own-output-teaches-the-lifecycle-stage-aware-run-lines-passthrough-stderr-next-lines-wrapper-naming-ready-fix
+  - revision: 3de36894f12237dd846ec76b9435bcb5f9bba2c0
+  - direct_write:
+    - change: chough-s-own-output-teaches-the-lifecycle-stage-aware-run-lines-passthrough-stderr-next-lines-wrapper-naming-ready-fix
+    - files:
+      - approvals.json: changed
+    - before_state: draft
+    - after_state: draft
+  - by: unknown agent (hc t1t7)
+- 2026-12-14T14:39:20Z · gate-closed · accept → accept · Scope approval (round 2) for chough-s-own-output-teaches-the-lifecycle-stage-aware-run-lines-passthrough-stderr-next-lines-wrapper-naming-ready-fix — extended AC4 (raw specsync status/check sites), send-back re-scope ^t-57e36d
+  - native_change: chough-s-own-output-teaches-the-lifecycle-stage-aware-run-lines-passthrough-stderr-next-lines-wrapper-naming-ready-fix
+  - revision: 3de36894f12237dd846ec76b9435bcb5f9bba2c0
+  - relayed_by:
+    - decided_by: leif
+    - words: yes
+    - where: pi chat (this session), message 'Merge 464, yes, and ship 1175' — the 'yes' answered the clarity round-2 scope ask, 2026-12-14
+    - recorded_by: GLM-5.3-Flash orchestrator (pi, omlx)
+    - summary_digest: 8b15fceb4215b8dc34a361f5f0ee913260b8c0faa3cc5ecee7854e2e19870e56
+    - list: 04d6932783f6
+    - native: specsync change approve chough-s-own-output-teaches-the-lifecycle-stage-aware-run-lines-passthrough-stderr-next-lines-wrapper-naming-ready-fix
+    - actor: 0xLeif
   - by: unknown agent (hc t1t7)
