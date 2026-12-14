@@ -32,7 +32,11 @@ files:
 observations: []
 bugs: []
 blockers: []
-waiting_on_human: []
+waiting_on_human:
+  - gate: Implementation review of chough-s-own-output-teaches-the-lifecycle-stage-aware-run-lines-passthrough-stderr-next-lines-wrapper-naming-ready-fix
+    holds: accept
+    drives: review
+    opened: 2026-12-14T15:01:16Z
 run_consents: []
 next: Continue accept
 ---
@@ -182,4 +186,10 @@ Make chough's own output teach the lifecycle to any newcomer agent (gemini-4-neo
     - list: 04d6932783f6
     - native: specsync change approve chough-s-own-output-teaches-the-lifecycle-stage-aware-run-lines-passthrough-stderr-next-lines-wrapper-naming-ready-fix
     - actor: 0xLeif
+  - by: unknown agent (hc t1t7)
+- 2026-12-14T15:01:16Z · gate-opened · accept → accept · Implementation review of chough-s-own-output-teaches-the-lifecycle-stage-aware-run-lines-passthrough-stderr-next-lines-wrapper-naming-ready-fix ^t-4cd10a
+  - native_change: chough-s-own-output-teaches-the-lifecycle-stage-aware-run-lines-passthrough-stderr-next-lines-wrapper-naming-ready-fix
+  - revision: 1b8e528f6180260d14dc6b65c85002b80850dea2
+  - holds: accept
+  - drives: review
   - by: unknown agent (hc t1t7)
