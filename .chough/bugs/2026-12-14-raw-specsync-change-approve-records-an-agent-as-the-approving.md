@@ -3,7 +3,7 @@ kind: bug
 id: 2026-12-14-raw-specsync-change-approve-records-an-agent-as-the-approving
 aliases: []
 title: raw specsync change approve records an agent as the approving actor with no identity check, and chough next's own output can steer a newcomer onto that path
-status: open
+status: wont-fix
 classification: unclassified
 scope: in-scope
 impact: Not yet assessed.
@@ -20,7 +20,7 @@ actor:
   - terminal: t1t7
 related: []
 created: 2026-12-14T03:52:20Z
-updated: 2026-12-14T03:52:20Z
+updated: 2026-12-14T03:54:30Z
 ---
 # raw specsync change approve records an agent as the approving actor with no identity check, and chough next's own output can steer a newcomer onto that path
 
@@ -39,3 +39,4 @@ Actual: approvals.json records actor gemini-agent as the definition approver; th
 ## Log
 
 - 2026-12-14T03:52:20Z · Reported (manual report) · by unknown agent (hc t1t7)
+- 2026-12-14T03:54:30Z · status: open -> wont-fix. RECLASSIFIED BY LEIF (pi chat 01a26abf, 2026-12-14 ~21:00, verbatim gist): 'I think the human gate or human identity is bypassable on purpose... agents have a prompt or a request to do that... the fact that it's reporting its own actors correct. So that seems correct. We just need to make sure that agents are prompting and requesting approval and everything when they need to and then going from there making sure that they always drive through all the stages.' Design intent: SpecSync's raw path trusts --actor deliberately so an agent driving its own dogfood examples can record its own actor honestly; chough's identity gate on the wrappers is the layer for HUMAN decisions specifically. Enforcement is prompt-level discipline (request approval when needed, always drive all stages), not a SpecSync boundary guard. NOT wont-fix, split out: the steering half — chough next / passthrough output recommending the raw approve path without the chough wrapper reminder — is real and worth an output fix; tracked separately. · by unknown agent (hc t1t7)
