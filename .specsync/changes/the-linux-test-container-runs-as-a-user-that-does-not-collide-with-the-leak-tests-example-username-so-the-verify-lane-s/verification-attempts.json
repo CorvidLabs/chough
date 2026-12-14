@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "attempts": [
+    {
+      "timestamp": 1797206364,
+      "commit": "d5ee2ccb710124069273b47881d2a3d9f0de5276",
+      "contract_digest": "9000ae8a0288c2ff8416c027b023658090d9ab7c29f25d267e5224041b752f85",
+      "execution_digest": "5df8474c3ad635149cadf5ff824252500b5a87aaf1b53f39bec52371da72f1e1",
+      "workspace_digest": "cb7edf6059a37b67d856142e75a12764f3fc7d14cd625ca50b10b217ac189a40",
+      "passed": true,
+      "commands": [
+        {
+          "command": "specsync check --spec cli",
+          "success": true,
+          "exit_code": 0
+        }
+      ],
+      "requirement_ids": [
+        "REQ-cli-058"
+      ]
+    },
+    {
+      "timestamp": 1797207185,
+      "commit": "c33d03df45b7f57986ecc76cee221a798833990a",
+      "contract_digest": "9000ae8a0288c2ff8416c027b023658090d9ab7c29f25d267e5224041b752f85",
+      "execution_digest": "5df8474c3ad635149cadf5ff824252500b5a87aaf1b53f39bec52371da72f1e1",
+      "workspace_digest": "28a610bdfa6be75a016e112afa9b6e01e5eb8909d415725e9360931894df882f",
+      "passed": true,
+      "commands": [
+        {
+          "command": "specsync check --spec cli",
+          "success": true,
+          "exit_code": 0
+        }
+      ],
+      "requirement_ids": [
+        "REQ-cli-058"
+      ]
+    }
+  ]
+}
