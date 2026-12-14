@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "workflow_version": 3,
+  "workflow_origin_version": 2,
+  "id": "chough-owned-bootstrap-paths-are-exempt-from-the-affected-paths-outside-check-in-chough-change-ready",
+  "slug": "chough-owned-bootstrap-paths-are-exempt-from-the-affected-paths-outside-check-in-chough-change-ready",
+  "title": "Chough-owned bootstrap paths are exempt from the affected-paths outside check in chough change ready",
+  "description": "chough-owned bootstrap paths are exempt from the affected-paths outside check in chough change ready",
+  "kind": "bug_fix",
+  "state": "archived",
+  "canonical_applied": true,
+  "base_commit": "cea123b9286ff5db3b2390061c76f34f3263797e",
+  "created_at": 1797216514,
+  "updated_at": 1797229635,
+  "affected_specs": [
+    "cli"
+  ],
+  "affected_paths": [
+    "src/ready.rs",
+    "tests/ids.rs",
+    "tests/ready.rs",
+    "changelog.d",
+    "specs/cli",
+    "INTENT.md",
+    "hi/check.md"
+  ],
+  "no_spec_change": false,
+  "no_spec_change_rationale": null,
+  "acceptance_criteria": [
+    "AC1: on a freshly chough-init'd repo, chough change ready does not report chough's own bootstrap files (.agents skill tree, .chough records incl. sessions/archive/README, .specsync baseline files, hi/ files, INTENT.md, knowledge/ scaffolding, .gitattributes) as outside the declared paths, whether untracked or newly tracked since the change base. AC2: genuinely undeclared product paths are still reported, and the fix line stays correct and complete. AC3: pinned by red-first tests in the repo's test suite."
+  ],
+  "selected_artifacts": [
+    "context",
+    "testing",
+    "tasks"
+  ],
+  "dependencies": [],
+  "answers": {
+    "architecture_risk": "no",
+    "constraints": "Bug 2026-12-14-affected-paths-bootstrap-loop (symptom/trigger/expected filed from dogfood run 1); REQ-cli-067 (ready names each fix); the exemption covers only chough's own bootstrap surface, never product paths",
+    "public_contract": "no"
+  }
+}

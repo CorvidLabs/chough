@@ -1,0 +1,22 @@
+{
+  "schema_version": 2,
+  "change_id": "chough-owned-bootstrap-paths-are-exempt-from-the-affected-paths-outside-check-in-chough-change-ready",
+  "reviewer": "0xLeif",
+  "provenance": {
+    "schema_version": 1,
+    "provider": "github_actions_check",
+    "required_check": "SpecSync scoped review"
+  },
+  "verdict": "pass",
+  "implementation_commit": "201272d2ac854f1574eafb535aaca2bcaa0ed399",
+  "contract_digest": "a768adb742a75b43e2362ad613b4b9c5344b46ef6c8f4fae424737cafcbe49ea",
+  "execution_digest": "578e3157c396b259ff7ddd61b40c7146d1aad064f7cbaf3b6da40bafa5178bfb",
+  "workspace_digest": "a516c635e284d7e14c98c3d3da769ea1956f1227baffbb8f998a393937108c10",
+  "timestamp": 1797229613,
+  "relayed_by": {
+    "decided_by": "0xLeif",
+    "words": "Yes, ship it",
+    "where": "pi chat (this session), message 'Yes, ship it, what's your overnight plan', 2026-12-14",
+    "recorded_by": "GLM-5.3-Flash orchestrator (pi, omlx)"
+  }
+}

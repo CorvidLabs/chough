@@ -334,6 +334,63 @@ fn a_case_that_links_another_modules_requirement_is_named() {
     );
 }
 
+/// REQ-cli-ready-bootstrap-1 (dogfood runs 1-2, 2026-12-14): chough's own bootstrap
+/// files — the skill bundle, chough records, the .specsync baseline, hi/ intent files,
+/// INTENT.md, knowledge/ scaffolding, .gitattributes — are never the change's product
+/// surface, so ready does not name them as outside the declared paths, tracked or not.
+/// A genuinely undeclared product path still is.
+#[test]
+fn chough_owned_bootstrap_files_are_not_outside_the_declared_paths() {
+    let fixture = project(OLD_REQ, &["src/"]);
+    let base = head(&fixture);
+    for path in [
+        ".agents/skills/chough-workflow/SKILL.md",
+        ".chough/README.md",
+        ".chough/sessions/2026-12-14-s/session.md",
+        ".chough/bugs/2026-12-14-a-bug.md",
+        ".specsync/change.lock",
+        ".specsync/workflow-v2-baseline.json",
+        "hi/AGENTS.md",
+        "hi/intent.md",
+        "INTENT.md",
+        "knowledge/index.md",
+        ".gitattributes",
+    ] {
+        fixture.write(path, "bootstrap\n");
+    }
+    // The bootstrap set committed (the first change's records commit) — still exempt.
+    fixture.git(&["add", "."]);
+    fixture.git(&["commit", "-q", "-m", "bootstrap records"]);
+    fixture.write(".chough/sessions/2026-12-14-s/turn-2.md", "more\n");
+    write_change(&fixture, &base, "draft", &["src/"], false);
+    assert_report(&fixture, &[]);
+
+    // A genuinely undeclared product path is still named, and the fix line stays complete.
+    // Near-miss boundary (review finding): prefix/exact splits must not over-exempt —
+    // INTENT.md is exact, the rest are directory prefixes; near-miss names stay reported.
+    fixture.write("notes.txt", "note\n");
+    fixture.write("INTENT.md.bak", "near miss\n");
+    fixture.write(".choughfoo/x.md", "near miss\n");
+    write_change(&fixture, &base, "draft", &["src/"], false);
+    assert_report(
+        &fixture,
+        &[
+            (
+                "changed file .choughfoo/x.md is outside the declared paths",
+                "chough change answer demo affected_paths \"src/,.choughfoo/x.md,INTENT.md.bak,notes.txt\"",
+            ),
+            (
+                "changed file INTENT.md.bak is outside the declared paths",
+                "chough change answer demo affected_paths \"src/,.choughfoo/x.md,INTENT.md.bak,notes.txt\"",
+            ),
+            (
+                "changed file notes.txt is outside the declared paths",
+                "chough change answer demo affected_paths \"src/,.choughfoo/x.md,INTENT.md.bak,notes.txt\"",
+            ),
+        ],
+    );
+}
+
 #[test]
 fn a_changed_file_outside_the_declared_paths_is_named() {
     let fixture = project(OLD_REQ, &["src/"]);
