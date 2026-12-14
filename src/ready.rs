@@ -673,7 +673,7 @@ fn path_findings(root: &Path, change: &Change) -> Vec<Finding> {
         .filter(|path| !ignored.iter().any(|prefix| covers(path, prefix)))
         .filter(|path| !covers(path, &workspace))
         .filter(|path| !others.iter().any(|scope| covers(path, scope)))
-        .filter(|path| !specsync_own_untracked(root, path))
+        .filter(|path| !specsync_own(path))
         .filter(|path| !chough_own(path))
         .collect();
     if outside.is_empty() {
@@ -707,8 +707,9 @@ fn path_findings(root: &Path, change: &Change) -> Vec<Finding> {
         .collect()
 }
 
-/// SpecSync's own files that it leaves untracked in a project that never ran its
-/// adoption (#406): not the change's work while Git does not track them.
+/// SpecSync's own files (#406), exempt unconditionally since
+/// REQ-cli-ready-bootstrap-1: the first change's records commit tracks them
+/// mid-change, so a tracking condition re-flagged them and grew the fix line.
 const SPECSYNC_OWN: [&str; 2] = [
     ".specsync/change.lock",
     ".specsync/workflow-v2-baseline.json",
@@ -739,7 +740,7 @@ fn chough_own(path: &str) -> bool {
     })
 }
 
-fn specsync_own_untracked(_root: &Path, path: &str) -> bool {
+fn specsync_own(path: &str) -> bool {
     // REQ-cli-ready-bootstrap-1: exempt whether untracked or tracked — the records
     // commit of the first change tracks both mid-change, and flagging them after that
     // commit is the growth loop the dogfood runs hit. They are SpecSync's own writes.

@@ -366,14 +366,28 @@ fn chough_owned_bootstrap_files_are_not_outside_the_declared_paths() {
     assert_report(&fixture, &[]);
 
     // A genuinely undeclared product path is still named, and the fix line stays complete.
+    // Near-miss boundary (review finding): prefix/exact splits must not over-exempt —
+    // INTENT.md is exact, the rest are directory prefixes; near-miss names stay reported.
     fixture.write("notes.txt", "note\n");
+    fixture.write("INTENT.md.bak", "near miss\n");
+    fixture.write(".choughfoo/x.md", "near miss\n");
     write_change(&fixture, &base, "draft", &["src/"], false);
     assert_report(
         &fixture,
-        &[(
-            "changed file notes.txt is outside the declared paths",
-            "chough change answer demo affected_paths \"src/,notes.txt\"",
-        )],
+        &[
+            (
+                "changed file .choughfoo/x.md is outside the declared paths",
+                "chough change answer demo affected_paths \"src/,.choughfoo/x.md,INTENT.md.bak,notes.txt\"",
+            ),
+            (
+                "changed file INTENT.md.bak is outside the declared paths",
+                "chough change answer demo affected_paths \"src/,.choughfoo/x.md,INTENT.md.bak,notes.txt\"",
+            ),
+            (
+                "changed file notes.txt is outside the declared paths",
+                "chough change answer demo affected_paths \"src/,.choughfoo/x.md,INTENT.md.bak,notes.txt\"",
+            ),
+        ],
     );
 }
 
