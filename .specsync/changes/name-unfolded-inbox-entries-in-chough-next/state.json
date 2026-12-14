@@ -1,16 +1,17 @@
 {
   "schema_version": 1,
-  "workflow_version": 2,
+  "workflow_version": 3,
   "workflow_origin_version": 2,
   "id": "name-unfolded-inbox-entries-in-chough-next",
   "slug": "name-unfolded-inbox-entries-in-chough-next",
   "title": "Name unfolded inbox entries in chough next",
   "description": "Name unfolded inbox entries in chough next",
   "kind": "bug_fix",
-  "state": "draft",
+  "state": "verifying",
+  "canonical_applied": true,
   "base_commit": "ee8d259579e38257fd14738382061f49a54fa0ca",
   "created_at": 1797272514,
-  "updated_at": 1797272536,
+  "updated_at": 1797291822,
   "affected_specs": [
     "cli",
     "history"

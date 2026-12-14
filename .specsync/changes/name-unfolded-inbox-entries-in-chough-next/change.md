@@ -1,6 +1,6 @@
 ---
 id: name-unfolded-inbox-entries-in-chough-next
-state: draft
+state: verifying
 type: bug_fix
 base_commit: ee8d259579e38257fd14738382061f49a54fa0ca
 ---
