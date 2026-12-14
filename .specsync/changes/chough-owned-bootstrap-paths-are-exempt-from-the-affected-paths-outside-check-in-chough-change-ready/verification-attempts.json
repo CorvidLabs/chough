@@ -54,6 +54,24 @@
       "requirement_ids": [
         "REQ-cli-ready-bootstrap-1"
       ]
+    },
+    {
+      "timestamp": 1797217539,
+      "commit": "675d7cad14751fdb3f33ab2781f7ddf75da1562f",
+      "contract_digest": "a768adb742a75b43e2362ad613b4b9c5344b46ef6c8f4fae424737cafcbe49ea",
+      "execution_digest": "ad6704c328d11d1ea4d9e19e2aadfd835d82d17ec0d448ff9a6b18c68a4c022d",
+      "workspace_digest": "1d21b38303be961c0c3c39737b4067f2f323f5e9d9f8bdc67801fae25e1ec78a",
+      "passed": true,
+      "commands": [
+        {
+          "command": "specsync check --spec cli --spec records",
+          "success": true,
+          "exit_code": 0
+        }
+      ],
+      "requirement_ids": [
+        "REQ-cli-ready-bootstrap-1"
+      ]
     }
   ]
 }
