@@ -3,7 +3,7 @@ kind: bug
 id: 2026-12-13-local-linux-verify-lane-blocked-by-a-dev-user-leak-false
 aliases: []
 title: Local Linux verify lane blocked by a dev-user leak false positive in the records case file
-status: open
+status: wont-fix
 classification: unclassified
 scope: in-scope
 impact: "The sanctioned local Linux verification path is unusable as-is. Any agent or maintainer verifying chough on Linux through the Docker lane hits this failure, and it masks whether the product code builds and tests on aarch64. The Linux verification criterion is DRIVE-22 / REQ-cli-058 per tools/linux/README.md. It also shows the leak scanner is environment-sensitive: it flags whichever username the verifying process runs as."
@@ -21,7 +21,7 @@ actor:
   - terminal: t1vk
 related: []
 created: 2026-12-13T19:05:01Z
-updated: 2026-12-13T19:05:01Z
+updated: 2026-12-14T01:00:20Z
 ---
 # Local Linux verify lane blocked by a dev-user leak false positive in the records case file
 
@@ -44,3 +44,4 @@ Actual: The leak scanner scans for the username the process runs as (src/leaks.r
 ## Log
 
 - 2026-12-13T19:05:01Z · Reported (manual report) · by unknown agent (hc t1vk)
+- 2026-12-14T01:00:20Z · status: open -> wont-fix. Outcome: fixed by the choughci container-user rename (PR #463, fix/linux-lane-leak-false-positive) - the verify lane's leaks step returned {"findings": []} across all 12 steps after the rename; REQ-cli-058's rationale corrected. Shipped on Leif's recorded 'approve, ship it'. wont-fix as an open bug because the fix landed; the outcome note is the audit trail. GLM orchestrator seat, 2026-12-14. · by unknown agent (hc t1t7)

@@ -3,7 +3,7 @@ kind: bug
 id: 2026-12-13-relayed-gate-approvals-are-unauthenticated-and-never-audited
 aliases: []
 title: relayed gate approvals are unauthenticated and never audited
-status: open
+status: wont-fix
 classification: unclassified
 scope: in-scope
 impact: "High for the adoption goal: agents sharing one repo means a single injected or buggy agent can manufacture a human approval and close the gate standing between a change and merge or release; the ledger would show a plausible configured-human approval with a fabricated citation."
@@ -21,7 +21,7 @@ actor:
   - terminal: t1vk
 related: []
 created: 2026-12-13T17:44:37Z
-updated: 2026-12-13T18:23:56Z
+updated: 2026-12-14T01:00:11Z
 ---
 # relayed gate approvals are unauthenticated and never audited
 
@@ -44,3 +44,4 @@ Actual: decided-by must resolve to exactly one configured human (src/humans.rs r
 
 - 2026-12-13T17:44:37Z · Reported (manual report) · by unknown agent (hc t1vk)
 - 2026-12-13T18:23:56Z · Verification (2026-12-13, team-adoption audit): reproduced end-to-end in a throwaway temp repo with a synthetic Demo Human. Opened a gate, then closed it with chough checkpoint --close-gate using --decided-by demo, --words approve, a --where citation that resolves to nothing, and --recorded-by rogue-agent. Chough recorded the decision attributing the approval to the configured human with no refusal, and chough doctor reported zero findings on it. Confirms relayed approvals are unauthenticated and unaudited. · by unknown agent (hc t1vk)
+- 2026-12-14T01:00:11Z · status: open -> wont-fix. Outcome: fixed and shipped as PR #462 (merged 2b6bb885) - recorded relayed gate approvals now surface as an advisory doctor finding so a reviewer can check their citations (REQ-cli-075, FLOW-16). The original finding's ask is satisfied; wont-fix as a standalone open bug because the product change landed. Checked by the GLM orchestrator seat 2026-12-14 via gh pr view 462 and the merged doctor code. · by unknown agent (hc t1t7)
