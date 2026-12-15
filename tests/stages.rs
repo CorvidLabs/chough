@@ -1558,6 +1558,65 @@ fn nexts_why_and_the_refusal_agree_on_the_evidence_gate() {
     assert!(refused.contains("REQ-cli-090"), "{refused}");
 }
 
+/// REQ-cli-077 review BLOCK 1: a referenced case bound to criteria and an unrelated
+/// requirement, with its latest run passed, does not cover the change's own delta
+/// requirement. This is the all-cases-passed corner: next must still advertise the
+/// evidence gate, and the advance must refuse, the two agreeing.
+#[cfg(unix)]
+#[test]
+fn passed_cases_bound_elsewhere_do_not_hide_the_uncovered_delta_requirement() {
+    let fixture = approved_delta_at_test("evidence-cases-bound-elsewhere");
+    fixture.write(
+        ".chough/cases/cli.ev-gate.cases.toml",
+        r#"profile = "chough-testing/1"
+module = "cli"
+
+[[case]]
+id = "TC-cli-ev-gate"
+title = "The evidence-gate case"
+status = "active"
+track = "functional"
+method = "manual"
+criteria = ["LIFE-1"]
+requirements = ["REQ-cli-001"]
+environments = ["local"]
+artifacts = ["reviewer-note"]
+setup = ["Fixture"]
+steps = ["Look"]
+expected = ["it passes"]
+"#,
+    );
+    fixture.ok(&["checkpoint", "--case", "TC-cli-ev-gate"]);
+    fixture.ok(&[
+        "evidence",
+        "add",
+        "--criterion",
+        "LIFE-1",
+        "--case",
+        "TC-cli-ev-gate",
+        "--kind",
+        "product-test",
+        "--outcome",
+        "passed",
+        "--environment",
+        "local",
+        "--summary",
+        "SYNTHETIC the case bound elsewhere passed",
+    ]);
+    let next = fixture.ok(&["next", "--json"]);
+    let reason = next["next_valid_action"]["reason"]
+        .as_str()
+        .unwrap_or_default();
+    assert!(
+        reason.contains("Recorded test evidence is needed before accept"),
+        "{reason}"
+    );
+    assert!(reason.contains("REQ-cli-090"), "{reason}");
+    let refused = fixture.fails(&["stage", "advance"]);
+    assert!(refused.contains("refused:no-test-evidence"), "{refused}");
+    assert!(refused.contains("REQ-cli-090"), "{refused}");
+}
+
 #[cfg(unix)]
 /// The active session record's bytes (its checkpoint and timeline) and the files under
 /// `.chough/`, which a refused move must leave unchanged.
