@@ -5,7 +5,7 @@ aliases: [2026-12-14-stage-advance-evidence]
 objective: Stage advance test->accept refuses (or records a refused attempt) when the session holds no verification evidence for the change's requirements, closing the honesty hole where next says evidence is required but the advance succeeds anyway (bug 2026-12-14-stage-advance-test-accept-succeeds-with-zero-test-evidence, found by gemini stranger-lens run A)
 intent_scope: stage
 modules: []
-stage: test
+stage: accept
 stage_status: active
 iteration: 1
 callers: []
@@ -19,7 +19,11 @@ files: []
 observations: [2026-12-15-cargo-test-locked-full-suite-on-the-evidence-gate-working-tree]
 bugs: []
 blockers: []
-waiting_on_human: []
+waiting_on_human:
+  - gate: Implementation review of stage-advance-test-accept-refuses-when-the-session-holds-no-verification-evidence-for-the-changes-requirements (REQ-cli-077 evidence gate)
+    holds: accept
+    drives: review
+    opened: 2026-12-15T02:29:21Z
 run_consents: []
 next: Read scoped intent and native status, then choose the next action within the authorized scope.
 ---
@@ -92,3 +96,14 @@ Stage advance test->accept refuses (or records a refused attempt) when the sessi
   - gate: native:verifying
   - revision: acc0fa023f80b8051f60df6febcb7f65e436d021
   - by: unknown agent (hc t1xx)
+- 2026-12-15T02:29:21Z · gate-opened · test → test · Implementation review of stage-advance-test-accept-refuses-when-the-session-holds-no-verification-evidence-for-the-changes-requirements (REQ-cli-077 evidence gate) ^t-5efbe6
+  - native_change: stage-advance-test-accept-refuses-when-the-session-holds-no-verification-evidence-for-the-changes-requirements
+  - revision: 69642783c330bb3d00373bfd67035a4f779a062e
+  - holds: accept
+  - drives: review
+  - by: unknown agent (hc t1t7)
+- 2026-12-15T02:30:43Z · advance · test → accept · native:verifying ^t-e5eae7
+  - native_change: stage-advance-test-accept-refuses-when-the-session-holds-no-verification-evidence-for-the-changes-requirements
+  - gate: native:verifying
+  - revision: 69642783c330bb3d00373bfd67035a4f779a062e
+  - by: unknown agent (hc t1x6)
