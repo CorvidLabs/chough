@@ -6,7 +6,7 @@ objective: "Self-ship the evidence-gate change: the review gate is re-decided ag
 intent_scope: ""
 modules: []
 stage: done
-stage_status: archived
+stage_status: done
 iteration: 1
 callers: []
 native_change: stage-advance-test-accept-refuses-when-the-session-holds-no-verification-evidence-for-the-changes-requirements
