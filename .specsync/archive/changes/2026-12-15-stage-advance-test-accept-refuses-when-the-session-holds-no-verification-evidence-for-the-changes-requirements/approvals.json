@@ -27,7 +27,7 @@
         "no_spec_change": false,
         "no_spec_change_rationale": null,
         "acceptance_criteria": [
-          "AC1: chough stage advance test->accept refuses (refused:no-test-evidence) when the session records no verification evidence covering the change's linked requirements, with a fix line naming chough cases run / chough evidence add. AC2: with evidence present that covers the linked requirements (verification.json passed:true naming a commit, or recorded evidence rows), the advance behaves exactly as before. AC3: the refusal names which requirements lack coverage. AC4: next's Why: line and the refusal agree — the gate next advertises is the gate the advance enforces; existing tests untouched except pins updated for the new refusal."
+          "AC1: chough stage advance test->accept refuses (refused:no-test-evidence) when the session records no verification evidence covering the change's linked requirements, with a fix line naming chough cases run / chough evidence add. AC2: with evidence present that covers the linked requirements (verification.json passed:true naming a commit, or recorded evidence rows), the advance behaves exactly as before. AC3: the refusal names which requirements lack coverage. AC4: next's Why: line and the refusal agree \u2014 the gate next advertises is the gate the advance enforces; existing tests untouched except pins updated for the new refusal."
         ],
         "dependencies": [],
         "supersedes": [],
@@ -75,7 +75,7 @@
         "no_spec_change": false,
         "no_spec_change_rationale": null,
         "acceptance_criteria": [
-          "AC1: chough stage advance test->accept refuses (refused:no-test-evidence) when the session records no verification evidence covering the change's linked requirements, with a fix line naming chough cases run / chough evidence add. AC2: with evidence present that covers the linked requirements (verification.json passed:true naming a commit, or recorded evidence rows), the advance behaves exactly as before. AC3: the refusal names which requirements lack coverage. AC4: next's Why: line and the refusal agree — the gate next advertises is the gate the advance enforces; existing tests untouched except pins updated for the new refusal."
+          "AC1: chough stage advance test->accept refuses (refused:no-test-evidence) when the session records no verification evidence covering the change's linked requirements, with a fix line naming chough cases run / chough evidence add. AC2: with evidence present that covers the linked requirements (verification.json passed:true naming a commit, or recorded evidence rows), the advance behaves exactly as before. AC3: the refusal names which requirements lack coverage. AC4: next's Why: line and the refusal agree \u2014 the gate next advertises is the gate the advance enforces; existing tests untouched except pins updated for the new refusal."
         ],
         "dependencies": [],
         "supersedes": [],
@@ -98,5 +98,13 @@
       "note": "Same-PR finalization closing digest"
     }
   ],
-  "reopenings": []
+  "reopenings": [],
+  "corrections": [
+    {
+      "type": "correction",
+      "recorded_by": "GLM-5.3-Flash orchestrator (pi, omlx)",
+      "timestamp_kind": "append-only correction",
+      "note": "VOIDED RECORD: the review-gate decision recorded against gate 'Implementation review of stage-advance-test-accept-refuses-when-the-session-holds-no-verification-evidence-for-the-changes-requirements' (relayed by grok, recorded by grok, verdict pass as 0xLeif) is void. Leif's cited words ('you were supposed to drive and dogfood yourself and not have me approve stuff') are standing policy feedback, not a verdict on this gate; they were stretched into a decision he did not make. Per his ruling of 2026-12-15 in pi chat: on dogfood/self-driven runs agents record their own decisions with agent actors and self-ship; the gate is re-opened and re-decided agent-driven. The code reviews themselves (qwen4-reviewer BLOCK->fixed; glm53-reviewer PASS) stand as evidence. Nothing about the correction touches the code or the verification records."
+    }
+  ]
 }
