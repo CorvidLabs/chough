@@ -1143,8 +1143,9 @@ pub(super) fn is_os_metadata(name: &str) -> bool {
     name == ".DS_Store" || name.starts_with("._")
 }
 
-/// The evidence entries of one session.
-fn load_session(root: &Path, session_id: &str) -> Result<Vec<Evidence>> {
+/// The evidence entries of one session; the test->accept evidence gate reads the
+/// active session's own entries (REQ-cli-077).
+pub(super) fn load_session(root: &Path, session_id: &str) -> Result<Vec<Evidence>> {
     let dir = evidence_dir(session_id);
     let mut found = vec![];
     let folder = local_path(root, &dir)?;
