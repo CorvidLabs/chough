@@ -5,7 +5,7 @@ aliases: [2026-12-15-fork-disc-worker]
 objective: "REQ-cli-078 fork discoverability: next at plan prints the seam question verbatim, forked-plan advance prints the exact inbox add worker-report command shape, both advisory; pins red-first in tests/stages.rs"
 intent_scope: ""
 modules: []
-stage: build
+stage: test
 stage_status: active
 iteration: 1
 callers: []
@@ -55,3 +55,8 @@ REQ-cli-078 fork discoverability: next at plan prints the seam question verbatim
   - gate: native:approved
   - revision: 0f889bb8250e0c5aa1d217938ca1b911e541bbbb
   - by: unknown agent (hc t1t7)
+- 2026-12-15T15:01:59Z · advance · build → test · native:approved ^t-9dceea
+  - native_change: chough-s-plan-stage-and-next-output-surfaces-the-fork-seam-question-and-the-exact-worker-report-command-so-an-agent
+  - gate: native:approved
+  - revision: 3f97adbe164887cc09eaa93981b648816a1f898c
+  - by: unknown agent (hc t1y2)
