@@ -78,7 +78,7 @@ Newest posts:
 
 Each module's lessons stay in its lesson source:
 
-- cli: [specs/cli/cli.3md](../specs/cli/cli.3md), 2 lessons
+- cli: [specs/cli/cli.3md](../specs/cli/cli.3md), 3 lessons
 - history: [specs/history/context.md](../specs/history/context.md), 6 lessons
 - records: `specs/records/context.md` (not present), 0 lessons
 - reporting: [specs/reporting/context.md](../specs/reporting/context.md), 0 lessons

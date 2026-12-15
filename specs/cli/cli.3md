@@ -545,3 +545,8 @@ Evidence: retained t2ns7run/5pass2intendedfail, followed by t2p7 SAME7/7 plus23 
 ## Diagnostic inventory reader lesson (2026-11-09)
 
 Optional per-input metadata must stay diagnostic: preserve original historical bytes/outcomes/completeness and aggregate freshness authority. Strict DTO and128/32768 bounds alone do not make a path canonical; require unchanged canonical_path spelling before raw uniqueness/classification, never normalize retained observations. Unknown versions refuse, absent/null retains legacy, existing ASCII-hex case policy stays unchanged. Preserve decoderRED, independent source/model finding, actual aliasRED and corrected oracle separately; exact formatter projection qualifies earlier runtime without pretending a fresh final-SHA run. Human/native/delivery gates remain independent.
+
+@plane z=3 label="Test evidence before accept"
+# Covering evidence is what lets test advance to accept
+
+2026-12-15, verified: `chough stage advance` from test to accept refuses `refused:no-test-evidence` when the session has no verification covering the change's linked requirements. The refusal names those requirements and a fix line for `chough cases run` and `chough evidence add`. With covering evidence, the advance proceeds, and `chough next` names the same gate. Source: archived change `stage-advance-test-accept-refuses-when-the-session-holds-no-verification-evidence-for-the-changes-requirements`, verification `8c5c2744`, and the suite evidence of 1076 passed, 0 failed. Limits: the worktree binary on `fix/stage-advance-evidence`. Installed `/Users/tob/.local/bin/chough` 0.6.5 does not have the refusal, and this branch is not on main.
