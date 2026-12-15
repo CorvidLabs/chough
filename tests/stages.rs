@@ -4084,3 +4084,107 @@ fn without_specsync_a_move_past_plan_says_whether_a_human_decided() {
     let said = fixture.ok_text(&["stage", "advance"]);
     assert!(!said.contains("no human decision is recorded"), "{said}");
 }
+
+/// REQ-cli-078 (DISC-1): a change-carrying session at plan with its native change
+/// approved, the state the fork seam question and the worker-report shape surface in.
+#[cfg(unix)]
+fn fork_disc_at_plan(id: &str) -> Fixture {
+    let fixture = Fixture::new();
+    fixture.stubs();
+    fixture.native("approved");
+    fixture.init();
+    fixture.ok(&["checkpoint", "--native-change", id]);
+    fixture.no_spec_approval(id);
+    fixture.ok(&["stage", "advance", "--json"]);
+    fixture.ok(&["stage", "skip", "--json", "--reason", "No visuals"]);
+    assert_eq!(stage(&fixture), "plan");
+    fixture
+}
+
+/// The fork seam question verbatim from the workflow skill's Fork section
+/// (.agents/skills/chough-workflow/references/plan.md, "## Fork").
+#[cfg(unix)]
+const FORK_SEAM_QUESTION: &str =
+    "can this slice be cut into a left half and a right half with no shared file?";
+
+/// The exact worker-report command shape from the same section (REQ-cli-078, AC2).
+#[cfg(unix)]
+const WORKER_REPORT_SHAPE: &str = "chough --root <manager-clone> inbox add --session <manager-key> --from <name> --kind completed --text \"<what finished>\"";
+
+/// REQ-cli-078 (DISC-1) AC1+AC3: `chough next` at the plan stage of a change-carrying
+/// session prints the fork seam question verbatim, with a pointer to the skill's Fork
+/// section; the lines are advisory — next exits 0, moves no stage, and the action stays
+/// the lifecycle move, so no gate reads or refuses on them.
+#[cfg(unix)]
+#[test]
+fn next_at_plan_of_a_change_carrying_session_prints_the_fork_seam_question() {
+    let fixture = fork_disc_at_plan("fork-question");
+    let shown = fixture.ok_text(&["next"]);
+    assert!(shown.contains(FORK_SEAM_QUESTION), "{shown}");
+    assert!(
+        shown.contains(".agents/skills/chough-workflow/references/plan.md"),
+        "{shown}"
+    );
+    let next = fixture.ok(&["next", "--json"]);
+    let reason = next["next_valid_action"]["reason"].as_str().unwrap();
+    assert!(reason.contains(FORK_SEAM_QUESTION), "{reason}");
+    // Advisory: the action stays the lifecycle move, and next moved no stage.
+    assert!(
+        next["next_valid_action"]["action"]
+            .as_str()
+            .unwrap()
+            .starts_with("Continue plan"),
+        "{next:#}"
+    );
+    assert_eq!(stage(&fixture), "plan");
+}
+
+/// REQ-cli-078 (DISC-1) AC2+AC3: the plan -> build advance success path prints the exact
+/// worker-report command shape as an advisory Next: line on stderr; stdout keeps its move
+/// summary, the move's recorded gate stays the native one, and the session still
+/// advances — the line is not a gate and gates nothing.
+#[cfg(unix)]
+#[test]
+fn plan_to_build_advance_prints_the_worker_report_command_shape() {
+    let fixture = fork_disc_at_plan("fork-report");
+    let output = fixture.run(&["stage", "advance"]);
+    assert!(
+        output.status.success(),
+        "advance failed: {}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    let stdout = String::from_utf8_lossy(&output.stdout).to_string();
+    let stderr = String::from_utf8_lossy(&output.stderr).to_string();
+    assert!(stderr.contains("Next:"), "{stderr}");
+    assert!(stderr.contains(WORKER_REPORT_SHAPE), "{stderr}");
+    assert!(stdout.contains("Move: plan -> build"), "{stdout}");
+    assert_eq!(stage(&fixture), "build");
+    // The advisory is not a gate: the move's Timeline entry records the native gate.
+    let advance = transitions(&fixture)
+        .into_iter()
+        .find(|entry| entry["kind"] == "advance" && entry["to"] == "build")
+        .expect("the plan -> build advance entry");
+    assert_eq!(advance["gate"], "native:approved", "{advance}");
+}
+
+/// REQ-cli-078 (DISC-1) AC3: the advisory lines gate nothing — with the native change
+/// back at draft, the plan -> build advance still refuses on its own gate, the refusal
+/// carries no worker-report shape, and `next` still exits 0 without moving the stage.
+#[cfg(unix)]
+#[test]
+fn the_fork_advisory_gates_nothing_and_a_refusal_stays_a_refusal() {
+    let fixture = fork_disc_at_plan("fork-draft");
+    fixture.write(".stub-state", "draft\n");
+    let refusal = fixture.fails(&["stage", "advance"]);
+    assert!(refusal.contains("refused:native-draft"), "{refusal}");
+    assert!(!refusal.contains("inbox add"), "{refusal}");
+    let next = fixture.ok(&["next", "--json"]);
+    assert!(
+        next["next_valid_action"]["action"]
+            .as_str()
+            .unwrap()
+            .contains("Gate not open"),
+        "{next:#}"
+    );
+    assert_eq!(stage(&fixture), "plan");
+}
