@@ -24,16 +24,16 @@ changes. Changes archived before the journal began are in [.specsync/archive/cha
 
 Newest posts:
 
+- [Stage advance test-\>accept refuses](journal/2026-12-15-stage-advance-test-accept-refuses.md) (2026-12-15, shipped)
+- [Make chough's own output teach the lifecycle to any newcomer agent](journal/2026-12-14-make-chough-s-own-output-teach-the-lifecycle-to-any-newcomer.md) (2026-12-14, shipped)
+- [Dogfood run 3, chough on chough](journal/2026-12-14-dogfood-run-3-chough-on-chough.md) (2026-12-14, shipped)
+- [Fix the Linux verify lane leak-check false-positive by renaming the…](journal/2026-12-14-fix-the-linux-verify-lane-leak-check-false-positive-by.md) (2026-12-14, shipped)
+- [Add an informational chough doctor finding that surfaces recorded…](journal/2026-12-13-add-an-informational-chough-doctor-finding-that-surfaces.md) (2026-12-13, shipped)
+- [Prepare chough 0.6.5](journal/2026-12-05-prepare-chough-0-6-5.md) (2026-12-05, shipped)
 - [Describe the current objective before beginning work](journal/2026-12-05-describe-the-current-objective-before-beginning-work.md) (2026-12-05, closed)
 - [Fix chough's delta requirement-ID parser to accept specsync's…](journal/2026-12-05-fix-chough-s-delta-requirement-id-parser-to-accept-specsync-s.md) (2026-12-05, shipped)
 - [Describe the current objective before beginning work](journal/2026-11-25-describe-the-current-objective-before-beginning-work.md) (2026-11-25, shipped)
 - [The chough workflow skill routes every lifecycle writer through…](journal/2026-11-25-the-chough-workflow-skill-routes-every-lifecycle-writer.md) (2026-11-25, shipped)
-- [Scope deviation on REQ-cli-072 acknowledged](journal/2026-11-25-scope-deviation-on-req-cli-072-acknowledged.md) (2026-11-25, intent)
-- [Leif rules on PR 448/449 blockers](journal/2026-11-25-leif-rules-on-pr-448-449-blockers.md) (2026-11-25, intent)
-- [chough change approve relays a human's approval of a change…](journal/2026-11-25-chough-change-approve-relays-a-human-s-approval-of-a-change.md) (2026-11-25, shipped)
-- [Leif accepts the phantom affected_path in the approve-passthrough change](journal/2026-11-25-leif-accepts-the-phantom-affected-path-in-the-approve.md) (2026-11-25, intent)
-- [Leif confirms the six-fix provenance and authorizes merge-after-archive](journal/2026-11-25-leif-confirms-the-six-fix-provenance-and-authorizes-merge.md) (2026-11-25, intent)
-- [2026-11-25-pr-448-449-records-repair](journal/2026-11-25-pr-448-449-records-repair.md) (2026-11-25) (no time)
 
 ## Where things live
 
@@ -46,7 +46,19 @@ Newest posts:
 
 ## Open bugs
 
-- none
+11 open bugs, blocking first, then newest.
+
+- [2026-12-15-verification-commit-ancestry-advisory-missing-from-the-test](../.chough/bugs/2026-12-15-verification-commit-ancestry-advisory-missing-from-the-test.md) Verification commit ancestry advisory missing from the test-evidence gate (open)
+- [2026-12-14-session-new-in-a-shared-worktree-silently-flips-the-shared](../.chough/bugs/2026-12-14-session-new-in-a-shared-worktree-silently-flips-the-shared.md) session new in a shared worktree silently flips the shared active pointer with no parent link, stranding the prior session's criteria and stage (open)
+- [2026-12-14-chough-next-is-blind-to-unfolded-inbox-entries-so-a](../.chough/bugs/2026-12-14-chough-next-is-blind-to-unfolded-inbox-entries-so-a.md) chough next is blind to unfolded inbox entries, so a coordinator never learns a second agent reported back (open)
+- [2026-12-14-inbox-fold-strips-from-attribution-from-session-md-and-history](../.chough/bugs/2026-12-14-inbox-fold-strips-from-attribution-from-session-md-and-history.md) inbox fold strips from-attribution from session.md and history, and silently promotes unrecorded observation ids into the checkpoint (open)
+- [2026-12-14-chough-next-and-specsync-passthrough-output-recommend-raw](../.chough/bugs/2026-12-14-chough-next-and-specsync-passthrough-output-recommend-raw.md) chough next and SpecSync passthrough output recommend raw specsync approve/answer paths without the chough-wrapper reminder, so newcomers miss the human-gate layer (open)
+- [2026-12-14-hi-refuses-multi-hyphen-criterion-ids-with-unrecognized](../.chough/bugs/2026-12-14-hi-refuses-multi-hyphen-criterion-ids-with-unrecognized.md) hi refuses multi-hyphen criterion ids with 'unrecognized subcommand' and chough checkpoint --criterion accepts nonexistent ids with no way to remove them (open)
+- [2026-12-14-stage-advance-test-accept-succeeds-with-zero-test-evidence](../.chough/bugs/2026-12-14-stage-advance-test-accept-succeeds-with-zero-test-evidence.md) stage advance test-\>accept succeeds with zero test evidence right after next says evidence is required (open)
+- [2026-12-14-chough-change-ready-s-circular-fix-lines-and-one-error-at-a](../.chough/bugs/2026-12-14-chough-change-ready-s-circular-fix-lines-and-one-error-at-a.md) chough change ready's circular Fix lines and one-error-at-a-time delta schema discovery strand a newcomer (stranger-lens dogfood) (open)
+- [2026-12-14-chough-next-prints-no-run-line-in-intent-design-build-stages](../.chough/bugs/2026-12-14-chough-next-prints-no-run-line-in-intent-design-build-stages.md) chough next prints no Run: line in intent/design/build stages and floods new sessions with unrelated historical observations (open)
+- [2026-12-14-affected-paths-cannot-be-amended-after-approval-a-file](../.chough/bugs/2026-12-14-affected-paths-cannot-be-amended-after-approval-a-file.md) affected_paths cannot be amended after approval: a file discovered during build forces send-back plus a fresh human approval even when the delta body is unchanged (open)
+- [2026-12-14-daemon-spawn-failed-fixed-seat-spawn-names-collide-with-still](../.chough/bugs/2026-12-14-daemon-spawn-failed-fixed-seat-spawn-names-collide-with-still.md) daemon spawn-failed: fixed seat spawn names collide with still-live prior sessions (name_taken), killing every later slot for that seat (open)
 
 ## Rules, skills and decisions
 
@@ -66,7 +78,7 @@ Newest posts:
 
 Each module's lessons stay in its lesson source:
 
-- cli: [specs/cli/cli.3md](../specs/cli/cli.3md), 2 lessons
+- cli: [specs/cli/cli.3md](../specs/cli/cli.3md), 3 lessons
 - history: [specs/history/context.md](../specs/history/context.md), 6 lessons
 - records: `specs/records/context.md` (not present), 0 lessons
 - reporting: [specs/reporting/context.md](../specs/reporting/context.md), 0 lessons
@@ -80,9 +92,9 @@ Lessons that span projects:
 
 Lesson bundles of the newest 3 archived changes:
 
-- [delta-requirement-id-resolution-accepts-specsync-s-canonical-heading-case-chough-s-added-and-modified-parses-only-added](../.specsync/archive/changes/2026-12-05-delta-requirement-id-resolution-accepts-specsync-s-canonical-heading-case-chough-s-added-and-modified-parses-only-added/lesson-bundle.md), Delta requirement-ID resolution accepts SpecSync's canonical heading case: chough's added_and_modified parses only ## ADDED/## MODIFIED while specsync's documented semantic delta format is ## Added/## Modified (docs/HLD.md:882), so a canonical delta's added requirement fails requirement-link validation in cases and evidence (seen live in tob REQ-core-50: 'its core delta does not add or modify REQ-core-50')
-- [leak-guard-repo-relative-paths-flagged-as-host-name-leaks](../.specsync/archive/changes/2026-11-28-leak-guard-repo-relative-paths-flagged-as-host-name-leaks/lesson-bundle.md), Leak guard: repo-relative paths flagged as host-name leaks
-- [release-prep-0-6-4](../.specsync/archive/changes/2026-11-26-release-prep-0-6-4/lesson-bundle.md), Release-prep-0-6-4
+- [stage-advance-test-accept-refuses-when-the-session-holds-no-verification-evidence-for-the-changes-requirements](../.specsync/archive/changes/2026-12-15-stage-advance-test-accept-refuses-when-the-session-holds-no-verification-evidence-for-the-changes-requirements/lesson-bundle.md), Stage-advance-test-accept-refuses-when-the-session-holds-no-verification-evidence-for-the-changes-requirements
+- [chough-s-own-output-teaches-the-lifecycle-stage-aware-run-lines-passthrough-stderr-next-lines-wrapper-naming-ready-fix](../.specsync/archive/changes/2026-12-14-chough-s-own-output-teaches-the-lifecycle-stage-aware-run-lines-passthrough-stderr-next-lines-wrapper-naming-ready-fix/lesson-bundle.md), Chough's own output teaches the lifecycle: stage-aware Run lines, passthrough stderr next lines, wrapper-naming ready fix lines, and a missing-delta finding
+- [chough-owned-bootstrap-paths-are-exempt-from-the-affected-paths-outside-check-in-chough-change-ready](../.specsync/archive/changes/2026-12-14-chough-owned-bootstrap-paths-are-exempt-from-the-affected-paths-outside-check-in-chough-change-ready/lesson-bundle.md), Chough-owned bootstrap paths are exempt from the affected-paths outside check in chough change ready
 
 ## Snapshots and briefs
 

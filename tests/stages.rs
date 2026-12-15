@@ -1438,6 +1438,185 @@ fn approved_delta(id: &str) -> Fixture {
     fixture
 }
 
+/// A fixture at test whose native change `id` is approved with the `cli` delta adding
+/// REQ-cli-090: the REQ-cli-077 evidence gate's fixture.
+#[cfg(unix)]
+fn approved_delta_at_test(id: &str) -> Fixture {
+    let fixture = approved_delta(id);
+    fixture.ok(&["stage", "advance", "--json"]);
+    fixture.ok(&["stage", "advance", "--json"]);
+    assert_eq!(
+        stage(&fixture),
+        "test",
+        "the fixture must reach the test stage"
+    );
+    // `evidence add` fingerprints against HEAD, so the fixture is a repository.
+    fixture.commit("the evidence-gate fixture");
+    fixture
+}
+
+/// Give `id`'s approved `cli` delta a second requirement, REQ-cli-091, re-approving
+/// the edited delta so the native gates still pass and the refusal must name both.
+#[cfg(unix)]
+fn approve_second_requirement(fixture: &Fixture, id: &str) {
+    let extended = format!("{DELTA}\n### REQUIREMENT REQ-cli-091\n\nMore.\n");
+    fixture.write(&format!(".specsync/changes/{id}/deltas/cli.md"), &extended);
+    fixture.write(
+        &format!(".specsync/changes/{id}/approvals.json"),
+        &json!({
+            "approvals": [
+                {"gate": "definition", "actor": "SYNTHETIC", "approved_delta_digests": {"cli": delta_digest("cli", extended.as_bytes())}},
+            ],
+            "reopenings": [],
+        })
+        .to_string(),
+    );
+}
+
+/// REQ-cli-077 (bug 2026-12-14-stage-advance-test-accept-succeeds-with-zero-test-
+/// evidence): at test with no verification evidence, the advance into accept refuses
+/// with refused:no-test-evidence, naming every uncovered requirement and the fix
+/// line, and writes nothing.
+#[cfg(unix)]
+#[test]
+fn test_to_accept_refuses_with_no_test_evidence_naming_the_uncovered_requirements() {
+    let id = "evidence-gate";
+    let fixture = approved_delta_at_test(id);
+    approve_second_requirement(&fixture, id);
+    let before = records(&fixture);
+    let refused = fixture.fails(&["stage", "advance"]);
+    assert!(refused.contains("refused:no-test-evidence"), "{refused}");
+    assert!(refused.contains("REQ-cli-090"), "{refused}");
+    assert!(refused.contains("REQ-cli-091"), "{refused}");
+    assert!(refused.contains("chough cases run"), "{refused}");
+    assert!(refused.contains("chough evidence add"), "{refused}");
+    assert_eq!(stage(&fixture), "test", "a refused advance moved the stage");
+    assert_eq!(records(&fixture), before, "a refused advance wrote records");
+}
+
+/// REQ-cli-077 AC2: with a passed verification naming a commit for the change, the
+/// advance into accept behaves exactly as before.
+#[cfg(unix)]
+#[test]
+fn test_to_accept_is_unchanged_with_a_passed_verification_naming_a_commit() {
+    let id = "evidence-verified";
+    let fixture = approved_delta_at_test(id);
+    fixture.write(
+        &format!(".specsync/changes/{id}/verification.json"),
+        &json!({"passed": true, "commit": "2".repeat(40)}).to_string(),
+    );
+    let moved = fixture.ok(&["stage", "advance", "--json"]);
+    assert_eq!(moved["applied"]["to"], "accept", "{moved:#}");
+    assert_eq!(stage(&fixture), "accept");
+}
+
+/// REQ-cli-077 AC2: with a recorded evidence row covering the linked requirement,
+/// the advance into accept behaves exactly as before.
+#[cfg(unix)]
+#[test]
+fn test_to_accept_is_unchanged_with_covering_evidence_rows() {
+    let fixture = approved_delta_at_test("evidence-rows");
+    fixture.ok(&[
+        "evidence",
+        "add",
+        "--criterion",
+        "LIFE-1",
+        "--requirement",
+        "REQ-cli-090",
+        "--kind",
+        "product-test",
+        "--outcome",
+        "passed",
+        "--environment",
+        "local",
+        "--summary",
+        "SYNTHETIC the covering case passed",
+    ]);
+    let moved = fixture.ok(&["stage", "advance", "--json"]);
+    assert_eq!(moved["applied"]["to"], "accept", "{moved:#}");
+    assert_eq!(stage(&fixture), "accept");
+}
+
+/// REQ-cli-077 AC4: next's Why: line and the advance's refusal agree — the evidence
+/// gate next advertises at test is the gate the advance enforces, and both name the
+/// uncovered requirement.
+#[cfg(unix)]
+#[test]
+fn nexts_why_and_the_refusal_agree_on_the_evidence_gate() {
+    let fixture = approved_delta_at_test("evidence-agree");
+    let next = fixture.ok(&["next", "--json"]);
+    let reason = next["next_valid_action"]["reason"]
+        .as_str()
+        .unwrap_or_default();
+    assert!(
+        reason.contains("Recorded test evidence is needed before accept"),
+        "{reason}"
+    );
+    assert!(reason.contains("REQ-cli-090"), "{reason}");
+    let refused = fixture.fails(&["stage", "advance"]);
+    assert!(refused.contains("refused:no-test-evidence"), "{refused}");
+    assert!(refused.contains("REQ-cli-090"), "{refused}");
+}
+
+/// REQ-cli-077 review BLOCK 1: a referenced case bound to criteria and an unrelated
+/// requirement, with its latest run passed, does not cover the change's own delta
+/// requirement. This is the all-cases-passed corner: next must still advertise the
+/// evidence gate, and the advance must refuse, the two agreeing.
+#[cfg(unix)]
+#[test]
+fn passed_cases_bound_elsewhere_do_not_hide_the_uncovered_delta_requirement() {
+    let fixture = approved_delta_at_test("evidence-cases-bound-elsewhere");
+    fixture.write(
+        ".chough/cases/cli.ev-gate.cases.toml",
+        r#"profile = "chough-testing/1"
+module = "cli"
+
+[[case]]
+id = "TC-cli-ev-gate"
+title = "The evidence-gate case"
+status = "active"
+track = "functional"
+method = "manual"
+criteria = ["LIFE-1"]
+requirements = ["REQ-cli-001"]
+environments = ["local"]
+artifacts = ["reviewer-note"]
+setup = ["Fixture"]
+steps = ["Look"]
+expected = ["it passes"]
+"#,
+    );
+    fixture.ok(&["checkpoint", "--case", "TC-cli-ev-gate"]);
+    fixture.ok(&[
+        "evidence",
+        "add",
+        "--criterion",
+        "LIFE-1",
+        "--case",
+        "TC-cli-ev-gate",
+        "--kind",
+        "product-test",
+        "--outcome",
+        "passed",
+        "--environment",
+        "local",
+        "--summary",
+        "SYNTHETIC the case bound elsewhere passed",
+    ]);
+    let next = fixture.ok(&["next", "--json"]);
+    let reason = next["next_valid_action"]["reason"]
+        .as_str()
+        .unwrap_or_default();
+    assert!(
+        reason.contains("Recorded test evidence is needed before accept"),
+        "{reason}"
+    );
+    assert!(reason.contains("REQ-cli-090"), "{reason}");
+    let refused = fixture.fails(&["stage", "advance"]);
+    assert!(refused.contains("refused:no-test-evidence"), "{refused}");
+    assert!(refused.contains("REQ-cli-090"), "{refused}");
+}
+
 #[cfg(unix)]
 /// The active session record's bytes (its checkpoint and timeline) and the files under
 /// `.chough/`, which a refused move must leave unchanged.
@@ -1661,6 +1840,13 @@ fn a_changed_added_or_deleted_delta_refuses_every_route_with_native_delta_change
     fs::remove_file(fixture.root().join(&delta)).unwrap();
     refused_unchanged(&fixture, &["stage", "advance", "--json"], changed, "cli");
     fixture.write(&delta, DELTA);
+    // REQ-cli-077: the test->accept advance now enforces the evidence gate next
+    // advertises, so this fixture records a passed verification naming a commit
+    // before the move it pins; the move itself is unchanged.
+    fixture.write(
+        &format!(".specsync/changes/{id}/verification.json"),
+        &json!({"passed": true, "commit": "2".repeat(40)}).to_string(),
+    );
     fixture.ok(&["stage", "advance", "--json"]);
     assert_eq!(stage(&fixture), "accept");
 

@@ -2,9 +2,51 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
 <title>Project journal</title>
 <id>urn:chough:journal</id>
-<updated>2026-12-05T03:37:32Z</updated>
+<updated>2026-12-15T02:33:05Z</updated>
 <author><name>Chough</name></author>
 <link rel="self" href="feed.xml"/>
+  <entry>
+<title>Stage advance test-&gt;accept refuses</title>
+<id>urn:chough:journal:2026-12-15-stage-advance-test-accept-refuses</id>
+<updated>2026-12-15T02:33:05Z</updated>
+<link href="2026-12-15-stage-advance-test-accept-refuses.md"/>
+<category term="shipped"/>
+</entry>
+  <entry>
+<title>Make chough&apos;s own output teach the lifecycle to any newcomer agent</title>
+<id>urn:chough:journal:2026-12-14-make-chough-s-own-output-teach-the-lifecycle-to-any-newcomer</id>
+<updated>2026-12-14T15:05:39Z</updated>
+<link href="2026-12-14-make-chough-s-own-output-teach-the-lifecycle-to-any-newcomer.md"/>
+<category term="shipped"/>
+</entry>
+  <entry>
+<title>Dogfood run 3, chough on chough</title>
+<id>urn:chough:journal:2026-12-14-dogfood-run-3-chough-on-chough</id>
+<updated>2026-12-14T06:29:13Z</updated>
+<link href="2026-12-14-dogfood-run-3-chough-on-chough.md"/>
+<category term="shipped"/>
+</entry>
+  <entry>
+<title>Fix the Linux verify lane leak-check false-positive by renaming the…</title>
+<id>urn:chough:journal:2026-12-14-fix-the-linux-verify-lane-leak-check-false-positive-by</id>
+<updated>2026-12-14T00:47:30Z</updated>
+<link href="2026-12-14-fix-the-linux-verify-lane-leak-check-false-positive-by.md"/>
+<category term="shipped"/>
+</entry>
+  <entry>
+<title>Add an informational chough doctor finding that surfaces recorded…</title>
+<id>urn:chough:journal:2026-12-13-add-an-informational-chough-doctor-finding-that-surfaces</id>
+<updated>2026-12-13T21:34:06Z</updated>
+<link href="2026-12-13-add-an-informational-chough-doctor-finding-that-surfaces.md"/>
+<category term="shipped"/>
+</entry>
+  <entry>
+<title>Prepare chough 0.6.5</title>
+<id>urn:chough:journal:2026-12-05-prepare-chough-0-6-5</id>
+<updated>2026-12-05T04:21:22Z</updated>
+<link href="2026-12-05-prepare-chough-0-6-5.md"/>
+<category term="shipped"/>
+</entry>
   <entry>
 <title>Describe the current objective before beginning work</title>
 <id>urn:chough:journal:2026-12-05-describe-the-current-objective-before-beginning-work</id>
@@ -101,48 +143,6 @@
 <id>urn:chough:journal:2026-11-24-fix-chough-437-a-direct-write-entry-writes-before-state-and</id>
 <updated>2026-11-24T14:18:39Z</updated>
 <link href="2026-11-24-fix-chough-437-a-direct-write-entry-writes-before-state-and.md"/>
-<category term="shipped"/>
-</entry>
-  <entry>
-<title>fix-436-overnight</title>
-<id>urn:chough:journal:2026-11-24-fix-436-overnight</id>
-<updated>2026-11-24T14:16:26Z</updated>
-<link href="2026-11-24-fix-436-overnight.md"/>
-<category term="shipped"/>
-</entry>
-  <entry>
-<title>Fix chough#435: inbox add writes its entry without a hard link</title>
-<id>urn:chough:journal:2026-11-24-fix-chough-435-inbox-add-writes-its-entry-without-a-hard-link</id>
-<updated>2026-11-24T14:12:32Z</updated>
-<link href="2026-11-24-fix-chough-435-inbox-add-writes-its-entry-without-a-hard-link.md"/>
-<category term="shipped"/>
-</entry>
-  <entry>
-<title>The roadmap&apos;s delivered table has the 0.6.3 release row</title>
-<id>urn:chough:journal:2026-11-22-the-roadmap-s-delivered-table-has-the-0-6-3-release-row</id>
-<updated>2026-11-22T02:17:00Z</updated>
-<link href="2026-11-22-the-roadmap-s-delivered-table-has-the-0-6-3-release-row.md"/>
-<category term="shipped"/>
-</entry>
-  <entry>
-<title>Prepare the Chough 0.6.3 release</title>
-<id>urn:chough:journal:2026-11-22-prepare-the-chough-0-6-3-release</id>
-<updated>2026-11-22T01:26:15Z</updated>
-<link href="2026-11-22-prepare-the-chough-0-6-3-release.md"/>
-<category term="shipped"/>
-</entry>
-  <entry>
-<title>Write the agreed plan-stage execution split and test-stage grouping…</title>
-<id>urn:chough:journal:2026-11-22-write-the-agreed-plan-stage-execution-split-and-test-stage</id>
-<updated>2026-11-22T00:58:55Z</updated>
-<link href="2026-11-22-write-the-agreed-plan-stage-execution-split-and-test-stage.md"/>
-<category term="shipped"/>
-</entry>
-  <entry>
-<title>An open session sets the stage label</title>
-<id>urn:chough:journal:2026-11-21-an-open-session-sets-the-stage-label</id>
-<updated>2026-11-21T18:39:20Z</updated>
-<link href="2026-11-21-an-open-session-sets-the-stage-label.md"/>
 <category term="shipped"/>
 </entry>
 </feed>

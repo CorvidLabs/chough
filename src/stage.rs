@@ -1607,7 +1607,59 @@ pub(super) fn assess(
         } else {
             sentence(&session.next_action)
         };
-        if observations().is_some_and(|all| every_case_passed(session, all)) {
+        // REQ-cli-077: the evidence gate next advertises is the gate the advance
+        // enforces at test -> accept; both paths read this one coverage check.
+        let coverage = session
+            .native_change
+            .as_deref()
+            .map(|change| test_coverage(root, session, change))
+            .unwrap_or(TestCoverage::NoRequirements);
+        let cases_passed = observations().is_some_and(|all| every_case_passed(session, all));
+        // REQ-cli-077: the gate next advertises is the gate the advance enforces, so
+        // uncovered requirements are advertised whether or not the referenced cases
+        // passed: forward_step refuses on Uncovered regardless of them.
+        let uncovered = match &coverage {
+            TestCoverage::Uncovered(ids) => Some(ids.clone()),
+            _ => None,
+        };
+        if let Some(ids) = uncovered {
+            // REQ-cli-038 (FLOW-15): native verification alone is not test evidence.
+            // #76: name how to select and run the cases, and record a failure as a bug.
+            // REQ-cli-077: name the requirements as the advance's refusal will.
+            Action {
+                action: format!(
+                    "Continue test: {next}Select the cases this change affects with `chough cases select --requirement <id>` (or --criterion, --path), run each with `chough cases run <case-id> --environment <env>`, and record a failed run with `chough bug add`."
+                ),
+                reason: format!(
+                    "Recorded test evidence is needed before accept: run the affected cases or record a manual result with `chough evidence add`; native verification is not product proof. Uncovered: {}.",
+                    ids.join(", ")
+                ),
+                command: Some("chough cases run <case-id> --environment <env>".into()),
+            }
+        } else if !cases_passed && matches!(coverage, TestCoverage::Covered) {
+            // REQ-cli-077: the coverage holds, so the advance is not held for
+            // evidence; say so rather than advertise a gate that does not refuse.
+            Action {
+                action: format!(
+                    "Continue test: {next}The change's requirements are covered: a passed verification names a commit for the change, or the recorded evidence rows name every linked requirement, so `chough stage advance` is not held for evidence."
+                ),
+                reason: "The evidence gate is covered, so the advance is not held for evidence."
+                    .into(),
+                command: Some("chough stage advance".into()),
+            }
+        } else if !cases_passed {
+            // REQ-cli-038 (FLOW-15): native verification alone is not test evidence.
+            // #76: name how to select and run the cases, and record a failure as a bug.
+            // The change links no requirements, so the gate has nothing to name and
+            // the advice stands as it was.
+            Action {
+                action: format!(
+                    "Continue test: {next}Select the cases this change affects with `chough cases select --requirement <id>` (or --criterion, --path), run each with `chough cases run <case-id> --environment <env>`, and record a failed run with `chough bug add`."
+                ),
+                reason: "Recorded test evidence is needed before accept: run the affected cases or record a manual result with `chough evidence add`; native verification is not product proof.".into(),
+                command: Some("chough cases run <case-id> --environment <env>".into()),
+            }
+        } else {
             // F7 (REQ-cli-021): blocking bugs related to this session were handled above.
             let aside = if unrelated.is_empty() {
                 "no blocking bug related to this session is open".to_string()
@@ -1625,16 +1677,6 @@ pub(super) fn assess(
                     "Each case the checkpoint references passed on its latest run, and {aside}."
                 ),
                 command: Some("chough stage advance".into()),
-            }
-        } else {
-            // REQ-cli-038 (FLOW-15): native verification alone is not test evidence.
-            // #76: name how to select and run the cases, and record a failure as a bug.
-            Action {
-                action: format!(
-                    "Continue test: {next}Select the cases this change affects with `chough cases select --requirement <id>` (or --criterion, --path), run each with `chough cases run <case-id> --environment <env>`, and record a failed run with `chough bug add`."
-                ),
-                reason: "Recorded test evidence is needed before accept: run the affected cases or record a manual result with `chough evidence add`; native verification is not product proof.".into(),
-                command: Some("chough cases run <case-id> --environment <env>".into()),
             }
         }
     } else if let Some(action) = change_stage_action(session) {
@@ -2413,6 +2455,102 @@ fn quoted_list(commands: &[String]) -> String {
     }
 }
 
+/// REQ-cli-077: what the session's verification evidence covers of the requirements
+/// its native change's deltas add or modify, at the test->accept boundary. `next`
+/// advertises this gate at test and the advance enforces it; one check reads both.
+pub(super) enum TestCoverage {
+    /// The change links no requirements: the gate has nothing to name, and the
+    /// advance is not held for evidence.
+    NoRequirements,
+    /// A passed verification names a commit for the change, or the session's
+    /// recorded evidence rows name every linked requirement.
+    Covered,
+    /// The linked requirements no evidence covers, in order.
+    Uncovered(Vec<String>),
+}
+
+/// The requirement IDs `change`'s deltas add or modify, across every module: what the
+/// change's criteria and cases bind (REQ-cli-077). Only deltas the effective
+/// definition approval digests: an added or edited delta file is the native gate's to
+/// refuse, and the advance reads this after that gate, so `next` names what the
+/// approval actually carries. A missing or unreadable deltas folder, or a ledger that
+/// cannot be read, links none; the native gates refuse those by name before the
+/// advance's evidence gate runs.
+pub(super) fn linked_requirements(root: &Path, change: &str) -> BTreeSet<String> {
+    let Ok(Some(digests)) = approved_digests(root, change, None) else {
+        return BTreeSet::new();
+    };
+    let relative = format!(".specsync/changes/{change}/deltas");
+    let Ok(entries) = local_path(root, &relative).and_then(|dir| Ok(std::fs::read_dir(dir)?))
+    else {
+        return BTreeSet::new();
+    };
+    let mut found = BTreeSet::new();
+    for entry in entries.flatten() {
+        let name = entry.file_name().to_string_lossy().into_owned();
+        let Some(module) = name.strip_suffix(".md") else {
+            continue;
+        };
+        let Ok(Some(bytes)) = native_file(root, &format!("{relative}/{name}")) else {
+            continue;
+        };
+        if digests
+            .get(module)
+            .map(|d| *d == delta_digest(module, &bytes))
+            != Some(true)
+        {
+            continue;
+        }
+        if let Ok(text) = String::from_utf8(bytes) {
+            found.extend(added_or_modified(&text));
+        }
+    }
+    found
+}
+
+/// The coverage `change`'s linked requirements have in the session's verification
+/// records (REQ-cli-077): a passed `verification.json` naming a commit for the change
+/// covers every linked requirement; otherwise the session's own recorded evidence
+/// rows, each naming the requirements it shows, cover what they name. Any recorded
+/// row counts: a failed run is the bug mechanism's to judge, not this gate's.
+pub(super) fn test_coverage(root: &Path, session: &Checkpoint, change: &str) -> TestCoverage {
+    let linked = linked_requirements(root, change);
+    if linked.is_empty() {
+        return TestCoverage::NoRequirements;
+    }
+    let verified = native_file(
+        root,
+        &format!(".specsync/changes/{change}/verification.json"),
+    )
+    .ok()
+    .flatten()
+    .and_then(|bytes| serde_json::from_slice::<Value>(&bytes).ok())
+    .is_some_and(|value| {
+        value.get("passed").and_then(Value::as_bool) == Some(true)
+            && value
+                .get("commit")
+                .and_then(Value::as_str)
+                .is_some_and(|commit| !commit.trim().is_empty())
+    });
+    if verified {
+        return TestCoverage::Covered;
+    }
+    let entries = evidence::load_session(root, &session.meta.id).unwrap_or_default();
+    let covered: BTreeSet<&str> = entries
+        .iter()
+        .flat_map(|entry| entry.requirements.iter().map(String::as_str))
+        .collect();
+    let uncovered: Vec<String> = linked
+        .into_iter()
+        .filter(|id| !covered.contains(id.as_str()))
+        .collect();
+    if uncovered.is_empty() {
+        TestCoverage::Covered
+    } else {
+        TestCoverage::Uncovered(uncovered)
+    }
+}
+
 /// Whether every case the checkpoint references passed on its latest executed run (F7);
 /// false when it references none.
 fn every_case_passed(session: &Checkpoint, observations: &[evidence::Evidence]) -> bool {
@@ -2625,6 +2763,19 @@ fn forward_step(
         gate.label,
         gate.detail
     );
+    if from == "test" && to == "accept" {
+        // REQ-cli-077: the evidence gate `next` advertises at test is the gate the
+        // advance enforces here; both read `test_coverage`. The native gate above has
+        // already refused a change whose deltas cannot be trusted.
+        if let Some(change) = session.native_change.as_deref()
+            && let TestCoverage::Uncovered(uncovered) = test_coverage(root, session, change)
+        {
+            bail!(
+                "{kind} refused (refused:no-test-evidence): no verification evidence covers {}: run the affected cases with `chough cases run <case-id> --environment <env>`, or record a manual result with `chough evidence add --requirement <id>`; native verification is not product proof.",
+                uncovered.join(", ")
+            );
+        }
+    }
     Ok(Some(gate.label))
 }
 

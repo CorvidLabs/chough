@@ -1,0 +1,102 @@
+{
+  "approvals": [
+    {
+      "gate": "definition",
+      "actor": "0xLeif",
+      "timestamp": 1797291600,
+      "digest": "11e66be9706e883fb35289eb9d2b6f66386dc74fd3d37602a91b928210b02ce2",
+      "note": "Approved by leif at the Chough gate \"Scope approval for stage-advance-test-accept-refuses-when-the-session-holds-no-verification-evidence-for-the-changes-requirements (stage-advance evidence gate, CHECK-3)\": \"yes\" (pi chat (this session), message 'yes' answering 'start the stage-advance evidence-enforcement dogfood run', 2026-12-14). Relayed and recorded by GLM-5.3-Flash orchestrator (pi, omlx) at 2026-12-14T23:39:57Z through chough gate record 7df6060caab0; a relayed claim, not authenticated.",
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "stage-advance-test-accept-refuses-when-the-session-holds-no-verification-evidence-for-the-changes-requirements",
+        "title": "Stage-advance-test-accept-refuses-when-the-session-holds-no-verification-evidence-for-the-changes-requirements",
+        "description": "stage-advance-test-accept-refuses-when-the-session-holds-no-verification-evidence-for-the-changes-requirements",
+        "kind": "feature",
+        "affected_specs": [
+          "cli"
+        ],
+        "affected_paths": [
+          "INTENT.md",
+          "changelog.d",
+          "hi/check.md",
+          "specs/cli",
+          "src/evidence.rs",
+          "src/stage.rs",
+          "tests"
+        ],
+        "no_spec_change": false,
+        "no_spec_change_rationale": null,
+        "acceptance_criteria": [
+          "AC1: chough stage advance test->accept refuses (refused:no-test-evidence) when the session records no verification evidence covering the change's linked requirements, with a fix line naming chough cases run / chough evidence add. AC2: with evidence present that covers the linked requirements (verification.json passed:true naming a commit, or recorded evidence rows), the advance behaves exactly as before. AC3: the refusal names which requirements lack coverage. AC4: next's Why: line and the refusal agree — the gate next advertises is the gate the advance enforces; existing tests untouched except pins updated for the new refusal."
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "no",
+          "constraints": "Bug file .chough/bugs/2026-12-14-stage-advance-test-accept-succeeds-with-zero-test-evidence.md (gemini stranger-lens run A finding, verified). AC-coverage design from gemini run C: the refusal should point at the exact evidence path (verification.json / chough evidence add). HI criterion CHECK-3. The dogfood program's direction: chough's output must teach and enforce the same gate.",
+          "public_contract": "no"
+        }
+      },
+      "approved_delta_digests": {
+        "cli": "5bdcf3b0ffea59b01db970f8f912b0b002b621392378ee7ed660716858c9c666"
+      },
+      "approved_delta_bases": {},
+      "relayed_by": {
+        "decided_by": "0xLeif",
+        "words": "yes",
+        "where": "pi chat (this session), message 'yes' answering 'start the stage-advance evidence-enforcement dogfood run', 2026-12-14",
+        "recorded_by": "GLM-5.3-Flash orchestrator (pi, omlx)"
+      }
+    },
+    {
+      "gate": "definition",
+      "actor": "0xLeif",
+      "timestamp": 1797291603,
+      "digest": "11e66be9706e883fb35289eb9d2b6f66386dc74fd3d37602a91b928210b02ce2",
+      "note": null,
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "stage-advance-test-accept-refuses-when-the-session-holds-no-verification-evidence-for-the-changes-requirements",
+        "title": "Stage-advance-test-accept-refuses-when-the-session-holds-no-verification-evidence-for-the-changes-requirements",
+        "description": "stage-advance-test-accept-refuses-when-the-session-holds-no-verification-evidence-for-the-changes-requirements",
+        "kind": "feature",
+        "affected_specs": [
+          "cli"
+        ],
+        "affected_paths": [
+          "INTENT.md",
+          "changelog.d",
+          "hi/check.md",
+          "specs/cli",
+          "src/evidence.rs",
+          "src/stage.rs",
+          "tests"
+        ],
+        "no_spec_change": false,
+        "no_spec_change_rationale": null,
+        "acceptance_criteria": [
+          "AC1: chough stage advance test->accept refuses (refused:no-test-evidence) when the session records no verification evidence covering the change's linked requirements, with a fix line naming chough cases run / chough evidence add. AC2: with evidence present that covers the linked requirements (verification.json passed:true naming a commit, or recorded evidence rows), the advance behaves exactly as before. AC3: the refusal names which requirements lack coverage. AC4: next's Why: line and the refusal agree — the gate next advertises is the gate the advance enforces; existing tests untouched except pins updated for the new refusal."
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "no",
+          "constraints": "Bug file .chough/bugs/2026-12-14-stage-advance-test-accept-succeeds-with-zero-test-evidence.md (gemini stranger-lens run A finding, verified). AC-coverage design from gemini run C: the refusal should point at the exact evidence path (verification.json / chough evidence add). HI criterion CHECK-3. The dogfood program's direction: chough's output must teach and enforce the same gate.",
+          "public_contract": "no"
+        }
+      },
+      "approved_delta_digests": {
+        "cli": "5bdcf3b0ffea59b01db970f8f912b0b002b621392378ee7ed660716858c9c666"
+      },
+      "approved_delta_bases": {}
+    },
+    {
+      "gate": "finalization",
+      "actor": "specsync:finalization",
+      "timestamp": 1797301918,
+      "digest": "b7c4008b65fc9148c4a7a1bd24eb146c0873b4c783777901571cae40e7bfbb96",
+      "note": "Same-PR finalization closing digest"
+    }
+  ],
+  "reopenings": []
+}

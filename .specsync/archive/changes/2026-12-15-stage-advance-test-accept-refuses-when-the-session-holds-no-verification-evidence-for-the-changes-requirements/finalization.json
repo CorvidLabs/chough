@@ -1,0 +1,12 @@
+{
+  "schema_version": 2,
+  "change_id": "stage-advance-test-accept-refuses-when-the-session-holds-no-verification-evidence-for-the-changes-requirements",
+  "implementation_commit": "8c5c27449ecb2ce8750ffacd9091a577713da94a",
+  "implementation_tree": "b7c7dae1ec3a1940565d0d8d363fbdcae70df9ed",
+  "contract_digest": "11e66be9706e883fb35289eb9d2b6f66386dc74fd3d37602a91b928210b02ce2",
+  "workspace_digest": "0bd04318dce3dc01c94a7231f38c2d82e01157a15dc8980e2b460cc0ea0d1bd8",
+  "closing_digest": "b7c4008b65fc9148c4a7a1bd24eb146c0873b4c783777901571cae40e7bfbb96",
+  "review_digest": "59752903b6052382f3e11ba1e3d1963dd8a3739f9738500e8a90e449c85081b2",
+  "finalization_digest": "56ea4d0b718b031b12d88bc9c141a02dde953ee2cd4d23edc3d205561ffe4b25",
+  "timestamp": 1797301918
+}
