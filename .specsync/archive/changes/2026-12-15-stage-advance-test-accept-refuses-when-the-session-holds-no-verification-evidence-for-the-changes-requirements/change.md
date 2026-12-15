@@ -1,6 +1,6 @@
 ---
 id: stage-advance-test-accept-refuses-when-the-session-holds-no-verification-evidence-for-the-changes-requirements
-state: verifying
+state: archived
 type: feature
 base_commit: ac98726d7f2300e6673c682d00268a3f5aa3f432
 ---

@@ -7,11 +7,11 @@
   "title": "Stage-advance-test-accept-refuses-when-the-session-holds-no-verification-evidence-for-the-changes-requirements",
   "description": "stage-advance-test-accept-refuses-when-the-session-holds-no-verification-evidence-for-the-changes-requirements",
   "kind": "feature",
-  "state": "verifying",
+  "state": "accepted",
   "canonical_applied": true,
   "base_commit": "ac98726d7f2300e6673c682d00268a3f5aa3f432",
   "created_at": 1797291516,
-  "updated_at": 1797301885,
+  "updated_at": 1797301918,
   "affected_specs": [
     "cli"
   ],
