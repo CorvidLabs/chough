@@ -22,7 +22,7 @@ actor:
   - terminal: t1t7
 related: []
 created: 2026-12-14T04:24:56Z
-updated: 2026-12-16T15:38:59Z
+updated: 2026-12-16T15:41:35Z
 ---
 # session new in a shared worktree silently flips the shared active pointer with no parent link, stranding the prior session's criteria and stage
 
@@ -42,3 +42,4 @@ Actual: Silent pointer flip; no parent linkage anywhere
 
 - 2026-12-14T04:24:56Z · Reported (manual report) · by unknown agent (hc t1t7)
 - 2026-12-16T15:38:59Z · status: open -> verified; evidence: [2026-12-16-session-new-pointer-flip-red-first-repro](../sessions/2026-12-16-fix-session-new-pointer-warning/evidence/2026-12-16-session-new-pointer-flip-red-first-repro.md), [2026-12-16-tc-history-session-new-pointer-warning](../sessions/2026-12-16-fix-session-new-pointer-warning/evidence/2026-12-16-tc-history-session-new-pointer-warning.md); fix: Updated src/sessions.rs (create_with_previous + SessionCommand::New) to print a stderr warning naming the previous and new session IDs and --session/CHOUGH_SESSION, and include previous in JSON output whenever chough session new flips an active pointer. Verified by TC-history-session-new-pointer-warning. · by unknown agent (hc t1x6)
+- 2026-12-16T15:41:35Z · Evidence now in its archived session: [2026-12-16-session-new-pointer-flip-red-first-repro](../archive/sessions/2026-12-16-fix-session-new-pointer-warning.md), [2026-12-16-tc-history-session-new-pointer-warning](../archive/sessions/2026-12-16-fix-session-new-pointer-warning.md) · by unknown agent (hc t1x6)
