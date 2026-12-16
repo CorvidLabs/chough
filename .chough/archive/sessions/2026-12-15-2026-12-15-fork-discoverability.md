@@ -3,25 +3,13 @@ kind: session
 id: 2026-12-15-2026-12-15-fork-discoverability
 aliases: [2026-12-15-fork-discoverability]
 objective: "Make the fork pattern discoverable: chough's next/plan output at the plan stage surfaces the seam question ('can this slice be cut into left/right halves with no shared file?') and the exact worker-report command (chough --root <manager-clone> inbox add --session <key> --from <name> --kind completed --text ...), closing gemini run B's discovery gap on PR #445's fork model"
-intent_scope: ""
-modules: []
 stage: build
-stage_status: active
+stage_status: archived
 iteration: 1
-callers: []
 native_change: chough-s-plan-stage-and-next-output-surfaces-the-fork-seam-question-and-the-exact-worker-report-command-so-an-agent
-pr: ""
 criteria: [DISC-1]
-requirements: []
-cases: []
-design: []
-files: []
-observations: []
-bugs: []
-blockers: []
-waiting_on_human: []
-run_consents: []
-next: Read scoped intent and native status, then choose the next action within the authorized scope.
+closed: 2026-12-16
+outcome: done
 ---
 # Make the fork pattern discoverable: chough's next/plan output at the plan stage surfaces the seam question ('can this slice be cut into left/right halves with no shared file?') and the exact worker-report command (chough --root <manager-clone> inbox add --session <key> --from <name> --kind completed --text ...), closing gemini run B's discovery gap on PR #445's fork model
 
@@ -34,6 +22,10 @@ Make the fork pattern discoverable: chough's next/plan output at the plan stage 
 ## Decisions and why
 
 ## What was verified
+
+## Bugs
+
+None.
 
 ## Open threads
 
@@ -53,3 +45,11 @@ Make the fork pattern discoverable: chough's next/plan output at the plan stage 
   - gate: native:approved
   - revision: ac98726d7f2300e6673c682d00268a3f5aa3f432
   - by: unknown agent (hc t1t7)
+
+Closed 2026-12-16: done.
+
+## Receipts
+
+```yaml
+receipts: []
+```
