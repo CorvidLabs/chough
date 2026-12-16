@@ -11,13 +11,13 @@
   "canonical_applied": true,
   "base_commit": "ac98726d7f2300e6673c682d00268a3f5aa3f432",
   "created_at": 1797344607,
-  "updated_at": 1797380859,
+  "updated_at": 1797431479,
   "affected_specs": [
     "cli"
   ],
   "affected_paths": [
-    "src/stage.rs (next/advance report paths)",
-    "tests/stages.rs (pins)"
+    "src/stage.rs",
+    "tests/stages.rs"
   ],
   "no_spec_change": false,
   "no_spec_change_rationale": null,
