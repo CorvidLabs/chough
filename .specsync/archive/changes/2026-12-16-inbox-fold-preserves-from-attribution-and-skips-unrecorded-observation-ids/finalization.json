@@ -1,0 +1,12 @@
+{
+  "schema_version": 2,
+  "change_id": "inbox-fold-preserves-from-attribution-and-skips-unrecorded-observation-ids",
+  "implementation_commit": "fe8e8fda8623e4c04dca93e410f4465b0a18b394",
+  "implementation_tree": "bd417566931965b03ab66a227bd6d2ef003f233a",
+  "contract_digest": "408b3415bbb5adb930cf2960cf2231efa702a345e6b34cb86f1880015030797f",
+  "workspace_digest": "d7ffe887983c36caa212f461c5aec879cf6909c29c851680778c0dfb919161c2",
+  "closing_digest": "d52169c116800ffc16c5735a0bc87ac84f1fa9b4925f9688567ee9d9eee8cbc1",
+  "review_digest": "96b3b287bf9d8e52735e7b33995b9aeafdc9beb2bdb7e043eef25375b6872ab5",
+  "finalization_digest": "6f84961ecc006b1f639a6db582170bc6b8dd0141c149dda0864791c0e3513612",
+  "timestamp": 1797433684
+}

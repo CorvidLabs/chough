@@ -1,6 +1,6 @@
 ---
 id: inbox-fold-preserves-from-attribution-and-skips-unrecorded-observation-ids
-state: verifying
+state: archived
 type: bug_fix
 base_commit: fd3f221d7c9e2681de41f2ddedd7f1db440d443b
 ---

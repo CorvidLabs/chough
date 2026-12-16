@@ -1,0 +1,124 @@
+{
+  "timestamp": 1797433661,
+  "commit": "fe8e8fda8623e4c04dca93e410f4465b0a18b394",
+  "contract_digest": "408b3415bbb5adb930cf2960cf2231efa702a345e6b34cb86f1880015030797f",
+  "execution_digest": "2ef457d53de6b6e6ba68e0c5db21ce59b833925e8e4108b3be94ddbd26003eaa",
+  "workspace_digest": "d7ffe887983c36caa212f461c5aec879cf6909c29c851680778c0dfb919161c2",
+  "acceptance_input_digest": "09525a484589bf7f8274a6aca427eef7adb63721396156a877fe81b84dcc08a7",
+  "acceptance_manifest": {
+    "schema_version": 1,
+    "entries": [
+      {
+        "path": ".chough/cases/history.inbox-fold.cases.toml",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "47806efc8581fc96cd73a06c50be5e8a2ad99c601886336f5acc7d6f0df03825",
+        "entry_digest": "2101a235b2db9bfa9e057d5f285d9a8cfa8b3fa640ba55d2a8f385089e911dfa",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "changelog.d/2026-12-16-inbox-fold-attribution.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "8599332d3c2a653e0955796c1d1fafcfe02cf15c663b57a3b4dfe29c7d718baf",
+        "entry_digest": "fca724c4e22e651cda33d5d4c48e0ed753c013174078aec4be98f2115a80aed5",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "specs/history/context.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "c7be0cc159d8fdada8b3809c60f684f35fc5b02f3f981e48ec8f19129267269a",
+        "entry_digest": "6bbb61dd11242efaedd04fb704cfc25fc4e4ae8e407f76a756753e21b8748519",
+        "owners": [
+          "history"
+        ]
+      },
+      {
+        "path": "specs/history/history.spec.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "a3f60f98c6de453643d8304b66b107c22f8ebb8fb0be4ee614118a3944839e7d",
+        "entry_digest": "874600be017926c588cec19c5707fa0d30044f50c77de33937945c98d7b9a880",
+        "owners": [
+          "history"
+        ]
+      },
+      {
+        "path": "specs/history/history/inbox-fold-preserves-from-attribution-and-skips-unrecorded-observation-ids.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "45e87ec2651861a9f54dd3ea1c62a1e05b7f0660890021adf37eeae8c527eed2",
+        "entry_digest": "92278c1a46a1de3995f5b45a70c3c24e13ec3378aa1112ecb6c816b5a2481d68",
+        "owners": [
+          "history"
+        ]
+      },
+      {
+        "path": "specs/history/requirements.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "e6af9d6f949562a7a87663ac541d495d2c6b607ee41b65cee318aaa040ce6c22",
+        "entry_digest": "d068025255ef670a60f7df7ea272a68f0eb1c7d51ee7d8082c66f321797054d9",
+        "owners": [
+          "history"
+        ]
+      },
+      {
+        "path": "specs/history/tasks.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "41aad80a94e9d05a23d84110df7715c8e1c64f6ec7ef2d722ff7fb4f5d313fce",
+        "entry_digest": "87fc1481fa94ca7470b7d65139992638f9b6f6bc84d2173429aee6f3f57a3ee4",
+        "owners": [
+          "history"
+        ]
+      },
+      {
+        "path": "specs/history/testing.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "74de30567f1314c8cbc76d737d358d2d8868e120277c783c92c4415e8c986d25",
+        "entry_digest": "f16ed18f718ccef0ad477842feea6fdaef0a63a067eb4b174a727c8109133df0",
+        "owners": [
+          "history"
+        ]
+      },
+      {
+        "path": "src/sessions.rs",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "67437d4b2c08528e10d6ae2f4cefa67c92c1ae4c4d5a02a4de9501db87ccd682",
+        "entry_digest": "95c68d5fa56bcc1f2674a34bc5c7f14bfa1d6e30491cac9a2e2ca34b7366b1b6",
+        "owners": [
+          "history"
+        ]
+      },
+      {
+        "path": "tests/sessions.rs",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "80a3391d59c89dde0d1b33f4a1139ebbd18998eaaba194b79db5ea04fb503a6f",
+        "entry_digest": "cfe6713f25e2588d07e14901f354fa22dd83f572a577f59cf354c1d5be1fe04a",
+        "owners": [
+          "@exact:test"
+        ]
+      }
+    ]
+  },
+  "passed": true,
+  "commands": [
+    {
+      "command": "specsync check --spec history",
+      "success": true,
+      "exit_code": 0
+    }
+  ],
+  "requirement_ids": [
+    "REQ-history-009"
+  ]
+}

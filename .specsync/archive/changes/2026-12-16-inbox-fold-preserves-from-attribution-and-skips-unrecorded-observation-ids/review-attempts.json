@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "reviews": [
+    {
+      "schema_version": 2,
+      "change_id": "inbox-fold-preserves-from-attribution-and-skips-unrecorded-observation-ids",
+      "reviewer": "gemini-4-neon",
+      "provenance": {
+        "schema_version": 1,
+        "provider": "github_actions_check",
+        "required_check": "SpecSync scoped review"
+      },
+      "verdict": "pass",
+      "implementation_commit": "fe8e8fda8623e4c04dca93e410f4465b0a18b394",
+      "contract_digest": "408b3415bbb5adb930cf2960cf2231efa702a345e6b34cb86f1880015030797f",
+      "execution_digest": "2ef457d53de6b6e6ba68e0c5db21ce59b833925e8e4108b3be94ddbd26003eaa",
+      "workspace_digest": "d7ffe887983c36caa212f461c5aec879cf6909c29c851680778c0dfb919161c2",
+      "timestamp": 1797433667
+    }
+  ]
+}

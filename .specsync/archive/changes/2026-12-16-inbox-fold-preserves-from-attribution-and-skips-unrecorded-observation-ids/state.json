@@ -7,11 +7,11 @@
   "title": "Inbox fold preserves from-attribution and skips unrecorded observation ids",
   "description": "inbox fold preserves from-attribution and skips unrecorded observation ids",
   "kind": "bug_fix",
-  "state": "verifying",
+  "state": "archived",
   "canonical_applied": true,
   "base_commit": "fd3f221d7c9e2681de41f2ddedd7f1db440d443b",
   "created_at": 1797433134,
-  "updated_at": 1797433663,
+  "updated_at": 1797433687,
   "affected_specs": [
     "history"
   ],

@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "workflow_version": 2,
+  "workflow_origin_version": 2,
+  "id": "inbox-fold-preserves-from-attribution-and-skips-unrecorded-observation-ids",
+  "slug": "inbox-fold-preserves-from-attribution-and-skips-unrecorded-observation-ids",
+  "title": "Inbox fold preserves from-attribution and skips unrecorded observation ids",
+  "description": "inbox fold preserves from-attribution and skips unrecorded observation ids",
+  "kind": "bug_fix",
+  "state": "accepted",
+  "canonical_applied": true,
+  "base_commit": "fd3f221d7c9e2681de41f2ddedd7f1db440d443b",
+  "created_at": 1797433134,
+  "updated_at": 1797433684,
+  "affected_specs": [
+    "history"
+  ],
+  "affected_paths": [
+    "src/sessions.rs",
+    "tests/sessions.rs",
+    "specs/history/requirements.md",
+    ".chough/cases/history.inbox-fold.cases.toml",
+    "changelog.d/2026-12-16-inbox-fold-attribution.md"
+  ],
+  "no_spec_change": false,
+  "no_spec_change_rationale": null,
+  "acceptance_criteria": [
+    "inbox fold stores from <name>: <text> for decision, completed, and question entries; skips observation entries whose ID has no backing evidence record (leaving them unfolded, not promoting them into session.observations, warning on stderr, and naming them in JSON skipped); folds recorded observations normally."
+  ],
+  "selected_artifacts": [
+    "context",
+    "testing",
+    "tasks",
+    "design",
+    "requirements",
+    "docs"
+  ],
+  "dependencies": [],
+  "answers": {
+    "architecture_risk": "no",
+    "constraints": "none",
+    "public_contract": "yes"
+  }
+}
