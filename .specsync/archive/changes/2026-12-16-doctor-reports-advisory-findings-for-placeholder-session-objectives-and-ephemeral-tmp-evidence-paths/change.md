@@ -1,6 +1,6 @@
 ---
 id: doctor-reports-advisory-findings-for-placeholder-session-objectives-and-ephemeral-tmp-evidence-paths
-state: verifying
+state: archived
 type: feature
 base_commit: cd7447192989a3c98c48f2e87825f171c8da8aaf
 ---

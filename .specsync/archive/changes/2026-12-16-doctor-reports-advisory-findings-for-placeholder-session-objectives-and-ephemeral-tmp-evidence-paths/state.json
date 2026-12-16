@@ -7,11 +7,11 @@
   "title": "Doctor reports advisory findings for placeholder session objectives and ephemeral tmp evidence paths",
   "description": "doctor reports advisory findings for placeholder session objectives and ephemeral tmp evidence paths",
   "kind": "feature",
-  "state": "verifying",
+  "state": "archived",
   "canonical_applied": true,
   "base_commit": "cd7447192989a3c98c48f2e87825f171c8da8aaf",
   "created_at": 1797435796,
-  "updated_at": 1797436124,
+  "updated_at": 1797436141,
   "affected_specs": [
     "cli"
   ],
