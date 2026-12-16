@@ -5,7 +5,7 @@ aliases: [feat-fork-advisory-ungated]
 objective: Surface the fork seam question at plan and worker-report command on plan -> build for ungated / --no-native-change sessions too, and align REQ-cli-078 wording (REQ-cli-078, DISC-1)
 intent_scope: ""
 modules: []
-stage: accept
+stage: done
 stage_status: active
 iteration: 1
 callers: []
@@ -67,4 +67,22 @@ Surface the fork seam question at plan and worker-report command on plan -> buil
   - native_change: surface-fork-seam-question-and-worker-report-command-on-ungated-plan-sessions
   - gate: native:verifying
   - revision: 091fe723c20c14911e7a9cb285024a4586b6f174
+  - by: unknown agent (hc t1x6)
+- 2026-12-16T19:14:14Z · direct-native-write · accept → accept · surface-fork-seam-question-and-worker-report-command-on-ungated-plan-sessions's lifecycle records changed outside Chough: state.json removed, approvals.json removed, verification.json removed, verification-attempts.json removed; state verifying → none ^t-4baf15
+  - native_change: surface-fork-seam-question-and-worker-report-command-on-ungated-plan-sessions
+  - revision: 59943903b7cca6d3a62b1ae1259f7efd0dee1023
+  - direct_write:
+    - change: surface-fork-seam-question-and-worker-report-command-on-ungated-plan-sessions
+    - files:
+      - state.json: removed
+      - approvals.json: removed
+      - verification.json: removed
+      - verification-attempts.json: removed
+    - before_state: verifying
+    - after_state: none
+  - by: unknown agent (hc t1x6)
+- 2026-12-16T19:14:14Z · advance · accept → done · Agent-driven implementation review pass by gemini-4-neon per Leif 2026-12-15 dogfood self-ship ruling; native change verified, reviewed, and archived. Verdict: pass. ^t-b592fc
+  - native_change: surface-fork-seam-question-and-worker-report-command-on-ungated-plan-sessions
+  - gate: native:archived
+  - revision: 59943903b7cca6d3a62b1ae1259f7efd0dee1023
   - by: unknown agent (hc t1x6)
