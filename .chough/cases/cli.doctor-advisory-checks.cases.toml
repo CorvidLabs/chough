@@ -1,0 +1,42 @@
+# REQ-cli-079: `chough doctor` reports advisory `placeholder_objective` and
+# `ephemeral_tmp_path` findings without changing exit status or making native reads.
+profile = "chough-testing/1"
+module = "cli"
+
+[[case]]
+id = "TC-cli-doctor-advisory-placeholder-objective"
+title = "doctor reports an advisory placeholder_objective finding for an open session with the default objective"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["DRIVE-24"]
+requirements = ["REQ-cli-079"]
+paths = ["src/doctor.rs", "tests/doctor.rs"]
+environments = ["local", "local-macos-arm64", "ci-linux"]
+artifacts = ["test-log"]
+expected = ["tests/doctor.rs::doctor_reports_advisory_placeholder_objective_and_exits_zero passes"]
+
+[case.bind]
+adapter = "command"
+argv = ["cargo", "test", "--locked", "--test", "doctor", "--", "--exact", "doctor_reports_advisory_placeholder_objective_and_exits_zero"]
+expect_output = ["test doctor_reports_advisory_placeholder_objective_and_exits_zero ... ok", "test result: ok. 1 passed"]
+timeout_seconds = 600
+
+[[case]]
+id = "TC-cli-doctor-advisory-ephemeral-tmp-path"
+title = "doctor reports an advisory ephemeral_tmp_path finding for open session evidence referencing system temp directories"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["DRIVE-24"]
+requirements = ["REQ-cli-079"]
+paths = ["src/doctor.rs", "tests/doctor.rs"]
+environments = ["local", "local-macos-arm64", "ci-linux"]
+artifacts = ["test-log"]
+expected = ["tests/doctor.rs::doctor_reports_advisory_ephemeral_tmp_path_and_exits_zero passes"]
+
+[case.bind]
+adapter = "command"
+argv = ["cargo", "test", "--locked", "--test", "doctor", "--", "--exact", "doctor_reports_advisory_ephemeral_tmp_path_and_exits_zero"]
+expect_output = ["test doctor_reports_advisory_ephemeral_tmp_path_and_exits_zero ... ok", "test result: ok. 1 passed"]
+timeout_seconds = 600

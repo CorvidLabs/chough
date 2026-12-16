@@ -2051,3 +2051,108 @@ fn doctor_surfaces_a_relayed_gate_approval_as_an_advisory_finding() {
         "doctor made a native read"
     );
 }
+
+/// REQ-cli-079: `chough doctor` reports an advisory `placeholder_objective` finding for an
+/// open session that still holds the default placeholder objective, never moves doctor's
+/// exit status, makes no native read, and reports nothing once a real objective is set.
+#[test]
+fn doctor_reports_advisory_placeholder_objective_and_exits_zero() {
+    let fixture = Fixture::new();
+    fixture.ok(&["init", "--objective", "Real objective", "--module", "cli"]);
+    fixture.commit("clean session");
+    let (before, clean) = doctor(&fixture, &[]);
+    assert!(
+        of_kind(&clean, "placeholder_objective").is_empty(),
+        "{clean:#}"
+    );
+
+    fixture.ok(&["session", "new", "stub-obj"]);
+    fixture.commit("placeholder session");
+    let active = fixture.active_id();
+
+    no_native_reads(&fixture);
+    let (after, report) = doctor(&fixture, &[]);
+    assert_eq!(
+        after, before,
+        "advisory finding must not change doctor's exit: {report:#}"
+    );
+    let found = of_kind(&report, "placeholder_objective");
+    assert_eq!(found.len(), 1, "{report:#}");
+    assert_eq!(found[0]["advisory"], true, "{report:#}");
+    assert_eq!(found[0]["target"], active, "{report:#}");
+    assert!(
+        found[0]["fix"]
+            .as_str()
+            .unwrap_or_default()
+            .contains("--objective"),
+        "{report:#}"
+    );
+    assert!(
+        !fixture.exists(".native-calls"),
+        "doctor made a native read"
+    );
+
+    // Setting a real objective clears the finding.
+    fixture.ok(&["checkpoint", "--objective", "Ship real objective"]);
+    let (after_fix, after_report) = doctor(&fixture, &[]);
+    assert_eq!(after_fix, before, "{after_report:#}");
+    assert!(
+        of_kind(&after_report, "placeholder_objective").is_empty(),
+        "{after_report:#}"
+    );
+}
+
+/// REQ-cli-079: `chough doctor` reports an advisory `ephemeral_tmp_path` finding for an
+/// open session evidence file that references `/tmp/` or `/private/tmp/`, never moves
+/// doctor's exit status, makes no native read, and reports nothing on a clean evidence file.
+#[test]
+fn doctor_reports_advisory_ephemeral_tmp_path_and_exits_zero() {
+    let fixture = Fixture::new();
+    fixture.ok(&[
+        "init",
+        "--objective",
+        "Verify durable evidence",
+        "--module",
+        "cli",
+    ]);
+    fixture.commit("clean session");
+    let (before, clean) = doctor(&fixture, &[]);
+    assert!(
+        of_kind(&clean, "ephemeral_tmp_path").is_empty(),
+        "{clean:#}"
+    );
+
+    let active = fixture.active_id();
+    let ev_path = format!(".chough/sessions/{active}/evidence/2026-12-16-temp-audit.md");
+    fixture.write(
+        &ev_path,
+        "---\nkind: evidence\nid: 2026-12-16-temp-audit\noutcome: passed\n---\nReport saved to /tmp/audit-report.md\n",
+    );
+
+    no_native_reads(&fixture);
+    let (after, report) = doctor(&fixture, &[]);
+    assert_eq!(
+        after, before,
+        "advisory finding must not change doctor's exit: {report:#}"
+    );
+    let found = of_kind(&report, "ephemeral_tmp_path");
+    assert_eq!(found.len(), 1, "{report:#}");
+    assert_eq!(found[0]["advisory"], true, "{report:#}");
+    assert_eq!(found[0]["target"], ev_path, "{report:#}");
+    assert!(
+        !fixture.exists(".native-calls"),
+        "doctor made a native read"
+    );
+
+    // Replacing the ephemeral path with a durable path clears the finding.
+    fixture.write(
+        &ev_path,
+        "---\nkind: evidence\nid: 2026-12-16-temp-audit\noutcome: passed\n---\nReport saved to knowledge/journal/audit-report.md\n",
+    );
+    let (clean_status, clean_report) = doctor(&fixture, &[]);
+    assert_eq!(clean_status, before, "{clean_report:#}");
+    assert!(
+        of_kind(&clean_report, "ephemeral_tmp_path").is_empty(),
+        "{clean_report:#}"
+    );
+}

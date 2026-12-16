@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "workflow_version": 2,
+  "workflow_origin_version": 2,
+  "id": "doctor-reports-advisory-findings-for-placeholder-session-objectives-and-ephemeral-tmp-evidence-paths",
+  "slug": "doctor-reports-advisory-findings-for-placeholder-session-objectives-and-ephemeral-tmp-evidence-paths",
+  "title": "Doctor reports advisory findings for placeholder session objectives and ephemeral tmp evidence paths",
+  "description": "doctor reports advisory findings for placeholder session objectives and ephemeral tmp evidence paths",
+  "kind": "feature",
+  "state": "verifying",
+  "canonical_applied": true,
+  "base_commit": "cd7447192989a3c98c48f2e87825f171c8da8aaf",
+  "created_at": 1797435796,
+  "updated_at": 1797436047,
+  "affected_specs": [
+    "cli"
+  ],
+  "affected_paths": [
+    "src/doctor.rs",
+    "tests/doctor.rs",
+    "specs/cli/requirements.md",
+    ".chough/cases/cli.doctor-advisory-checks.cases.toml",
+    "changelog.d/2026-12-16-doctor-advisory-checks.md"
+  ],
+  "no_spec_change": false,
+  "no_spec_change_rationale": null,
+  "acceptance_criteria": [
+    "chough doctor reports advisory placeholder_objective findings for open sessions still holding the default placeholder objective and advisory ephemeral_tmp_path findings for open session evidence files referencing ephemeral system temp directories; neither makes doctor exit 1, neither makes a native read, and a clean tree reports neither."
+  ],
+  "selected_artifacts": [
+    "context",
+    "requirements",
+    "plan",
+    "tasks",
+    "testing",
+    "docs",
+    "design"
+  ],
+  "dependencies": [],
+  "answers": {
+    "architecture_risk": "no",
+    "constraints": "none",
+    "public_contract": "yes"
+  }
+}
