@@ -1,6 +1,6 @@
 ---
 id: surface-fork-seam-question-and-worker-report-command-on-ungated-plan-sessions
-state: verifying
+state: archived
 type: bug_fix
 base_commit: 091fe723c20c14911e7a9cb285024a4586b6f174
 ---
