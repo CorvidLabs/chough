@@ -1,0 +1,86 @@
+{
+  "approvals": [
+    {
+      "gate": "definition",
+      "actor": "glm53-orchestrator-pi-t1t7",
+      "timestamp": 1797344760,
+      "digest": "89ec54896459035cd1921b96754ea842d738bceed29ebbe7597de2710871daa1",
+      "note": "Self-driven scope approval per Leif's 2026-12-15 ruling: fork-discoverability, REQ-cli-078, AC1-AC3, delta cli.md, artifacts complete",
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "chough-s-plan-stage-and-next-output-surfaces-the-fork-seam-question-and-the-exact-worker-report-command-so-an-agent",
+        "title": "Chough's plan-stage and next output surfaces the fork seam question and the exact worker-report command, so an agent that could fork a slice discovers the pattern without reading the skill",
+        "description": "chough's plan-stage and next output surfaces the fork seam question and the exact worker-report command, so an agent that could fork a slice discovers the pattern without reading the skill",
+        "kind": "feature",
+        "affected_specs": [
+          "cli"
+        ],
+        "affected_paths": [
+          "src/stage.rs (next/advance report paths)",
+          "tests/stages.rs (pins)"
+        ],
+        "no_spec_change": false,
+        "no_spec_change_rationale": null,
+        "acceptance_criteria": [
+          "AC1: chough next at the plan stage of a change-carrying session prints the seam question verbatim (can this slice be cut into a left half and a right half with no shared file?); AC2: the forked-plan completion path prints the exact worker-report command shape (chough --root <manager-clone> inbox add --session <manager-key> --from <name> --kind completed --text ...); AC3: both lines are advisory — no stage gate reads or refuses on them"
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "no",
+          "constraints": "The fork pattern lives in skill prose (PR #445); this change only makes chough's own output surface it — no new CLI flags, no behavior gates",
+          "public_contract": "no"
+        }
+      },
+      "approved_delta_digests": {
+        "cli": "5108020ca358ca12226292eba8937e0ff878b0c0cb504ba76b8d7b440e9ebe96"
+      },
+      "approved_delta_bases": {}
+    },
+    {
+      "gate": "definition",
+      "actor": "glm53-orchestrator-pi-t1t7",
+      "timestamp": 1797431479,
+      "digest": "47da3b472eaa561a55d66cf99d8a116b9bb91a30c8a84a9e885b536109196955",
+      "note": "relayed=pi chat; decided-by=glm53-orchestrator-pi-t1t7; words=Scope renewal: affected_paths recorded bare ('src/stage.rs','tests/stages.rs') — annotations break SpecSync's coverage path matching; same two files, records-only re-scope. Self-driven per Leif's 2026-12-15 standing ruling; where=pi chat (this session), standing ruling 2026-12-15; recorded-by=GLM-5.3-Flash orchestrator (pi, omlx); note=renewal computed against the bare-path projection",
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "chough-s-plan-stage-and-next-output-surfaces-the-fork-seam-question-and-the-exact-worker-report-command-so-an-agent",
+        "title": "Chough's plan-stage and next output surfaces the fork seam question and the exact worker-report command, so an agent that could fork a slice discovers the pattern without reading the skill",
+        "description": "chough's plan-stage and next output surfaces the fork seam question and the exact worker-report command, so an agent that could fork a slice discovers the pattern without reading the skill",
+        "kind": "feature",
+        "affected_specs": [
+          "cli"
+        ],
+        "affected_paths": [
+          "src/stage.rs",
+          "tests/stages.rs"
+        ],
+        "no_spec_change": false,
+        "no_spec_change_rationale": null,
+        "acceptance_criteria": [
+          "AC1: chough next at the plan stage of a change-carrying session prints the seam question verbatim (can this slice be cut into a left half and a right half with no shared file?); AC2: the forked-plan completion path prints the exact worker-report command shape (chough --root <manager-clone> inbox add --session <manager-key> --from <name> --kind completed --text ...); AC3: both lines are advisory — no stage gate reads or refuses on them"
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "no",
+          "constraints": "The fork pattern lives in skill prose (PR #445); this change only makes chough's own output surface it — no new CLI flags, no behavior gates",
+          "public_contract": "no"
+        }
+      },
+      "approved_delta_digests": {
+        "cli": "5108020ca358ca12226292eba8937e0ff878b0c0cb504ba76b8d7b440e9ebe96"
+      },
+      "approved_delta_bases": {}
+    },
+    {
+      "gate": "finalization",
+      "actor": "specsync:finalization",
+      "timestamp": 1797431554,
+      "digest": "54f8cfa98ca16223ee519e3de3151e42e61798538f03c4e2403e622269bc37b8",
+      "note": "Same-PR finalization closing digest"
+    }
+  ],
+  "reopenings": []
+}

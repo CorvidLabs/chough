@@ -14,6 +14,7 @@ use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
 use std::collections::BTreeSet;
+use std::io::Write;
 use std::path::Path;
 
 /// Every stage with its kind. `references/stages.md` documents the same names.
@@ -1598,6 +1599,19 @@ pub(super) fn assess(
                 command: Some(command),
             }
         }
+    } else if current == "plan" && session.native_change.is_some() {
+        // REQ-cli-078 (DISC-1): the fork seam question, copied verbatim from the
+        // workflow skill's Fork section
+        // (.agents/skills/chough-workflow/references/plan.md, "## Fork"), with a
+        // pointer to it. Advisory only: the action stays the lifecycle move, and no
+        // gate reads or refuses on the question.
+        Action {
+            action: continue_action(current, &session.next_action),
+            reason: format!(
+                "No gate, human decision or blocking bug stops the current stage. Advisory: {FORK_SEAM_QUESTION} If it can, one manager spawns two workers and each reports into the manager's checkout; the Fork section of `.agents/skills/chough-workflow/references/plan.md` is the source of truth, and no gate reads this line."
+            ),
+            command: None,
+        }
     } else if current == "test" {
         // F7: the checkpoint's own next action is a sentence of its own.
         // t38n F1: `Continue test`, which a move leaves in place of a gate close's next
@@ -2238,6 +2252,18 @@ pub(super) fn shown_native_next(next: &str) -> String {
 
 pub(super) const CLOSE_GATE_COMMAND: &str = "chough checkpoint --close-gate \"<gate>\" --decided-by \"<who>\" --words \"<their words>\" --where \"<where>\" --recorded-by \"<agent>\"";
 
+/// The fork seam question, verbatim from the workflow skill's Fork section
+/// (`.agents/skills/chough-workflow/references/plan.md`, "## Fork"). REQ-cli-078
+/// (DISC-1) prints it as advisory output; it is never a gate.
+const FORK_SEAM_QUESTION: &str =
+    "can this slice be cut into a left half and a right half with no shared file?";
+
+/// The exact worker-report command shape from the workflow skill's Fork section
+/// (`.agents/skills/chough-workflow/references/plan.md`, "## Fork"). REQ-cli-078
+/// (DISC-1) prints it on the plan -> build success path as advisory output; it is
+/// never a gate.
+const WORKER_REPORT_COMMAND: &str = "chough --root <manager-clone> inbox add --session <manager-key> --from <name> --kind completed --text \"<what finished>\"";
+
 /// What keeps an open session at done open (REQ-history-006), as the action that
 /// closes it (REQ-cli-021): an authorized release it has not yet entered, then
 /// unfolded inbox entries. None when nothing does.
@@ -2776,7 +2802,25 @@ fn forward_step(
             );
         }
     }
+    if from == "plan" && to == "build" && session.native_change.is_some() {
+        // REQ-cli-078 (DISC-1): the advisory worker-report shape, on the success path
+        // only; a refused move prints nothing here.
+        teach_worker_report();
+    }
     Ok(Some(gate.label))
+}
+
+/// REQ-cli-078 (DISC-1): the one advisory stderr line after a plan -> build advance of
+/// a change-carrying session, naming the exact worker-report command shape from the
+/// workflow skill's Fork section, so a manager agent can dispatch without reading the
+/// skill. Advisory only: no gate reads or refuses on it, and stdout is never touched
+/// (the CLI-2 pattern of change.rs's teach_next).
+fn teach_worker_report() {
+    let mut err = crate::records::Quiet(std::io::stderr().lock());
+    let _ = writeln!(
+        err,
+        "Next: advisory, no gate reads it: if this plan forks, each worker reports into the manager's checkout with `{WORKER_REPORT_COMMAND}`; the Fork section of .agents/skills/chough-workflow/references/plan.md is the source of truth."
+    );
 }
 
 /// `stage advance --to <target>`: every main stage up to `target` on one native read.

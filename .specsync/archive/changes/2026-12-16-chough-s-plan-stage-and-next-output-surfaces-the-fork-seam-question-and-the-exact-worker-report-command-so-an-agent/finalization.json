@@ -1,0 +1,12 @@
+{
+  "schema_version": 2,
+  "change_id": "chough-s-plan-stage-and-next-output-surfaces-the-fork-seam-question-and-the-exact-worker-report-command-so-an-agent",
+  "implementation_commit": "617892dbe4b7118c0d0dcd5c24cb833c6bd85ceb",
+  "implementation_tree": "6dd065324a771151c7dd7f5fde785b45ef6532f8",
+  "contract_digest": "47da3b472eaa561a55d66cf99d8a116b9bb91a30c8a84a9e885b536109196955",
+  "workspace_digest": "b8ab7f1adfbb87fe4512e4896ea067b94865cf6819a564097bbf5b0cf058bd33",
+  "closing_digest": "54f8cfa98ca16223ee519e3de3151e42e61798538f03c4e2403e622269bc37b8",
+  "review_digest": "13a97a2a2e2bf875a7609218d206cb99a0a94029d109a2620466f9d6905e2a15",
+  "finalization_digest": "4de87e15c4e1f90259b03b305e2b0d14405d64e5515b090a34f0f29d1b6a7038",
+  "timestamp": 1797431555
+}

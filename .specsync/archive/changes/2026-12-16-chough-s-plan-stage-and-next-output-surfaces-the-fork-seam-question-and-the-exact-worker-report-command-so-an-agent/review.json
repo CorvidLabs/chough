@@ -1,0 +1,22 @@
+{
+  "schema_version": 2,
+  "change_id": "chough-s-plan-stage-and-next-output-surfaces-the-fork-seam-question-and-the-exact-worker-report-command-so-an-agent",
+  "reviewer": "glm53-orchestrator-pi-t1t7",
+  "provenance": {
+    "schema_version": 1,
+    "provider": "github_actions_check",
+    "required_check": "SpecSync scoped review"
+  },
+  "verdict": "pass",
+  "implementation_commit": "8bbbb17b682491bd66de970dfc955210722c8d73",
+  "contract_digest": "47da3b472eaa561a55d66cf99d8a116b9bb91a30c8a84a9e885b536109196955",
+  "execution_digest": "d3e238396546bc5208463e3efdfcb139604f75fef0bf2c80f63e02fd79e37733",
+  "workspace_digest": "b8ab7f1adfbb87fe4512e4896ea067b94865cf6819a564097bbf5b0cf058bd33",
+  "timestamp": 1797431536,
+  "relayed_by": {
+    "decided_by": "glm53-orchestrator-pi-t1t7",
+    "words": "Self-driven review re-run at pushed head f61dd2ba",
+    "where": "pi chat (this session), standing ruling 2026-12-15",
+    "recorded_by": "GLM-5.3-Flash orchestrator (pi, omlx)"
+  }
+}
