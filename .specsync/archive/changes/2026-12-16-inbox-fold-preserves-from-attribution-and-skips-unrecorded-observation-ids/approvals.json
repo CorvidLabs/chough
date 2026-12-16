@@ -1,0 +1,54 @@
+{
+  "approvals": [
+    {
+      "gate": "definition",
+      "actor": "gemini-4-neon",
+      "timestamp": 1797433260,
+      "digest": "408b3415bbb5adb930cf2960cf2231efa702a345e6b34cb86f1880015030797f",
+      "note": "relayed=pi chat; decided-by=gemini-4-neon; words=Agent-driven scope approval per Leif 2026-12-15 dogfood self-ship ruling: fix REQ-history-009 inbox fold attribution and unrecorded observation guard.; where=Leif 2026-12-15 gate ruling (vault inbox 2026-12-15-leif-gate-ruling-agents-self-ship-dogfood.md), applied 2026-12-16; recorded-by=gemini-4-neon",
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "inbox-fold-preserves-from-attribution-and-skips-unrecorded-observation-ids",
+        "title": "Inbox fold preserves from-attribution and skips unrecorded observation ids",
+        "description": "inbox fold preserves from-attribution and skips unrecorded observation ids",
+        "kind": "bug_fix",
+        "affected_specs": [
+          "history"
+        ],
+        "affected_paths": [
+          ".chough/cases/history.inbox-fold.cases.toml",
+          "changelog.d/2026-12-16-inbox-fold-attribution.md",
+          "specs/history/requirements.md",
+          "src/sessions.rs",
+          "tests/sessions.rs"
+        ],
+        "no_spec_change": false,
+        "no_spec_change_rationale": null,
+        "acceptance_criteria": [
+          "inbox fold stores from <name>: <text> for decision, completed, and question entries; skips observation entries whose ID has no backing evidence record (leaving them unfolded, not promoting them into session.observations, warning on stderr, and naming them in JSON skipped); folds recorded observations normally."
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "no",
+          "constraints": "none",
+          "public_contract": "yes"
+        }
+      },
+      "approved_delta_digests": {
+        "history": "b0348d523329bc1dea0c1b462ff3915f6975c883394a39b23f83293d011ecb74"
+      },
+      "approved_delta_bases": {
+        "history: REQUIREMENT REQ-history-009": "1e1dbb1bdafe75ff6456bce49b8b302a1273981c2bd604c1d108c6c141be30e3"
+      }
+    },
+    {
+      "gate": "finalization",
+      "actor": "specsync:finalization",
+      "timestamp": 1797433684,
+      "digest": "d52169c116800ffc16c5735a0bc87ac84f1fa9b4925f9688567ee9d9eee8cbc1",
+      "note": "Same-PR finalization closing digest"
+    }
+  ],
+  "reopenings": []
+}

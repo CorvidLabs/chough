@@ -765,15 +765,34 @@ fn session_close_records_the_gates_it_withdraws() {
 #[test]
 fn inbox_entries_fold_once_without_touching_the_session() {
     let fixture = Fixture::new();
+    fixture.hi_stand_in();
+    fixture.commit("seed");
     sessions(&fixture);
+    fixture.ok(&["session", "use", "alpha"]);
+    fixture.ok(&[
+        "evidence",
+        "add",
+        "2026-12-16-parser-slow",
+        "--criterion",
+        "LIFE-1",
+        "--kind",
+        "product-test",
+        "--outcome",
+        "passed",
+        "--environment",
+        "local",
+        "--summary",
+        "parser timing check",
+    ]);
+    fixture.ok(&["session", "use", "beta"]);
     let alpha_file = fixture.session_file_of("alpha");
     let before = fixture.read(&alpha_file);
     for (kind, text) in [
-        ("observation", "OBS-parser-slow"),
+        ("observation", "2026-12-16-parser-slow"),
         ("decision", "keep the cache"),
         ("completed", "wrote the parser test"),
         ("question", "is the cache shared?"),
-        ("observation", "OBS-parser-slow"),
+        ("observation", "2026-12-16-parser-slow"),
     ] {
         add_entry(&fixture, "alpha", kind, text);
     }
@@ -823,7 +842,7 @@ fn inbox_entries_fold_once_without_touching_the_session() {
         .as_array()
         .unwrap()
         .iter()
-        .filter(|o| o.as_str().unwrap().contains("OBS-parser-slow"))
+        .filter(|o| o.as_str().unwrap().contains("2026-12-16-parser-slow"))
         .collect();
     assert_eq!(observations.len(), 1, "{session}");
     assert!(session["decisions"].to_string().contains("keep the cache"));
@@ -1243,11 +1262,12 @@ fn a_folded_inbox_question_appears_in_next() {
     assert!(output.status.success());
     let next = String::from_utf8(output.stdout).unwrap();
     assert!(next.contains(question), "{next}");
+    let expected = format!("from subagent-1: {question}");
     let view = fixture.ok(&["next", "--json"]);
-    assert_eq!(view["open_questions"]["items"][0], question, "{view:#}");
+    assert_eq!(view["open_questions"]["items"][0], expected, "{view:#}");
     let status = fixture.ok(&["status"]);
-    assert_eq!(status["checkpoint"]["open_questions"][0], question);
-    assert_eq!(fixture.session_json("alpha")["open_questions"][0], question);
+    assert_eq!(status["checkpoint"]["open_questions"][0], expected);
+    assert_eq!(fixture.session_json("alpha")["open_questions"][0], expected);
 }
 
 /// CH-19 (REQ-history-009): an inbox entry file of exactly 16,384 bytes is read; one byte
@@ -3179,4 +3199,161 @@ fn session_shelve_resolves_its_key_as_session_use_does() {
     let refused = fixture.fails(&["session", "shelve", "shared"]);
     assert!(refused.contains("more than one"), "{refused}");
     assert!(fixture.exists(&alpha_file) && fixture.exists(&beta_file));
+}
+
+/// REQ-history-009 (bug 2026-12-14-inbox-fold-strips-from-attribution-from-session-md-and-history):
+/// folding decision, completed, and question inbox entries preserves `from <name>: <text>`
+/// attribution in the checkpoint and session.md story.
+#[test]
+fn inbox_fold_preserves_from_attribution_in_session_and_story() {
+    let fixture = Fixture::new();
+    fixture.ok(&["session", "new", "alpha", "--objective", "Ship alpha"]);
+    for (kind, text) in [
+        ("decision", "keep the cache"),
+        ("completed", "wrote the parser test"),
+        ("question", "is the cache shared?"),
+    ] {
+        fixture.ok(&[
+            "inbox",
+            "add",
+            "--session",
+            "alpha",
+            "--from",
+            "agent-2",
+            "--kind",
+            kind,
+            "--text",
+            text,
+        ]);
+    }
+    let folded = fixture.ok(&["inbox", "fold"]);
+    assert_eq!(folded["folded"].as_array().unwrap().len(), 3, "{folded:#}");
+    assert!(folded.get("skipped").is_none(), "{folded:#}");
+    let session = fixture.session_json("alpha");
+    assert_eq!(
+        session["decisions"],
+        json!(["from agent-2: keep the cache"]),
+        "{session:#}"
+    );
+    assert_eq!(
+        session["completed"],
+        json!(["from agent-2: wrote the parser test"]),
+        "{session:#}"
+    );
+    assert_eq!(
+        session["open_questions"],
+        json!(["from agent-2: is the cache shared?"]),
+        "{session:#}"
+    );
+    let story = fixture.read(&fixture.session_file_of("alpha"));
+    assert!(story.contains("from agent-2: keep the cache"), "{story}");
+    assert!(
+        story.contains("from agent-2: wrote the parser test"),
+        "{story}"
+    );
+    assert!(
+        story.contains("from agent-2: is the cache shared?"),
+        "{story}"
+    );
+}
+
+/// REQ-history-009 (bug 2026-12-14-inbox-fold-strips-from-attribution-from-session-md-and-history):
+/// an observation entry whose ID has no backing evidence record is skipped by `inbox fold`
+/// (left unfolded, never promoted into session.observations, warned on stderr, and named in
+/// JSON `skipped`); once the evidence record exists, a subsequent fold promotes it.
+#[test]
+fn inbox_fold_skips_unrecorded_observation_until_recorded() {
+    let fixture = Fixture::new();
+    fixture.hi_stand_in();
+    fixture.commit("seed");
+    fixture.ok(&["session", "new", "alpha", "--objective", "Ship alpha"]);
+    let obs_id = "2026-12-16-missing-obs";
+    let unrecorded_entry_id = fixture.ok(&[
+        "inbox",
+        "add",
+        "--session",
+        "alpha",
+        "--from",
+        "agent-2",
+        "--kind",
+        "observation",
+        "--text",
+        obs_id,
+    ])["id"]
+        .as_str()
+        .unwrap()
+        .to_string();
+    let completed_entry_id = fixture.ok(&[
+        "inbox",
+        "add",
+        "--session",
+        "alpha",
+        "--from",
+        "agent-2",
+        "--kind",
+        "completed",
+        "--text",
+        "ran focused unit tests",
+    ])["id"]
+        .as_str()
+        .unwrap()
+        .to_string();
+
+    let output = fixture.run(&["inbox", "fold"]);
+    assert!(output.status.success(), "{output:?}");
+    let stderr = String::from_utf8_lossy(&output.stderr);
+    assert!(
+        stderr.contains(obs_id),
+        "expected stderr warning naming {obs_id}, got: {stderr}"
+    );
+    let report: Value = serde_json::from_slice(&output.stdout).unwrap();
+    assert_eq!(report["folded"], json!([completed_entry_id]), "{report:#}");
+    assert_eq!(
+        report["skipped"],
+        json!([unrecorded_entry_id]),
+        "{report:#}"
+    );
+
+    let session = fixture.session_json("alpha");
+    assert_eq!(session["observations"], json!([]), "{session:#}");
+    assert_eq!(
+        session["completed"],
+        json!(["from agent-2: ran focused unit tests"]),
+        "{session:#}"
+    );
+    // Unrecorded entry remains unfolded in inbox list.
+    let listed = fixture.ok(&["inbox", "list"]);
+    assert_eq!(listed["entries"].as_array().unwrap().len(), 1, "{listed:#}");
+    assert_eq!(listed["entries"][0]["id"], unrecorded_entry_id);
+
+    // Now record the backing evidence entry and fold again.
+    fixture.ok(&[
+        "evidence",
+        "add",
+        obs_id,
+        "--criterion",
+        "LIFE-1",
+        "--kind",
+        "product-test",
+        "--outcome",
+        "passed",
+        "--environment",
+        "local",
+        "--summary",
+        "recorded test evidence",
+    ]);
+    let second = fixture.ok(&["inbox", "fold"]);
+    assert_eq!(second["folded"], json!([unrecorded_entry_id]), "{second:#}");
+    assert!(second.get("skipped").is_none(), "{second:#}");
+    let session_after = fixture.session_json("alpha");
+    assert!(
+        session_after["observations"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|v| v.as_str() == Some(obs_id)),
+        "{session_after:#}"
+    );
+    let listed_after = fixture.ok(&["inbox", "list"]);
+    assert_eq!(listed_after["entries"], json!([]), "{listed_after:#}");
 }
