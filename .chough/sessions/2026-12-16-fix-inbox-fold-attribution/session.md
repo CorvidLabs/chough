@@ -5,7 +5,7 @@ aliases: [fix-inbox-fold-attribution]
 objective: Preserve from-attribution when folding inbox entries and skip unrecorded observation IDs instead of promoting them into the checkpoint (REQ-history-009, DRIVE-3)
 intent_scope: ""
 modules: []
-stage: accept
+stage: done
 stage_status: active
 iteration: 1
 callers: []
@@ -76,4 +76,22 @@ Preserve from-attribution when folding inbox entries and skip unrecorded observa
   - native_change: inbox-fold-preserves-from-attribution-and-skips-unrecorded-observation-ids
   - gate: native:verifying
   - revision: fd3f221d7c9e2681de41f2ddedd7f1db440d443b
+  - by: unknown agent (hc t1x6)
+- 2026-12-16T15:09:21Z · direct-native-write · accept → accept · inbox-fold-preserves-from-attribution-and-skips-unrecorded-observation-ids's lifecycle records changed outside Chough: state.json removed, approvals.json removed, verification.json removed, verification-attempts.json removed; state verifying → none ^t-566aed
+  - native_change: inbox-fold-preserves-from-attribution-and-skips-unrecorded-observation-ids
+  - revision: 6cca7c4dea33311d80318a55bacd5506b35a7b25
+  - direct_write:
+    - change: inbox-fold-preserves-from-attribution-and-skips-unrecorded-observation-ids
+    - files:
+      - state.json: removed
+      - approvals.json: removed
+      - verification.json: removed
+      - verification-attempts.json: removed
+    - before_state: verifying
+    - after_state: none
+  - by: unknown agent (hc t1x6)
+- 2026-12-16T15:09:21Z · advance · accept → done · Agent-driven implementation review pass by gemini-4-neon per Leif 2026-12-15 dogfood self-ship ruling; native change verified, reviewed, and archived. Verdict: pass. ^t-1e8072
+  - native_change: inbox-fold-preserves-from-attribution-and-skips-unrecorded-observation-ids
+  - gate: native:archived
+  - revision: 6cca7c4dea33311d80318a55bacd5506b35a7b25
   - by: unknown agent (hc t1x6)
