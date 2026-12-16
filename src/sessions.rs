@@ -728,6 +728,16 @@ pub(super) fn create(
     intent_scope: String,
     modules: Vec<String>,
 ) -> Result<String> {
+    Ok(create_with_previous(root, key, objective, intent_scope, modules)?.0)
+}
+
+fn create_with_previous(
+    root: &Path,
+    key: &str,
+    objective: String,
+    intent_scope: String,
+    modules: Vec<String>,
+) -> Result<(String, Option<String>)> {
     ensure_key(key)?;
     // The key names the session folder and stays its alias (REQ-records-006).
     crate::leaks::check_name(crate::leaks::Local::current(), "key", key)?;
@@ -737,6 +747,7 @@ pub(super) fn create(
         "invalid module name: use a module ID SpecSync accepts, such as cli or chat.service"
     );
     lock_project(root)?;
+    let previous = active(root).ok();
     for id in open_ids(root)?.iter().chain(archived_ids(root)?.iter()) {
         let file = if local_path(root, &archive_file(id))?.is_file() {
             archive_file(id)
@@ -804,7 +815,7 @@ pub(super) fn create(
         );
     }
     point(root, &id)?;
-    Ok(id)
+    Ok((id, previous))
 }
 
 pub(super) fn run(root: &Path, command: SessionCommand) -> Result<()> {
@@ -815,8 +826,17 @@ pub(super) fn run(root: &Path, command: SessionCommand) -> Result<()> {
             intent_scope,
             modules,
         } => {
-            let id = create(root, &key, objective, intent_scope, modules)?;
-            print_json(&json!({"schema_version":1,"created":session_file(&id),"id":id,"active":id}))
+            let (id, previous) =
+                create_with_previous(root, &key, objective, intent_scope, modules)?;
+            let mut report =
+                json!({"schema_version":1,"created":session_file(&id),"id":id,"active":id});
+            if let Some(old) = previous {
+                eprintln!(
+                    "chough: active session was {old}. It is now {id}. Other shells in this checkout still follow the pointer unless they pass --session or set CHOUGH_SESSION."
+                );
+                report["previous"] = json!(old);
+            }
+            print_json(&report)
         }
         SessionCommand::Use { key } => {
             lock_project(root)?;

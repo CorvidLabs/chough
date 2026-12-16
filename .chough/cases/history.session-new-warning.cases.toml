@@ -1,0 +1,23 @@
+# REQ-history-006: `chough session new` warns on stderr and includes `previous`
+# in JSON when flipping the active pointer away from an already-open session.
+profile = "chough-testing/1"
+module = "history"
+
+[[case]]
+id = "TC-history-session-new-pointer-warning"
+title = "session new warns on stderr and reports previous in JSON when another open session was active"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["DRIVE-3"]
+requirements = ["REQ-history-006"]
+paths = ["src/sessions.rs", "tests/sessions.rs"]
+environments = ["local", "local-macos-arm64", "ci-linux"]
+artifacts = ["test-log"]
+expected = ["tests/sessions.rs::session_new_warns_and_reports_previous_when_flipping_active_pointer passes"]
+
+[case.bind]
+adapter = "command"
+argv = ["cargo", "test", "--locked", "--test", "sessions", "--", "--exact", "session_new_warns_and_reports_previous_when_flipping_active_pointer"]
+expect_output = ["test session_new_warns_and_reports_previous_when_flipping_active_pointer ... ok", "test result: ok. 1 passed"]
+timeout_seconds = 600
