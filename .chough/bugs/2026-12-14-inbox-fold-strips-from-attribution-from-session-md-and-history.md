@@ -3,14 +3,17 @@ kind: bug
 id: 2026-12-14-inbox-fold-strips-from-attribution-from-session-md-and-history
 aliases: []
 title: inbox fold strips from-attribution from session.md and history, and silently promotes unrecorded observation ids into the checkpoint
-status: open
+status: verified
 classification: unclassified
 scope: in-scope
 impact: Not yet assessed.
 criteria: []
 requirements: []
 cases: []
-evidence: []
+evidence:
+  - 2026-12-16-fix-inbox-fold-attribution/2026-12-16-inbox-fold-red-first-repro
+  - 2026-12-16-fix-inbox-fold-attribution/2026-12-16-tc-history-inbox-fold-preserves-from-attribution-c4a6d2
+  - 2026-12-16-fix-inbox-fold-attribution/2026-12-16-tc-history-inbox-fold-skips-unrecorded-observation-258141
 receipts: []
 environment: chough 0.6.5, fresh-init scratch repo, gemini-4-neon-medium, 2026-12-14
 revision: 61d6df190e82135889ce18c9bdbc8b4d2702b0c1
@@ -20,7 +23,7 @@ actor:
   - terminal: t1t7
 related: []
 created: 2026-12-14T04:24:48Z
-updated: 2026-12-14T04:24:48Z
+updated: 2026-12-16T15:06:33Z
 ---
 # inbox fold strips from-attribution from session.md and history, and silently promotes unrecorded observation ids into the checkpoint
 
@@ -34,8 +37,9 @@ Actual: Attribution lost at fold; unrecorded id promoted silently
 
 **Why it matters:** Not yet assessed.
 
-**Fix:** Not fixed yet.
+**Fix:** Updated InboxCommand::Fold in src/sessions.rs to store from <from>: <text> for decision/completed/question entries and skip unrecorded observation IDs (warning on stderr and reporting skipped in JSON). Verified by TC-history-inbox-fold-preserves-from-attribution and TC-history-inbox-fold-skips-unrecorded-observation.
 
 ## Log
 
 - 2026-12-14T04:24:48Z · Reported (manual report) · by unknown agent (hc t1t7)
+- 2026-12-16T15:06:33Z · status: open -> verified; evidence: [2026-12-16-inbox-fold-red-first-repro](../sessions/2026-12-16-fix-inbox-fold-attribution/evidence/2026-12-16-inbox-fold-red-first-repro.md), [2026-12-16-tc-history-inbox-fold-preserves-from-attribution-c4a6d2](../sessions/2026-12-16-fix-inbox-fold-attribution/evidence/2026-12-16-tc-history-inbox-fold-preserves-from-attribution-c4a6d2.md), [2026-12-16-tc-history-inbox-fold-skips-unrecorded-observation-258141](../sessions/2026-12-16-fix-inbox-fold-attribution/evidence/2026-12-16-tc-history-inbox-fold-skips-unrecorded-observation-258141.md); fix: Updated InboxCommand::Fold in src/sessions.rs to store from <from>: <text> for decision/completed/question entries and skip unrecorded observation IDs (warning on stderr and reporting skipped in JSON). Verified by TC-history-inbox-fold-preserves-from-attribution and TC-history-inbox-fold-skips-unrecorded-observation. · by unknown agent (hc t1x6)

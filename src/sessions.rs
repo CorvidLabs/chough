@@ -1997,6 +1997,9 @@ pub(super) fn inbox(root: &Path, command: InboxCommand) -> Result<()> {
             // Every entry and every target is checked before the session is saved, so a
             // refusal changes nothing.
             let mut targets = vec![];
+            let mut folded_ids = vec![];
+            let mut skipped = vec![];
+            let mut skipped_warnings = vec![];
             for (file, entry) in &entries {
                 let kind = match entry.kind.as_str() {
                     "observation" => Kind::Observation,
@@ -2014,6 +2017,15 @@ pub(super) fn inbox(root: &Path, command: InboxCommand) -> Result<()> {
                     entry.id,
                     entry.id
                 );
+                // REQ-history-009: never promote an unrecorded observation into the
+                // checkpoint; leave it unfolded and report it under `skipped`.
+                if matches!(kind, Kind::Observation)
+                    && !crate::evidence::is_present(root, &entry.text)?
+                {
+                    skipped.push(entry.id.clone());
+                    skipped_warnings.push((entry.id.clone(), entry.text.clone()));
+                    continue;
+                }
                 let list = match kind {
                     Kind::Observation => &mut session.observations,
                     Kind::Decision => &mut session.decisions,
@@ -2024,20 +2036,36 @@ pub(super) fn inbox(root: &Path, command: InboxCommand) -> Result<()> {
                 // folds as it is printed, a control character an earlier release wrote
                 // escaped, and is never refused as a new value would be.
                 let text = crate::leaks::printable(&entry.text, false).into_owned();
-                if !list.contains(&text) {
-                    list.push(text);
+                let item = match kind {
+                    Kind::Observation => text,
+                    Kind::Decision | Kind::Completed | Kind::Question => {
+                        let from = crate::leaks::printable(&entry.from, false);
+                        format!("from {from}: {text}")
+                    }
+                };
+                if !list.contains(&item) {
+                    list.push(item);
                 }
                 targets.push((file, target));
+                folded_ids.push(entry.id.clone());
             }
-            if !entries.is_empty() {
+            if !targets.is_empty() {
                 checkpoint::save_checkpoint(root, &mut session)?;
                 fs::create_dir_all(local_path(root, &folded)?)?;
                 for (file, target) in targets {
                     fs::rename(local_path(root, file)?, target)?;
                 }
             }
-            let ids: Vec<_> = entries.iter().map(|(_, entry)| entry.id.clone()).collect();
-            print_json(&json!({"schema_version":1,"session":key,"folded":ids}))
+            for (id, obs) in skipped_warnings {
+                eprintln!(
+                    "chough: warning: skipped inbox entry {id}: observation {obs} has no evidence record yet; record it with `chough evidence add` before folding"
+                );
+            }
+            let mut report = json!({"schema_version":1,"session":key,"folded":folded_ids});
+            if !skipped.is_empty() {
+                report["skipped"] = json!(skipped);
+            }
+            print_json(&report)
         }
     }
 }

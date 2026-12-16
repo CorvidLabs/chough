@@ -1,0 +1,43 @@
+# REQ-history-009: inbox fold preserves `from <name>: <text>` attribution for
+# decision, completed, and question entries, and skips unrecorded observation
+# IDs instead of promoting them into session.observations.
+profile = "chough-testing/1"
+module = "history"
+
+[[case]]
+id = "TC-history-inbox-fold-preserves-from-attribution"
+title = "inbox fold stores from <name>: <text> for decision, completed, and question entries"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["DRIVE-3"]
+requirements = ["REQ-history-009"]
+paths = ["src/sessions.rs", "tests/sessions.rs"]
+environments = ["local", "local-macos-arm64", "ci-linux"]
+artifacts = ["test-log"]
+expected = ["tests/sessions.rs::inbox_fold_preserves_from_attribution_in_session_and_story passes"]
+
+[case.bind]
+adapter = "command"
+argv = ["cargo", "test", "--locked", "--test", "sessions", "--", "--exact", "inbox_fold_preserves_from_attribution_in_session_and_story"]
+expect_output = ["test inbox_fold_preserves_from_attribution_in_session_and_story ... ok", "test result: ok. 1 passed"]
+timeout_seconds = 600
+
+[[case]]
+id = "TC-history-inbox-fold-skips-unrecorded-observation"
+title = "inbox fold skips unrecorded observation IDs until a backing evidence record exists"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["DRIVE-3"]
+requirements = ["REQ-history-009"]
+paths = ["src/sessions.rs", "tests/sessions.rs"]
+environments = ["local", "local-macos-arm64", "ci-linux"]
+artifacts = ["test-log"]
+expected = ["tests/sessions.rs::inbox_fold_skips_unrecorded_observation_until_recorded passes"]
+
+[case.bind]
+adapter = "command"
+argv = ["cargo", "test", "--locked", "--test", "sessions", "--", "--exact", "inbox_fold_skips_unrecorded_observation_until_recorded"]
+expect_output = ["test inbox_fold_skips_unrecorded_observation_until_recorded ... ok", "test result: ok. 1 passed"]
+timeout_seconds = 600
