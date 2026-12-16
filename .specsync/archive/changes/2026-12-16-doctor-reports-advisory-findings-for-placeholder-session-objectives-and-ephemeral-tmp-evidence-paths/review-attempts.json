@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "reviews": [
+    {
+      "schema_version": 2,
+      "change_id": "doctor-reports-advisory-findings-for-placeholder-session-objectives-and-ephemeral-tmp-evidence-paths",
+      "reviewer": "gemini-4-neon",
+      "provenance": {
+        "schema_version": 1,
+        "provider": "github_actions_check",
+        "required_check": "SpecSync scoped review"
+      },
+      "verdict": "pass",
+      "implementation_commit": "3a55d401d1a406005418c85adfde7b3664592a2c",
+      "contract_digest": "bc678cb092f8682b2e5e57def2f60b9b6704331dcdd05c0c17f5cee0050dc0ef",
+      "execution_digest": "27c1948647c330db0b14535886b042b53fa4b67d85b0476e8880818515a27869",
+      "workspace_digest": "3e0215ce55549be60189336a8b6ea72d1fa082e4671075b73bb898c4c5554ac5",
+      "timestamp": 1797436126
+    }
+  ]
+}

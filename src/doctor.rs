@@ -59,6 +59,8 @@ enum Kind {
     SkillUninspected,
     StaleBugLinks,
     RelayedApprovals,
+    PlaceholderObjective,
+    EphemeralTmpPath,
 }
 
 impl Kind {
@@ -86,6 +88,8 @@ impl Kind {
             Self::SkillUninspected => "skill_uninspected",
             Self::StaleBugLinks => "stale_bug_links",
             Self::RelayedApprovals => "relayed_approvals",
+            Self::PlaceholderObjective => "placeholder_objective",
+            Self::EphemeralTmpPath => "ephemeral_tmp_path",
         }
     }
 }
@@ -1679,6 +1683,8 @@ fn findings(root: &Path, args: &DoctorArgs) -> Result<Vec<Finding>> {
         found.extend(timeline_findings(root));
         found.extend(alias_findings(root));
         found.extend(relayed_approval_findings(root));
+        found.extend(placeholder_objective_findings(root));
+        found.extend(ephemeral_tmp_path_findings(root));
     }
     found.extend(oversize_findings(root, &files)?);
     if migrated {
@@ -1750,6 +1756,88 @@ fn relayed_approval_findings(root: &Path) -> Vec<Finding> {
             .collect::<Vec<_>>(),
     }));
     vec![finding]
+}
+
+/// REQ-cli-079: advisory finding for each open session whose objective is still the default
+/// placeholder, so placeholder text does not leak into journal post filenames at closeout.
+fn placeholder_objective_findings(root: &Path) -> Vec<Finding> {
+    let Ok(ids) = sessions::open_ids(root) else {
+        return vec![];
+    };
+    let mut found = vec![];
+    for id in ids {
+        if local_path(root, &sessions::archive_file(&id))
+            .map(|path| path.is_file())
+            .unwrap_or(false)
+        {
+            continue;
+        }
+        let Ok(session) = sessions::read_at(root, &sessions::session_file(&id)) else {
+            continue;
+        };
+        const PLACEHOLDER_OBJECTIVE: &str = "Describe the current objective before beginning work.";
+        if session.objective.trim() == PLACEHOLDER_OBJECTIVE {
+            let mut finding = Finding::new(
+                Kind::PlaceholderObjective,
+                &id,
+                format!(
+                    "chough checkpoint --session {id} --objective \"<real outcome>\" (or pass --title and --summary before moving to done)"
+                ),
+                false,
+            );
+            finding.advisory = true;
+            found.push(finding);
+        }
+    }
+    found
+}
+
+/// REQ-cli-079: advisory finding for each open session evidence file that references an
+/// ephemeral system temp directory path subject to OS cleanup.
+fn ephemeral_tmp_path_findings(root: &Path) -> Vec<Finding> {
+    let Ok(ids) = sessions::open_ids(root) else {
+        return vec![];
+    };
+    let mut found = vec![];
+    for id in ids {
+        if local_path(root, &sessions::archive_file(&id))
+            .map(|path| path.is_file())
+            .unwrap_or(false)
+        {
+            continue;
+        }
+        let dir_rel = format!(".chough/sessions/{id}/evidence");
+        let Ok(dir) = local_path(root, &dir_rel) else {
+            continue;
+        };
+        let Ok(entries) = std::fs::read_dir(&dir) else {
+            continue;
+        };
+        let mut names: Vec<String> = entries
+            .flatten()
+            .filter(|entry| entry.path().is_file())
+            .filter_map(|entry| entry.file_name().into_string().ok())
+            .filter(|name| name.ends_with(".md"))
+            .collect();
+        names.sort();
+        for name in names {
+            let rel = format!("{dir_rel}/{name}");
+            let Ok(text) = std::fs::read_to_string(dir.join(&name)) else {
+                continue;
+            };
+            if text.contains("/tmp/") || text.contains("/private/tmp/") {
+                let mut finding = Finding::new(
+                    Kind::EphemeralTmpPath,
+                    &rel,
+                    "move durable reports and evidence out of temp directories into a git-tracked path or vault before OS cleanup".to_string(),
+                    false,
+                );
+                finding.advisory = true;
+                found.push(finding);
+            }
+        }
+    }
+    found
 }
 
 /// REQ-history-012 (#347): one finding per bug whose body links an evidence entry that
@@ -2162,7 +2250,9 @@ fn apply(root: &Path, finding: &Finding, _args: &DoctorArgs, reason: Option<&str
         | Kind::GitOperation
         | Kind::PossibleConflictSeparator
         | Kind::PossibleFencedConflict
-        | Kind::RelayedApprovals => {
+        | Kind::RelayedApprovals
+        | Kind::PlaceholderObjective
+        | Kind::EphemeralTmpPath => {
             bail!("{} has no fix", finding.kind.name())
         }
         Kind::Leak => {

@@ -1,0 +1,12 @@
+{
+  "schema_version": 2,
+  "change_id": "doctor-reports-advisory-findings-for-placeholder-session-objectives-and-ephemeral-tmp-evidence-paths",
+  "implementation_commit": "3a55d401d1a406005418c85adfde7b3664592a2c",
+  "implementation_tree": "44bfd150280def373c6e12b069357a1b6b86432d",
+  "contract_digest": "bc678cb092f8682b2e5e57def2f60b9b6704331dcdd05c0c17f5cee0050dc0ef",
+  "workspace_digest": "3e0215ce55549be60189336a8b6ea72d1fa082e4671075b73bb898c4c5554ac5",
+  "closing_digest": "032a337592dd318ea78334285a2f609b9a7e5a54f1f5dd543e1e76ec10ccb131",
+  "review_digest": "6aef46535d6a2535bdcfee3b819971fdfc0e410d386750c928a9e13377b67a21",
+  "finalization_digest": "d946c2d6242aee5e4ef7d02c7d14029578ed1f1c1b84436a93521a39dca8688f",
+  "timestamp": 1797436138
+}
