@@ -1,0 +1,12 @@
+{
+  "schema_version": 2,
+  "change_id": "name-unfolded-inbox-entries-in-chough-next",
+  "implementation_commit": "4f0f26d4d79ea601abcf5281fb7164dfaf32e8b1",
+  "implementation_tree": "88f59497e36612ebc6ce71e8a972c5ac94a8e81a",
+  "contract_digest": "6e4e371692ec1df75e473a957fa3ebdcf1e4ad1c13420797c29cddd538750a75",
+  "workspace_digest": "57e19edc524d91855a2fafc05968e5142462f5de0a1346bf9f99038a44ba36bc",
+  "closing_digest": "5d97f97d95e1bcee5d3bcb1342218d13bbeaa8230e7b9d09b662fc9b788d7d2f",
+  "review_digest": "1c561102fa0499d8fce5e676f1727700257c8b8377a1d09061a497b292d5d561",
+  "finalization_digest": "a90fc5eeeaab586faed9775be5211f1db8535ca97d983f53d0b86ba9f5d31918",
+  "timestamp": 1797291897
+}

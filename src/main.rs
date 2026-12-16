@@ -1512,6 +1512,12 @@ fn next(root: &Path, environment: Option<&str>, as_json: bool) -> Result<String>
         "gates": checkpoint.map_or_else(Vec::new, |checkpoint| open_gates(checkpoint, LIST_LIMIT)),
         "blockers": listed(checkpoint.map_or(&empty, |checkpoint| &checkpoint.blockers).iter()),
         "open_questions": listed(checkpoint.map_or(&empty, |checkpoint| &checkpoint.open_questions).iter()),
+        "inbox": match checkpoint {
+            Some(checkpoint) if !checkpoint.meta.id.is_empty() => {
+                sessions::inbox_notice(root, &checkpoint.meta.id)?
+            }
+            _ => json!({"unfolded": 0, "from": [], "from_total": 0}),
+        },
         "blocking_bugs": listed(assessment.blocking.iter()),
         "unrelated_blocking_bugs": listed(assessment.unrelated_blocking.iter()),
         "other_open_bugs": assessment.open_bugs.len().saturating_sub(assessment.blocking.len()),
@@ -1753,6 +1759,30 @@ fn next_text(view: &Value) -> String {
                 total - items.len() as u64
             ));
         }
+    }
+    let inbox = &view["inbox"];
+    let unfolded = inbox["unfolded"].as_u64().unwrap_or(0);
+    if unfolded > 0 {
+        let names: Vec<String> = inbox["from"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .map(text)
+            .collect();
+        let from_total = inbox["from_total"].as_u64().unwrap_or(names.len() as u64);
+        let more = if from_total > names.len() as u64 {
+            ", ..."
+        } else {
+            ""
+        };
+        let from = if names.is_empty() {
+            String::new()
+        } else {
+            format!(" from {}{more}", names.join(", "))
+        };
+        lines.push(format!(
+            "Inbox: {unfolded} unfolded{from} (chough inbox fold)"
+        ));
     }
     let blocking = &view["blocking_bugs"];
     let ids: Vec<String> = blocking["items"]

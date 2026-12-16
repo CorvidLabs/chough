@@ -665,6 +665,34 @@ pub(super) fn unfolded(root: &Path, id: &str) -> Result<usize> {
     Ok(entry_names(root, &inbox_dir(id))?.len())
 }
 
+/// What `chough next` says about an unfolded inbox: the count, and at most three
+/// distinct senders in entry order. An unreadable entry still counts, with no sender.
+pub(super) fn inbox_notice(root: &Path, id: &str) -> Result<serde_json::Value> {
+    let entries = match pending(root, id) {
+        Ok(entries) => entries,
+        Err(_) => {
+            return Ok(json!({
+                "unfolded": unfolded(root, id)?,
+                "from": [],
+                "from_total": 0,
+            }));
+        }
+    };
+    let mut from = Vec::new();
+    for (_, entry) in &entries {
+        if !from.iter().any(|known: &String| known == &entry.from) {
+            from.push(entry.from.clone());
+        }
+    }
+    let from_total = from.len();
+    from.truncate(3);
+    Ok(json!({
+        "unfolded": entries.len(),
+        "from": from,
+        "from_total": from_total,
+    }))
+}
+
 /// The names (without `.md`) of the entry files directly in an inbox folder.
 fn entry_names(root: &Path, dir: &str) -> Result<Vec<String>> {
     let mut names = vec![];
