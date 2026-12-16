@@ -1,6 +1,6 @@
 ---
 id: chough-s-plan-stage-and-next-output-surfaces-the-fork-seam-question-and-the-exact-worker-report-command-so-an-agent
-state: approved
+state: verifying
 type: feature
 base_commit: ac98726d7f2300e6673c682d00268a3f5aa3f432
 ---

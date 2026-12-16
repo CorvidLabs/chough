@@ -5,7 +5,7 @@ aliases: [2026-12-15-fork-disc-worker]
 objective: "REQ-cli-078 fork discoverability: next at plan prints the seam question verbatim, forked-plan advance prints the exact inbox add worker-report command shape, both advisory; pins red-first in tests/stages.rs"
 intent_scope: ""
 modules: []
-stage: test
+stage: accept
 stage_status: active
 iteration: 1
 callers: []
@@ -19,7 +19,11 @@ files: []
 observations: []
 bugs: []
 blockers: []
-waiting_on_human: []
+waiting_on_human:
+  - gate: Implementation review of chough-s-plan-stage-and-next-output-surfaces-the-fork-seam-question-and-the-exact-worker-report-command-so-an-agent
+    holds: accept
+    drives: review
+    opened: 2026-12-16T00:27:25Z
 run_consents: []
 next: Read scoped intent and native status, then choose the next action within the authorized scope.
 ---
@@ -60,3 +64,14 @@ REQ-cli-078 fork discoverability: next at plan prints the seam question verbatim
   - gate: native:approved
   - revision: 3f97adbe164887cc09eaa93981b648816a1f898c
   - by: unknown agent (hc t1y2)
+- 2026-12-16T00:27:14Z · advance · test → accept · native:approved ^t-193016
+  - native_change: chough-s-plan-stage-and-next-output-surfaces-the-fork-seam-question-and-the-exact-worker-report-command-so-an-agent
+  - gate: native:approved
+  - revision: c642cef50a82660f886422b35d2b51e1b0af645d
+  - by: unknown agent (hc t1t7)
+- 2026-12-16T00:27:25Z · gate-opened · accept → accept · Implementation review of chough-s-plan-stage-and-next-output-surfaces-the-fork-seam-question-and-the-exact-worker-report-command-so-an-agent ^t-6d67f5
+  - native_change: chough-s-plan-stage-and-next-output-surfaces-the-fork-seam-question-and-the-exact-worker-report-command-so-an-agent
+  - revision: c642cef50a82660f886422b35d2b51e1b0af645d
+  - holds: accept
+  - drives: review
+  - by: unknown agent (hc t1t7)
