@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "workflow_version": 2,
+  "workflow_origin_version": 2,
+  "id": "session-new-warns-on-stderr-and-reports-previous-when-flipping-active-pointer",
+  "slug": "session-new-warns-on-stderr-and-reports-previous-when-flipping-active-pointer",
+  "title": "Session new warns on stderr and reports previous when flipping active pointer",
+  "description": "session new warns on stderr and reports previous when flipping active pointer",
+  "kind": "bug_fix",
+  "state": "verifying",
+  "canonical_applied": true,
+  "base_commit": "cd7447192989a3c98c48f2e87825f171c8da8aaf",
+  "created_at": 1797435246,
+  "updated_at": 1797435502,
+  "affected_specs": [
+    "history"
+  ],
+  "affected_paths": [
+    "src/sessions.rs",
+    "tests/sessions.rs",
+    "specs/history/requirements.md",
+    ".chough/cases/history.session-new-warning.cases.toml",
+    "changelog.d/2026-12-16-session-new-pointer-warning.md"
+  ],
+  "no_spec_change": false,
+  "no_spec_change_rationale": null,
+  "acceptance_criteria": [
+    "When an open session is already active, chough session new prints a stderr warning naming the old and new session IDs and --session/CHOUGH_SESSION, and includes previous in its JSON output; when no open session was active, it emits no warning and omits previous."
+  ],
+  "selected_artifacts": [
+    "context",
+    "testing",
+    "tasks",
+    "design",
+    "requirements",
+    "docs"
+  ],
+  "dependencies": [],
+  "answers": {
+    "architecture_risk": "no",
+    "constraints": "none",
+    "public_contract": "yes"
+  }
+}

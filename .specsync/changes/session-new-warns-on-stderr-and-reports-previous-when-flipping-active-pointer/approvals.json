@@ -1,0 +1,47 @@
+{
+  "approvals": [
+    {
+      "gate": "definition",
+      "actor": "gemini-4-neon",
+      "timestamp": 1797435391,
+      "digest": "5f21f06c0268ea729b2dd298d9f3bbf4e0b43271f22587e4153e19f2500d1017",
+      "note": "relayed=pi chat; decided-by=gemini-4-neon; words=Agent-driven scope approval per Leif 2026-12-15 dogfood self-ship ruling: add stderr warning and JSON previous field when session new flips an active pointer (REQ-history-006).; where=Leif 2026-12-15 gate ruling (vault inbox 2026-12-15-leif-gate-ruling-agents-self-ship-dogfood.md), applied 2026-12-16; recorded-by=gemini-4-neon",
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "session-new-warns-on-stderr-and-reports-previous-when-flipping-active-pointer",
+        "title": "Session new warns on stderr and reports previous when flipping active pointer",
+        "description": "session new warns on stderr and reports previous when flipping active pointer",
+        "kind": "bug_fix",
+        "affected_specs": [
+          "history"
+        ],
+        "affected_paths": [
+          ".chough/cases/history.session-new-warning.cases.toml",
+          "changelog.d/2026-12-16-session-new-pointer-warning.md",
+          "specs/history/requirements.md",
+          "src/sessions.rs",
+          "tests/sessions.rs"
+        ],
+        "no_spec_change": false,
+        "no_spec_change_rationale": null,
+        "acceptance_criteria": [
+          "When an open session is already active, chough session new prints a stderr warning naming the old and new session IDs and --session/CHOUGH_SESSION, and includes previous in its JSON output; when no open session was active, it emits no warning and omits previous."
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "no",
+          "constraints": "none",
+          "public_contract": "yes"
+        }
+      },
+      "approved_delta_digests": {
+        "history": "0c72120d33d85dbd822f0d613694dd1920af81c81328f986403881dfa0122d2d"
+      },
+      "approved_delta_bases": {
+        "history: REQUIREMENT REQ-history-006": "2422c439a5bd1cb0d6ca6e24df13b219791000bba0596677ecf897f5306607dd"
+      }
+    }
+  ],
+  "reopenings": []
+}

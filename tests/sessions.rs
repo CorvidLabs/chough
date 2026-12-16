@@ -3357,3 +3357,40 @@ fn inbox_fold_skips_unrecorded_observation_until_recorded() {
     let listed_after = fixture.ok(&["inbox", "list"]);
     assert_eq!(listed_after["entries"], json!([]), "{listed_after:#}");
 }
+/// REQ-history-006 (bug 2026-12-14-session-new-in-a-shared-worktree-silently-flips-the-shared):
+/// `chough session new` warns on stderr and includes `previous` in JSON when another open
+/// session was already active, and stays silent with no `previous` when none was active.
+#[test]
+fn session_new_warns_and_reports_previous_when_flipping_active_pointer() {
+    let fixture = Fixture::new();
+    let first = fixture.run(&["session", "new", "alpha", "--objective", "Ship alpha"]);
+    assert!(first.status.success(), "{first:?}");
+    let first_stderr = String::from_utf8_lossy(&first.stderr);
+    assert!(
+        !first_stderr.contains("active session was"),
+        "unexpected pointer-flip warning on first session: {first_stderr}"
+    );
+    let first_json: Value = serde_json::from_slice(&first.stdout).unwrap();
+    let alpha_id = first_json["id"].as_str().unwrap().to_string();
+    assert!(
+        first_json.get("previous").is_none(),
+        "unexpected previous field on first session: {first_json:#}"
+    );
+
+    let second = fixture.run(&["session", "new", "beta", "--objective", "Ship beta"]);
+    assert!(second.status.success(), "{second:?}");
+    let second_stderr = String::from_utf8_lossy(&second.stderr);
+    let second_json: Value = serde_json::from_slice(&second.stdout).unwrap();
+    let beta_id = second_json["id"].as_str().unwrap().to_string();
+    assert_eq!(second_json["previous"], json!(alpha_id), "{second_json:#}");
+    assert!(
+        second_stderr.contains(&format!(
+            "chough: active session was {alpha_id}. It is now {beta_id}."
+        )),
+        "expected pointer-flip warning naming {alpha_id} and {beta_id}, got: {second_stderr}"
+    );
+    assert!(
+        second_stderr.contains("--session") && second_stderr.contains("CHOUGH_SESSION"),
+        "expected --session and CHOUGH_SESSION guidance, got: {second_stderr}"
+    );
+}
