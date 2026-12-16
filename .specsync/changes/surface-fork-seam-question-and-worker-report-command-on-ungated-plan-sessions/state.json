@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "workflow_version": 2,
+  "workflow_origin_version": 2,
+  "id": "surface-fork-seam-question-and-worker-report-command-on-ungated-plan-sessions",
+  "slug": "surface-fork-seam-question-and-worker-report-command-on-ungated-plan-sessions",
+  "title": "Surface fork seam question and worker-report command on ungated plan sessions",
+  "description": "surface fork seam question and worker-report command on ungated plan sessions",
+  "kind": "bug_fix",
+  "state": "verifying",
+  "canonical_applied": true,
+  "base_commit": "091fe723c20c14911e7a9cb285024a4586b6f174",
+  "created_at": 1797448131,
+  "updated_at": 1797448307,
+  "affected_specs": [
+    "cli"
+  ],
+  "affected_paths": [
+    "src/stage.rs",
+    "tests/stages.rs",
+    "specs/cli/requirements.md",
+    ".chough/cases/cli.fork-advisory-ungated.cases.toml",
+    "changelog.d/2026-12-16-fork-advisory-ungated.md"
+  ],
+  "no_spec_change": false,
+  "no_spec_change_rationale": null,
+  "acceptance_criteria": [
+    "chough next at plan prints the fork seam question verbatim on both change-carrying and ungated/--no-native-change sessions, and plan -> build prints the advisory worker-report inbox add command on stderr for both; REQ-cli-078 wording aligns with unconditional plan -> build."
+  ],
+  "selected_artifacts": [
+    "context",
+    "testing",
+    "tasks",
+    "design",
+    "requirements",
+    "docs"
+  ],
+  "dependencies": [],
+  "answers": {
+    "architecture_risk": "no",
+    "constraints": "none",
+    "public_contract": "yes"
+  }
+}

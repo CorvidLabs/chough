@@ -1599,7 +1599,7 @@ pub(super) fn assess(
                 command: Some(command),
             }
         }
-    } else if current == "plan" && session.native_change.is_some() {
+    } else if current == "plan" {
         // REQ-cli-078 (DISC-1): the fork seam question, copied verbatim from the
         // workflow skill's Fork section
         // (.agents/skills/chough-workflow/references/plan.md, "## Fork"), with a
@@ -2802,7 +2802,7 @@ fn forward_step(
             );
         }
     }
-    if from == "plan" && to == "build" && session.native_change.is_some() {
+    if from == "plan" && to == "build" {
         // REQ-cli-078 (DISC-1): the advisory worker-report shape, on the success path
         // only; a refused move prints nothing here.
         teach_worker_report();

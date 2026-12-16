@@ -4188,3 +4188,43 @@ fn the_fork_advisory_gates_nothing_and_a_refusal_stays_a_refusal() {
     );
     assert_eq!(stage(&fixture), "plan");
 }
+
+/// REQ-cli-078 (DISC-1): ungated / `--no-native-change` sessions at plan also surface
+/// the fork seam question in `chough next` and the worker-report `inbox add` command on
+/// `plan -> build`, purely advisory.
+#[test]
+fn ungated_plan_surfaces_fork_seam_and_worker_report_advisory() {
+    let fixture = Fixture::new();
+    fixture.ok(&[
+        "session",
+        "new",
+        "ungated-fork",
+        "--objective",
+        "Build ungated app",
+    ]);
+    fixture.ok(&[
+        "checkpoint",
+        "--no-native-change",
+        "No SpecSync in this repo",
+    ]);
+    fixture.ok(&["stage", "advance", "--json"]);
+    fixture.ok(&["stage", "skip", "--json", "--reason", "No visuals"]);
+    assert_eq!(stage(&fixture), "plan");
+
+    let next_text = fixture.ok_text(&["next"]);
+    assert!(
+        next_text.contains(FORK_SEAM_QUESTION),
+        "expected fork seam question in ungated plan next:\n{next_text}"
+    );
+
+    let output = fixture.run(&["stage", "advance", "--reason", "Self-driven dogfood plan"]);
+    assert!(
+        output.status.success(),
+        "advance failed: {}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    let stderr = String::from_utf8_lossy(&output.stderr).to_string();
+    assert!(stderr.contains("Next:"), "{stderr}");
+    assert!(stderr.contains(WORKER_REPORT_SHAPE), "{stderr}");
+    assert_eq!(stage(&fixture), "build");
+}
