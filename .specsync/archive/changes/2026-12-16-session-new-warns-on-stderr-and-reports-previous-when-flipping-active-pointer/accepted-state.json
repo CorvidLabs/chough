@@ -7,11 +7,11 @@
   "title": "Session new warns on stderr and reports previous when flipping active pointer",
   "description": "session new warns on stderr and reports previous when flipping active pointer",
   "kind": "bug_fix",
-  "state": "verifying",
+  "state": "accepted",
   "canonical_applied": true,
   "base_commit": "cd7447192989a3c98c48f2e87825f171c8da8aaf",
   "created_at": 1797435246,
-  "updated_at": 1797435581,
+  "updated_at": 1797435596,
   "affected_specs": [
     "history"
   ],

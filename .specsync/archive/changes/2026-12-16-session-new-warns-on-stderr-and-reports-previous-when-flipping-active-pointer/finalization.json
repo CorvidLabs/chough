@@ -1,0 +1,12 @@
+{
+  "schema_version": 2,
+  "change_id": "session-new-warns-on-stderr-and-reports-previous-when-flipping-active-pointer",
+  "implementation_commit": "8a1cfa8b5f07e81a5749d12fbca5ff226098fe24",
+  "implementation_tree": "a07e922c80b48d577bfb8c108b1ce5cd7b58da4d",
+  "contract_digest": "5f21f06c0268ea729b2dd298d9f3bbf4e0b43271f22587e4153e19f2500d1017",
+  "workspace_digest": "c7d7262c67ba61570b07edcd6258c2ee458429396255250c07edf91b8f9db9b9",
+  "closing_digest": "1b6292924bb46b57d01a7bd18ae5edf2e750527a911eb8481eaf8b5239deb553",
+  "review_digest": "b9fc2844081f5eec6bdd282ffd0afebbf9588f42179bbb9d2dce11e9a0e2be83",
+  "finalization_digest": "759b8cd2d38b369619c62a330d571529debcaea76f1873e40d19b4602285ba62",
+  "timestamp": 1797435596
+}

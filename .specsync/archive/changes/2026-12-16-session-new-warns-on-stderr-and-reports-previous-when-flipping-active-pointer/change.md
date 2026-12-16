@@ -1,6 +1,6 @@
 ---
 id: session-new-warns-on-stderr-and-reports-previous-when-flipping-active-pointer
-state: verifying
+state: archived
 type: bug_fix
 base_commit: cd7447192989a3c98c48f2e87825f171c8da8aaf
 ---

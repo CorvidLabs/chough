@@ -1,0 +1,124 @@
+{
+  "timestamp": 1797435580,
+  "commit": "8a1cfa8b5f07e81a5749d12fbca5ff226098fe24",
+  "contract_digest": "5f21f06c0268ea729b2dd298d9f3bbf4e0b43271f22587e4153e19f2500d1017",
+  "execution_digest": "a082b4d90591762e2ebf6a3b6eae1df7d59c9ba3710e1bc39cc839b33cd3a543",
+  "workspace_digest": "c7d7262c67ba61570b07edcd6258c2ee458429396255250c07edf91b8f9db9b9",
+  "acceptance_input_digest": "5defc3a1ed0a7c4cb51bbd35435c6fdf2c1f59a4034c232d6d6af68d618981ea",
+  "acceptance_manifest": {
+    "schema_version": 1,
+    "entries": [
+      {
+        "path": ".chough/cases/history.session-new-warning.cases.toml",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "468d00bc4697cd569c44af2823cb3633c2b1c7abdc2166ad1f7d7bda2b6d1555",
+        "entry_digest": "eba1f44b5739a4d8e8ccb063da14ae034b9f394e59cbfdb16096f6f2ed9b4842",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "changelog.d/2026-12-16-session-new-pointer-warning.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "8b47ddb46c57eee8304a643a505c13b72991aa90bd9eb662a1ac1a92203dc773",
+        "entry_digest": "2dfda042d33a7ae98a741f08319f83a8d47d7dee04c6ff035e4dc8bd6d2e63ee",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "specs/history/context.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "c7be0cc159d8fdada8b3809c60f684f35fc5b02f3f981e48ec8f19129267269a",
+        "entry_digest": "6bbb61dd11242efaedd04fb704cfc25fc4e4ae8e407f76a756753e21b8748519",
+        "owners": [
+          "history"
+        ]
+      },
+      {
+        "path": "specs/history/history.spec.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "a3f60f98c6de453643d8304b66b107c22f8ebb8fb0be4ee614118a3944839e7d",
+        "entry_digest": "874600be017926c588cec19c5707fa0d30044f50c77de33937945c98d7b9a880",
+        "owners": [
+          "history"
+        ]
+      },
+      {
+        "path": "specs/history/history/session-new-warns-on-stderr-and-reports-previous-when-flipping-active-pointer.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "d51c322772f7e75590c6f1b3f970984b0e7231f19d9246caafd252544dc4f94c",
+        "entry_digest": "4acd23509bef8aa6f3e7c70dbaab0bb7cbd1cdcd1cbb4728e1629d5d5c04a69e",
+        "owners": [
+          "history"
+        ]
+      },
+      {
+        "path": "specs/history/requirements.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "ac0446a74b12a76fe952f6c94559571107d73c92de3c4357e3adde4368e9719e",
+        "entry_digest": "a462cb5ce770237ff33086ff70103f18524544a489b30b036c433a627c00c793",
+        "owners": [
+          "history"
+        ]
+      },
+      {
+        "path": "specs/history/tasks.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "41aad80a94e9d05a23d84110df7715c8e1c64f6ec7ef2d722ff7fb4f5d313fce",
+        "entry_digest": "87fc1481fa94ca7470b7d65139992638f9b6f6bc84d2173429aee6f3f57a3ee4",
+        "owners": [
+          "history"
+        ]
+      },
+      {
+        "path": "specs/history/testing.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "74de30567f1314c8cbc76d737d358d2d8868e120277c783c92c4415e8c986d25",
+        "entry_digest": "f16ed18f718ccef0ad477842feea6fdaef0a63a067eb4b174a727c8109133df0",
+        "owners": [
+          "history"
+        ]
+      },
+      {
+        "path": "src/sessions.rs",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "ad7013ec868d925b140eac7881cbbf7fc000f095fb37b7c8ce4c8032c291b437",
+        "entry_digest": "ead0040f1fba1f9c8119cc269d6016a4df08c178c908964c8ec00c36f4df39d2",
+        "owners": [
+          "history"
+        ]
+      },
+      {
+        "path": "tests/sessions.rs",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "efe23b03be944e235b9af4f5267c2d31fbf319327e0399f53f9922d7ae688df0",
+        "entry_digest": "2aa482d9d8de4194264c69af4db42128569cff103621b570d2b1f164e1ccb1bb",
+        "owners": [
+          "@exact:test"
+        ]
+      }
+    ]
+  },
+  "passed": true,
+  "commands": [
+    {
+      "command": "specsync check --spec history",
+      "success": true,
+      "exit_code": 0
+    }
+  ],
+  "requirement_ids": [
+    "REQ-history-006"
+  ]
+}

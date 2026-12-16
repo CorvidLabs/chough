@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "reviews": [
+    {
+      "schema_version": 2,
+      "change_id": "session-new-warns-on-stderr-and-reports-previous-when-flipping-active-pointer",
+      "reviewer": "gemini-4-neon",
+      "provenance": {
+        "schema_version": 1,
+        "provider": "github_actions_check",
+        "required_check": "SpecSync scoped review"
+      },
+      "verdict": "pass",
+      "implementation_commit": "8a1cfa8b5f07e81a5749d12fbca5ff226098fe24",
+      "contract_digest": "5f21f06c0268ea729b2dd298d9f3bbf4e0b43271f22587e4153e19f2500d1017",
+      "execution_digest": "a082b4d90591762e2ebf6a3b6eae1df7d59c9ba3710e1bc39cc839b33cd3a543",
+      "workspace_digest": "c7d7262c67ba61570b07edcd6258c2ee458429396255250c07edf91b8f9db9b9",
+      "timestamp": 1797435584
+    }
+  ]
+}
