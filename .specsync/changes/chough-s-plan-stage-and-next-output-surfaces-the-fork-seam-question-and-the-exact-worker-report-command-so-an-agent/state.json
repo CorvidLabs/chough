@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "workflow_version": 2,
+  "workflow_version": 3,
   "workflow_origin_version": 2,
   "id": "chough-s-plan-stage-and-next-output-surfaces-the-fork-seam-question-and-the-exact-worker-report-command-so-an-agent",
   "slug": "chough-s-plan-stage-and-next-output-surfaces-the-fork-seam-question-and-the-exact-worker-report-command-so-an-agent",
@@ -11,7 +11,7 @@
   "canonical_applied": true,
   "base_commit": "ac98726d7f2300e6673c682d00268a3f5aa3f432",
   "created_at": 1797344607,
-  "updated_at": 1797431479,
+  "updated_at": 1797431496,
   "affected_specs": [
     "cli"
   ],
