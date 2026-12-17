@@ -1,0 +1,110 @@
+{
+  "approvals": [
+    {
+      "gate": "definition",
+      "actor": "Kyn",
+      "timestamp": 1797469122,
+      "digest": "e407728b3c0c534faffeea80fda1807e65bbf50e0a99799d887fe3378f06ae46",
+      "note": "relayed=pi chat; decided-by=Kyn; words=Approve fix-474 scope; where=Orch session chat (Claude Desktop), relayed by Orch, 2026-12-16; recorded-by=claude-code-chough",
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "fix-474",
+        "title": "Fix 474",
+        "description": "fix 474",
+        "kind": "bug_fix",
+        "affected_specs": [
+          "cli",
+          "history"
+        ],
+        "affected_paths": [
+          ".chough/cases/cli.several-open-sessions-hint.cases.toml",
+          "changelog.d/2026-12-16-fix-474.md",
+          "docs/cli.md",
+          "specs/cli/requirements.md",
+          "src/sessions.rs",
+          "tests/sessions.rs"
+        ],
+        "no_spec_change": false,
+        "no_spec_change_rationale": null,
+        "acceptance_criteria": [
+          "With several unfinished open sessions and no pointer, a command that needs a session refuses with exit 1 naming chough session use <id>, chough session new <key> and chough session close <id> --reason <why>; it lists at most five session IDs and, past five, the count of the rest and chough session list."
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "no",
+          "constraints": "No new dependency; the refusal still writes nothing and keeps exit 1; finished sessions still do not count.",
+          "public_contract": "yes"
+        }
+      },
+      "approved_delta_digests": {
+        "cli": "3e007b81ca077da1b5aa2016a30d7067d2db193df72d398831ad73cef888c908",
+        "history": "587dbc2e4cf5722f89337552f6ed8ea1d2b6dfb5b311c85b30493b5a7d6e4d2b"
+      },
+      "approved_delta_bases": {
+        "cli: REQUIREMENT REQ-cli-037": "63b618a121ce2e9acdba4273a95530ebcd13490af4e7048006b5e49359c782e2",
+        "history: REQUIREMENT REQ-history-006": "b6e1beccc0d722d447e9f1f3478402ccec23d1ed2487a3fcf14191db177a250d"
+      }
+    },
+    {
+      "gate": "definition",
+      "actor": "Kyntrin",
+      "timestamp": 1797469764,
+      "digest": "e407728b3c0c534faffeea80fda1807e65bbf50e0a99799d887fe3378f06ae46",
+      "note": "Approved by Kyntrin at the Chough gate \"Approve scope of fix-474\": \"Approve fix-474 scope\" (Orch session chat (Claude Desktop), relayed by Orch, 2026-12-16). Relayed and recorded by claude-code-chough at 2026-12-17T01:09:24Z through chough checkpoint --close-gate; a relayed claim, not authenticated.",
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "fix-474",
+        "title": "Fix 474",
+        "description": "fix 474",
+        "kind": "bug_fix",
+        "affected_specs": [
+          "cli",
+          "history"
+        ],
+        "affected_paths": [
+          ".chough/cases/cli.several-open-sessions-hint.cases.toml",
+          "changelog.d/2026-12-16-fix-474.md",
+          "docs/cli.md",
+          "specs/cli/requirements.md",
+          "src/sessions.rs",
+          "tests/sessions.rs"
+        ],
+        "no_spec_change": false,
+        "no_spec_change_rationale": null,
+        "acceptance_criteria": [
+          "With several unfinished open sessions and no pointer, a command that needs a session refuses with exit 1 naming chough session use <id>, chough session new <key> and chough session close <id> --reason <why>; it lists at most five session IDs and, past five, the count of the rest and chough session list."
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "no",
+          "constraints": "No new dependency; the refusal still writes nothing and keeps exit 1; finished sessions still do not count.",
+          "public_contract": "yes"
+        }
+      },
+      "approved_delta_digests": {
+        "cli": "3e007b81ca077da1b5aa2016a30d7067d2db193df72d398831ad73cef888c908",
+        "history": "587dbc2e4cf5722f89337552f6ed8ea1d2b6dfb5b311c85b30493b5a7d6e4d2b"
+      },
+      "approved_delta_bases": {
+        "cli: REQUIREMENT REQ-cli-037": "63b618a121ce2e9acdba4273a95530ebcd13490af4e7048006b5e49359c782e2",
+        "history: REQUIREMENT REQ-history-006": "b6e1beccc0d722d447e9f1f3478402ccec23d1ed2487a3fcf14191db177a250d"
+      },
+      "relayed_by": {
+        "decided_by": "Kyntrin",
+        "words": "Approve fix-474 scope",
+        "where": "Orch session chat (Claude Desktop), relayed by Orch, 2026-12-16",
+        "recorded_by": "claude-code-chough"
+      }
+    },
+    {
+      "gate": "finalization",
+      "actor": "specsync:finalization",
+      "timestamp": 1797470463,
+      "digest": "b80fd5c33dd8b059c570acd0937fde243a17372c4f9e553e18a916c59a2bbb2c",
+      "note": "Same-PR finalization closing digest"
+    }
+  ],
+  "reopenings": []
+}

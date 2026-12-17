@@ -923,6 +923,10 @@ finished session and a folder whose story exists do not count toward several ope
 sessions. With none open, several and no pointer, or a pointer to a missing or archived
 session, every command that needs a session refuses with nothing written and names the
 command to run: `no open session; run chough session new <key>` when none is open.
+With several open and no pointer, the refusal lists at most five of them (the rest as
+`and <n> more (chough session list)`) and names the three ways on: `chough session use
+<id>` to resume one, `chough session new <key>` for new work, and `chough session close
+<id> --reason <why>` for one whose work landed elsewhere (#474).
 `chough next` is the exception for none open with no pointer, the normal state after
 the move into done archives the session: it says there is no open session, names
 `chough session new <key> --objective "<outcome>"` and exits 0, while `chough status`

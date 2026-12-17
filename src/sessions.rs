@@ -456,14 +456,26 @@ fn active(root: &Path) -> Result<String> {
             "no unfinished open session (finished: {}); run `chough session new <key>`",
             open.join(", ")
         ),
-        _ => bail!(
-            "several open sessions ({}) and no active pointer; run `chough session use <id>`",
-            unfinished
+        _ => {
+            // A bounded list: a checkout can keep dozens of stale sessions (#474).
+            const SHOWN: usize = 5;
+            let mut names = unfinished
                 .iter()
+                .take(SHOWN)
                 .map(|id| id.as_str())
                 .collect::<Vec<_>>()
-                .join(", ")
-        ),
+                .join(", ");
+            if unfinished.len() > SHOWN {
+                names.push_str(&format!(
+                    ", and {} more (chough session list)",
+                    unfinished.len() - SHOWN
+                ));
+            }
+            bail!(
+                "{} open sessions and no active pointer ({names}); run `chough session use <id>` to resume one, `chough session new <key>` for new work, or `chough session close <id> --reason <why>` for one whose work landed elsewhere",
+                unfinished.len()
+            )
+        }
     }
 }
 

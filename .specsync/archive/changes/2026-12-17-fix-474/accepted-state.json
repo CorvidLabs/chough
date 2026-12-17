@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "workflow_version": 3,
+  "workflow_origin_version": 2,
+  "id": "fix-474",
+  "slug": "fix-474",
+  "title": "Fix 474",
+  "description": "fix 474",
+  "kind": "bug_fix",
+  "state": "accepted",
+  "canonical_applied": true,
+  "base_commit": "091fe723c20c14911e7a9cb285024a4586b6f174",
+  "created_at": 1797468958,
+  "updated_at": 1797470463,
+  "affected_specs": [
+    "cli",
+    "history"
+  ],
+  "affected_paths": [
+    "src/sessions.rs",
+    "tests/sessions.rs",
+    "docs/cli.md",
+    "specs/cli/requirements.md",
+    "changelog.d/2026-12-16-fix-474.md",
+    ".chough/cases/cli.several-open-sessions-hint.cases.toml"
+  ],
+  "no_spec_change": false,
+  "no_spec_change_rationale": null,
+  "acceptance_criteria": [
+    "With several unfinished open sessions and no pointer, a command that needs a session refuses with exit 1 naming chough session use <id>, chough session new <key> and chough session close <id> --reason <why>; it lists at most five session IDs and, past five, the count of the rest and chough session list."
+  ],
+  "selected_artifacts": [
+    "context",
+    "testing",
+    "tasks",
+    "design",
+    "requirements",
+    "docs"
+  ],
+  "dependencies": [],
+  "answers": {
+    "architecture_risk": "no",
+    "constraints": "No new dependency; the refusal still writes nothing and keeps exit 1; finished sessions still do not count.",
+    "public_contract": "yes"
+  }
+}
