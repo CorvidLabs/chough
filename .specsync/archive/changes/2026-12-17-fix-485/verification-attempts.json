@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "attempts": [
+    {
+      "timestamp": 1797482058,
+      "commit": "79e3df526372daa2bf13ffd8c0d870f0dadf0265",
+      "contract_digest": "655ff3f4639b0e1ec29e5df888ceea759914486626a9a3995a33959e8a12e979",
+      "execution_digest": "aea11e47bbe898d9e6c1a1901d2da56b9f78f5d816c55ee7cfe4536120a79476",
+      "workspace_digest": "c117c007b4352b63c085efe051e65a4e67e71dd8c1329bfa9caabf36847c1016",
+      "passed": true,
+      "commands": [
+        {
+          "command": "specsync check --spec cli",
+          "success": true,
+          "exit_code": 0
+        }
+      ],
+      "requirement_ids": []
+    },
+    {
+      "timestamp": 1797482061,
+      "commit": "8949d44a87ee020badda94ae578099e4d06ce3cd",
+      "contract_digest": "655ff3f4639b0e1ec29e5df888ceea759914486626a9a3995a33959e8a12e979",
+      "execution_digest": "aea11e47bbe898d9e6c1a1901d2da56b9f78f5d816c55ee7cfe4536120a79476",
+      "workspace_digest": "c117c007b4352b63c085efe051e65a4e67e71dd8c1329bfa9caabf36847c1016",
+      "passed": true,
+      "commands": [
+        {
+          "command": "specsync check --spec cli",
+          "success": true,
+          "exit_code": 0
+        }
+      ],
+      "requirement_ids": []
+    },
+    {
+      "timestamp": 1797482061,
+      "commit": "18e3d6bbe37fe2a9867b269ae9fdfcfa94a9ee5a",
+      "contract_digest": "655ff3f4639b0e1ec29e5df888ceea759914486626a9a3995a33959e8a12e979",
+      "execution_digest": "aea11e47bbe898d9e6c1a1901d2da56b9f78f5d816c55ee7cfe4536120a79476",
+      "workspace_digest": "c117c007b4352b63c085efe051e65a4e67e71dd8c1329bfa9caabf36847c1016",
+      "acceptance_input_digest": "3444d23cec4a6366161ca8902a9fcc19c1d9926f82fc84b36399e43170b90865",
+      "acceptance_manifest": {
+        "schema_version": 1,
+        "entries": [
+          {
+            "path": ".chough/cases/cli.cases.toml",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "0a0b72a15a7b96ce3bed956e71723b863abc84097288b3ed77d2dba24b11f5a5",
+            "entry_digest": "c411d2ea53d60861bcbcc9c0830183ef015a2c44f0f8171ffe211fa1f3d1b27e",
+            "owners": [
+              "@exact:delivery"
+            ]
+          },
+          {
+            "path": ".github/workflows/ci.yml",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "631e76d7c6c2ab1e9457b582ec89256567d1bd52393c7d9cf198957c3fdc43c1",
+            "entry_digest": "f85df282cff983585388f91a0e35b43e9e775c987e92aa5f96cdb463c1144606",
+            "owners": [
+              "@exact:delivery"
+            ]
+          },
+          {
+            "path": "changelog.d/2026-12-17-fix-485.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "e215c06ee8277362998069b4fc3339d0d044ebe9d97bacf31b4b1f089e470823",
+            "entry_digest": "2912afce37ea8520fad6ed8ce2d8bb42b4853dc72ee44a729f645c2b85e34c13",
+            "owners": [
+              "@exact:delivery"
+            ]
+          },
+          {
+            "path": "docs/ci.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "cde130c62cc3a7f31825f4607e485187d40a4fe7db5e1797d3f118079e21ee66",
+            "entry_digest": "c05aaa58812da21b8e3ee7f479285aa4afd6d0d950b8afca5bdc47df018ece8f",
+            "owners": [
+              "@exact:delivery"
+            ]
+          },
+          {
+            "path": "tests/package.rs",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "6a5326065b5d9848f7eefb72ffd75f3e69880935ab3d9188a5edfe07e037e200",
+            "entry_digest": "074a87106c733c1a8d5600eb008b44d10058e44fc16d1176ccafd131249576d4",
+            "owners": [
+              "@exact:test"
+            ]
+          }
+        ]
+      },
+      "passed": true,
+      "commands": [
+        {
+          "command": "specsync check --spec cli",
+          "success": true,
+          "exit_code": 0
+        }
+      ],
+      "requirement_ids": []
+    }
+  ]
+}

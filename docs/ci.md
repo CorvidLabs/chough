@@ -6,16 +6,19 @@ when nothing merges (REQ-cli-064). A scheduled run has no pull request base and 
 previous commit, so the `SpecSync Archive` jobs take its own commit as their trusted
 base.
 
-The CI workflow runs a first job, `Archive`, that every other job needs: if a pull
-request has any open SpecSync change under `.specsync/changes/`, Archive fails and no
-other job runs until the change is archived. After it, CI runs product tests and
-release builds on Ubuntu and macOS, plus formatting, Clippy, HI, and strict 100%
-SpecSync structural coverage. There is no Windows job: Chough supports macOS and
+The CI workflow runs `Archive` as a standalone required merge gate: if a pull request
+has any open SpecSync change under `.specsync/changes/`, `Archive` fails and `SpecSync
+Archive` shards wait behind it until the change is archived. Independently of `Archive`,
+CI runs product tests and release builds on Ubuntu and macOS, MSRV checks, formatting,
+Clippy, HI, strict 100% SpecSync structural coverage, `Host matrix self-test`, and
+`CI gate fixtures` so reviewers see real test and build results while a PR is at
+`accept`. There is no Windows job: Chough supports macOS and
 Linux, and Windows through WSL 2 with Ubuntu, which the Ubuntu jobs cover as Linux
 (FLOW-17; see [Platforms](integrations.md#platforms) for what they do not cover). `CI gate fixtures` exercises native archive
-inspection in disposable Git repos. `SpecSync Archive` then checks that every native
-scope, including archived history, is authenticated before merge. Expect a draft PR
-with an open change to show Archive red and every other job skipped.
+inspection in disposable Git repos. Once `Archive` passes, `SpecSync Archive` checks
+that every native scope, including archived history, is authenticated before merge.
+Expect a PR with an open change to show `Archive` red and `SpecSync Archive` skipped,
+while the product and verification jobs still run.
 
 `Host matrix self-test` runs `tools/host-matrix/selftest.sh` on Ubuntu and macOS. It
 drives the host-matrix harness (REQ-cli-066) with its scripted stand-in host, which runs

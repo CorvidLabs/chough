@@ -1591,7 +1591,7 @@ requirements = ["REQ-cli-019"]
 paths = ["README.md", "AGENTS.md", ".github/workflows/ci.yml", "Cargo.toml", "docs/ci.md", "docs/integrations.md", "tests/package.rs"]
 environments = ["local-macos-arm64", "ci-linux"]
 artifacts = ["test-log"]
-expected = ["tests/package.rs::versions_agree_across_readme_agents_ci_and_specsync_config passes: every pin is present and equal, and a copy with one pin changed, removed or stated twice fails naming that file and tool; README's toolchain command split, chained or naming another crate fails, and an MSRV job without needs: archive-gate or cargo test --locked fails"]
+expected = ["tests/package.rs::versions_agree_across_readme_agents_ci_and_specsync_config passes: every pin is present and equal, and a copy with one pin changed, removed or stated twice fails naming that file and tool; README's toolchain command split, chained or naming another crate fails; product, msrv, native-gates, host-matrix-selftest and ci-fixtures must not need archive-gate while archive still needs it; and an MSRV job without cargo test --locked fails"]
 
 [case.bind]
 adapter = "cargo-test"

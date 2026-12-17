@@ -2061,10 +2061,31 @@ fn pin_shape_problems(sources: &PinSources) -> Vec<String> {
              human-intent, fledge and specsync: {commands:?}"
         ));
     }
-    let msrv = ci_job(sources.ci, "msrv");
-    if !msrv.iter().any(|line| line.trim() == "needs: archive-gate") {
-        problems.push(".github/workflows/ci.yml MSRV job: does not need archive-gate".into());
+    for job in [
+        "product",
+        "msrv",
+        "native-gates",
+        "host-matrix-selftest",
+        "ci-fixtures",
+    ] {
+        let lines = ci_job(sources.ci, job);
+        if lines
+            .iter()
+            .any(|line| line.trim().starts_with("needs:") && line.contains("archive-gate"))
+        {
+            problems.push(format!(
+                ".github/workflows/ci.yml {job} job: must not need archive-gate"
+            ));
+        }
     }
+    let archive = ci_job(sources.ci, "archive");
+    if !archive
+        .iter()
+        .any(|line| line.trim() == "needs: archive-gate")
+    {
+        problems.push(".github/workflows/ci.yml archive job: does not need archive-gate".into());
+    }
+    let msrv = ci_job(sources.ci, "msrv");
     if !msrv
         .iter()
         .any(|line| line.trim() == "- run: cargo test --locked")
@@ -2739,7 +2760,8 @@ fn versions_agree_across_readme_agents_ci_and_specsync_config() {
     }
 
     // The shape around the pins: README's toolchain command stays one command naming
-    // all three tools, and the MSRV job needs the Archive job and runs the suite.
+    // all three tools, decoupled CI jobs do not need archive-gate, the archive shards
+    // still need archive-gate, and the MSRV job runs the suite.
     let toolchain = "cargo install --locked human-intent@0.8.0 fledge@1.8.0 specsync@6.4.0";
     let shapes = [
         (
@@ -2762,9 +2784,21 @@ fn versions_agree_across_readme_agents_ci_and_specsync_config() {
         ),
         (
             2,
-            "    needs: archive-gate\n    runs-on: ubuntu-latest\n    timeout-minutes: 20\n    steps:\n      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2\n        with:\n          persist-credentials: false\n      - uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable\n        with:\n          toolchain: 1.88.0",
-            "    runs-on: ubuntu-latest\n    timeout-minutes: 20\n    steps:\n      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2\n        with:\n          persist-credentials: false\n      - uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable\n        with:\n          toolchain: 1.88.0",
-            ".github/workflows/ci.yml MSRV job: does not need archive-gate",
+            "  msrv:\n    name: MSRV / 1.88.0\n    runs-on: ubuntu-latest",
+            "  msrv:\n    name: MSRV / 1.88.0\n    needs: archive-gate\n    runs-on: ubuntu-latest",
+            ".github/workflows/ci.yml msrv job: must not need archive-gate",
+        ),
+        (
+            2,
+            "  product:\n    name: Product / ${{ matrix.os }}\n    runs-on: ${{ matrix.os }}",
+            "  product:\n    name: Product / ${{ matrix.os }}\n    needs: archive-gate\n    runs-on: ${{ matrix.os }}",
+            ".github/workflows/ci.yml product job: must not need archive-gate",
+        ),
+        (
+            2,
+            "    name: SpecSync Archive (${{ matrix.shard }}/4)\n    needs: archive-gate",
+            "    name: SpecSync Archive (${{ matrix.shard }}/4)",
+            ".github/workflows/ci.yml archive job: does not need archive-gate",
         ),
         (
             2,
