@@ -16,7 +16,7 @@ requirements: []
 cases: []
 design: []
 files: []
-observations: []
+observations: [2026-12-17-tc-cli-several-open-sessions-hint]
 bugs: []
 blockers: []
 waiting_on_human: []
@@ -34,6 +34,8 @@ Several open sessions with no pointer refuse naming session use, session new and
 ## Decisions and why
 
 ## What was verified
+
+- [Ran cargo test --locked --test sessions -- --exact several_open_sessions_without_a_pointer_name_every_way_on for TC-cli-several-open-sessions-hint: passed (exit 0).](evidence/2026-12-17-tc-cli-several-open-sessions-hint.md)
 
 ## Open threads
 
