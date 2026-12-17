@@ -1,6 +1,6 @@
 ---
 id: fix-approval-handoffs
-state: verifying
+state: archived
 type: feature
 base_commit: 8fb38fcd3470d3ad67b21eca995972519ca3df16
 ---
