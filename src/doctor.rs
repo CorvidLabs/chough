@@ -1252,8 +1252,8 @@ fn root_code(root: &Path) -> (Option<String>, bool) {
                 .unwrap_or_default();
             let mut in_files = false;
             for line in front.lines() {
-                let indent = line.starts_with(' ') || line.starts_with('\t');
-                if let Some(rest) = line.trim_end().strip_prefix("files:") {
+                let indent = line.starts_with(char::is_whitespace);
+                if !indent && let Some(rest) = line.trim_end().strip_prefix("files:") {
                     in_files = true;
                     // #357: a flow list on the same line, `files: [generate.py]`, which
                     // SpecSync accepts and covers the root code just the same.
@@ -1782,7 +1782,9 @@ fn stale_temp_findings(root: &Path) -> Result<Vec<Finding>> {
                 Kind::StaleTemp,
                 &path,
                 if alive {
-                    format!("none: process {pid} is still running; doctor never removes a live writer's temp file")
+                    format!(
+                        "none: process {pid} is still running; doctor never removes a live writer's temp file"
+                    )
                 } else {
                     format!("remove the temp file the writer with dead pid {pid} left behind")
                 },
@@ -2469,8 +2471,9 @@ fn apply(root: &Path, finding: &Finding, _args: &DoctorArgs, reason: Option<&str
             // The exact pid from the file's name, checked again at fix time: a writer
             // that came alive between report and fix keeps its temp file (#385).
             let name = finding.target.rsplit('/').next().unwrap_or(&finding.target);
-            let pid = temp_pid(name)
-                .ok_or_else(|| anyhow::anyhow!("{}: not a temp file with a writer pid", finding.target))?;
+            let pid = temp_pid(name).ok_or_else(|| {
+                anyhow::anyhow!("{}: not a temp file with a writer pid", finding.target)
+            })?;
             ensure!(
                 !pid_alive(pid),
                 "process {pid} is still running; doctor never removes a live writer's temp file"

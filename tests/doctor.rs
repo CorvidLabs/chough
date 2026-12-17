@@ -2375,9 +2375,7 @@ fn doctor_fixes_a_dead_writers_temp_and_keeps_a_live_one() {
     fixture.init();
     // A certainly dead pid: a child that exited and was reaped.
     let dead = {
-        let mut child = std::process::Command::new("true")
-            .spawn()
-            .unwrap();
+        let mut child = std::process::Command::new("true").spawn().unwrap();
         child.wait().unwrap();
         child.id()
     };
@@ -2407,8 +2405,14 @@ fn doctor_fixes_a_dead_writers_temp_and_keeps_a_live_one() {
     // --fix removes the dead writer's temp and skips the live writer's.
     let (code, fixed) = doctor(&fixture, &["--fix"]);
     assert_eq!(code, 1, "{fixed}");
-    assert!(!fixture.exists(&dead_temp), "the dead writer's temp is still there");
-    assert!(fixture.exists(&live_temp), "the live writer's temp was removed");
+    assert!(
+        !fixture.exists(&dead_temp),
+        "the dead writer's temp is still there"
+    );
+    assert!(
+        fixture.exists(&live_temp),
+        "the live writer's temp was removed"
+    );
     let kept = fixed["findings"]
         .as_array()
         .unwrap()

@@ -1,0 +1,3 @@
+- `chough library index --check`, `chough doctor`, and library index rebuilds now report empty journal posts by name so empty files are surfaced instead of silently skipped (#427).
+- `chough doctor` now names stale `kill -9` temp files by their exact writer PID, and `chough doctor --fix` removes stale temp files left by dead writers while leaving live writers untouched (#385).
+- `chough doctor` root-code detection now recognizes every `files:` style SpecSync accepts (`./` prefix, inline flow lists, and CRLF frontmatter) while ignoring indented nested `files:` keys (#357).

@@ -600,18 +600,26 @@ fn an_empty_journal_post_is_named_by_check_doctor_and_the_rebuild() {
         .unwrap()
         .iter()
         .find(|finding| finding["kind"] == "empty_journal_post")
-        .unwrap_or_else(|| panic!("no empty_journal_post finding: {}", String::from_utf8_lossy(&output.stdout)));
+        .unwrap_or_else(|| {
+            panic!(
+                "no empty_journal_post finding: {}",
+                String::from_utf8_lossy(&output.stdout)
+            )
+        });
     assert_eq!(finding["target"], post, "{finding}");
     assert_eq!(
-        finding["fix"],
-        "none: remove the empty post, then run the command that writes it again",
+        finding["fix"], "none: remove the empty post, then run the command that writes it again",
         "{finding}"
     );
     // Removed and written again, the post is named with its title once more.
     std::fs::remove_file(fixture.root().join(&post)).unwrap();
     fixture.ok(&["library", "index"]);
     let output = fixture.run(&["doctor"]);
-    assert!(output.status.success(), "{}", String::from_utf8_lossy(&output.stdout));
+    assert!(
+        output.status.success(),
+        "{}",
+        String::from_utf8_lossy(&output.stdout)
+    );
 }
 
 /// REQ-records-011: a session closed without done gets a `closed` post.
