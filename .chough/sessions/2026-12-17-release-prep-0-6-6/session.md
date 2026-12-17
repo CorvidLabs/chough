@@ -5,7 +5,7 @@ aliases: [release-prep-0-6-6]
 objective: "Prepare Chough 0.6.6 release: bump Cargo.toml/Cargo.lock to 0.6.6, assemble changelog.d fragments into CHANGELOG.md, and rebuild knowledge index"
 intent_scope: ""
 modules: []
-stage: test
+stage: accept
 stage_status: active
 iteration: 1
 callers: []
@@ -16,12 +16,19 @@ requirements: []
 cases: []
 design: []
 files: []
-observations: []
+observations: [2026-12-17-0-6-6-release-prep-verified-cargo-test-locked-1093-passed-0]
 bugs: []
 blockers: []
-waiting_on_human: []
+waiting_on_human:
+  - gate: Implementation review of release-prep-0-6-6
+    holds: accept
+    drives: review
+    opened: 2026-12-17T16:07:03Z
 run_consents: []
 next: Read scoped intent and native status, then choose the next action within the authorized scope.
+title: "Release prep: 0.6.6"
+summary:
+  - "Prepared Chough 0.6.6 release: bumped Cargo.toml and Cargo.lock to 0.6.6 and assembled all 20 changelog.d fragments into CHANGELOG.md dated 2026-12-17 with the [0.6.6] tag link. Verified with cargo test --locked (1093 passed, 0 failed, 1 ignored), cargo fmt --check, cargo clippy --locked --all-targets -- -D warnings, cargo package --list --locked (64 files), and cargo publish --dry-run --locked. Next: merge PR, tag v0.6.6, and publish per docs/releasing.md."
 ---
 # Prepare Chough 0.6.6 release: bump Cargo.toml/Cargo.lock to 0.6.6, assemble changelog.d fragments into CHANGELOG.md, and rebuild knowledge index
 
@@ -34,6 +41,8 @@ Prepare Chough 0.6.6 release: bump Cargo.toml/Cargo.lock to 0.6.6, assemble chan
 ## Decisions and why
 
 ## What was verified
+
+- [0.6.6 release prep verified: cargo test --locked (1093 passed, 0 failed, 1 ignored), cargo fmt --check, cargo clippy --locked --all-targets -- -D warnings, cargo package --list --locked (64 files), cargo publish --dry-run --locked](evidence/2026-12-17-0-6-6-release-prep-verified-cargo-test-locked-1093-passed-0.md)
 
 ## Open threads
 
@@ -68,4 +77,15 @@ Prepare Chough 0.6.6 release: bump Cargo.toml/Cargo.lock to 0.6.6, assemble chan
   - native_change: release-prep-0-6-6
   - gate: native:approved
   - revision: d4300479f36a99ac473411a4853bc4f3a9135e2e
+  - by: unknown agent (hc t1x6)
+- 2026-12-17T16:07:03Z · advance · test → accept · native:approved ^t-071dcf
+  - native_change: release-prep-0-6-6
+  - gate: native:approved
+  - revision: 3fb163f1591d323c3fc4516749694c09b6712669
+  - by: unknown agent (hc t1x6)
+- 2026-12-17T16:07:03Z · gate-opened · accept → accept · Implementation review of release-prep-0-6-6 ^t-bbb107
+  - native_change: release-prep-0-6-6
+  - revision: 3fb163f1591d323c3fc4516749694c09b6712669
+  - holds: accept
+  - drives: review
   - by: unknown agent (hc t1x6)
