@@ -657,7 +657,7 @@ fn case_findings(root: &Path, change: &Change) -> Vec<Finding> {
                 let Some(requirement) = requirement.as_str() else {
                     continue;
                 };
-                let Some(owner) = requirement_owner(requirement) else {
+                let Some(owner) = requirement_owner(root, requirement) else {
                     continue;
                 };
                 if owner == bound {
@@ -685,13 +685,20 @@ fn case_topic(file_name: &str, module: &str) -> String {
     "moved".into()
 }
 
-fn requirement_owner(id: &str) -> Option<String> {
+/// The module a `REQ-<module>-<n>` ID belongs to, resolved against the `specs/` folders
+/// through [`crate::evidence::requirement_module`], so a case linking an underscore
+/// module's hyphenated ID is not reported as a cross-module link (#483, #397). The
+/// returned module is spelled the way a cases file writes it: hyphens throughout.
+fn requirement_owner(root: &Path, id: &str) -> Option<String> {
     let rest = id.strip_prefix("REQ-")?;
     let (module, number) = rest.rsplit_once('-')?;
-    (number.chars().all(|character| character.is_ascii_digit())
+    if !(number.chars().all(|character| character.is_ascii_digit())
         && !number.is_empty()
         && !module.is_empty())
-    .then(|| module.to_string())
+    {
+        return None;
+    }
+    crate::evidence::requirement_module(root, id).map(|owner| owner.replace('_', "-"))
 }
 
 fn path_findings(root: &Path, change: &Change) -> Vec<Finding> {

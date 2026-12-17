@@ -3013,8 +3013,10 @@ pub(super) fn holds_token(text: &str, id: &str) -> bool {
 /// that folder exists, otherwise the one folder directly under `specs/` whose name reads
 /// as `<module>` with each `_` taken as `-`, since SpecSync writes a hyphen in the IDs
 /// of a module whose folder has an underscore (#397). With none, or more than one, the
-/// ID's own spelling is kept, so the link is refused as before.
-fn requirement_module(root: &Path, id: &str) -> Option<String> {
+/// ID's own spelling is kept, so the link is refused as before. Shared with
+/// [`crate::ready`], which resolves a case's requirement to its owning module the same
+/// way (#483).
+pub(super) fn requirement_module(root: &Path, id: &str) -> Option<String> {
     let (module, _) = id.strip_prefix("REQ-")?.rsplit_once('-')?;
     if !crate::records::valid_module_name(module) {
         return None;
