@@ -1703,9 +1703,12 @@ fn findings(root: &Path, args: &DoctorArgs) -> Result<Vec<Finding>> {
     Ok(found)
 }
 
+/// The most relayed approvals the `relayed_approvals` finding names (REQ-cli-075).
+const RELAYED_LIST_LIMIT: usize = 10;
+
 /// REQ-cli-075: gate approvals recorded as relayed claims. Doctor surfaces them as one
-/// advisory finding — a count and each approval's session and gate — so a reviewer can
-/// check the citations. It authenticates nothing, resolves no citation and records no
+/// advisory finding — an exact count and, bounded, each approval's session and gate —
+/// so a reviewer can check the citations. It authenticates nothing, resolves no citation and records no
 /// decision: chough has no access to the sessions a citation names (FLOW-16). The scan
 /// is read-only over the decision records doctor already reads, in open sessions and
 /// archived stories alike; a tree with no relayed approval shows no finding.
@@ -1713,9 +1716,13 @@ fn relayed_approval_findings(root: &Path) -> Vec<Finding> {
     // The provenance every relayed decision line carries (checkpoint.rs `decision_text`).
     const MARKER: &str = "a relayed claim, not authenticated";
     let mut approvals: Vec<(String, String)> = vec![];
+    // Open sessions first, then archived stories newest first: a story's name starts
+    // with its date, so the reversed name order is newest first.
+    let mut stories = records_in(root, STORIES, false);
+    stories.reverse();
     let records = records_in(root, sessions::DIR, true)
         .into_iter()
-        .chain(records_in(root, STORIES, false));
+        .chain(stories);
     for (path, record) in records {
         let Some(decisions) = record.section(crate::session_md::DECISIONS) else {
             continue;
@@ -1748,13 +1755,19 @@ fn relayed_approval_findings(root: &Path) -> Vec<Finding> {
         false,
     );
     finding.advisory = true;
-    finding.detail = Some(json!({
-        "count": approvals.len(),
-        "approvals": approvals
-            .iter()
-            .map(|(session, gate)| json!({ "session": session, "gate": gate }))
-            .collect::<Vec<_>>(),
-    }));
+    // The list is bounded so doctor stays compact on a long history; `count` stays
+    // the exact total and `omitted` says how many the list leaves out.
+    let count = approvals.len();
+    let listed: Vec<_> = approvals
+        .iter()
+        .take(RELAYED_LIST_LIMIT)
+        .map(|(session, gate)| json!({ "session": session, "gate": gate }))
+        .collect();
+    let mut detail = json!({ "count": count, "approvals": listed });
+    if count > RELAYED_LIST_LIMIT {
+        detail["omitted"] = json!(count - RELAYED_LIST_LIMIT);
+    }
+    finding.detail = Some(detail);
     vec![finding]
 }
 

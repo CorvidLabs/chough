@@ -1,0 +1,23 @@
+# REQ-cli-075 (FLOW-16): the relayed_approvals doctor finding keeps its exact count
+# and lists at most ten approvals, open sessions first, archived newest first.
+profile = "chough-testing/1"
+module = "cli"
+
+[[case]]
+id = "TC-cli-doctor-relayed-bound"
+title = "doctor bounds the relayed_approvals list and keeps the exact count"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["FLOW-16"]
+requirements = ["REQ-cli-075"]
+paths = ["src/doctor.rs", "tests/doctor.rs"]
+environments = ["local", "local-macos-arm64", "ci-linux"]
+artifacts = ["test-log"]
+expected = ["tests/doctor.rs::doctor_bounds_the_relayed_approvals_list passes"]
+
+[case.bind]
+adapter = "command"
+argv = ["cargo", "test", "--locked", "--test", "doctor", "--", "--exact", "doctor_bounds_the_relayed_approvals_list"]
+expect_output = ["test doctor_bounds_the_relayed_approvals_list ... ok", "test result: ok. 1 passed"]
+timeout_seconds = 600

@@ -1,0 +1,48 @@
+{
+  "approvals": [
+    {
+      "gate": "definition",
+      "actor": "claude-code-trlcg",
+      "timestamp": 1797468096,
+      "digest": "ae9e04f2b3c86b79fc489a60649182dbb67e6ad5bbda85daa81cd072e059dfff",
+      "note": "relayed=pi chat; decided-by=claude-code-trlcg; words=Agent-driven scope approval on standing authority: Kyn asked (relayed by the project coordinator, 2026-12-17) to self-ship this dogfood polish item, under Leif's 2026-12-15 dogfood self-ship ruling as cited by merged PRs #469-#472. Scope: bound the relayed_approvals doctor list; exact count kept; merge and release stay with Leif.; where=Project coordinator brief to claude-code-trlcg, 2026-12-17 about 00:35 UTC; no human decided at a Chough gate; recorded-by=claude-code-trlcg",
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "bound-the-relayed-approvals-doctor-finding",
+        "title": "Bound the relayed approvals doctor finding",
+        "description": "bound the relayed approvals doctor finding",
+        "kind": "bug_fix",
+        "affected_specs": [
+          "cli"
+        ],
+        "affected_paths": [
+          ".chough/cases/cli.doctor-relayed-bound.cases.toml",
+          "changelog.d/2026-12-17-doctor-relayed-bound.md",
+          "docs/cli.md",
+          "specs/cli/requirements.md",
+          "src/doctor.rs",
+          "tests/doctor.rs"
+        ],
+        "no_spec_change": false,
+        "no_spec_change_rationale": null,
+        "acceptance_criteria": [
+          "chough doctor's relayed_approvals finding keeps an exact total count but lists at most 10 approvals, open-session approvals first and then archived stories newest first, with an omitted count when the list is cut; a tree with at most 10 relayed approvals lists them all; the finding stays advisory, makes no native read and records nothing."
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "no",
+          "constraints": "Advisory only; no native read; REQ-cli-075's scan scope (open sessions and archived stories) unchanged",
+          "public_contract": "yes"
+        }
+      },
+      "approved_delta_digests": {
+        "cli": "2bb00a769f44a6bf8b2b9d40adfb199601a2e07f8650d9e3cc48a350f18fe169"
+      },
+      "approved_delta_bases": {
+        "cli: REQUIREMENT REQ-cli-075": "828817e1df0b04cab5b78c1f70f7144b5c70b78ea7b91a99fad3b08735db830e"
+      }
+    }
+  ],
+  "reopenings": []
+}

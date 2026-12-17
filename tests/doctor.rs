@@ -2052,6 +2052,65 @@ fn doctor_surfaces_a_relayed_gate_approval_as_an_advisory_finding() {
     );
 }
 
+/// REQ-cli-075: on a long history the `relayed_approvals` list is bounded. `count` stays
+/// the exact total; `approvals` names at most ten, the open session's first and then the
+/// archived stories' newest first; `omitted` gives the number left out.
+#[test]
+fn doctor_bounds_the_relayed_approvals_list() {
+    let fixture = Fixture::new();
+    fixture.configure_human();
+    fixture.ok(&["init", "--objective", "Relay decisions", "--module", "cli"]);
+    fixture.ok(&["checkpoint", "--awaiting-human", "Open approval"]);
+    fixture.ok(&[
+        "checkpoint",
+        "--close-gate",
+        "Open approval",
+        "--decided-by",
+        "SYNTHETIC-human",
+        "--words",
+        "approved, proceed",
+        "--where",
+        "pi chat 01a2, 2026-12-13 about 20:21 UTC, relayed by pi",
+        "--recorded-by",
+        "pi-test",
+    ]);
+    // Eleven archived stories, one relayed approval each, dated 2026-11-01..11.
+    for day in 1..=11 {
+        let id = format!("2026-11-{day:02}-old-{day:02}");
+        fixture.write(
+            &format!(".chough/archive/sessions/{id}.md"),
+            &format!(
+                "---\nkind: session\nid: {id}\nstage: done\n---\n# Old {day}\n\n## Decisions and why\n\n- SYNTHETIC-human decided \"Archived approval {day:02}\": \"ok\" (pi chat, 2026-11-{day:02}); recorded by pi-test; a relayed claim, not authenticated\n"
+            ),
+        );
+    }
+    fixture.commit("twelve relayed approvals");
+
+    no_native_reads(&fixture);
+    let (_, report) = doctor(&fixture, &[]);
+    let found = of_kind(&report, "relayed_approvals");
+    assert_eq!(found.len(), 1, "{report:#}");
+    assert_eq!(found[0]["count"], 12, "{report:#}");
+    assert_eq!(found[0]["omitted"], 2, "{report:#}");
+    let gates: Vec<&str> = found[0]["approvals"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|approval| approval["gate"].as_str().unwrap())
+        .collect();
+    let mut expected = vec!["Open approval".to_string()];
+    expected.extend(
+        (3..=11)
+            .rev()
+            .map(|day| format!("Archived approval {day:02}")),
+    );
+    assert_eq!(gates, expected, "{report:#}");
+    assert!(
+        !fixture.exists(".native-calls"),
+        "doctor made a native read"
+    );
+}
+
 /// REQ-cli-079: `chough doctor` reports an advisory `placeholder_objective` finding for an
 /// open session that still holds the default placeholder objective, never moves doctor's
 /// exit status, makes no native read, and reports nothing once a real objective is set.
