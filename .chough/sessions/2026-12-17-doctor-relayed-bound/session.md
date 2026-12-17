@@ -28,6 +28,9 @@ waiting_on_human:
     opened: 2026-12-17T00:46:09Z
 run_consents: []
 next: Read scoped intent and native status, then choose the next action within the authorized scope.
+title: Bound the relayed_approvals doctor list
+summary:
+  - "chough doctor's relayed_approvals finding keeps the exact count but lists at most 10 approvals, open sessions first, archived newest first, with omitted when cut; doctor output on a branch fell from 72,876 to 3,710 bytes. Verified: new red-first test, doctor 37/37, case TC-cli-doctor-relayed-bound passed."
 ---
 # Bound the relayed_approvals doctor finding so chough doctor stays compact: exact total count, a newest-N list, open sessions first
 

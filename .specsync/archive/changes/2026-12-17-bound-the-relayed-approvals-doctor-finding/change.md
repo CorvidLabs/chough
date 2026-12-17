@@ -1,6 +1,6 @@
 ---
 id: bound-the-relayed-approvals-doctor-finding
-state: implementing
+state: archived
 type: bug_fix
 base_commit: 091fe723c20c14911e7a9cb285024a4586b6f174
 ---

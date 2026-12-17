@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "reviews": [
+    {
+      "schema_version": 2,
+      "change_id": "bound-the-relayed-approvals-doctor-finding",
+      "reviewer": "Kyntrin",
+      "provenance": {
+        "schema_version": 1,
+        "provider": "github_actions_check",
+        "required_check": "SpecSync scoped review"
+      },
+      "verdict": "pass",
+      "implementation_commit": "bfaefa35dce076558910b4e3887cd2c34a9e70f9",
+      "contract_digest": "ae9e04f2b3c86b79fc489a60649182dbb67e6ad5bbda85daa81cd072e059dfff",
+      "execution_digest": "91f1db9467fbc463515fc7ae9baa89e766d89519b94937d1cd2d52e95d2a61c7",
+      "workspace_digest": "13a69f3c64214c2081964e66036e6891ad32535c971fadcba60abb0d7095bb1b",
+      "timestamp": 1797470336,
+      "relayed_by": {
+        "decided_by": "Kyntrin",
+        "words": "Aprovar #479",
+        "where": "Claude project thread decision card, 2026-12-17 01:18:28 UTC, answering 'Aprova o review de implementação do #479 (limitar relayed_approvals)?'; relayed by the project coordinator session",
+        "recorded_by": "claude-code-trlcg"
+      }
+    }
+  ]
+}
