@@ -6,6 +6,109 @@ All notable changes to Chough are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.6.6] - 2026-12-17
+
+- `chough session close` and session archiving now check `unheld_files` before removing
+  committed files from a session folder, fail closed on any file under `evidence/` that
+  is neither a top-level `.md` entry held by the story's `## Receipts` nor a screenshot
+  already copied beside the story, and move `.jpeg` screenshots alongside `.png` and
+  `.jpg` (REQ-history-006, REQ-history-012, #488).
+- CI now runs `Product`, `MSRV`, `Fledge / HI / SpecSync`, `Host matrix self-test`,
+  and `CI gate fixtures` independently of `Archive`, so PR reviewers see real test and
+  build results while a PR is at `accept`, while `Archive` stays a standalone required
+  merge gate and `SpecSync Archive` shards continue to wait on it (#485).
+- `chough doctor`'s advisory `ephemeral_tmp_path` finding no longer reports a
+  project-relative path that holds a `tmp` folder (such as one under the project or
+  under `target`); only an absolute path under the system temp root counts
+  (REQ-cli-079, DRIVE-24).
+- `chough doctor`'s advisory `relayed_approvals` finding keeps the exact `count` but
+  lists at most 10 approvals, open sessions first and then archived stories newest
+  first, with `omitted` when the list is cut, so `doctor` stays compact on a long
+  history (REQ-cli-075, FLOW-16).
+- `chough doctor --session <id>` (or `CHOUGH_SESSION`) now accepts an archived story
+  and scopes the `finished_session` and `unfinished_archive` findings and fixes to that
+  session, so a feature branch's `doctor --fix` no longer sweeps other sessions'
+  folders; an unknown name refuses as `refused:session-not-found` (REQ-cli-080,
+  DRIVE-17).
+- The accept reference documents the dogfood self-ship recovery for a repository with
+  no configured human: withdraw an open review gate with
+  `chough checkpoint --clear-awaiting-human`, record the agent's own review under the
+  standing authority, ship, and move to done with `chough stage advance --reason`. A
+  pristine 0.6.5 `accept.md` install is known-outdated, so `chough skill update`
+  replaces it (FLOW-16).
+- With several open sessions and no active pointer, the refusal now lists at most five
+  of them (the rest counted, with `chough session list`) and names `chough session use
+  <id>`, `chough session new <key>` and `chough session close <id> --reason <why>`, so a
+  fresh agent among stale sessions knows how to start new work (REQ-cli-037, #474).
+- `chough evidence add --requirement REQ-<module>-<n>` now resolves a module whose
+  spec folder spells the ID's hyphens as underscores, as SpecSync names them
+  (`specs/hash_cache/` for `REQ-hash-cache-6`), and the other-module hint names that
+  folder; an exact folder name still wins (REQ-cli-005, #397).
+- `chough session new` now warns on standard error when it flips the active
+  session pointer away from another open session (naming the previous and new
+  session IDs and pointing other shells at `--session` / `CHOUGH_SESSION`), and
+  includes `"previous": "<old>"` in its JSON output (REQ-history-006, DRIVE-3).
+- `chough inbox fold` preserves `from <name>: <text>` attribution when folding
+  `decision`, `completed`, and `question` inbox entries into `session.md`, and
+  skips `observation` entries whose ID has no backing evidence record (leaving
+  them unfolded in `agent/inbox/`, warning on standard error, and naming them
+  under `skipped` in the JSON output) instead of promoting unrecorded IDs into
+  `session.observations` (REQ-history-009, DRIVE-3).
+- `chough next` at `plan` and `chough stage advance` on `plan -> build` now
+  surface the advisory fork seam question and worker-report `inbox add` command
+  on ungated / `--no-native-change` sessions as well as change-carrying
+  sessions, and `REQ-cli-078` wording is aligned with unconditional
+  `plan -> build` (REQ-cli-078, DISC-1).
+- `chough doctor` now reports two read-only advisory findings (never exiting 1
+  and making no native reads): `placeholder_objective` for open sessions still
+  holding the default placeholder objective, and `ephemeral_tmp_path` for open
+  session evidence files referencing ephemeral system temp directories
+  (REQ-cli-079, DRIVE-24).
+- Chough's plan-stage output now surfaces the fork pattern: `chough next` at plan
+  prints the seam question ("can this slice be cut into a left half and a right half
+  with no shared file?") and the plan->build advance prints the exact worker-report
+  command shape, both advisory.
+- `chough stage advance` from test to accept refuses with `refused:no-test-evidence`
+  when the session records no verification evidence covering the requirements its
+  change's deltas add or modify: the refusal names the uncovered requirements and a
+  fix line naming `chough cases run` and `chough evidence add`. A passed verification
+  naming a commit for the change, or recorded evidence rows covering them, leaves the
+  advance unchanged, and `next`'s Why: line and the refusal read the same coverage
+  check (REQ-cli-077).
+- Fixed: `chough change ready` no longer reports chough's own bootstrap files (the skill bundle under `.agents`, records under `.chough`, `hi/` intent files, `INTENT.md`, `knowledge/` scaffolding, `.gitattributes`, and SpecSync's baseline files) as outside a change's declared paths — the growth loop every fresh-init first change hit (dogfood runs of 2026-12-14). Genuinely undeclared product paths are still named, with near-miss names (`INTENT.md.bak`, `.choughfoo/`) still reported.
+- Fixed: `chough next` names unfolded inbox entries, with up to three senders, and `chough inbox fold`. A report sitting in the inbox is no longer invisible until someone runs `chough inbox list`. Open threads still change only when the entries are folded.
+- Chough's own output teaches the lifecycle: `chough next` prints a
+  stage-aware Run: line at intent, design and build for a change-carrying
+  session with no open gate; `chough change new` and `chough change answer`
+  print one stderr Next: line on exit 0 (stdout passthrough unchanged) naming
+  the chough-native next steps and the human-decision wrapper; `chough change
+  ready` shows raw specsync answer/approve fix lines as the chough wrapper for
+  human decisions and the run's own actor for authorized self-driven steps,
+  and names a missing or empty delta file with its exact path and heading
+  grammar; no chough-owned output recommends raw `specsync change new`
+  (REQ-cli-076, CLI-1..CLI-4).
+- `chough doctor` surfaces gate approvals an agent recorded as relayed
+  claims: one advisory `relayed_approvals` finding counts them and names
+  each one's session and the gate it closed, so a reviewer can check the
+  recorded citation. It authenticates nothing, reads no native state, and
+  never makes doctor exit 1 (FLOW-16, REQ-cli-075).
+- 2026-12-13 — the Linux test container's uid-501 user is named `choughci`, not `dev`
+  (REQ-cli-058, criterion DRIVE-22). The verify lane's `leaks` step used to fail on the
+  repo's own case records because `dev` collided with the leak tests' example username;
+  with the rename, `fledge run linux-verify` passes all 12 steps with
+  `leaks findings: []`. Test-environment fix only — no product or leak-matcher change.
+- `chough change status` shows when an approval rests on a relayed claim:
+  `summary.approval_basis` is `relayed` or `direct`, and
+  `summary.approval_relayed_by` names the recorder. `chough next` and
+  `chough change ready` say `Approved by <name>, relayed by <recorder>`
+  beside that fact (#442, REQ-cli-074).
+- `chough next` records an open change instead of telling you to create it
+  again, keeps a fix-pending blocking bug at test for verification, and a
+  case run references the case so a failed run stops accept. `evidence add`
+  before the first commit refuses as `refused:no-commit` without git's
+  `fatal:` line, and an absolute artifact inside the project is stored as
+  a project path (#384, REQ-cli-074).
+
 ## [0.6.5] - 2026-12-05
 
 - Delta requirement-ID resolution accepts SpecSync's canonical heading case
@@ -1558,6 +1661,7 @@ Release steps are in [docs/releasing.md](docs/releasing.md).
 
 See [Known limitations](README.md#known-limitations) in the README.
 
+[0.6.6]: https://github.com/CorvidLabs/chough/releases/tag/v0.6.6
 [0.6.5]: https://github.com/CorvidLabs/chough/releases/tag/v0.6.5
 [0.6.4]: https://github.com/CorvidLabs/chough/releases/tag/v0.6.4
 [0.6.3]: https://github.com/CorvidLabs/chough/releases/tag/v0.6.3
