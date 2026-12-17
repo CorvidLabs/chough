@@ -135,6 +135,43 @@ fn read_preferences(root: &Path) -> Result<Preferences> {
     Ok(preferences)
 }
 
+/// #384 (s1-F12): `required-lane` is read as `fledge lanes run <lane>`, so while
+/// `fledge.toml` is readable the value must be a lane it defines, and a refusal names
+/// the lanes it holds. A tree without a readable, parseable `fledge.toml` cannot be
+/// checked, so the preference stands as a name.
+fn ensure_defined_lane(root: &Path, lane: &str) -> Result<()> {
+    let Ok(path) = local_path(root, "fledge.toml") else {
+        return Ok(());
+    };
+    if !path.is_file() {
+        return Ok(());
+    }
+    let Ok(text) = std::fs::read_to_string(&path) else {
+        return Ok(());
+    };
+    let Ok(config) = toml::from_str::<toml::Value>(&text) else {
+        return Ok(());
+    };
+    let Some(lanes) = config.get("lanes").and_then(toml::Value::as_table) else {
+        bail!(
+            "required-lane \"{lane}\" names no lane: fledge.toml defines no [lanes], so `fledge lanes run {lane}` has nothing to run"
+        );
+    };
+    if !lanes.contains_key(lane) {
+        let mut defined: Vec<&str> = lanes.keys().map(String::as_str).collect();
+        defined.sort_unstable();
+        let defined = if defined.is_empty() {
+            "none".to_string()
+        } else {
+            defined.join(", ")
+        };
+        bail!(
+            "required-lane \"{lane}\" is not a lane in fledge.toml; the lanes it defines are {defined}"
+        );
+    }
+    Ok(())
+}
+
 fn validate_value(key: &str, value: &str) -> Result<()> {
     let (values, _) = key_definition(key)?;
     if values.is_empty() {
@@ -195,6 +232,10 @@ pub(super) fn pref(root: &Path, command: PrefCommand) -> Result<()> {
             ensure_not_retired(&key)?;
             ensure_text("source", &source)?;
             validate_value(&key, &value)?;
+            // #384 (s1-F12): required-lane names a lane `fledge lanes run` can run.
+            if key == "required-lane" {
+                ensure_defined_lane(root, &value)?;
+            }
             // REQ-records-006: preferences.json is committed; its value and source pass
             // the leak guard, refused or redacted under --redact.
             let local = crate::leaks::Local::current();
