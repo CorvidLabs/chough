@@ -66,6 +66,7 @@ enum Kind {
     PlaceholderObjective,
     EphemeralTmpPath,
     EmptyJournalPost,
+    StaleTemp,
 }
 
 impl Kind {
@@ -96,6 +97,7 @@ impl Kind {
             Self::PlaceholderObjective => "placeholder_objective",
             Self::EphemeralTmpPath => "ephemeral_tmp_path",
             Self::EmptyJournalPost => "empty_journal_post",
+            Self::StaleTemp => "stale_temp",
         }
     }
 }
@@ -1707,7 +1709,79 @@ fn findings(root: &Path, args: &DoctorArgs) -> Result<Vec<Finding>> {
     }
     found.extend(skill_outdated(root));
     found.extend(empty_journal_post_findings(root)?);
+    found.extend(stale_temp_findings(root)?);
     Ok(found)
+}
+
+/// #385: a kill -9 mid-write leaves a `.{name}.{pid}.tmp` file beside the generated
+/// knowledge files (`knowledge/.index.md.<pid>.tmp`, `knowledge/journal/.feed.xml.<pid>.tmp`),
+/// and `git add -A` would commit one. Doctor reports each with the writer's pid; the
+/// pid is the exact one parsed from the file's name, never a pattern, so a live
+/// writer's temp is named and kept.
+fn stale_temp_findings(root: &Path) -> Result<Vec<Finding>> {
+    let dir = crate::prefs::effective(root, "library-dir")?.0;
+    let mut found = vec![];
+    for folder in [dir.clone(), crate::journal::dir_of(&dir)] {
+        let Ok(entries) = std::fs::read_dir(local_path(root, &folder)?) else {
+            continue;
+        };
+        let mut temps: Vec<(String, u32)> = vec![];
+        for entry in entries.flatten() {
+            let Some(name) = entry.file_name().to_str().map(str::to_string) else {
+                continue;
+            };
+            if !entry.path().is_file() {
+                continue;
+            }
+            if let Some(pid) = temp_pid(&name) {
+                temps.push((name, pid));
+            }
+        }
+        temps.sort();
+        for (name, pid) in temps {
+            let path = format!("{folder}/{name}");
+            let alive = pid_alive(pid);
+            let mut finding = Finding::new(
+                Kind::StaleTemp,
+                &path,
+                if alive {
+                    format!("none: process {pid} is still running; doctor never removes a live writer's temp file")
+                } else {
+                    format!("remove the temp file the writer with dead pid {pid} left behind")
+                },
+                false,
+            );
+            if alive {
+                finding.blocked = Some(format!(
+                    "process {pid} is still running; doctor never removes a live writer's temp file"
+                ));
+            }
+            found.push(finding);
+        }
+    }
+    Ok(found)
+}
+
+/// The writer's pid a temp file's name holds: `.{name}.{pid}.tmp`, digits only (#385).
+fn temp_pid(name: &str) -> Option<u32> {
+    let inner = name.strip_prefix('.')?.strip_suffix(".tmp")?;
+    let (_, pid) = inner.rsplit_once('.')?;
+    let pid: u32 = pid.parse().ok()?;
+    (pid > 0).then_some(pid)
+}
+
+/// Whether a process with `pid` exists (#385): `kill(pid, 0)` says so without signalling.
+/// Off Unix the answer is yes, so a fix never removes a temp file it cannot check.
+#[cfg(unix)]
+fn pid_alive(pid: u32) -> bool {
+    // SAFETY: kill(pid, 0) sends no signal; it only reports whether the process exists.
+    let result = unsafe { libc::kill(pid as libc::pid_t, 0) };
+    result == 0 || std::io::Error::last_os_error().raw_os_error() == Some(libc::EPERM)
+}
+
+#[cfg(not(unix))]
+fn pid_alive(_pid: u32) -> bool {
+    true
 }
 
 /// #427: an empty journal post, as a write cut off by a full disk or a size limit
@@ -2353,6 +2427,18 @@ fn apply(root: &Path, finding: &Finding, _args: &DoctorArgs, reason: Option<&str
             if path.exists() {
                 std::fs::remove_file(path)?;
             }
+        }
+        Kind::StaleTemp => {
+            // The exact pid from the file's name, checked again at fix time: a writer
+            // that came alive between report and fix keeps its temp file (#385).
+            let name = finding.target.rsplit('/').next().unwrap_or(&finding.target);
+            let pid = temp_pid(name)
+                .ok_or_else(|| anyhow::anyhow!("{}: not a temp file with a writer pid", finding.target))?;
+            ensure!(
+                !pid_alive(pid),
+                "process {pid} is still running; doctor never removes a live writer's temp file"
+            );
+            std::fs::remove_file(local_path(root, &finding.target)?)?;
         }
         Kind::StaleGates => {
             sessions::pin(root, &sessions::session_file(&finding.target));

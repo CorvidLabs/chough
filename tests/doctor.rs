@@ -2318,3 +2318,66 @@ fn doctor_ephemeral_tmp_path_ignores_project_relative_tmp_folders() {
         );
     }
 }
+
+/// #385: a `.{name}.{pid}.tmp` a kill -9 left beside the generated knowledge files is
+/// named by doctor with its exact pid; `--fix` removes the one whose pid is dead and
+/// keeps a live writer's, skipped with the reason.
+#[cfg(unix)]
+#[test]
+fn doctor_fixes_a_dead_writers_temp_and_keeps_a_live_one() {
+    let fixture = Fixture::new();
+    fixture.init();
+    // A certainly dead pid: a child that exited and was reaped.
+    let dead = {
+        let mut child = std::process::Command::new("true")
+            .spawn()
+            .unwrap();
+        child.wait().unwrap();
+        child.id()
+    };
+    let live = std::process::id();
+    let dead_temp = format!("knowledge/.index.md.{dead}.tmp");
+    let live_temp = format!("knowledge/journal/.feed.xml.{live}.tmp");
+    fixture.write(&dead_temp, "partial\n");
+    fixture.write(&live_temp, "partial\n");
+    let (code, report) = doctor(&fixture, &[]);
+    assert_eq!(code, 1, "{report}");
+    let temps: Vec<&Value> = report["findings"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter(|finding| finding["kind"] == "stale_temp")
+        .collect();
+    assert_eq!(temps.len(), 2, "{report}");
+    let dead_finding = temps
+        .iter()
+        .find(|finding| finding["target"].as_str().is_some_and(|t| t == dead_temp))
+        .unwrap_or_else(|| panic!("no finding for {dead_temp}: {report}"));
+    assert_eq!(
+        dead_finding["fix"],
+        format!("remove the temp file the writer with dead pid {dead} left behind"),
+        "{dead_finding}"
+    );
+    // --fix removes the dead writer's temp and skips the live writer's.
+    let (code, fixed) = doctor(&fixture, &["--fix"]);
+    assert_eq!(code, 1, "{fixed}");
+    assert!(!fixture.exists(&dead_temp), "the dead writer's temp is still there");
+    assert!(fixture.exists(&live_temp), "the live writer's temp was removed");
+    let kept = fixed["findings"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|finding| {
+            finding["kind"] == "stale_temp"
+                && finding["target"].as_str().is_some_and(|t| t == live_temp)
+        })
+        .unwrap_or_else(|| panic!("no finding for {live_temp}: {fixed}"));
+    assert_eq!(kept["status"], "skipped", "{kept}");
+    assert!(
+        kept["reason"]
+            .as_str()
+            .is_some_and(|reason| reason.contains("still running")),
+        "{kept}"
+    );
+    std::fs::remove_file(fixture.root().join(&live_temp)).unwrap();
+}
