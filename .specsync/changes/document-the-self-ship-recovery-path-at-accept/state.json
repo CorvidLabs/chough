@@ -7,10 +7,11 @@
   "title": "Document the self-ship recovery path at accept",
   "description": "document the self-ship recovery path at accept",
   "kind": "documentation",
-  "state": "approved",
+  "state": "verifying",
+  "canonical_applied": true,
   "base_commit": "091fe723c20c14911e7a9cb285024a4586b6f174",
   "created_at": 1797468963,
-  "updated_at": 1797468989,
+  "updated_at": 1797469088,
   "affected_specs": [
     "cli"
   ],
