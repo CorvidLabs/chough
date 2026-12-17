@@ -19,11 +19,7 @@ files: []
 observations: [2026-12-17-0-6-6-release-prep-verified-cargo-test-locked-1093-passed-0]
 bugs: []
 blockers: []
-waiting_on_human:
-  - gate: Implementation review of release-prep-0-6-6
-    holds: accept
-    drives: review
-    opened: 2026-12-17T16:07:03Z
+waiting_on_human: []
 run_consents: []
 next: Read scoped intent and native status, then choose the next action within the authorized scope.
 title: "Release prep: 0.6.6"
@@ -88,4 +84,8 @@ Prepare Chough 0.6.6 release: bump Cargo.toml/Cargo.lock to 0.6.6, assemble chan
   - revision: 3fb163f1591d323c3fc4516749694c09b6712669
   - holds: accept
   - drives: review
+  - by: unknown agent (hc t1x6)
+- 2026-12-17T16:07:41Z · gate-closed · accept → accept · Implementation review of release-prep-0-6-6 ^t-ac7ea7
+  - native_change: release-prep-0-6-6
+  - revision: 8cf76d06500967d2a952e010029beeaf07d52048
   - by: unknown agent (hc t1x6)

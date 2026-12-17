@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "reviews": [
+    {
+      "schema_version": 2,
+      "change_id": "release-prep-0-6-6",
+      "reviewer": "antigravity-agent",
+      "provenance": {
+        "schema_version": 1,
+        "provider": "github_actions_check",
+        "required_check": "SpecSync scoped review"
+      },
+      "verdict": "pass",
+      "implementation_commit": "8cf76d06500967d2a952e010029beeaf07d52048",
+      "contract_digest": "8472dbab4114339f7caa3deb006d16fbeecaccdbd60bfe9daf8e54f62310e0e9",
+      "execution_digest": "c6baa3b7ffd45e34aa1f87d5d460b9859c4b9c3a8646db8e712114c19dbf29c1",
+      "workspace_digest": "0b1dace2f6d7bff3644fb7d47ae872c9ef284e37bcc5921f842898357884a093",
+      "timestamp": 1797523665
+    }
+  ]
+}
