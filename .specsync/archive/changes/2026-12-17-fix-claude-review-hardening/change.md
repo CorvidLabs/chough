@@ -1,6 +1,6 @@
 ---
 id: fix-claude-review-hardening
-state: verifying
+state: archived
 type: feature
 base_commit: 92d91f2b198c31ffec9e376b1f2894f1571057d6
 ---

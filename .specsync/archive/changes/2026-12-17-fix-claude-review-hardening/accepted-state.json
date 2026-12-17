@@ -7,11 +7,11 @@
   "title": "Fix-claude-review-hardening",
   "description": "fix-claude-review-hardening",
   "kind": "feature",
-  "state": "verifying",
+  "state": "accepted",
   "canonical_applied": true,
   "base_commit": "92d91f2b198c31ffec9e376b1f2894f1571057d6",
   "created_at": 1797543602,
-  "updated_at": 1797544075,
+  "updated_at": 1797544120,
   "affected_specs": [
     "cli"
   ],

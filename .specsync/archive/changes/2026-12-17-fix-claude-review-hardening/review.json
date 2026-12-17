@@ -1,0 +1,16 @@
+{
+  "schema_version": 2,
+  "change_id": "fix-claude-review-hardening",
+  "reviewer": "antigravity-agent",
+  "provenance": {
+    "schema_version": 1,
+    "provider": "github_actions_check",
+    "required_check": "SpecSync scoped review"
+  },
+  "verdict": "pass",
+  "implementation_commit": "53acdf954f62ccc39a2f570d5828cd3c403b4ab9",
+  "contract_digest": "bf0678b8604b42cc86f677013a19f0c0f7ace3998a79a134267341971c0fc4b2",
+  "execution_digest": "5f169c4dc780c12c93a5dac86ae131ea900cc5a196e995210673535055f3fa66",
+  "workspace_digest": "9b761f2fb3c985d675c6d1f8f9b8acec2b01067cfb80ecb6973f5aa35412d263",
+  "timestamp": 1797544077
+}
