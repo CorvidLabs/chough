@@ -2385,6 +2385,43 @@ fn next_guides_a_fresh_agent_from_init_to_accept() {
     );
 }
 
+/// #384 (s1-F12 part b): at test, `chough next` names the standing required lane as a
+/// command `fledge lanes run` can run; with no required lane set, the advice names no
+/// lane.
+#[cfg(unix)]
+#[test]
+fn next_at_test_names_the_required_lane() {
+    let fixture = Fixture::new();
+    fixture.init();
+    while fixture.checkpoint()["stage"]["current"] != "test" {
+        fixture.ok(&["stage", "advance", "--json"]);
+    }
+    let action = &fixture.ok(&["next", "--json"])["next_valid_action"];
+    let text = action["action"].as_str().unwrap();
+    assert!(
+        !text.contains("required lane"),
+        "no lane is set, so the advice names none: {text}"
+    );
+    fixture.write(
+        "fledge.toml",
+        "[tasks]\ntest = \"cargo test\"\n\n[lanes.verify]\ntasks = [\"test\"]\n",
+    );
+    fixture.ok(&[
+        "pref",
+        "set",
+        "required-lane",
+        "verify",
+        "--source",
+        "Human: run the verify lane",
+    ]);
+    let action = &fixture.ok(&["next", "--json"])["next_valid_action"];
+    let text = action["action"].as_str().unwrap();
+    assert!(
+        text.contains("The project's required lane is `verify`: `fledge lanes run verify`."),
+        "{text}"
+    );
+}
+
 /// REQ-cli-021, REQ-records-014, TC-cli-accept-ships-through-change-ship (N1): at accept
 /// while verifying, the human's decision to ship goes through `chough change ship <id>
 /// --close-gate`, which closes the gate only after the native ship; in a project whose
