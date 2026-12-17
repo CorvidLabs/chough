@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "workflow_version": 2,
+  "workflow_origin_version": 2,
+  "id": "fix-doctor-hygiene",
+  "slug": "fix-doctor-hygiene",
+  "title": "Fix-doctor-hygiene",
+  "description": "fix-doctor-hygiene",
+  "kind": "feature",
+  "state": "verifying",
+  "canonical_applied": true,
+  "base_commit": "7ead80cff74cd318dc9343759089c186de41e5af",
+  "created_at": 1797538348,
+  "updated_at": 1797538773,
+  "affected_specs": [
+    "cli",
+    "records"
+  ],
+  "affected_paths": [
+    "src/doctor.rs",
+    "src/journal.rs",
+    "src/library.rs",
+    "tests/doctor.rs",
+    "tests/journal.rs",
+    "changelog.d/2026-12-17-fix-doctor-hygiene.md"
+  ],
+  "no_spec_change": true,
+  "no_spec_change_rationale": "Bug fixes to doctor, journal, and library diagnostics without changing canonical specs (#427, #385, #357).",
+  "acceptance_criteria": [
+    "Empty journal posts are reported by library index --check, doctor, and rebuild (#427); doctor names stale temp files by writer PID and --fix removes dead writers' (#385); doctor detects root code in ./ prefix, flow list, and CRLF files: styles without matching indented nested files: keys (#357); cargo fmt, clippy, and targeted tests pass."
+  ],
+  "selected_artifacts": [
+    "context",
+    "requirements",
+    "plan",
+    "tasks",
+    "testing",
+    "docs"
+  ],
+  "dependencies": [],
+  "answers": {
+    "architecture_risk": "no",
+    "constraints": "none",
+    "public_contract": "no"
+  }
+}
