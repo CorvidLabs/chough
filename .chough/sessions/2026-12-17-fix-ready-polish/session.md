@@ -5,7 +5,7 @@ aliases: [fix-ready-polish]
 objective: Resolve case requirement owners against specs/ folders (#483), document fragment date rule as session UTC date (#484), and skip native test cleanly when hi is a fledge shim (#486)
 intent_scope: ""
 modules: []
-stage: accept
+stage: done
 stage_status: active
 iteration: 1
 callers: []
@@ -77,4 +77,20 @@ Resolve case requirement owners against specs/ folders (#483), document fragment
   - native_change: fix-ready-polish
   - gate: native:verifying
   - revision: 1c8cf6177d486759f44e2d234e7e623c41d47f46
+  - by: unknown agent (hc t1x6)
+- 2026-12-17T19:14:13Z · direct-native-write · accept → accept · fix-ready-polish's lifecycle records changed outside Chough: review.json added, review-attempts.json added; state stays verifying ^t-6e7958
+  - native_change: fix-ready-polish
+  - revision: 8334b4c608a16c5411ec584400d1dcd79b393c96
+  - direct_write:
+    - change: fix-ready-polish
+    - files:
+      - review.json: added
+      - review-attempts.json: added
+    - before_state: verifying
+    - after_state: verifying
+  - by: unknown agent (hc t1x6)
+- 2026-12-17T19:14:13Z · advance · accept → done · native:archived ^t-3e5446
+  - native_change: fix-ready-polish
+  - gate: native:archived
+  - revision: 8334b4c608a16c5411ec584400d1dcd79b393c96
   - by: unknown agent (hc t1x6)
