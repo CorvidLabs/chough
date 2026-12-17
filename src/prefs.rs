@@ -95,7 +95,10 @@ pub(super) enum ConsentCommand {
         source: String,
     },
     /// Withdraw a run consent.
-    Revoke { key: String },
+    Revoke {
+        /// The consent to withdraw: repeat-validation, monitoring or release.
+        key: String,
+    },
 }
 
 fn key_definition(key: &str) -> Result<(&'static [&'static str], &'static str)> {

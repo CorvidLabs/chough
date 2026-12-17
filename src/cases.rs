@@ -154,10 +154,13 @@ pub(super) enum CasesCommand {
     List,
     /// Select the cases affected by criteria, requirements or paths.
     Select {
+        /// A criterion family ID the case cites, such as TOB-3.
         #[arg(long = "criterion")]
         criteria: Vec<String>,
+        /// A requirement ID the case cites, such as REQ-cli-001.
         #[arg(long = "requirement")]
         requirements: Vec<String>,
+        /// A changed path the case's paths cover, such as src/.
         #[arg(long = "path")]
         paths: Vec<String>,
         /// Add a relevant optional track: copy-localization or design-qa.

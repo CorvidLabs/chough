@@ -1483,23 +1483,36 @@ pub(super) enum BugCommand {
     },
     /// Find similar bugs by symptom, trigger and shared IDs.
     Search {
+        /// Words from what was seen; a bug the text names by its ID or alias is listed first.
         text: String,
+        /// Boost bugs sharing this criterion family ID.
         #[arg(long = "criterion")]
         criteria: Vec<String>,
+        /// Boost bugs sharing this requirement ID.
         #[arg(long = "requirement")]
         requirements: Vec<String>,
+        /// Boost bugs sharing this case ID.
         #[arg(long = "case")]
         cases: Vec<String>,
     },
     /// Show one bug with its derived verification state.
-    Show { id: String },
+    Show {
+        /// The bug's name or any of its aliases, such as a 0.5.x `BUG-0012`.
+        id: String,
+    },
     /// Print a Markdown report candidate. It is never published by Chough.
-    Report { id: String },
+    Report {
+        /// The bug's name or any of its aliases, such as a 0.5.x `BUG-0012`.
+        id: String,
+    },
     /// Git merge driver for `.chough/bugs/*.md` (`chough bug merge %O %A %B`): merge two
     /// edits of one bug into `ours`, or exit nonzero leaving `ours` for a human.
     Merge {
+        /// The merge base (%O).
         base: std::path::PathBuf,
+        /// Our side (%A).
         ours: std::path::PathBuf,
+        /// Their side (%B).
         theirs: std::path::PathBuf,
     },
 }
