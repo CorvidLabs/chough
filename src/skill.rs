@@ -1091,6 +1091,7 @@ pub(super) fn known_outdated(root: &Path) -> SkillScan {
 
 fn report(root: &Path, hosts: &[String], update: bool, named: bool) -> Result<Value> {
     let mut reports = vec![];
+    let mut needs_update = false;
     for host in hosts {
         let base = directory(host)?;
         // #403: a directory that cannot be inspected is skipped and reported, and every
@@ -1107,6 +1108,9 @@ fn report(root: &Path, hosts: &[String], update: bool, named: bool) -> Result<Va
         for (name, content) in BUNDLE {
             let relative = format!("{base}/{name}");
             let before = file_state(root, &base, name, content)?;
+            if !update && matches!(before, "known-outdated" | "missing") {
+                needs_update = true;
+            }
             let action = match (update, before) {
                 // #386: another run may write the file first; it then counts as added when
                 // it holds the bundle's bytes and is preserved as an edit otherwise.
@@ -1144,13 +1148,17 @@ fn report(root: &Path, hosts: &[String], update: bool, named: bool) -> Result<Va
         reports
             .push(json!({"host": host, "directory": base, "shared_by": sharing, "files": files}));
     }
-    Ok(json!({
+    let mut out = json!({
         "schema_version": 1,
         "bundle_files": BUNDLE.len(),
         "hosts": reports,
         "legacy": legacy_report(root)?,
         "note": "Edited files are never replaced. A host directory is a convention; check that the host actually discovers it.",
-    }))
+    });
+    if needs_update {
+        out["hint"] = json!("run `chough skill update` to refresh known-outdated or missing files");
+    }
+    Ok(out)
 }
 
 pub(super) fn run(root: &Path, command: SkillCommand) -> Result<()> {

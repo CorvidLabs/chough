@@ -167,24 +167,20 @@ fn post_for_story(root: &Path, id: &str, kind: &str) -> Result<Option<String>> {
         .scalar("objective")
         .map(str::trim)
         .filter(|objective| !objective.is_empty() && *objective != PLACEHOLDER_OBJECTIVE);
+    let fallback_title = title_from_id(id);
+    let effective_objective = objective.unwrap_or(&fallback_title);
     let title = record
         .scalar("title")
         .map(str::trim)
-        .filter(|title| !title.is_empty())
-        .map_or_else(
-            || {
-                let source = objective.map_or_else(|| title_from_id(id), str::to_string);
-                derived_title(&source)
-            },
-            str::to_string,
-        );
+        .filter(|title| !title.is_empty() && *title != PLACEHOLDER_OBJECTIVE)
+        .map_or_else(|| derived_title(effective_objective), str::to_string);
     let up = up(&dir);
     let room = BODY_LIMIT
         .saturating_sub(heading(&title).len())
         .saturating_sub(links_line(&links, &up).len() + 2);
     let summary = record.list("summary");
     let body = if summary.is_empty() {
-        derived_body(&record, room)
+        derived_body(&record, effective_objective, room)
     } else {
         cut_at_sentence(&summary.join("\n\n"), room)
     };
@@ -435,7 +431,7 @@ fn derived_title(objective: &str) -> String {
 /// verified entry and `Next:` with the first open thread, an empty part left out. Each
 /// part is cut at a sentence end to its share of `room`; a short part's spare share goes
 /// to the parts that need it, the Goal first.
-fn derived_body(record: &Record, room: usize) -> String {
+fn derived_body(record: &Record, objective: &str, room: usize) -> String {
     use crate::session_md::{DECISIONS, VERIFIED, items, open_threads};
     let decision = items(record, DECISIONS).into_iter().next().map(|decision| {
         decision
@@ -444,7 +440,7 @@ fn derived_body(record: &Record, room: usize) -> String {
     });
     // Each part: its label's length, its text with the label, and its weight.
     let parts: Vec<(usize, String, usize)> = [
-        ("", record.scalar("objective").map(str::to_string), 2),
+        ("", Some(objective.to_string()), 2),
         ("Why: ", decision, 1),
         (
             "Verified: ",

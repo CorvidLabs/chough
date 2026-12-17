@@ -1904,9 +1904,18 @@ fn placeholder_objective_falls_back_to_session_slug_on_close_and_done() {
         "expected session slug in post path: {close_path}"
     );
     let close_text = close_fixture.read(&close_path);
-    let (close_front, _) = split(&close_text);
+    assert!(
+        !close_text.contains(PLACEHOLDER),
+        "close post body or title kept placeholder objective:\n{close_text}"
+    );
+    let (close_front, close_body) = split(&close_text);
     assert_eq!(
         field(close_front, "title"),
+        "placeholder close slug",
+        "{close_text}"
+    );
+    assert_eq!(
+        opening(close_body),
         "placeholder close slug",
         "{close_text}"
     );
@@ -1920,14 +1929,22 @@ fn placeholder_objective_falls_back_to_session_slug_on_close_and_done() {
         !done_path.contains("describe-the-current-objective-before-beginning-work"),
         "post path kept placeholder objective: {done_path}"
     );
-    let (done_front, _) = split(&done_text);
+    assert!(
+        !done_text.contains(PLACEHOLDER),
+        "done post body or title kept placeholder objective:\n{done_text}"
+    );
+    let (done_front, done_body) = split(&done_text);
+    let done_title = field(done_front, "title");
     assert_ne!(
-        field(done_front, "title"),
-        "Describe the current objective before beginning work",
+        done_title, "Describe the current objective before beginning work",
         "{done_text}"
     );
     assert!(
-        !field(done_front, "title").is_empty(),
+        !done_title.is_empty(),
         "post title should not be empty: {done_text}"
+    );
+    assert!(
+        !opening(done_body).contains(PLACEHOLDER) && !opening(done_body).is_empty(),
+        "done post opening should use derived slug title:\n{done_text}"
     );
 }
