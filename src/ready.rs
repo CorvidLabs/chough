@@ -267,19 +267,32 @@ fn stale_findings(root: &Path, change: &Change) -> Vec<Finding> {
             if current == *recorded {
                 continue;
             }
-            if carried(root, module, &item, recorded, &spec, &requirements) {
+            // #444: the commit holding the approved base text, when history still has
+            // it. It doubles as the carry check's base and as the restore the finding
+            // offers when the canonical edit was never approved wording.
+            let relative = canonical_relative(root, module, item.target);
+            let restore = recover_base(root, &relative, module, &item, recorded);
+            if carried(restore.as_ref(), &item, &spec, &requirements) {
                 continue;
             }
             let label = match item.target {
                 Target::Requirement => item.key.clone(),
                 Target::SpecSection => format!("section {}", item.key),
             };
+            let rewrite = format!(
+                "rewrite .specsync/changes/{}/deltas/{module}.md and then chough change ready {}",
+                change.id, change.id
+            );
+            let fix = match &restore {
+                Some((commit, _)) => format!(
+                    "{rewrite}, or — when the canonical edit was never approved wording — restore the approved text: git checkout {commit} -- {relative} (then chough change ready {} again)",
+                    change.id
+                ),
+                None => rewrite,
+            };
             findings.push(Finding {
                 text: format!("stale canonical text for {module} {label}"),
-                fix: format!(
-                    "rewrite .specsync/changes/{}/deltas/{module}.md and then chough change ready {}",
-                    change.id, change.id
-                ),
+                fix,
             });
         }
     }
@@ -303,16 +316,16 @@ fn recorded_bases(
     ))
 }
 
+/// Whether the delta already carries the canonical move: the approved base text and the
+/// current body three-way-keep the approved body. `restore` is the commit and base text
+/// `recover_base` found (#444).
 fn carried(
-    root: &Path,
-    module: &str,
+    restore: Option<&(String, String)>,
     item: &Item,
-    recorded: &str,
     spec: &str,
     requirements: &str,
 ) -> bool {
-    let relative = canonical_relative(root, module, item.target);
-    let Some(old) = recover_base(root, &relative, module, item, recorded) else {
+    let Some((_, old)) = restore else {
         return false;
     };
     let source = match item.target {
@@ -325,16 +338,19 @@ fn carried(
         .replace("\r\n", "\n")
         .trim_matches(['\n', ' ', '\t'])
         .to_string();
-    three_way_keeps_body(&old, &current, &approved)
+    three_way_keeps_body(old, &current, &approved)
 }
 
+/// The newest commit in the file's history whose block still digests as the approval
+/// recorded, with that commit's base text, or None when no commit in `HISTORY_LIMIT`
+/// holds it (#444).
 fn recover_base(
     root: &Path,
     relative: &str,
     module: &str,
     item: &Item,
     recorded: &str,
-) -> Option<String> {
+) -> Option<(String, String)> {
     let prefix = repo_prefix(root)?;
     let limit = HISTORY_LIMIT.to_string();
     let log = git(
@@ -363,7 +379,10 @@ fn recover_base(
         };
         if block_digest(module, spec, requirements, item) == recorded {
             let source = if spec.is_empty() { requirements } else { spec };
-            return Some(block_body(source, item).unwrap_or_default());
+            return Some((
+                commit.to_string(),
+                block_body(source, item).unwrap_or_default(),
+            ));
         }
     }
     None

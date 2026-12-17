@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "reviews": [
+    {
+      "schema_version": 2,
+      "change_id": "fix-w3-lane-restore",
+      "reviewer": "antigravity-agent",
+      "provenance": {
+        "schema_version": 1,
+        "provider": "github_actions_check",
+        "required_check": "SpecSync scoped review"
+      },
+      "verdict": "pass",
+      "implementation_commit": "57090ef5912ff0a4390b61100c2e0d167275861c",
+      "contract_digest": "c2e434f6df3bd372f59599819bf1f77ad293c615829801291d55f7d53cfa5970",
+      "execution_digest": "0db7d7d99b7ac9f8f5010efb39aee1b21b5d232f6933c15627fad19254e446a4",
+      "workspace_digest": "5229ecf9e8e72f11e7e174c327ae0a5851d31522d49042861ebde18efd97c4d6",
+      "timestamp": 1797541737
+    }
+  ]
+}

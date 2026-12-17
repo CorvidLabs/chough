@@ -1692,13 +1692,24 @@ pub(super) fn assess(
             TestCoverage::Uncovered(ids) => Some(ids.clone()),
             _ => None,
         };
+        // #384 (s1-F12 part b): the required lane is read as `fledge lanes run <lane>`
+        // and `pref set` now guarantees fledge.toml defines it (src/prefs.rs), so the
+        // test-stage advice can name a command that runs.
+        let lane_hint = match prefs::effective(root, "required-lane") {
+            Ok((lane, _)) if !lane.trim().is_empty() => format!(
+                " The project's required lane is `{}`: `fledge lanes run {}`.",
+                lane.trim(),
+                lane.trim()
+            ),
+            _ => String::new(),
+        };
         if let Some(ids) = uncovered {
             // REQ-cli-038 (FLOW-15): native verification alone is not test evidence.
             // #76: name how to select and run the cases, and record a failure as a bug.
             // REQ-cli-077: name the requirements as the advance's refusal will.
             Action {
                 action: format!(
-                    "Continue test: {next}Select the cases this change affects with `chough cases select --requirement <id>` (or --criterion, --path), run each with `chough cases run <case-id> --environment <env>`, and record a failed run with `chough bug add`."
+                    "Continue test: {next}Select the cases this change affects with `chough cases select --requirement <id>` (or --criterion, --path), run each with `chough cases run <case-id> --environment <env>`, and record a failed run with `chough bug add`.{lane_hint}"
                 ),
                 reason: format!(
                     "Recorded test evidence is needed before accept: run the affected cases or record a manual result with `chough evidence add`; native verification is not product proof. Uncovered: {}.",
@@ -1724,7 +1735,7 @@ pub(super) fn assess(
             // the advice stands as it was.
             Action {
                 action: format!(
-                    "Continue test: {next}Select the cases this change affects with `chough cases select --requirement <id>` (or --criterion, --path), run each with `chough cases run <case-id> --environment <env>`, and record a failed run with `chough bug add`."
+                    "Continue test: {next}Select the cases this change affects with `chough cases select --requirement <id>` (or --criterion, --path), run each with `chough cases run <case-id> --environment <env>`, and record a failed run with `chough bug add`.{lane_hint}"
                 ),
                 reason: "Recorded test evidence is needed before accept: run the affected cases or record a manual result with `chough evidence add`; native verification is not product proof.".into(),
                 command: Some("chough cases run <case-id> --environment <env>".into()),

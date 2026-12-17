@@ -1200,3 +1200,57 @@ fn no_chough_output_recommends_raw_specsync_change_new() {
         "chough output recommends a raw specsync change new, status or check: {offenders:?}"
     );
 }
+
+/// #384 (s1-F12): `pref set required-lane` names a lane `fledge lanes run` can run, so
+/// while fledge.toml is readable the value must be a lane it defines, and the refusal
+/// names the lanes it holds. A tree without a readable fledge.toml keeps the old
+/// behaviour: the value stands as a name.
+#[test]
+fn required_lane_must_be_a_lane_fledge_defines() {
+    let fixture = Fixture::new();
+    fixture.init();
+    // No fledge.toml: nothing to check against.
+    fixture.ok(&[
+        "pref",
+        "set",
+        "required-lane",
+        "any-name",
+        "--source",
+        "Human: run the any-name lane",
+    ]);
+    fixture.write(
+        "fledge.toml",
+        "[tasks]\ntest = \"cargo test\"\n\n[lanes.verify]\ntasks = [\"test\"]\n\n[lanes.ci]\ntasks = [\"test\"]\n",
+    );
+    let error = fixture.fails(&[
+        "pref",
+        "set",
+        "required-lane",
+        "nightly",
+        "--source",
+        "Human: run the nightly lane",
+    ]);
+    assert!(error.contains("not a lane in fledge.toml"), "{error}");
+    assert!(error.contains("ci, verify"), "{error}");
+    fixture.ok(&[
+        "pref",
+        "set",
+        "required-lane",
+        "verify",
+        "--source",
+        "Human: run the verify lane",
+    ]);
+    let stored = fixture.read(".chough/preferences.json");
+    assert!(stored.contains("\"verify\""), "{stored}");
+    // A fledge.toml with parseable text but no lanes names no lane.
+    fixture.write("fledge.toml", "[tasks]\ntest = \"cargo test\"\n");
+    let error = fixture.fails(&[
+        "pref",
+        "set",
+        "required-lane",
+        "verify",
+        "--source",
+        "Human: run the verify lane",
+    ]);
+    assert!(error.contains("defines no [lanes]"), "{error}");
+}
