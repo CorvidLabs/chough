@@ -1,0 +1,12 @@
+{
+  "schema_version": 2,
+  "change_id": "fix-w3-finish-parity",
+  "implementation_commit": "c17e9496908c01f328ae685b2422f621b037b7d2",
+  "implementation_tree": "a9bb40a785388301ac0c136452fded0dfe7e238e",
+  "contract_digest": "6cca5951d7e1c3e60cc09983a2da143661ddcf405ce7d9eebc0104c7ea399bac",
+  "workspace_digest": "4db70dd35a98f6368710c2d706b073e531686dfcf8e5902df22b63a0b78688ba",
+  "closing_digest": "114dc4b8fd994f83ac7e06dae4b13c857a351ac8142e624bff8166034af292b0",
+  "review_digest": "2ed6a9fdca52ee49f134a925fb4c868ddf4585d2cd7aaadaec32b27bd7a26b18",
+  "finalization_digest": "615bb331e9c06a6aca32197c5e71974a69b04f9b043583d8f2d2d3ca3b218a33",
+  "timestamp": 1797541657
+}

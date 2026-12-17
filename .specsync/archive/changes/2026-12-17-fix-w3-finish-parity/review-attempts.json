@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "reviews": [
+    {
+      "schema_version": 2,
+      "change_id": "fix-w3-finish-parity",
+      "reviewer": "antigravity-agent",
+      "provenance": {
+        "schema_version": 1,
+        "provider": "github_actions_check",
+        "required_check": "SpecSync scoped review"
+      },
+      "verdict": "pass",
+      "implementation_commit": "c17e9496908c01f328ae685b2422f621b037b7d2",
+      "contract_digest": "6cca5951d7e1c3e60cc09983a2da143661ddcf405ce7d9eebc0104c7ea399bac",
+      "execution_digest": "1304ab6da2e5320da6ef1f3254dfbf4b38e06bde25c3e30db8cea7ee6726d67d",
+      "workspace_digest": "4db70dd35a98f6368710c2d706b073e531686dfcf8e5902df22b63a0b78688ba",
+      "timestamp": 1797541601
+    }
+  ]
+}
