@@ -2463,12 +2463,12 @@ fn approve_resolves_the_actor_like_a_gate_close_does() {
         "pi chat SYNTHETIC-session, message 2",
     ];
     let output = run_env(&fixture, &relay, &[]);
-    assert!(!output.status.success(), "an unconfigured actor was approved");
-    let said = String::from_utf8_lossy(&output.stderr);
     assert!(
-        said.contains("refused:human-identity-unknown"),
-        "{said}"
+        !output.status.success(),
+        "an unconfigured actor was approved"
     );
+    let said = String::from_utf8_lossy(&output.stderr);
+    assert!(said.contains("refused:human-identity-unknown"), "{said}");
     assert!(said.contains("identity.toml"), "{said}");
     assert!(said.contains("worktree"), "{said}");
     assert!(

@@ -336,8 +336,7 @@ fn closing_an_already_approved_decision_links_it_without_approving_again() {
     fixture.write(".specsync/changes/x/approvals.json", ledger);
     fixture.ok(&["checkpoint", "--awaiting-human", "Scope approval of x"]);
     fixture.write(".stub-count", "");
-    let before = fixture
-        .read(".specsync/changes/x/approvals.json");
+    let before = fixture.read(".specsync/changes/x/approvals.json");
     let closed = fixture.ok(&close(
         "Scope approval of x",
         &relay(
@@ -363,6 +362,21 @@ fn closing_an_already_approved_decision_links_it_without_approving_again() {
     assert!(
         text.contains("already approved"),
         "the close does not say why no approval ran: {text}"
+    );
+
+    // A shorter substring of the recorded words or place must NOT falsely match
+    // (superstring words in the ledger still require a fresh native approve).
+    fixture.ok(&["checkpoint", "--awaiting-human", "Scope approval of x"]);
+    fixture.write(".stub-count", "");
+    fixture.ok(&close(
+        "Scope approval of x",
+        &relay("SYNTHETIC-human", "Approve", "orc tab", "SYNTHETIC-agent"),
+    ));
+    let calls = fixture.read(".stub-calls");
+    assert_eq!(fixture.native_calls(), 1, "{calls}");
+    assert!(
+        calls.starts_with("change approve x --actor=SYNTHETIC-actor --note="),
+        "{calls}"
     );
 
     // A decision the ledger does not hold still approves natively.

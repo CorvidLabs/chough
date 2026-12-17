@@ -333,11 +333,12 @@ fn write(root: &Path, step: &str, arguments: &[String]) -> Result<i32> {
     // CLI-2 (REQ-cli-076): on success, one stderr Next: line teaches the
     // chough-native next steps and the human-decision wrapper. Stdout stays SpecSync's
     // bytes, so JSON callers never see it.
-    if code == 0 && matches!(step, "new" | "answer") {
-        teach_next(step, arguments, &output.stdout);
-    }
     if code == 0 {
-        teach_wrapped(&output.stdout);
+        if matches!(step, "new" | "answer") {
+            teach_next(step, arguments, &output.stdout);
+        } else {
+            teach_wrapped(&output.stdout);
+        }
     }
     Ok(code)
 }
