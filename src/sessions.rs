@@ -525,6 +525,15 @@ pub(super) fn lock_project(root: &Path) -> Result<()> {
     Ok(())
 }
 
+/// `lock_project`, but a busy refusal names `target` (#352 s3) for writers whose
+/// record is not the session checkpoint.
+pub(super) fn lock_project_writing(root: &Path, target: &str) -> Result<()> {
+    if local_path(root, ".chough")?.is_dir() {
+        checkpoint::lock_checkpoint_writing(root, target)?;
+    }
+    Ok(())
+}
+
 /// `.chough/README.md`, the records tree's reading guide (REQ-records-002), written
 /// create-only by `chough init`; an existing one is kept. A fresh project has no folder
 /// kept from Chough 0.5.x, so this guide names none (t38n's round-4 F11); `chough

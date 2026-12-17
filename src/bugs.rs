@@ -1519,7 +1519,7 @@ pub(super) struct Finding<'a> {
 /// its title like a manual one. Failing output is redacted, never refused
 /// (REQ-records-005), so a leak in it never stops the capture.
 pub(super) fn capture_failure(root: &Path, finding: Finding<'_>) -> Result<String> {
-    crate::sessions::lock_project(root)?;
+    crate::sessions::lock_project_writing(root, ".chough/bugs/")?;
     let bugs = read_all(root)?;
     // The failure is linked as bug add links it (REQ-cli-023); one that does not
     // resolve here is linked as given, so a capture never fails on it.
@@ -1590,7 +1590,7 @@ pub(super) fn capture_failure(root: &Path, finding: Finding<'_>) -> Result<Strin
 }
 
 fn add(root: &Path, args: AddArgs) -> Result<Value> {
-    crate::sessions::lock_project(root)?;
+    crate::sessions::lock_project_writing(root, ".chough/bugs/")?;
     let bugs = read_all(root)?;
     let query = format!("{} {} {}", args.title, args.symptom, args.trigger);
     let candidates = search(
@@ -1706,7 +1706,7 @@ fn add(root: &Path, args: AddArgs) -> Result<Value> {
 }
 
 fn update(root: &Path, args: UpdateArgs) -> Result<Value> {
-    crate::sessions::lock_project(root)?;
+    crate::sessions::lock_project_writing(root, ".chough/bugs/")?;
     let bugs = read_all(root)?;
     let mut stored = find(&bugs, &args.id)?.clone();
     let original = stored.record.clone();

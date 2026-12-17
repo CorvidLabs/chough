@@ -437,6 +437,25 @@ pub(super) fn reads_only() {
 }
 
 pub(super) fn lock_checkpoint(root: &Path) -> Result<()> {
+    lock_writing(root, None)
+}
+
+/// `lock_checkpoint`, but a busy refusal names `target` (#352 s3): a bug or journal
+/// writer names the folder it writes, not a session checkpoint it never touches.
+pub(super) fn lock_checkpoint_writing(root: &Path, target: &str) -> Result<()> {
+    lock_writing(root, Some(target))
+}
+
+/// The file a busy refusal names (#83, #352 s3): the writer's own target when it named
+/// one, else the checkpoint it would write, else the checkpoint in general.
+fn busy_target(root: &Path, named: Option<&str>) -> String {
+    named
+        .map(str::to_owned)
+        .or_else(|| crate::sessions::checkpoint_path(root).ok())
+        .unwrap_or_else(|| "the checkpoint".into())
+}
+
+fn lock_writing(root: &Path, named: Option<&str>) -> Result<()> {
     let path = checkpoint_lock_path(root)?;
     let mut held = HELD_LOCKS.lock().unwrap_or_else(PoisonError::into_inner);
     if held.iter().any(|(locked, _)| *locked == path) {
@@ -476,10 +495,10 @@ pub(super) fn lock_checkpoint(root: &Path) -> Result<()> {
                 std::thread::sleep(LOCK_POLL);
             }
             Err(fs4::TryLockError::WouldBlock) => {
-                // Name the file this command would write (#83). It refuses right after,
+                // Name the file this command would write (#83); a writer that named
+                // its own target keeps that name (#352 s3). It refuses right after,
                 // so resolving, and pinning, the checkpoint here changes nothing.
-                let target = crate::sessions::checkpoint_path(root)
-                    .unwrap_or_else(|_| "the checkpoint".into());
+                let target = busy_target(root, named);
                 crate::records::trace_lock_wait(started);
                 bail!(
                     "refused:checkpoint-busy: another Chough command is changing {target} and did not finish within {} ({}); nothing was saved. Rerun when it finishes.",
@@ -2147,6 +2166,23 @@ mod tests {
         assert!(format!("{refused:#}").contains("1048576"), "{refused:#}");
         let within = new_checkpoint("\u{0001}".repeat(170_000), String::new(), vec![]);
         validate_v2(&within).unwrap();
+    }
+
+    /// #352 (s3): a busy refusal names the writer's own target when it named one, so
+    /// `bug add` and `journal add` never point at a session checkpoint they do not
+    /// write; with no name and no open session, the checkpoint in general.
+    #[test]
+    fn a_busy_refusal_names_the_writers_own_target() {
+        let root = tempfile::tempdir().unwrap();
+        assert_eq!(
+            busy_target(root.path(), Some(".chough/bugs/")),
+            ".chough/bugs/"
+        );
+        assert_eq!(
+            busy_target(root.path(), Some("knowledge/journal/")),
+            "knowledge/journal/"
+        );
+        assert_eq!(busy_target(root.path(), None), "the checkpoint");
     }
 
     #[test]
