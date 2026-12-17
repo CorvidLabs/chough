@@ -1,0 +1,16 @@
+{
+  "schema_version": 2,
+  "change_id": "surface-fork-seam-question-and-worker-report-command-on-ungated-plan-sessions",
+  "reviewer": "gemini-4-neon",
+  "provenance": {
+    "schema_version": 1,
+    "provider": "github_actions_check",
+    "required_check": "SpecSync scoped review"
+  },
+  "verdict": "pass",
+  "implementation_commit": "ed8c4892449978ad901b4f4575fc9d602f95b34d",
+  "contract_digest": "d3ddcc490b6eeee2ae608536e757ce8983f8201775b909cde6b668f68489db47",
+  "execution_digest": "a9415ea8683bba81547149a1564087ab2b7539a181775c6694513158b47fcf66",
+  "workspace_digest": "9c90b1da6ad595ffff9f9614797f2ced1ea6d38ee7c667c9faa34c6b2f935c0f",
+  "timestamp": 1797448376
+}

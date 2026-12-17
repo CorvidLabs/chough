@@ -1,0 +1,54 @@
+{
+  "approvals": [
+    {
+      "gate": "definition",
+      "actor": "gemini-4-neon",
+      "timestamp": 1797448185,
+      "digest": "d3ddcc490b6eeee2ae608536e757ce8983f8201775b909cde6b668f68489db47",
+      "note": "relayed=pi chat; decided-by=gemini-4-neon; words=Agent-driven scope approval per Leif 2026-12-15 dogfood self-ship ruling: extend REQ-cli-078 fork advisories to ungated / --no-native-change sessions and align spec wording.; where=Leif 2026-12-15 gate ruling (vault inbox 2026-12-15-leif-gate-ruling-agents-self-ship-dogfood.md), applied 2026-12-16; recorded-by=gemini-4-neon",
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "surface-fork-seam-question-and-worker-report-command-on-ungated-plan-sessions",
+        "title": "Surface fork seam question and worker-report command on ungated plan sessions",
+        "description": "surface fork seam question and worker-report command on ungated plan sessions",
+        "kind": "bug_fix",
+        "affected_specs": [
+          "cli"
+        ],
+        "affected_paths": [
+          ".chough/cases/cli.fork-advisory-ungated.cases.toml",
+          "changelog.d/2026-12-16-fork-advisory-ungated.md",
+          "specs/cli/requirements.md",
+          "src/stage.rs",
+          "tests/stages.rs"
+        ],
+        "no_spec_change": false,
+        "no_spec_change_rationale": null,
+        "acceptance_criteria": [
+          "chough next at plan prints the fork seam question verbatim on both change-carrying and ungated/--no-native-change sessions, and plan -> build prints the advisory worker-report inbox add command on stderr for both; REQ-cli-078 wording aligns with unconditional plan -> build."
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "no",
+          "constraints": "none",
+          "public_contract": "yes"
+        }
+      },
+      "approved_delta_digests": {
+        "cli": "13f9f7e84e06bf605034414844db184fe157c7cfa2e2703bb423153d46a5330c"
+      },
+      "approved_delta_bases": {
+        "cli: REQUIREMENT REQ-cli-078": "ae72059b24a5da4d102776088e046abd253df4921bc24f8672ecee45246c621f"
+      }
+    },
+    {
+      "gate": "finalization",
+      "actor": "specsync:finalization",
+      "timestamp": 1797448388,
+      "digest": "aa2b2a588eda7c21fcc28817bf4ab682b028b00fdfe7453ab46d5bafc8ec975a",
+      "note": "Same-PR finalization closing digest"
+    }
+  ],
+  "reopenings": []
+}

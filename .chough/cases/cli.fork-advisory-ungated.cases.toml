@@ -1,0 +1,24 @@
+# REQ-cli-078 (DISC-1): ungated / --no-native-change sessions at plan also
+# surface the fork seam question in `chough next` and the worker-report
+# `inbox add` command on `plan -> build`, purely advisory.
+profile = "chough-testing/1"
+module = "cli"
+
+[[case]]
+id = "TC-cli-fork-advisory-ungated"
+title = "ungated plan sessions surface the fork seam question and worker-report command"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["DISC-1"]
+requirements = ["REQ-cli-078"]
+paths = ["src/stage.rs", "tests/stages.rs"]
+environments = ["local", "local-macos-arm64", "ci-linux"]
+artifacts = ["test-log"]
+expected = ["tests/stages.rs::ungated_plan_surfaces_fork_seam_and_worker_report_advisory passes"]
+
+[case.bind]
+adapter = "command"
+argv = ["cargo", "test", "--locked", "--test", "stages", "--", "--exact", "ungated_plan_surfaces_fork_seam_and_worker_report_advisory"]
+expect_output = ["test ungated_plan_surfaces_fork_seam_and_worker_report_advisory ... ok", "test result: ok. 1 passed"]
+timeout_seconds = 600
