@@ -208,7 +208,9 @@ enum Commands {
     /// `approve` records a relayed human approval of the change definition, with the
     /// relay's fields in SpecSync's note (REQ-cli-071).
     /// `ready` lists everything still missing before approval and writes nothing
-    /// (REQ-cli-067).
+    /// (REQ-cli-067). `ship` checks first, runs `specsync change ship <id>`, then
+    /// closes the review gate with its relay and moves the session to done
+    /// (REQ-cli-059).
     Change {
         #[command(subcommand)]
         command: change::ChangeCommand,
