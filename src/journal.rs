@@ -24,6 +24,8 @@ const FEED_POSTS: usize = 20;
 const KINDS: [&str; 6] = ["shipped", "closed", "intent", "spec", "broke", "learned"];
 /// The feed, beside the posts in `journal/`.
 pub(super) const FEED: &str = "feed.xml";
+/// The placeholder objective `chough session new` writes when none is given.
+const PLACEHOLDER_OBJECTIVE: &str = "Describe the current objective before beginning work.";
 
 #[derive(Subcommand)]
 pub(super) enum JournalCommand {
@@ -161,12 +163,19 @@ fn post_for_story(root: &Path, id: &str, kind: &str) -> Result<Option<String>> {
     };
     let (story, record) = read_story(root, id)?;
     let (links, targets) = story_links(root, &record, &story);
+    let objective = record
+        .scalar("objective")
+        .map(str::trim)
+        .filter(|objective| !objective.is_empty() && *objective != PLACEHOLDER_OBJECTIVE);
     let title = record
         .scalar("title")
         .map(str::trim)
         .filter(|title| !title.is_empty())
         .map_or_else(
-            || derived_title(record.scalar("objective").unwrap_or(id)),
+            || {
+                let source = objective.map_or_else(|| title_from_id(id), str::to_string);
+                derived_title(&source)
+            },
             str::to_string,
         );
     let up = up(&dir);
@@ -362,6 +371,33 @@ pub(super) fn checked_summary(summary: &str) -> Result<Vec<String>> {
         "--summary is {size} bytes, over the {SUMMARY_LIMIT}-byte bound of a post's summary, so nothing was saved; say less and let the story hold the rest"
     );
     Ok(lines)
+}
+
+/// A human-readable title derived from a session ID when the session has no real
+/// objective: strips a leading `YYYY-MM-DD-` date prefix and replaces hyphens with spaces
+/// so a post never carries a doubled date or the default placeholder.
+fn title_from_id(id: &str) -> String {
+    let trimmed = id.trim();
+    let slug = trimmed
+        .get(..10)
+        .filter(|prefix| is_date(prefix))
+        .and_then(|_| trimmed.get(10..))
+        .and_then(|rest| rest.strip_prefix('-'))
+        .filter(|rest| !rest.is_empty())
+        .unwrap_or(trimmed);
+    if is_date(slug) {
+        return slug.to_string();
+    }
+    let readable = slug
+        .replace('-', " ")
+        .split_whitespace()
+        .collect::<Vec<_>>()
+        .join(" ");
+    if readable.is_empty() {
+        trimmed.to_string()
+    } else {
+        readable
+    }
 }
 
 /// A post title derived from an objective (REQ-records-011): the text before the first
@@ -934,6 +970,16 @@ mod tests {
             long.len() <= TITLE_LIMIT && long.ends_with("word…"),
             "{long}"
         );
+    }
+
+    #[test]
+    fn title_from_id_strips_date_prefix_and_humanizes_slug() {
+        assert_eq!(
+            title_from_id("2026-12-17-fix-journal-placeholder-slug"),
+            "fix journal placeholder slug"
+        );
+        assert_eq!(title_from_id("bare-slug"), "bare slug");
+        assert_eq!(title_from_id("2026-12-17"), "2026-12-17");
     }
 
     #[test]
