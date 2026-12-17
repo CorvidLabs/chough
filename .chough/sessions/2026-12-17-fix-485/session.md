@@ -19,11 +19,7 @@ files: []
 observations: [2026-12-17-tc-cli-0110]
 bugs: []
 blockers: []
-waiting_on_human:
-  - gate: Implementation review of fix-485
-    holds: accept
-    drives: review
-    opened: 2026-12-17T04:33:35Z
+waiting_on_human: []
 run_consents: []
 next: Read scoped intent and native status, then choose the next action within the authorized scope.
 title: Decouple CI product and check jobs from archive-gate
@@ -88,4 +84,8 @@ Decouple CI product and verification jobs from archive-gate so PR reviewers see 
   - revision: 651a6792c21af334440d339e3080608fcd542cbd
   - holds: accept
   - drives: review
+  - by: unknown agent (hc t1x6)
+- 2026-12-17T04:34:30Z · gate-closed · accept → accept · Implementation review of fix-485 ^t-e6ca97
+  - native_change: fix-485
+  - revision: 18e3d6bbe37fe2a9867b269ae9fdfcfa94a9ee5a
   - by: unknown agent (hc t1x6)
