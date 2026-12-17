@@ -906,7 +906,9 @@ person's edit to an item's claim keeps the item.
   was archived with its terminal evidence before the session reached done: it records
   the decision `Finished without walking <stages>: native change <change> was archived
   with its terminal evidence before this session reached them`, then archives the
-  session with outcome `done`, the way its own move into done does. No native read.
+  session with outcome `done`, the way its own move into done does. Each open human
+  gate is withdrawn as `chough checkpoint --clear-awaiting-human` does, named under
+  `withdrawn_gates`. No native read.
   Unfinished open work is refused, naming `chough session close` for abandoned work,
   and a session with unfolded inbox entries is refused first. The default session is
   the active one.

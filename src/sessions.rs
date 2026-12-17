@@ -1634,6 +1634,29 @@ pub(super) fn finish_session(root: &Path, key: Option<&str>) -> Result<serde_jso
         "session {id} is not finished: its stage is {} and no archived native change finalizes it, so there is nothing to finish. Abandoned work closes with `chough session close {id} --reason <why>`",
         session.stage.current
     );
+    // An open human gate is withdrawn as `chough checkpoint --clear-awaiting-human`
+    // does, one gate-closed entry each with no relayed decision, and named in the
+    // report: a session that ends before its gates never drops one silently (the
+    // close rule, REQ-history-006/012).
+    let withdrawn = std::mem::take(&mut session.awaiting_human);
+    let current_stage = session.stage.current.clone();
+    let queued = session.pending.len();
+    for gate in &withdrawn {
+        crate::stage::log_gate(
+            root,
+            &mut session,
+            crate::stage::GATE_CLOSED,
+            &current_stage,
+            gate,
+            None,
+        )?;
+    }
+    let note = "withdrawn at finish: the session ended before its gates".to_string();
+    for entry in session.pending.iter_mut().skip(queued) {
+        if entry.kind == crate::stage::GATE_CLOSED && entry.withdrawn.is_none() {
+            entry.withdrawn = Some(note.clone());
+        }
+    }
     record_missed_stages(&mut session)?;
     let report = archive(root, &id, &session, "done")?;
     Ok(json!({
@@ -1641,6 +1664,7 @@ pub(super) fn finish_session(root: &Path, key: Option<&str>) -> Result<serde_jso
         "finished": id,
         "archived": report.story,
         "kept": report.kept,
+        "withdrawn_gates": withdrawn,
     }))
 }
 
