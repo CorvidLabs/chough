@@ -5,7 +5,7 @@ aliases: [accept-self-ship-recovery]
 objective: "Document the dogfood self-ship recovery path in the accept reference: on a repo with no configured human, an open review gate is withdrawn with --clear-awaiting-human and the agent's own review under recorded standing authority closes the change"
 intent_scope: ""
 modules: []
-stage: accept
+stage: done
 stage_status: active
 iteration: 1
 callers: []
@@ -19,13 +19,9 @@ files: []
 observations: []
 bugs: []
 blockers: []
-waiting_on_human:
-  - gate: Implementation review of document-the-self-ship-recovery-path-at-accept
-    holds: accept
-    drives: review
-    opened: 2026-12-17T00:58:05Z
+waiting_on_human: []
 run_consents: []
-next: Read scoped intent and native status, then choose the next action within the authorized scope.
+next: Continue done
 title: Document the self-ship recovery at accept
 summary:
   - "The accept reference names the recovery for a repository with no configured human and an open review gate: clear the gate, record the agent's own review under a standing authority, ship, advance with a reason. The 0.6.5 accept.md digest is known-outdated and the skill-release fixture is re-pinned. Verified: skill_releases, docs and optional tests green."
@@ -39,6 +35,8 @@ Document the dogfood self-ship recovery path in the accept reference: on a repo 
 ## Where it stands
 
 ## Decisions and why
+
+- Kyntrin decided "Implementation review of document-the-self-ship-recovery-path-at-accept": "Aprovar #481" (Claude project thread decision card, 2026-12-17 01:19:19 UTC, answering 'Aprova o review de implementação do #481 (recovery do self-ship no accept.md)?'; relayed by the project coordinator session); recorded by claude-code-trlcg; a relayed claim, not authenticated; ran specsync change review document-the-self-ship-recovery-path-at-accept as Kyntrin with verdict pass
 
 ## What was verified
 
@@ -75,4 +73,20 @@ Document the dogfood self-ship recovery path in the accept reference: on a repo 
   - revision: 091fe723c20c14911e7a9cb285024a4586b6f174
   - holds: accept
   - drives: review
+  - by: claude-code (hc trlcg)
+- 2026-12-17T01:23:29Z · gate-closed · accept → accept · Implementation review of document-the-self-ship-recovery-path-at-accept ^t-c45be9
+  - native_change: document-the-self-ship-recovery-path-at-accept
+  - revision: 375685ff0187bfee53246b433cbc854ceab26fe6
+  - relayed_by:
+    - decided_by: Kyntrin
+    - words: Aprovar #481
+    - where: Claude project thread decision card, 2026-12-17 01:19:19 UTC, answering 'Aprova o review de implementação do #481 (recovery do self-ship no accept.md)?'; relayed by the project coordinator session
+    - recorded_by: claude-code-trlcg
+    - native: specsync change review document-the-self-ship-recovery-path-at-accept
+    - actor: Kyntrin
+  - by: claude-code (hc trlcg)
+- 2026-12-17T01:23:30Z · advance · accept → done · native:archived ^t-10030e
+  - native_change: document-the-self-ship-recovery-path-at-accept
+  - gate: native:archived
+  - revision: 375685ff0187bfee53246b433cbc854ceab26fe6
   - by: claude-code (hc trlcg)
