@@ -769,6 +769,37 @@ fn session_close_records_the_gates_it_withdraws() {
     );
 }
 
+/// #489: `chough session close` on a session with a recorded native change names the
+/// change and `chough change status` in its report, so a bound SpecSync change is never
+/// quietly orphaned by work that closes without done. Zero native reads: the recorded
+/// id is only named.
+#[test]
+fn session_close_names_a_recorded_native_change() {
+    let fixture = Fixture::new();
+    sessions(&fixture);
+    fixture.ok(&["session", "use", "alpha"]);
+    fixture.set_front("native_change", "open-feature-489");
+    fixture.commit("two sessions, alpha bound to a native change");
+    let out = fixture.ok_text(&[
+        "session",
+        "close",
+        "alpha",
+        "--reason",
+        "closing stale session",
+    ]);
+    assert!(out.contains("open-feature-489"), "{out}");
+    assert!(
+        out.contains("chough change status open-feature-489"),
+        "{out}"
+    );
+    // The archived story keeps the binding in its front matter.
+    let story = fixture.read(&fixture.story_of("alpha"));
+    assert!(
+        story.contains("native_change: open-feature-489"),
+        "{story}"
+    );
+}
+
 #[test]
 fn inbox_entries_fold_once_without_touching_the_session() {
     let fixture = Fixture::new();
