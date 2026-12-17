@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "workflow_version": 2,
+  "workflow_origin_version": 2,
+  "id": "fix-w3-finish-parity",
+  "slug": "fix-w3-finish-parity",
+  "title": "Fix-w3-finish-parity",
+  "description": "fix-w3-finish-parity",
+  "kind": "feature",
+  "state": "verifying",
+  "canonical_applied": true,
+  "base_commit": "f720b68f807e51db90dd53a40ca1ff5a803231d2",
+  "created_at": 1797541272,
+  "updated_at": 1797541563,
+  "affected_specs": [
+    "history",
+    "cli"
+  ],
+  "affected_paths": [
+    "src/sessions.rs",
+    "src/doctor.rs",
+    "src/main.rs",
+    "docs/cli.md",
+    "tests/sessions.rs",
+    "skills/chough-workflow/references/stages.md",
+    ".agents/skills/chough-workflow/references/stages.md",
+    "tests/fixtures/skill-releases/manifest.json",
+    "tests/skill_releases.rs",
+    "changelog.d/2026-12-17-fix-w3-finish-parity.md"
+  ],
+  "no_spec_change": true,
+  "no_spec_change_rationale": "Parity and discoverability fixes for existing #460 session finish behavior without changing canonical specs",
+  "acceptance_criteria": [
+    "session finish writes the shipped journal post and deferred librarian hint, doctor --fix archives finished sessions through session finish's full path, session --help names finish, stages.md and its .agents mirror name session finish, and cargo fmt/clippy/targeted tests pass"
+  ],
+  "selected_artifacts": [
+    "context",
+    "requirements",
+    "plan",
+    "tasks",
+    "testing",
+    "docs"
+  ],
+  "dependencies": [],
+  "answers": {
+    "architecture_risk": "no",
+    "constraints": "none",
+    "public_contract": "no"
+  }
+}
