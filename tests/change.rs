@@ -385,6 +385,38 @@ fn check_outlives_the_native_bound_while_status_refuses_past_it() {
     assert_eq!(retried.stdout, b"{\"summary\":{\"state\":\"verifying\"}}\n");
 }
 
+/// #476 / DRIVE-21: a native status document handing off with raw `specsync change
+/// answer`/`approve` commands is annotated on stderr with the chough-native commands;
+/// stdout stays SpecSync's bytes, and a document naming no handoff is annotated with
+/// nothing.
+#[test]
+fn a_native_handoff_naming_specsync_commands_is_annotated_on_stderr() {
+    let body = "{\"next_action\":\"Run specsync change answer demo-1 Q1 \\\"yes\\\" then specsync change approve demo-1\"}\n";
+    let quiet_fixture = fixture();
+    let fixture = fixture();
+    fixture.write(".stub-out", body);
+    let status = run_env(&fixture, &["change", "status", "demo-1"], &[]);
+    assert!(
+        status.status.success(),
+        "{}",
+        String::from_utf8_lossy(&status.stderr)
+    );
+    assert_eq!(status.stdout, body.as_bytes());
+    let stderr = String::from_utf8_lossy(&status.stderr);
+    assert!(stderr.contains("chough change answer"), "{stderr}");
+    assert!(stderr.contains("chough change approve"), "{stderr}");
+
+    // A document naming no native handoff is annotated with nothing.
+    quiet_fixture.write(".stub-out", "{\"summary\":{\"state\":\"verifying\"}}\n");
+    let status = run_env(&quiet_fixture, &["change", "status", "free-shipping"], &[]);
+    assert!(status.status.success());
+    assert!(
+        status.stderr.is_empty(),
+        "{}",
+        String::from_utf8_lossy(&status.stderr)
+    );
+}
+
 #[test]
 fn a_missing_specsync_refuses_naming_install_and_the_step_to_rerun() {
     let fixture = Fixture::new();

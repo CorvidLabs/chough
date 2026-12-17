@@ -336,6 +336,9 @@ fn write(root: &Path, step: &str, arguments: &[String]) -> Result<i32> {
     if code == 0 && matches!(step, "new" | "answer") {
         teach_next(step, arguments, &output.stdout);
     }
+    if code == 0 {
+        teach_wrapped(&output.stdout);
+    }
     Ok(code)
 }
 
@@ -375,6 +378,32 @@ fn teach_next(step: &str, arguments: &[String], stdout: &[u8]) {
     let _ = err.flush();
 }
 
+/// #476 / DRIVE-21: when a native document hands off with a raw `specsync change
+/// answer` or `specsync change approve` command, Chough annotates it on stderr with the
+/// chough-native command, so an agent following the last name it reads still runs the
+/// step whose records land in Chough's gates. Stdout stays SpecSync's bytes, and a
+/// document naming no native handoff is annotated with nothing.
+fn teach_wrapped(stdout: &[u8]) {
+    let text = String::from_utf8_lossy(stdout);
+    let mut steps = Vec::new();
+    if text.contains("specsync change answer") {
+        steps.push("answer with `chough change answer <id> <question> \"<answer>\"`");
+    }
+    if text.contains("specsync change approve") {
+        steps.push("approve with `chough change approve <id> --actor <who> --words \"<words>\" --where <citation> --recorded-by <who>`");
+    }
+    if steps.is_empty() {
+        return;
+    }
+    let mut err = crate::records::Quiet(io::stderr().lock());
+    let _ = writeln!(
+        err,
+        "Next: the output above names `specsync change` commands; {} so the decision is recorded through Chough's gates.",
+        steps.join(", and ")
+    );
+    let _ = err.flush();
+}
+
 /// The status read, within the native read bound.
 fn status(root: &Path, arguments: &[String], rerun: &str) -> Result<i32> {
     let deadline = match native_deadline(std::env::var_os(NATIVE_TIMEOUT_VARIABLE).as_deref()) {
@@ -401,7 +430,11 @@ fn status(root: &Path, arguments: &[String], rerun: &str) -> Result<i32> {
     }
     let stdout = with_approval_basis(&output.stdout);
     pass_through(&stdout, &output.stderr)?;
-    Ok(exit_code(output.exit_code, output.signal))
+    let code = exit_code(output.exit_code, output.signal);
+    if code == 0 {
+        teach_wrapped(&stdout);
+    }
+    Ok(code)
 }
 
 /// A definition approval as `chough change status`, `chough next` and `chough change
