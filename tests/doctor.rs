@@ -1429,6 +1429,52 @@ fn root_level_code_gets_the_exclude_advice_instead_of_narrowing() {
     assert_eq!(fixture.read(".specsync/config.toml"), narrowed_config);
 }
 
+/// #357: a root file SpecSync covers is found in every `files:` style it accepts: a
+/// `./` prefix, a flow list on the `files:` line, and a CRLF spec file — not only the
+/// bare block-style entry Chough used to read.
+#[test]
+fn root_code_is_found_in_every_files_style_specsync_accepts() {
+    for (name, spec) in [
+        (
+            "dot_prefix",
+            "---\nmodule: app\nfiles:\n  - ./generate.py\n---\n\n# App\n",
+        ),
+        (
+            "flow_list",
+            "---\nmodule: app\nfiles: [\"generate.py\", helper.py]\n---\n\n# App\n",
+        ),
+        (
+            "crlf",
+            "---\r\nmodule: app\r\nfiles:\r\n  - generate.py\r\n---\r\n\r\n# App\r\n",
+        ),
+    ] {
+        let fixture = Fixture::new();
+        fixture.stubs();
+        fixture.write(
+            ".specsync/config.toml",
+            "specs_dir = \"specs\"\nsource_dirs = [\".\"]\nexclude_dirs = []\n",
+        );
+        fixture.write("specs/app/app.spec.md", spec);
+        fixture.write(".specsync/sdd.json", &policy(&[]));
+        let init = fixture.ok(&[
+            "init",
+            "--objective",
+            "SYNTHETIC objective",
+            "--intent-scope",
+            "LIFE",
+        ]);
+        let advice = init["records_in_verification"].as_str().unwrap_or_default();
+        assert!(
+            advice.contains("sits at its root (for example generate.py)"),
+            "{name}: {init:#}"
+        );
+        let (_, report) = doctor(&fixture, &[]);
+        let finding = exclusions_finding(&report)
+            .unwrap_or_else(|| panic!("{name}: no records_in_verification finding: {report:#}"));
+        assert_eq!(finding["root_code"], "generate.py", "{name}: {finding:#}");
+    }
+}
+
 /// REQ-records-001, REQ-cli-055 (#365), TC-records-a-conflict-marker-is-named-by-its-seven-characters:
 /// a conflict whose marker lines name a branch, or a rebase's commit subject, that holds
 /// a token is reported by doctor as `conflict_markers` and `possible_fenced_conflict`

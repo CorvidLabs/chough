@@ -1243,6 +1243,8 @@ fn root_code(root: &Path) -> (Option<String>, bool) {
             let Ok(text) = std::fs::read_to_string(&path) else {
                 continue;
             };
+            // #357: SpecSync accepts a CRLF spec file, so CRLF reads as LF here too.
+            let text = text.replace("\r\n", "\n");
             let front = text
                 .strip_prefix("---\n")
                 .and_then(|rest| rest.split_once("\n---\n"))
@@ -1250,21 +1252,56 @@ fn root_code(root: &Path) -> (Option<String>, bool) {
                 .unwrap_or_default();
             let mut in_files = false;
             for line in front.lines() {
-                if !line.starts_with(' ') && !line.starts_with('-') {
-                    in_files = line.trim_end() == "files:";
+                let indent = line.starts_with(' ') || line.starts_with('\t');
+                if let Some(rest) = line.trim_end().strip_prefix("files:") {
+                    in_files = true;
+                    // #357: a flow list on the same line, `files: [generate.py]`, which
+                    // SpecSync accepts and covers the root code just the same.
+                    if let Some(list) = rest
+                        .trim()
+                        .strip_prefix('[')
+                        .and_then(|rest| rest.strip_suffix(']'))
+                    {
+                        for item in list.split(',') {
+                            push_root_file(item, &mut found);
+                        }
+                        in_files = false;
+                    }
                     continue;
                 }
                 if in_files && let Some(file) = line.trim_start().strip_prefix("- ") {
-                    let file = file.trim().trim_matches('"');
-                    if !file.is_empty() && !file.contains('/') {
-                        found.push(file.to_string());
-                    }
+                    // A block item at any indent, as YAML allows.
+                    push_root_file(file, &mut found);
+                    continue;
+                }
+                if !indent && !line.trim().is_empty() {
+                    // Another top-level key ends the `files:` block.
+                    in_files = false;
                 }
             }
         }
     }
     found.sort();
     (found.into_iter().next(), bounded)
+}
+
+/// #357: one `files:` entry, read the way SpecSync accepts it: a quoted name and a
+/// `./` prefix still name a file at the repository root.
+fn push_root_file(entry: &str, found: &mut Vec<String>) {
+    let file = entry.trim();
+    let file = file
+        .strip_prefix('"')
+        .and_then(|rest| rest.strip_suffix('"'))
+        .or_else(|| {
+            file.strip_prefix('\'')
+                .and_then(|rest| rest.strip_suffix('\''))
+        })
+        .unwrap_or(file)
+        .trim();
+    let file = file.strip_prefix("./").unwrap_or(file);
+    if !file.is_empty() && file != "." && !file.contains('/') {
+        found.push(file.to_string());
+    }
 }
 
 /// `.chough` and the top folder of each installed skill bundle, as `exclude_dirs` names
