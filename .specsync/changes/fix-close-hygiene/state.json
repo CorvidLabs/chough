@@ -7,10 +7,11 @@
   "title": "Fix close hygiene",
   "description": "fix close hygiene",
   "kind": "bug_fix",
-  "state": "approved",
+  "state": "verifying",
+  "canonical_applied": true,
   "base_commit": "8fb38fcd3470d3ad67b21eca995972519ca3df16",
   "created_at": 1797534250,
-  "updated_at": 1797534433,
+  "updated_at": 1797534626,
   "affected_specs": [
     "cli",
     "records",
