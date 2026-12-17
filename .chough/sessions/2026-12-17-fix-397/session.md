@@ -5,11 +5,11 @@ aliases: [fix-397]
 objective: "evidence add --requirement resolves a module whose spec folder spells - as _ (REQ-cli-005, #397)"
 intent_scope: ""
 modules: []
-stage: plan
+stage: accept
 stage_status: active
 iteration: 1
 callers: []
-native_change: ""
+native_change: fix-397
 pr: ""
 criteria: [LIFE-5]
 requirements: []
@@ -22,12 +22,12 @@ observations:
 bugs: []
 blockers: []
 waiting_on_human:
-  - gate: "Approve scope of fix-397: evidence add resolves REQ-<module>-<n> to a specs/ folder spelling - as _ (src/evidence.rs, tests/cli.rs, docs/cli.md, REQ-cli-005 delta, changelog fragment, case file)"
-    holds: plan
-    drives: approve
-    opened: 2026-12-17T00:49:51Z
+  - gate: Implementation review of fix-397
+    holds: accept
+    drives: review
+    opened: 2026-12-17T01:09:00Z
 run_consents: []
-next: Read scoped intent and native status, then choose the next action within the authorized scope.
+next: Continue accept
 ---
 # evidence add --requirement resolves a module whose spec folder spells - as _ (REQ-cli-005, #397)
 
@@ -38,6 +38,8 @@ evidence add --requirement resolves a module whose spec folder spells - as _ (RE
 ## Where it stands
 
 ## Decisions and why
+
+- Kyntrin decided "Approve scope of fix-397: evidence add resolves REQ-<module>-<n> to a specs/ folder spelling - as _ (src/evidence.rs, tests/cli.rs, docs/cli.md, REQ-cli-005 delta, changelog fragment, case file)": "Approve fix-397 scope." (Orch session chat (Claude Desktop), relayed by Orch, 2026-12-16); recorded by claude-code-chough; a relayed claim, not authenticated; ran specsync change approve fix-397 as Kyntrin
 
 ## What was verified
 
@@ -61,4 +63,36 @@ evidence add --requirement resolves a module whose spec folder spells - as _ (RE
   - revision: 091fe723c20c14911e7a9cb285024a4586b6f174
   - holds: plan
   - drives: approve
+  - by: claude-code
+- 2026-12-17T01:08:43Z · gate-closed · plan → plan · Approve scope of fix-397: evidence add resolves REQ-<module>-<n> to a specs/ folder spelling - as _ (src/evidence.rs, tests/cli.rs, docs/cli.md, REQ-cli-005 delta, changelog fragment, case file) ^t-2e8606
+  - native_change: fix-397
+  - revision: 1efa5ddb0fe7644013a681d70a2bc8068eb10ce4
+  - relayed_by:
+    - decided_by: Kyntrin
+    - words: Approve fix-397 scope.
+    - where: Orch session chat (Claude Desktop), relayed by Orch, 2026-12-16
+    - recorded_by: claude-code-chough
+    - native: specsync change approve fix-397
+    - actor: Kyntrin
+  - by: claude-code
+- 2026-12-17T01:08:50Z · advance · plan → build · native:verifying ^t-a97ca3
+  - native_change: fix-397
+  - gate: native:verifying
+  - revision: 1efa5ddb0fe7644013a681d70a2bc8068eb10ce4
+  - by: claude-code
+- 2026-12-17T01:08:51Z · advance · build → test · native:verifying ^t-965b2f
+  - native_change: fix-397
+  - gate: native:verifying
+  - revision: 1efa5ddb0fe7644013a681d70a2bc8068eb10ce4
+  - by: claude-code
+- 2026-12-17T01:08:52Z · advance · test → accept · native:verifying ^t-de2eff
+  - native_change: fix-397
+  - gate: native:verifying
+  - revision: 1efa5ddb0fe7644013a681d70a2bc8068eb10ce4
+  - by: claude-code
+- 2026-12-17T01:09:00Z · gate-opened · accept → accept · Implementation review of fix-397 ^t-8abee2
+  - native_change: fix-397
+  - revision: 1efa5ddb0fe7644013a681d70a2bc8068eb10ce4
+  - holds: accept
+  - drives: review
   - by: claude-code
