@@ -279,14 +279,20 @@ fn a_stale_delta_is_named_until_the_body_is_rewritten() {
         "1d58afd5faaa83ca253b19d8f3031eeb35e76ba2aa45c824f15fd062300aaf34"
     );
     let fixture = project(OLD_REQ, &["specs/cli/requirements.md"]);
+    let base = head(&fixture);
     fixture.write(&format!(".specsync/changes/{ID}/deltas/cli.md"), OLD_DELTA);
     approve(&fixture, OLD_DELTA, OLD_REQ);
     fixture.write("specs/cli/requirements.md", NEW_REQ);
+    // #444: the finding names both ways out — rebase the delta onto the current text
+    // (a new approval), or restore the approved base text from the commit history still
+    // holds, which keeps the approval the human already gave.
     assert_report(
         &fixture,
         &[(
             "stale canonical text for cli REQ-cli-001",
-            "rewrite .specsync/changes/demo/deltas/cli.md and then chough change ready demo",
+            &format!(
+                "rewrite .specsync/changes/demo/deltas/cli.md and then chough change ready demo, or — when the canonical edit was never approved wording — restore the approved text with `git checkout {base} -- specs/cli/requirements.md` and run chough change ready demo again"
+            ),
         )],
     );
     fixture.write(&format!(".specsync/changes/{ID}/deltas/cli.md"), NEW_DELTA);
@@ -303,6 +309,28 @@ fn a_delta_that_already_carries_the_canonical_move_is_not_named() {
     approve(&fixture, delta, committed);
     fixture.write("specs/cli/requirements.md", current);
     assert_report(&fixture, &[]);
+}
+
+/// #444: the restore hint names a commit only when history still holds the approved
+/// base text. When no commit in the look-back holds it, the finding keeps the single
+/// rebase hint rather than naming a checkout that cannot restore the approval's text.
+#[test]
+fn a_stale_finding_without_the_base_in_history_names_only_the_rewrite() {
+    // The approved base text (OLD_REQ) was never committed: the repo holds different
+    // text, so recover_base finds no commit and the hint stays the rewrite alone.
+    let fixture = project(
+        "### REQ-cli-001\n\nUnrelated committed text.\n",
+        &["specs/cli/requirements.md"],
+    );
+    fixture.write(&format!(".specsync/changes/{ID}/deltas/cli.md"), OLD_DELTA);
+    approve(&fixture, OLD_DELTA, OLD_REQ);
+    assert_report(
+        &fixture,
+        &[(
+            "stale canonical text for cli REQ-cli-001",
+            "rewrite .specsync/changes/demo/deltas/cli.md and then chough change ready demo",
+        )],
+    );
 }
 
 #[test]
