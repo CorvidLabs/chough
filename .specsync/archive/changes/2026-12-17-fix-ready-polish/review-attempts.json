@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "reviews": [
+    {
+      "schema_version": 2,
+      "change_id": "fix-ready-polish",
+      "reviewer": "antigravity-agent",
+      "provenance": {
+        "schema_version": 1,
+        "provider": "github_actions_check",
+        "required_check": "SpecSync scoped review"
+      },
+      "verdict": "pass",
+      "implementation_commit": "1c8cf6177d486759f44e2d234e7e623c41d47f46",
+      "contract_digest": "74ee34114a9f4b1815d904e10bc260e1dc74186088cd189a484ed44b9932bb24",
+      "execution_digest": "e2e78612c844ab2c2814df47655b077c56338ee1f8bc0b9a25118143eef45cb8",
+      "workspace_digest": "b0a5871f791ecaabda0b05751355d4ec7c5ea606a8c50dff47b4acd4e7646405",
+      "timestamp": 1797534737
+    }
+  ]
+}

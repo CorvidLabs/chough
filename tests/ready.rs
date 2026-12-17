@@ -338,6 +338,36 @@ fn a_case_that_links_another_modules_requirement_is_named() {
     );
 }
 
+/// #483: a case in an underscore module folder (`specs/hash_cache/`, whose IDs SpecSync
+/// may spell either way) is not reported as a cross-module link: `REQ-hash_cache-1`
+/// resolves to the `hash_cache` folder through the same `specs/` lookup the evidence
+/// links use (#397), so the case stays in its own module's file.
+#[test]
+fn a_case_in_an_underscore_module_folder_is_not_cross_module() {
+    let fixture = Fixture::new();
+    fixture.write("specs/cli/requirements.md", OLD_REQ);
+    fixture.write(
+        "specs/hash_cache/requirements.md",
+        "### REQ-hash_cache-1\n\nCache each file's hash.\n",
+    );
+    fixture.write("bin/specsync", STUB);
+    fixture.executable("bin/specsync");
+    fixture.write(
+        ".specsync/sdd.json",
+        "{\"verification_ignored_paths\":[\".chough/archive/\",\".chough/bugs/\",\".chough/sessions/\"]}\n",
+    );
+    fixture.write(".specsync/hashes.json", "original\n");
+    fixture.commit("base");
+    let base = head(&fixture);
+    let path = ".chough/cases/hash_cache.smoke.cases.toml";
+    write_change(&fixture, &base, "draft", &[path], false);
+    fixture.write(
+        path,
+        "profile = \"chough-testing/1\"\nmodule = \"hash_cache\"\n\n[[case]]\nid = \"TC-hash-cache-1\"\nrequirements = [\"REQ-hash_cache-1\"]\n",
+    );
+    assert_report(&fixture, &[]);
+}
+
 /// REQ-cli-ready-bootstrap-1 (dogfood runs 1-2, 2026-12-14): chough's own bootstrap
 /// files — the skill bundle, chough records, the .specsync baseline, hi/ intent files,
 /// INTENT.md, knowledge/ scaffolding, .gitattributes — are never the change's product

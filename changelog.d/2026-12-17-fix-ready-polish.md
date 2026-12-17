@@ -1,0 +1,3 @@
+- `chough ready` now resolves case `REQ-<module>-<n>` owners against `specs/` folders using `evidence`'s module lookup so underscore module folders (#397) are no longer flagged as cross-module links (#483).
+- Documented the changelog/fragment date rule as the session's UTC date in `AGENTS.md` and `skills/chough-workflow/references/stages.md` (and mirrored `.agents/` copy + skill-release fixture) (#484).
+- `tests/native.rs` now skips cleanly with an explicit reason when `hi` on `PATH` is a `fledge` shim (#486).
