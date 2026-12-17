@@ -2133,16 +2133,11 @@ fn validate_evidence_links(
     let deltas = cases::DeltaLinks::new(root);
     'requirements: for requirement in requirements {
         let companions = if contracts.is_empty() {
-            let module = requirement
-                .strip_prefix("REQ-")
-                .and_then(|rest| rest.rsplit_once('-'))
-                .map(|(module, _)| module)
-                .filter(|module| crate::records::valid_module_name(module))
-                .with_context(|| {
-                    format!(
-                        "requirement {requirement} is not a REQ-<module>-<number> ID, so no module's requirements.md can hold it"
-                    )
-                })?;
+            let module = requirement_module(root, requirement).with_context(|| {
+                format!(
+                    "requirement {requirement} is not a REQ-<module>-<number> ID, so no module's requirements.md can hold it"
+                )
+            })?;
             vec![format!("specs/{module}/requirements.md")]
         } else {
             given.clone()
@@ -3014,13 +3009,40 @@ pub(super) fn holds_token(text: &str, id: &str) -> bool {
         .any(|part| part == id || part.trim_end_matches('.') == id)
 }
 
+/// The spec folder of a `REQ-<module>-<n>` ID (REQ-cli-005): `specs/<module>/` when
+/// that folder exists, otherwise the one folder directly under `specs/` whose name reads
+/// as `<module>` with each `_` taken as `-`, since SpecSync writes a hyphen in the IDs
+/// of a module whose folder has an underscore (#397). With none, or more than one, the
+/// ID's own spelling is kept, so the link is refused as before.
+fn requirement_module(root: &Path, id: &str) -> Option<String> {
+    let (module, _) = id.strip_prefix("REQ-")?.rsplit_once('-')?;
+    if !crate::records::valid_module_name(module) {
+        return None;
+    }
+    let specs = root.join("specs");
+    if specs.join(module).is_dir() {
+        return Some(module.to_string());
+    }
+    let mut matches = std::fs::read_dir(&specs)
+        .into_iter()
+        .flatten()
+        .flatten()
+        .filter(|entry| entry.path().is_dir())
+        .filter_map(|entry| entry.file_name().into_string().ok())
+        .filter(|name| name.contains('_') && name.replace('_', "-") == module);
+    match (matches.next(), matches.next()) {
+        (Some(folder), None) if crate::records::valid_module_name(&folder) => Some(folder),
+        _ => Some(module.to_string()),
+    }
+}
+
 /// The module another companion would hold `id` for: `REQ-<module>-<part>`, a valid
 /// module name whose `requirements.md` (read at any size) is not among those searched and holds
 /// the ID as a token. Reads neither the checkpoint nor native deltas.
 fn owning_module(root: &Path, id: &str, searched: &[String]) -> Option<String> {
-    let (module, _) = id.strip_prefix("REQ-")?.rsplit_once('-')?;
+    let module = requirement_module(root, id)?;
     let companion = format!("specs/{module}/requirements.md");
-    if !crate::records::valid_module_name(module) || searched.contains(&companion) {
+    if searched.contains(&companion) {
         return None;
     }
     let path = local_path(root, &companion).ok()?;

@@ -2090,6 +2090,62 @@ fn exercise_cleanup_handles_a_relative_tmpdir() {
 /// Spec files under `specs/**` are read at any size (Leif, 2026-11-03 10:05 AM MT:
 /// "Spec files can grow to whatever number they want"), while Chough's own
 /// records keep their bounds (see the preferences test above).
+/// Regression for #397: SpecSync spells a module's folder `hash_cache` and its
+/// requirement IDs `REQ-hash-cache-<n>`, so a link resolves to that folder.
+#[test]
+fn evidence_add_resolves_a_module_folder_spelled_with_underscores() {
+    let fixture = Fixture::new();
+    fixture.evidence_fixture();
+    fixture.write("specs/hash_cache/hash_cache.spec.md", "# Hash cache\n");
+    fixture.write(
+        "specs/hash_cache/requirements.md",
+        "### REQ-hash-cache-6\nCache each file's hash.\n",
+    );
+    let add = |name: &str, contract: Option<&str>| {
+        let id = entry_id(name);
+        let mut arguments = vec![
+            "evidence",
+            "add",
+            &id,
+            "--criterion",
+            "LIFE-1",
+            "--requirement",
+            "REQ-hash-cache-6",
+            "--kind",
+            "product-test",
+            "--outcome",
+            "passed",
+            "--environment",
+            "test-local",
+            "--summary",
+            "Observed the hash cache",
+        ]
+        .into_iter()
+        .map(str::to_string)
+        .collect::<Vec<_>>();
+        if let Some(contract) = contract {
+            arguments.extend(["--contract".to_string(), contract.to_string()]);
+        }
+        let arguments = arguments.iter().map(String::as_str).collect::<Vec<_>>();
+        fixture.run(&arguments)
+    };
+    let output = add("hash-cache-own", None);
+    assert!(
+        output.status.success(),
+        "{}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    let output = add("hash-cache-other", Some("specs/cli/cli.spec.md"));
+    let error = String::from_utf8_lossy(&output.stderr).into_owned();
+    assert_eq!(output.status.code(), Some(1), "{error}");
+    for hint in [
+        "REQ-hash-cache-6 belongs to module hash_cache (specs/hash_cache/requirements.md)",
+        "add --contract specs/hash_cache/hash_cache.spec.md",
+    ] {
+        assert!(error.contains(hint), "expected {hint:?} in {error}");
+    }
+}
+
 #[test]
 fn spec_requirements_companions_are_read_at_any_size() {
     let fixture = Fixture::new();

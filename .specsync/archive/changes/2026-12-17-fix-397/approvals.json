@@ -1,0 +1,104 @@
+{
+  "approvals": [
+    {
+      "gate": "definition",
+      "actor": "Kyn",
+      "timestamp": 1797468671,
+      "digest": "e069e27a1537dcf33d6b28ff13462f04873fd29d2e77df96405b7461bb3be447",
+      "note": "relayed=pi chat; decided-by=Kyn; words=Approve fix-397 scope.; where=Orch session chat (Claude Desktop), relayed by Orch, 2026-12-16; recorded-by=claude-code-chough",
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "fix-397",
+        "title": "Fix 397",
+        "description": "fix 397",
+        "kind": "bug_fix",
+        "affected_specs": [
+          "cli"
+        ],
+        "affected_paths": [
+          ".chough/cases/cli.evidence-underscore-module.cases.toml",
+          "changelog.d/2026-12-16-fix-397.md",
+          "docs/cli.md",
+          "specs/cli/requirements.md",
+          "src/evidence.rs",
+          "tests/cli.rs"
+        ],
+        "no_spec_change": false,
+        "no_spec_change_rationale": null,
+        "acceptance_criteria": [
+          "chough evidence add --requirement REQ-<module>-<n> records when the module's spec folder spells a hyphen of the ID as an underscore (specs/hash_cache/ for REQ-hash-cache-006); an exact folder name still wins, and an ID no folder resolves is still refused."
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "no",
+          "constraints": "No new dependency; resolution reads the specs/ folder only, never a pattern match outside it; an exact folder name wins over the hyphen-underscore match.",
+          "public_contract": "yes"
+        }
+      },
+      "approved_delta_digests": {
+        "cli": "08f4b13a3c56e0d2af97cfd7edf005b3e2226db1a85923d03d16f20af4009b1d"
+      },
+      "approved_delta_bases": {
+        "cli: REQUIREMENT REQ-cli-005": "c5d7bbbc20b39f958a27b967a1c52dd424c9bfa9a765f2cef077171488cf3805"
+      }
+    },
+    {
+      "gate": "definition",
+      "actor": "Kyntrin",
+      "timestamp": 1797469724,
+      "digest": "e069e27a1537dcf33d6b28ff13462f04873fd29d2e77df96405b7461bb3be447",
+      "note": "Approved by Kyntrin at the Chough gate \"Approve scope of fix-397: evidence add resolves REQ-<module>-<n> to a specs/ folder spelling - as _ (src/evidence.rs, tests/cli.rs, docs/cli.md, REQ-cli-005 delta, changelog fragment, case file)\": \"Approve fix-397 scope.\" (Orch session chat (Claude Desktop), relayed by Orch, 2026-12-16). Relayed and recorded by claude-code-chough at 2026-12-17T01:08:43Z through chough checkpoint --close-gate; a relayed claim, not authenticated.",
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "fix-397",
+        "title": "Fix 397",
+        "description": "fix 397",
+        "kind": "bug_fix",
+        "affected_specs": [
+          "cli"
+        ],
+        "affected_paths": [
+          ".chough/cases/cli.evidence-underscore-module.cases.toml",
+          "changelog.d/2026-12-16-fix-397.md",
+          "docs/cli.md",
+          "specs/cli/requirements.md",
+          "src/evidence.rs",
+          "tests/cli.rs"
+        ],
+        "no_spec_change": false,
+        "no_spec_change_rationale": null,
+        "acceptance_criteria": [
+          "chough evidence add --requirement REQ-<module>-<n> records when the module's spec folder spells a hyphen of the ID as an underscore (specs/hash_cache/ for REQ-hash-cache-006); an exact folder name still wins, and an ID no folder resolves is still refused."
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "no",
+          "constraints": "No new dependency; resolution reads the specs/ folder only, never a pattern match outside it; an exact folder name wins over the hyphen-underscore match.",
+          "public_contract": "yes"
+        }
+      },
+      "approved_delta_digests": {
+        "cli": "08f4b13a3c56e0d2af97cfd7edf005b3e2226db1a85923d03d16f20af4009b1d"
+      },
+      "approved_delta_bases": {
+        "cli: REQUIREMENT REQ-cli-005": "c5d7bbbc20b39f958a27b967a1c52dd424c9bfa9a765f2cef077171488cf3805"
+      },
+      "relayed_by": {
+        "decided_by": "Kyntrin",
+        "words": "Approve fix-397 scope.",
+        "where": "Orch session chat (Claude Desktop), relayed by Orch, 2026-12-16",
+        "recorded_by": "claude-code-chough"
+      }
+    },
+    {
+      "gate": "finalization",
+      "actor": "specsync:finalization",
+      "timestamp": 1797470187,
+      "digest": "7ec57990f8bff08752f163538a7e6d295d73440717396df5848f8dcc92187f36",
+      "note": "Same-PR finalization closing digest"
+    }
+  ],
+  "reopenings": []
+}
