@@ -1,0 +1,22 @@
+{
+  "schema_version": 2,
+  "change_id": "fix-474",
+  "reviewer": "Kyntrin",
+  "provenance": {
+    "schema_version": 1,
+    "provider": "github_actions_check",
+    "required_check": "SpecSync scoped review"
+  },
+  "verdict": "pass",
+  "implementation_commit": "5290ed4540b4426e2e5b072cd073f0662c741c43",
+  "contract_digest": "e407728b3c0c534faffeea80fda1807e65bbf50e0a99799d887fe3378f06ae46",
+  "execution_digest": "007b63c2313f9ed83e36a183b1b510f76583d613bbe75e46d473d5bab0fa3413",
+  "workspace_digest": "d0aec4fb2c03ecac2b912ae87e7acad1d0bb4ff72d4a9850beb60bc58698b310",
+  "timestamp": 1797470453,
+  "relayed_by": {
+    "decided_by": "Kyntrin",
+    "words": "Fix the doc comment, then Ship fix-397 and Ship fix-474",
+    "where": "Orch session chat (Claude Desktop), relayed by Orch, 2026-12-16",
+    "recorded_by": "claude-code-chough"
+  }
+}

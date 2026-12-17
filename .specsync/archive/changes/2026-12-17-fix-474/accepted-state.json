@@ -7,11 +7,11 @@
   "title": "Fix 474",
   "description": "fix 474",
   "kind": "bug_fix",
-  "state": "verifying",
+  "state": "accepted",
   "canonical_applied": true,
   "base_commit": "091fe723c20c14911e7a9cb285024a4586b6f174",
   "created_at": 1797468958,
-  "updated_at": 1797469764,
+  "updated_at": 1797470463,
   "affected_specs": [
     "cli",
     "history"
