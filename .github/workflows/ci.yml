@@ -18,8 +18,10 @@ env:
   CARGO_TERM_COLOR: always
 
 jobs:
-  # Runs first. Every other job needs it, so a pull request with any open SpecSync
-  # change under .specsync/changes/ runs nothing else until the change is archived.
+  # Standalone required merge gate. Fails while a pull request has any open SpecSync
+  # change under .specsync/changes/. Only SpecSync Archive shards need it; Product,
+  # MSRV, Fledge / HI / SpecSync, Host matrix self-test, and CI gate fixtures run
+  # independently so reviewers see real test results while a PR is at accept (#485).
   archive-gate:
     name: Archive
     runs-on: ubuntu-latest
@@ -37,7 +39,6 @@ jobs:
 
   product:
     name: Product / ${{ matrix.os }}
-    needs: archive-gate
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     # Chough supports macOS and Linux (FLOW-17). Ubuntu on WSL 2 is Linux: these
@@ -57,7 +58,6 @@ jobs:
   # Cargo.toml declares rust-version; this keeps the claim true.
   msrv:
     name: MSRV / 1.88.0
-    needs: archive-gate
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -72,7 +72,6 @@ jobs:
 
   native-gates:
     name: Fledge / HI / SpecSync
-    needs: archive-gate
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -139,7 +138,6 @@ jobs:
   # run before each release, not here.
   host-matrix-selftest:
     name: Host matrix self-test / ${{ matrix.os }}
-    needs: archive-gate
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     strategy:
@@ -164,7 +162,6 @@ jobs:
 
   ci-fixtures:
     name: CI gate fixtures
-    needs: archive-gate
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
