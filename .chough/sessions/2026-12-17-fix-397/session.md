@@ -19,6 +19,7 @@ files: []
 observations:
   - 2026-12-17-tc-cli-evidence-underscore-module
   - 2026-12-17-tc-cli-evidence-underscore-module-cdb0b9
+  - 2026-12-17-tc-cli-evidence-underscore-module-a6f6b7
 bugs: []
 blockers: []
 waiting_on_human:
@@ -45,6 +46,7 @@ evidence add --requirement resolves a module whose spec folder spells - as _ (RE
 
 - [Ran cargo test --locked --test cli -- --exact evidence_add_resolves_a_module_folder_spelled_with_underscores for TC-cli-evidence-underscore-module: failed (exit 101).](evidence/2026-12-17-tc-cli-evidence-underscore-module.md)
 - [Ran cargo test --locked --test cli -- --exact evidence_add_resolves_a_module_folder_spelled_with_underscores for TC-cli-evidence-underscore-module: passed (exit 0).](evidence/2026-12-17-tc-cli-evidence-underscore-module-cdb0b9.md)
+- [Ran cargo test --locked --test cli -- --exact evidence_add_resolves_a_module_folder_spelled_with_underscores for TC-cli-evidence-underscore-module: passed (exit 0).](evidence/2026-12-17-tc-cli-evidence-underscore-module-a6f6b7.md)
 
 ## Open threads
 
