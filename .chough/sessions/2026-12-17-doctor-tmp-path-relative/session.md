@@ -5,7 +5,7 @@ aliases: [doctor-tmp-path-relative]
 objective: Stop chough doctor's ephemeral_tmp_path advisory from flagging project-relative paths such as ./tmp/ or target/tmp/; only absolute system temp roots count
 intent_scope: ""
 modules: []
-stage: accept
+stage: done
 stage_status: active
 iteration: 1
 callers: []
@@ -19,13 +19,9 @@ files: []
 observations: [2026-12-17-tc-cli-doctor-tmp-path-relative]
 bugs: []
 blockers: []
-waiting_on_human:
-  - gate: Implementation review of ephemeral-tmp-path-ignores-project-relative-tmp-folders
-    holds: accept
-    drives: review
-    opened: 2026-12-17T01:01:11Z
+waiting_on_human: []
 run_consents: []
-next: Read scoped intent and native status, then choose the next action within the authorized scope.
+next: Continue done
 title: ephemeral_tmp_path ignores relative tmp folders
 summary:
   - "The ephemeral_tmp_path doctor advisory counts a system temp root only where it starts a path, so project-relative tmp folders under the project or target are no longer reported (REQ-cli-079). Verified: red-first test, doctor 37/37, case TC-cli-doctor-tmp-path-relative passed."
@@ -39,6 +35,8 @@ Stop chough doctor's ephemeral_tmp_path advisory from flagging project-relative 
 ## Where it stands
 
 ## Decisions and why
+
+- Kyntrin decided "Implementation review of ephemeral-tmp-path-ignores-project-relative-tmp-folders": "Aprovar #482" (Claude project thread decision card, 2026-12-17 01:19:40 UTC, answering 'Aprova o review de implementação do #482 (ephemeral_tmp_path com caminhos relativos)?'; relayed by the project coordinator session); recorded by claude-code-trlcg; a relayed claim, not authenticated; ran specsync change review ephemeral-tmp-path-ignores-project-relative-tmp-folders as Kyntrin with verdict pass
 
 ## What was verified
 
@@ -77,4 +75,20 @@ Stop chough doctor's ephemeral_tmp_path advisory from flagging project-relative 
   - revision: 091fe723c20c14911e7a9cb285024a4586b6f174
   - holds: accept
   - drives: review
+  - by: claude-code (hc trlcg)
+- 2026-12-17T01:24:29Z · gate-closed · accept → accept · Implementation review of ephemeral-tmp-path-ignores-project-relative-tmp-folders ^t-5665e2
+  - native_change: ephemeral-tmp-path-ignores-project-relative-tmp-folders
+  - revision: 88fb32ddcb458c11a9924fc108241e0dfcb9d49e
+  - relayed_by:
+    - decided_by: Kyntrin
+    - words: Aprovar #482
+    - where: Claude project thread decision card, 2026-12-17 01:19:40 UTC, answering 'Aprova o review de implementação do #482 (ephemeral_tmp_path com caminhos relativos)?'; relayed by the project coordinator session
+    - recorded_by: claude-code-trlcg
+    - native: specsync change review ephemeral-tmp-path-ignores-project-relative-tmp-folders
+    - actor: Kyntrin
+  - by: claude-code (hc trlcg)
+- 2026-12-17T01:24:30Z · advance · accept → done · native:archived ^t-f0907f
+  - native_change: ephemeral-tmp-path-ignores-project-relative-tmp-folders
+  - gate: native:archived
+  - revision: 88fb32ddcb458c11a9924fc108241e0dfcb9d49e
   - by: claude-code (hc trlcg)
