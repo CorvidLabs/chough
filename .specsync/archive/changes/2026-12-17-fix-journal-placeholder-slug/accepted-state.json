@@ -7,11 +7,11 @@
   "title": "Fix-journal-placeholder-slug",
   "description": "fix-journal-placeholder-slug",
   "kind": "feature",
-  "state": "verifying",
+  "state": "accepted",
   "canonical_applied": true,
   "base_commit": "f720b68f807e51db90dd53a40ca1ff5a803231d2",
   "created_at": 1797541272,
-  "updated_at": 1797541567,
+  "updated_at": 1797541586,
   "affected_specs": [
     "records"
   ],
