@@ -65,6 +65,8 @@ enum Kind {
     RelayedApprovals,
     PlaceholderObjective,
     EphemeralTmpPath,
+    EmptyJournalPost,
+    StaleTemp,
 }
 
 impl Kind {
@@ -94,6 +96,8 @@ impl Kind {
             Self::RelayedApprovals => "relayed_approvals",
             Self::PlaceholderObjective => "placeholder_objective",
             Self::EphemeralTmpPath => "ephemeral_tmp_path",
+            Self::EmptyJournalPost => "empty_journal_post",
+            Self::StaleTemp => "stale_temp",
         }
     }
 }
@@ -1239,6 +1243,8 @@ fn root_code(root: &Path) -> (Option<String>, bool) {
             let Ok(text) = std::fs::read_to_string(&path) else {
                 continue;
             };
+            // #357: SpecSync accepts a CRLF spec file, so CRLF reads as LF here too.
+            let text = text.replace("\r\n", "\n");
             let front = text
                 .strip_prefix("---\n")
                 .and_then(|rest| rest.split_once("\n---\n"))
@@ -1246,21 +1252,56 @@ fn root_code(root: &Path) -> (Option<String>, bool) {
                 .unwrap_or_default();
             let mut in_files = false;
             for line in front.lines() {
-                if !line.starts_with(' ') && !line.starts_with('-') {
-                    in_files = line.trim_end() == "files:";
+                let indent = line.starts_with(char::is_whitespace);
+                if !indent && let Some(rest) = line.trim_end().strip_prefix("files:") {
+                    in_files = true;
+                    // #357: a flow list on the same line, `files: [generate.py]`, which
+                    // SpecSync accepts and covers the root code just the same.
+                    if let Some(list) = rest
+                        .trim()
+                        .strip_prefix('[')
+                        .and_then(|rest| rest.strip_suffix(']'))
+                    {
+                        for item in list.split(',') {
+                            push_root_file(item, &mut found);
+                        }
+                        in_files = false;
+                    }
                     continue;
                 }
                 if in_files && let Some(file) = line.trim_start().strip_prefix("- ") {
-                    let file = file.trim().trim_matches('"');
-                    if !file.is_empty() && !file.contains('/') {
-                        found.push(file.to_string());
-                    }
+                    // A block item at any indent, as YAML allows.
+                    push_root_file(file, &mut found);
+                    continue;
+                }
+                if !indent && !line.trim().is_empty() {
+                    // Another top-level key ends the `files:` block.
+                    in_files = false;
                 }
             }
         }
     }
     found.sort();
     (found.into_iter().next(), bounded)
+}
+
+/// #357: one `files:` entry, read the way SpecSync accepts it: a quoted name and a
+/// `./` prefix still name a file at the repository root.
+fn push_root_file(entry: &str, found: &mut Vec<String>) {
+    let file = entry.trim();
+    let file = file
+        .strip_prefix('"')
+        .and_then(|rest| rest.strip_suffix('"'))
+        .or_else(|| {
+            file.strip_prefix('\'')
+                .and_then(|rest| rest.strip_suffix('\''))
+        })
+        .unwrap_or(file)
+        .trim();
+    let file = file.strip_prefix("./").unwrap_or(file);
+    if !file.is_empty() && file != "." && !file.contains('/') {
+        found.push(file.to_string());
+    }
 }
 
 /// `.chough` and the top folder of each installed skill bundle, as `exclude_dirs` names
@@ -1704,6 +1745,102 @@ fn findings(root: &Path, args: &DoctorArgs) -> Result<Vec<Finding>> {
         found.extend(stale_bug_link_findings(root));
     }
     found.extend(skill_outdated(root));
+    found.extend(empty_journal_post_findings(root)?);
+    found.extend(stale_temp_findings(root)?);
+    Ok(found)
+}
+
+/// #385: a kill -9 mid-write leaves a `.{name}.{pid}.tmp` file beside the generated
+/// knowledge files (`knowledge/.index.md.<pid>.tmp`, `knowledge/journal/.feed.xml.<pid>.tmp`),
+/// and `git add -A` would commit one. Doctor reports each with the writer's pid; the
+/// pid is the exact one parsed from the file's name, never a pattern, so a live
+/// writer's temp is named and kept.
+fn stale_temp_findings(root: &Path) -> Result<Vec<Finding>> {
+    let dir = crate::prefs::effective(root, "library-dir")?.0;
+    let mut found = vec![];
+    for folder in [dir.clone(), crate::journal::dir_of(&dir)] {
+        let Ok(entries) = std::fs::read_dir(local_path(root, &folder)?) else {
+            continue;
+        };
+        let mut temps: Vec<(String, u32)> = vec![];
+        for entry in entries.flatten() {
+            let Some(name) = entry.file_name().to_str().map(str::to_string) else {
+                continue;
+            };
+            if !entry.path().is_file() {
+                continue;
+            }
+            if let Some(pid) = temp_pid(&name) {
+                temps.push((name, pid));
+            }
+        }
+        temps.sort();
+        for (name, pid) in temps {
+            let path = format!("{folder}/{name}");
+            let alive = pid_alive(pid);
+            let mut finding = Finding::new(
+                Kind::StaleTemp,
+                &path,
+                if alive {
+                    format!(
+                        "none: process {pid} is still running; doctor never removes a live writer's temp file"
+                    )
+                } else {
+                    format!("remove the temp file the writer with dead pid {pid} left behind")
+                },
+                false,
+            );
+            if alive {
+                finding.blocked = Some(format!(
+                    "process {pid} is still running; doctor never removes a live writer's temp file"
+                ));
+            }
+            found.push(finding);
+        }
+    }
+    Ok(found)
+}
+
+/// The writer's pid a temp file's name holds: `.{name}.{pid}.tmp`, digits only (#385).
+fn temp_pid(name: &str) -> Option<u32> {
+    let inner = name.strip_prefix('.')?.strip_suffix(".tmp")?;
+    let (_, pid) = inner.rsplit_once('.')?;
+    let pid: u32 = pid.parse().ok()?;
+    (pid > 0).then_some(pid)
+}
+
+/// Whether a process with `pid` exists (#385): `kill(pid, 0)` says so without signalling.
+/// Off Unix the answer is yes, so a fix never removes a temp file it cannot check.
+#[cfg(unix)]
+fn pid_alive(pid: u32) -> bool {
+    // SAFETY: kill(pid, 0) sends no signal; it only reports whether the process exists.
+    let result = unsafe { libc::kill(pid as libc::pid_t, 0) };
+    result == 0 || std::io::Error::last_os_error().raw_os_error() == Some(libc::EPERM)
+}
+
+#[cfg(not(unix))]
+fn pid_alive(_pid: u32) -> bool {
+    true
+}
+
+/// #427: an empty journal post, as a write cut off by a full disk or a size limit
+/// leaves one. It has no fix: doctor never writes a post, so a person removes the empty
+/// file and runs the command that writes it again.
+fn empty_journal_post_findings(root: &Path) -> Result<Vec<Finding>> {
+    let dir = crate::prefs::effective(root, "library-dir")?.0;
+    let mut found = vec![];
+    for path in crate::journal::empty_posts(root, &dir)? {
+        let mut finding = Finding::new(
+            Kind::EmptyJournalPost,
+            &path,
+            "none: remove the empty post, then run the command that writes it again".into(),
+            false,
+        );
+        finding.blocked = Some(format!(
+            "{path} is empty; doctor never writes a journal post"
+        ));
+        found.push(finding);
+    }
     Ok(found)
 }
 
@@ -2290,7 +2427,8 @@ fn apply(root: &Path, finding: &Finding, _args: &DoctorArgs, reason: Option<&str
         | Kind::PossibleFencedConflict
         | Kind::RelayedApprovals
         | Kind::PlaceholderObjective
-        | Kind::EphemeralTmpPath => {
+        | Kind::EphemeralTmpPath
+        | Kind::EmptyJournalPost => {
             bail!("{} has no fix", finding.kind.name())
         }
         Kind::Leak => {
@@ -2328,6 +2466,19 @@ fn apply(root: &Path, finding: &Finding, _args: &DoctorArgs, reason: Option<&str
             if path.exists() {
                 std::fs::remove_file(path)?;
             }
+        }
+        Kind::StaleTemp => {
+            // The exact pid from the file's name, checked again at fix time: a writer
+            // that came alive between report and fix keeps its temp file (#385).
+            let name = finding.target.rsplit('/').next().unwrap_or(&finding.target);
+            let pid = temp_pid(name).ok_or_else(|| {
+                anyhow::anyhow!("{}: not a temp file with a writer pid", finding.target)
+            })?;
+            ensure!(
+                !pid_alive(pid),
+                "process {pid} is still running; doctor never removes a live writer's temp file"
+            );
+            std::fs::remove_file(local_path(root, &finding.target)?)?;
         }
         Kind::StaleGates => {
             sessions::pin(root, &sessions::session_file(&finding.target));

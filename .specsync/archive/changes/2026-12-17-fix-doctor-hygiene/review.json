@@ -1,0 +1,16 @@
+{
+  "schema_version": 2,
+  "change_id": "fix-doctor-hygiene",
+  "reviewer": "antigravity-agent",
+  "provenance": {
+    "schema_version": 1,
+    "provider": "github_actions_check",
+    "required_check": "SpecSync scoped review"
+  },
+  "verdict": "pass",
+  "implementation_commit": "55bd9ec4e6bd1a111635d97afc88ed2c6831029c",
+  "contract_digest": "c8166593ef9ad2677c0ed7f9d0c3720c9bd48c2cac8294422dd710ca0165bf01",
+  "execution_digest": "58d266cd086b569aa12ca3857c1bfc912c440cfbe122c4c354f05ef921a11af9",
+  "workspace_digest": "8d5b1a0049b815e5c005c851d1c0b97caefc5592500b6733d1a12da8e428daf3",
+  "timestamp": 1797538810
+}

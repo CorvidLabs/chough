@@ -783,6 +783,38 @@ pub(super) fn posts(root: &Path, dir: &str) -> Result<Vec<Post>> {
     Ok(found)
 }
 
+/// Empty journal posts, as a write cut off by a full disk or a size limit leaves one
+/// (#427): each empty `.md` file under the journal directory, as a relative path, so
+/// `library index --check` and doctor name it instead of the rebuild quietly turning it
+/// into an entry whose title is gone.
+pub(super) fn empty_posts(root: &Path, dir: &str) -> Result<Vec<String>> {
+    let journal = dir_of(dir);
+    let Ok(folder) = local_path(root, &journal) else {
+        return Ok(vec![]);
+    };
+    if !folder.is_dir() {
+        return Ok(vec![]);
+    }
+    let mut found = vec![];
+    for name in crate::library::sorted_entries(root, &journal)? {
+        if !name.ends_with(".md") {
+            continue;
+        }
+        let relative = format!("{journal}/{name}");
+        let path = local_path(root, &relative)?;
+        if !path.is_file() {
+            continue;
+        }
+        if read_bounded_record(&path, Kind::Journal.bound())
+            .ok()
+            .is_some_and(|text| text.trim().is_empty())
+        {
+            found.push(relative);
+        }
+    }
+    Ok(found)
+}
+
 fn is_date(text: &str) -> bool {
     let bytes = text.as_bytes();
     bytes.len() == 10

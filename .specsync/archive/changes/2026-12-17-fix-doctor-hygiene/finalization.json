@@ -1,0 +1,12 @@
+{
+  "schema_version": 2,
+  "change_id": "fix-doctor-hygiene",
+  "implementation_commit": "55bd9ec4e6bd1a111635d97afc88ed2c6831029c",
+  "implementation_tree": "3a6adeff4ae53d69baa6d6e5221a1e7068de7cd9",
+  "contract_digest": "c8166593ef9ad2677c0ed7f9d0c3720c9bd48c2cac8294422dd710ca0165bf01",
+  "workspace_digest": "8d5b1a0049b815e5c005c851d1c0b97caefc5592500b6733d1a12da8e428daf3",
+  "closing_digest": "f5dda49249cdad14e34143bc2a63c32d1ddfc4ebf269b817c7b62b17880104a9",
+  "review_digest": "db44d671a4797fbcc5e08545f73d4397482829e4d1447fb7a649320888bd7950",
+  "finalization_digest": "9580e95158d2540f197eaf127f13b7a5da2fd17214e8ecc70dc0d30bf6028d8a",
+  "timestamp": 1797538827
+}

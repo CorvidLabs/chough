@@ -1438,6 +1438,52 @@ fn root_level_code_gets_the_exclude_advice_instead_of_narrowing() {
     assert_eq!(fixture.read(".specsync/config.toml"), narrowed_config);
 }
 
+/// #357: a root file SpecSync covers is found in every `files:` style it accepts: a
+/// `./` prefix, a flow list on the `files:` line, and a CRLF spec file — not only the
+/// bare block-style entry Chough used to read.
+#[test]
+fn root_code_is_found_in_every_files_style_specsync_accepts() {
+    for (name, spec) in [
+        (
+            "dot_prefix",
+            "---\nmodule: app\nfiles:\n  - ./generate.py\n---\n\n# App\n",
+        ),
+        (
+            "flow_list",
+            "---\nmodule: app\nfiles: [\"generate.py\", helper.py]\n---\n\n# App\n",
+        ),
+        (
+            "crlf",
+            "---\r\nmodule: app\r\nfiles:\r\n  - generate.py\r\n---\r\n\r\n# App\r\n",
+        ),
+    ] {
+        let fixture = Fixture::new();
+        fixture.stubs();
+        fixture.write(
+            ".specsync/config.toml",
+            "specs_dir = \"specs\"\nsource_dirs = [\".\"]\nexclude_dirs = []\n",
+        );
+        fixture.write("specs/app/app.spec.md", spec);
+        fixture.write(".specsync/sdd.json", &policy(&[]));
+        let init = fixture.ok(&[
+            "init",
+            "--objective",
+            "SYNTHETIC objective",
+            "--intent-scope",
+            "LIFE",
+        ]);
+        let advice = init["records_in_verification"].as_str().unwrap_or_default();
+        assert!(
+            advice.contains("sits at its root (for example generate.py)"),
+            "{name}: {init:#}"
+        );
+        let (_, report) = doctor(&fixture, &[]);
+        let finding = exclusions_finding(&report)
+            .unwrap_or_else(|| panic!("{name}: no records_in_verification finding: {report:#}"));
+        assert_eq!(finding["root_code"], "generate.py", "{name}: {finding:#}");
+    }
+}
+
 /// REQ-records-001, REQ-cli-055 (#365), TC-records-a-conflict-marker-is-named-by-its-seven-characters:
 /// a conflict whose marker lines name a branch, or a rebase's commit subject, that holds
 /// a token is reported by doctor as `conflict_markers` and `possible_fenced_conflict`
@@ -2326,4 +2372,71 @@ fn doctor_ephemeral_tmp_path_ignores_project_relative_tmp_folders() {
             "{absolute}: {report:#}"
         );
     }
+}
+
+/// #385: a `.{name}.{pid}.tmp` a kill -9 left beside the generated knowledge files is
+/// named by doctor with its exact pid; `--fix` removes the one whose pid is dead and
+/// keeps a live writer's, skipped with the reason.
+#[cfg(unix)]
+#[test]
+fn doctor_fixes_a_dead_writers_temp_and_keeps_a_live_one() {
+    let fixture = Fixture::new();
+    fixture.init();
+    // A certainly dead pid: a child that exited and was reaped.
+    let dead = {
+        let mut child = std::process::Command::new("true").spawn().unwrap();
+        child.wait().unwrap();
+        child.id()
+    };
+    let live = std::process::id();
+    let dead_temp = format!("knowledge/.index.md.{dead}.tmp");
+    let live_temp = format!("knowledge/journal/.feed.xml.{live}.tmp");
+    fixture.write(&dead_temp, "partial\n");
+    fixture.write(&live_temp, "partial\n");
+    let (code, report) = doctor(&fixture, &[]);
+    assert_eq!(code, 1, "{report}");
+    let temps: Vec<&Value> = report["findings"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter(|finding| finding["kind"] == "stale_temp")
+        .collect();
+    assert_eq!(temps.len(), 2, "{report}");
+    let dead_finding = temps
+        .iter()
+        .find(|finding| finding["target"].as_str().is_some_and(|t| t == dead_temp))
+        .unwrap_or_else(|| panic!("no finding for {dead_temp}: {report}"));
+    assert_eq!(
+        dead_finding["fix"],
+        format!("remove the temp file the writer with dead pid {dead} left behind"),
+        "{dead_finding}"
+    );
+    // --fix removes the dead writer's temp and skips the live writer's.
+    let (code, fixed) = doctor(&fixture, &["--fix"]);
+    assert_eq!(code, 1, "{fixed}");
+    assert!(
+        !fixture.exists(&dead_temp),
+        "the dead writer's temp is still there"
+    );
+    assert!(
+        fixture.exists(&live_temp),
+        "the live writer's temp was removed"
+    );
+    let kept = fixed["findings"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|finding| {
+            finding["kind"] == "stale_temp"
+                && finding["target"].as_str().is_some_and(|t| t == live_temp)
+        })
+        .unwrap_or_else(|| panic!("no finding for {live_temp}: {fixed}"));
+    assert_eq!(kept["status"], "skipped", "{kept}");
+    assert!(
+        kept["reason"]
+            .as_str()
+            .is_some_and(|reason| reason.contains("still running")),
+        "{kept}"
+    );
+    std::fs::remove_file(fixture.root().join(&live_temp)).unwrap();
 }

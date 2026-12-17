@@ -554,6 +554,74 @@ fn the_feed_regenerates_identically_and_check_names_it_after_a_hand_edit() {
     assert_eq!(fixture.read(feed), first);
 }
 
+/// #427: an empty journal post, as a write cut off by a full disk or a size limit
+/// leaves one, is named as empty with its way out by `library index --check` and
+/// doctor; the rebuild names it on stderr without refusing, so a session close over a
+/// tree holding one still succeeds, and the post is never quietly carried as an entry
+/// whose title is gone.
+#[test]
+fn an_empty_journal_post_is_named_by_check_doctor_and_the_rebuild() {
+    let fixture = Fixture::new();
+    fixture.init();
+    let added = fixture.ok(&[
+        "journal",
+        "add",
+        "--kind",
+        "learned",
+        "--title",
+        "A probe post",
+        "--body",
+        "Its body",
+    ]);
+    let post = added["post"].as_str().unwrap().to_string();
+    fixture.ok(&["library", "index"]);
+    fixture.ok(&["library", "index", "--check"]);
+    fixture.write(&post, "");
+    let error = fixture.fails(&["library", "index", "--check"]);
+    assert!(error.contains(&post), "{error}");
+    assert!(error.contains("is empty"), "{error}");
+    assert!(
+        error.contains("remove it, then run the command that writes it again"),
+        "{error}"
+    );
+    // The rebuild names it on stderr and still exits 0.
+    let output = fixture.run(&["library", "index"]);
+    assert!(output.status.success());
+    assert!(
+        String::from_utf8_lossy(&output.stderr).contains(&post),
+        "{}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    // Doctor names the empty post as a finding with no fix.
+    let output = fixture.run(&["doctor"]);
+    let report: Value = serde_json::from_slice(&output.stdout).unwrap();
+    let finding = report["findings"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|finding| finding["kind"] == "empty_journal_post")
+        .unwrap_or_else(|| {
+            panic!(
+                "no empty_journal_post finding: {}",
+                String::from_utf8_lossy(&output.stdout)
+            )
+        });
+    assert_eq!(finding["target"], post, "{finding}");
+    assert_eq!(
+        finding["fix"], "none: remove the empty post, then run the command that writes it again",
+        "{finding}"
+    );
+    // Removed and written again, the post is named with its title once more.
+    std::fs::remove_file(fixture.root().join(&post)).unwrap();
+    fixture.ok(&["library", "index"]);
+    let output = fixture.run(&["doctor"]);
+    assert!(
+        output.status.success(),
+        "{}",
+        String::from_utf8_lossy(&output.stdout)
+    );
+}
+
 /// REQ-records-011: a session closed without done gets a `closed` post.
 #[test]
 fn a_session_closed_without_done_gets_a_closed_post() {
