@@ -5,7 +5,7 @@ aliases: [fix-485]
 objective: Decouple CI product and verification jobs from archive-gate so PR reviewers see test results at accept while keeping Archive as a standalone merge gate (#485)
 intent_scope: ""
 modules: []
-stage: accept
+stage: done
 stage_status: active
 iteration: 1
 callers: []
@@ -88,4 +88,20 @@ Decouple CI product and verification jobs from archive-gate so PR reviewers see 
 - 2026-12-17T04:34:30Z · gate-closed · accept → accept · Implementation review of fix-485 ^t-e6ca97
   - native_change: fix-485
   - revision: 18e3d6bbe37fe2a9867b269ae9fdfcfa94a9ee5a
+  - by: unknown agent (hc t1x6)
+- 2026-12-17T04:36:20Z · direct-native-write · accept → accept · fix-485's lifecycle records changed outside Chough: review.json added, review-attempts.json added; state stays verifying ^t-f88eac
+  - native_change: fix-485
+  - revision: 7f9d7f3a8df786c98e96a640a058eb61840ee2d9
+  - direct_write:
+    - change: fix-485
+    - files:
+      - review.json: added
+      - review-attempts.json: added
+    - before_state: verifying
+    - after_state: verifying
+  - by: unknown agent (hc t1x6)
+- 2026-12-17T04:36:20Z · advance · accept → done · native:archived ^t-cea44d
+  - native_change: fix-485
+  - gate: native:archived
+  - revision: 7f9d7f3a8df786c98e96a640a058eb61840ee2d9
   - by: unknown agent (hc t1x6)
