@@ -989,10 +989,21 @@ pub(super) fn update_advice(root: &Path) -> Result<Option<String>> {
         if !seen.insert(base.clone()) {
             continue;
         }
+        // #421: a host that cannot be inspected is skipped, as `skill status` and
+        // `known_outdated` skip it, instead of refusing the migration over a path
+        // that may print absolutely.
+        if uninspected(root, &base).is_some() {
+            continue;
+        }
         let mut states: std::collections::BTreeMap<&str, usize> = Default::default();
         for (name, content) in BUNDLE {
-            let state = file_state(root, &base, name, content)?;
-            if state != "current" {
+            // #421: count only the files `chough skill update` acts on: it replaces
+            // known-outdated and adds missing, keeps edited, and skips what it cannot
+            // inspect, so neither of those is advice to run it.
+            let Ok(state) = file_state(root, &base, name, content) else {
+                continue;
+            };
+            if matches!(state, "known-outdated" | "missing") {
                 *states.entry(state).or_default() += 1;
             }
         }

@@ -2773,3 +2773,35 @@ fn a_file_a_stopped_apply_moved_aside_is_named_with_the_command_that_moves_it_ba
     assert_eq!(applied["applied"], true, "{applied:#}");
     assert!(!fixture.exists("knowledge/.INDEX.md.aside"));
 }
+
+/// #421: migrate's skill follow-up skips a host skill folder it cannot inspect —
+/// `.codex/skills` linked to a shared `.agents/skills`, for example — instead of
+/// refusing the plan over a path that prints absolutely, and still advises for a host
+/// whose copy `chough skill update` can act on.
+#[cfg(unix)]
+#[test]
+fn migrate_skill_advice_skips_a_symlinked_host_folder() {
+    // A 0.5.x tree, so the plan runs its follow-ups instead of short-circuiting.
+    let fixture = sessions_project("v0.5.0");
+    // A real, inspectable copy with every bundle file missing: actionable advice.
+    std::fs::create_dir_all(fixture.root().join(".cursor/skills/chough-workflow")).unwrap();
+    // A symlinked host folder: skipped, never refused.
+    std::fs::create_dir_all(fixture.root().join(".codex")).unwrap();
+    std::os::unix::fs::symlink("../.agents/skills", fixture.root().join(".codex/skills"))
+        .expect("the symlink");
+    let plan = fixture.ok(&["migrate", "--json"]);
+    let follow_ups = plan["follow_ups"].as_array().unwrap();
+    let advice: Vec<&str> = follow_ups
+        .iter()
+        .filter_map(|text| text.as_str())
+        .filter(|text| text.contains("Update the installed skill copy"))
+        .collect();
+    assert_eq!(advice.len(), 1, "{plan:#}");
+    let advice = advice[0];
+    assert!(
+        advice.contains(".cursor/skills/chough-workflow"),
+        "{advice}"
+    );
+    assert!(!advice.contains(".codex"), "{advice}");
+    assert!(advice.contains("missing"), "{advice}");
+}
