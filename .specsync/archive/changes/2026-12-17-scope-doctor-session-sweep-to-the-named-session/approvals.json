@@ -1,0 +1,54 @@
+{
+  "approvals": [
+    {
+      "gate": "definition",
+      "actor": "claude-code-trlcg",
+      "timestamp": 1797468524,
+      "digest": "f97674ee98402cf495ac1db4e536fcb8ef67762aea96c9336a4d7f695595da51",
+      "note": "relayed=pi chat; decided-by=claude-code-trlcg; words=Agent-driven scope approval on standing authority: Kyn asked (relayed by the project coordinator, 2026-12-17) to self-ship this dogfood polish item, under Leif's 2026-12-15 dogfood self-ship ruling as cited by merged PRs #469-#472. Scope: --session scopes doctor's finished_session and unfinished_archive sweep; merge and release stay with Leif.; where=Project coordinator brief to claude-code-trlcg, 2026-12-17 about 00:35 UTC; no human decided at a Chough gate; recorded-by=claude-code-trlcg",
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "scope-doctor-session-sweep-to-the-named-session",
+        "title": "Scope doctor session sweep to the named session",
+        "description": "scope doctor session sweep to the named session",
+        "kind": "bug_fix",
+        "affected_specs": [
+          "cli"
+        ],
+        "affected_paths": [
+          ".chough/cases/cli.doctor-fix-session-scope.cases.toml",
+          "changelog.d/2026-12-17-doctor-fix-session-scope.md",
+          "docs/cli.md",
+          "specs/cli/requirements.md",
+          "src/doctor.rs",
+          "src/main.rs",
+          "tests/doctor.rs"
+        ],
+        "no_spec_change": false,
+        "no_spec_change_rationale": null,
+        "acceptance_criteria": [
+          "With --session naming an open session or an archived story, chough doctor reports and fixes finished_session and unfinished_archive findings only for that session, leaving other sessions' folders untouched; without --session the sweep is unchanged; a name that is neither an open session nor an archived story is refused and nothing is written."
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "no",
+          "constraints": "REQ-cli-037 pinning semantics for open sessions kept; doctor still records no human decision; other doctor findings stay repo-wide",
+          "public_contract": "yes"
+        }
+      },
+      "approved_delta_digests": {
+        "cli": "24ccede25037a2141c93dfb6830c7389e0aba38fa3353b2b6ce4c692d2989341"
+      },
+      "approved_delta_bases": {}
+    },
+    {
+      "gate": "finalization",
+      "actor": "specsync:finalization",
+      "timestamp": 1797470466,
+      "digest": "5fca4f0a94de8d58e70c147e313fdac10c22f1a273e6e2ef2edbcc56fe0cf3be",
+      "note": "Same-PR finalization closing digest"
+    }
+  ],
+  "reopenings": []
+}

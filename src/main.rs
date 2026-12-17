@@ -304,7 +304,7 @@ fn run() -> Result<()> {
         print!("{text}");
         return Ok(());
     }
-    let cli = parse_cli();
+    let mut cli = parse_cli();
     leaks::set_redacting(cli.redact);
     let root = cli.root.canonicalize().context("project root must exist")?;
     ensure!(root.is_dir(), "project root must be a directory");
@@ -362,12 +362,21 @@ fn run() -> Result<()> {
                 | Commands::Session { .. }
                 | Commands::Migrate(_)
                 | Commands::Skill { .. }
+                | Commands::Doctor(_)
                 | Commands::Inbox {
                     command: sessions::InboxCommand::Add { .. }
                 }
         )
     {
         pin_session(&root, name, source)?;
+    }
+    // REQ-cli-080: doctor's session may also be an archived story, whose unfinished
+    // folder it finishes; the name scopes the session sweep, and an open session is
+    // still pinned (REQ-cli-037).
+    if let Some((name, source)) = &requested
+        && let Commands::Doctor(args) = &mut cli.command
+    {
+        args.scope = Some(doctor_scope(&root, name, source)?);
     }
     match cli.command {
         Commands::Init {
@@ -1249,6 +1258,34 @@ fn pin_session(root: &Path, name: &str, source: &str) -> Result<()> {
     })?;
     sessions::pin(root, &sessions::session_file(&id));
     Ok(())
+}
+
+/// REQ-cli-080: the ID of the open session or archived story doctor's `--session` (or
+/// `CHOUGH_SESSION`) names; an open one is pinned as any command's is (REQ-cli-037).
+fn doctor_scope(root: &Path, name: &str, source: &str) -> Result<String> {
+    let file = sessions::resolve_any(root, name).map_err(|error| {
+        let names = match leaks::unshowable(name) {
+            Some(held) => format!("{source} holds {held}, so it names no session"),
+            None => format!(
+                "{source} names {name}, which is neither an open session nor an archived story ({error:#})"
+            ),
+        };
+        anyhow::anyhow!(
+            "refused:session-not-found: {names}; run `chough session list` for the sessions; nothing was written"
+        )
+    })?;
+    if sessions::resolve_open(root, name).is_ok() {
+        pin_session(root, name, source)?;
+    }
+    let path = Path::new(&file);
+    let id = if path.file_name().is_some_and(|name| name == "session.md") {
+        path.parent().and_then(Path::file_name)
+    } else {
+        path.file_stem()
+    };
+    id.and_then(|id| id.to_str())
+        .map(str::to_string)
+        .ok_or_else(|| anyhow::anyhow!("refused: {file} names no session; nothing was written"))
 }
 
 /// The next view with no open session, the normal state after the move into done

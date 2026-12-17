@@ -1819,6 +1819,64 @@ fn the_unfinished_archive_fix_names_the_journal_post() {
     );
 }
 
+/// Two sessions moved into done, each folder still holding its committed files.
+fn two_unfinished_archives(fixture: &Fixture) -> (String, String) {
+    fixture.init();
+    for key in ["mine", "theirs"] {
+        fixture.ok(&["session", "new", key, "--objective", key]);
+        fixture.commit("session");
+        // intent, design, plan, build, test, accept, done: six moves.
+        for _ in 0..6 {
+            fixture.ok(&["stage", "advance", "--json"]);
+        }
+        fixture.commit("archived");
+    }
+    (fixture.id_of("mine"), fixture.id_of("theirs"))
+}
+
+/// REQ-cli-080 (DRIVE-17): `--session` scopes doctor's session sweep. Naming an archived
+/// story finishes that archive only and leaves another session's folder alone; without
+/// `--session` every unfinished archive is still finished.
+#[test]
+fn doctor_fix_with_session_finishes_only_that_archive() {
+    let fixture = Fixture::new();
+    let (mine, theirs) = two_unfinished_archives(&fixture);
+    let mine_dir = format!(".chough/sessions/{mine}");
+    let theirs_dir = format!(".chough/sessions/{theirs}");
+    assert!(fixture.exists(&mine_dir) && fixture.exists(&theirs_dir));
+
+    let (_, report) = doctor(&fixture, &["--session", &mine]);
+    let archives: Vec<&str> = report["findings"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter(|finding| finding["kind"] == "unfinished_archive")
+        .map(|finding| finding["target"].as_str().unwrap())
+        .collect();
+    assert_eq!(archives, vec![mine.as_str()], "{report:#}");
+
+    let (_, report) = doctor(&fixture, &["--fix", "--session", &mine]);
+    assert!(!fixture.exists(&mine_dir), "{report:#}");
+    assert!(fixture.exists(&theirs_dir), "{report:#}");
+
+    fixture.commit("finish mine");
+    let (_, report) = doctor(&fixture, &["--fix"]);
+    assert!(!fixture.exists(&theirs_dir), "{report:#}");
+}
+
+/// REQ-cli-080: a `--session` name that is neither an open session nor an archived
+/// story is refused, and nothing is written.
+#[test]
+fn doctor_refuses_a_session_name_it_cannot_resolve() {
+    let fixture = Fixture::new();
+    let (mine, _) = two_unfinished_archives(&fixture);
+    let output = fixture.run(&["doctor", "--fix", "--session", "no-such-session"]);
+    assert!(!output.status.success());
+    let stderr = String::from_utf8_lossy(&output.stderr);
+    assert!(stderr.contains("refused"), "{stderr}");
+    assert!(fixture.exists(&format!(".chough/sessions/{mine}")));
+}
+
 /// REQ-history-016 (#408), TC-history-doctor-reads-uncommitted-records: an uncommitted
 /// session whose stage is unknown, an uncommitted 0-byte evidence entry and an uncommitted
 /// bug cut off inside its front matter each give an `unreadable` finding naming the file

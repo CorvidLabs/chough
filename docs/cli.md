@@ -941,7 +941,7 @@ command takes `--session <id>`, before or after its subcommand, and without it r
 `CHOUGH_SESSION` environment variable. Either one names the session the command reads
 and writes, by ID, alias or bare slug as `chough session use` resolves them, whatever
 the pointer says. The pointer itself never moves. A name that is not an open session,
-unknown or archived, refuses as `refused:session-not-open`, naming the option or the
+unknown or archived, refuses as `refused:session-not-open` (`chough doctor` also takes an archived story, see Doctor), naming the option or the
 variable and `chough session list`, with nothing written. With no session open at all,
 it names `chough session new <key>` instead, still saying when the named session is
 archived, and to drop `--session` or unset `CHOUGH_SESSION` (#334). Three kinds of command are left as they were:
@@ -962,6 +962,13 @@ prints JSON: `mode` (`report`, `dry-run` or `fix`) and `findings`. Each finding 
 `kind`, a `target`, the `fix` command, whether the fix is a `decision`, and a `status`
 of `found`, `fixed` or `skipped` (a skipped finding also has a `reason`). It makes no
 native read, and never records a human decision, approval, review or consent.
+
+With `--session <id>` (or `CHOUGH_SESSION`), the session may be an open session or an
+archived story, and doctor reports and fixes the `finished_session` and
+`unfinished_archive` findings of that session only, so a branch finishing its own
+session leaves other sessions' folders, such as ones a merge from main brought in, for
+their own closeout; every other finding stays repository-wide. A name that is neither
+refuses as `refused:session-not-found`, with nothing written (REQ-cli-080).
 
 | Kind | What it finds | Fix |
 |---|---|---|
