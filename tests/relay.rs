@@ -329,7 +329,7 @@ fn closing_an_already_approved_decision_links_it_without_approving_again() {
     // The definition approval a `chough change approve` relay left: its note holds the
     // decision's words and citation.
     let ledger = concat!(
-        "{\"approvals\":[{\"gate\":\"definition\",\"actor\":\"SYNTHETIC-approver\",",
+        "{\"approvals\":[{\"gate\":\"definition\",\"actor\":\"SYNTHETIC-actor\",",
         "\"note\":\"relayed=pi chat; decided-by=SYNTHETIC-human; words=Approve the scope; where=orc tab\"}],",
         "\"reopenings\":[]}\n"
     );
@@ -396,6 +396,228 @@ fn closing_an_already_approved_decision_links_it_without_approving_again() {
     assert!(
         calls.starts_with("change approve x --actor=SYNTHETIC-actor --note="),
         "{calls}"
+    );
+}
+
+#[cfg(unix)]
+fn relay_delta_digest(module: &str, body: &[u8]) -> String {
+    use sha2::{Digest, Sha256};
+    let body = String::from_utf8_lossy(body).replace("\r\n", "\n");
+    let mut hash = Sha256::new();
+    for (tag, value) in [
+        ("domain", "specsync.approved-delta.v1".as_bytes()),
+        ("module", module.as_bytes()),
+        ("body", body.as_bytes()),
+    ] {
+        hash.update((tag.len() as u64).to_be_bytes());
+        hash.update(tag.as_bytes());
+        hash.update((value.len() as u64).to_be_bytes());
+        hash.update(value);
+    }
+    format!("{:x}", hash.finalize())
+}
+
+/// Regression for #487 hardening: when a delta is modified after the first approval and
+/// the human re-approves with the exact same words and citation, `--close-gate` must run
+/// a fresh native approve instead of linking the stale record. Also verifies actor
+/// mismatch, superseded definition approvals, and quoted-decision spoofing all trigger a
+/// fresh native approve.
+#[cfg(unix)]
+#[test]
+fn reapproving_after_delta_edit_or_actor_or_supersession_runs_native_approve() {
+    let fixture = Fixture::new();
+    fixture.configure_human();
+    fixture.stubs();
+    fixture.native("draft");
+    fixture.init();
+    fixture.ok(&["stage", "advance", "--json"]);
+    fixture.ok(&["stage", "advance", "--json"]);
+    fixture.ok(&["checkpoint", "--native-change", "x"]);
+    fixture.write(
+        ".specsync/changes/x/state.json",
+        "{\"id\":\"x\",\"state\":\"draft\"}\n",
+    );
+
+    let delta_v1 = "## Added\n\n### REQUIREMENT REQ-cli-999\n\nFirst version SHALL pass.\n";
+    fixture.write(".specsync/changes/x/deltas/cli.md", delta_v1);
+    let digest_v1 = relay_delta_digest("cli", delta_v1.as_bytes());
+
+    let ledger_v1 = serde_json::json!({
+        "approvals": [{
+            "gate": "definition",
+            "actor": "SYNTHETIC-actor",
+            "note": "relayed=pi chat; decided-by=SYNTHETIC-human; words=Approve; where=chat",
+            "approved_delta_digests": {"cli": digest_v1},
+        }],
+        "reopenings": []
+    });
+    fixture.write(
+        ".specsync/changes/x/approvals.json",
+        &format!("{ledger_v1}\n"),
+    );
+
+    // 1. Current delta matches approved digest + actor + note -> links without native approve.
+    fixture.ok(&["checkpoint", "--awaiting-human", "Scope approval of x"]);
+    fixture.write(".stub-count", "");
+    let closed = fixture.ok(&close(
+        "Scope approval of x",
+        &relay("SYNTHETIC-human", "Approve", "chat", "SYNTHETIC-agent"),
+    ));
+    assert_eq!(fixture.native_calls(), 0, "fresh approval should link");
+    assert!(closed.to_string().contains("already approved"), "{closed}");
+
+    // 2. Edit the delta after approval, then re-approve with the EXACT same words + citation.
+    // Must run a fresh native approve instead of linking the stale record.
+    let delta_v2 = "## Added\n\n### REQUIREMENT REQ-cli-999\n\nEdited version SHALL pass.\n";
+    fixture.write(".specsync/changes/x/deltas/cli.md", delta_v2);
+    let digest_v2 = relay_delta_digest("cli", delta_v2.as_bytes());
+    assert_ne!(digest_v1, digest_v2);
+
+    fixture.ok(&["checkpoint", "--awaiting-human", "Scope approval of x"]);
+    fixture.write(".stub-count", "");
+    fixture.ok(&close(
+        "Scope approval of x",
+        &relay("SYNTHETIC-human", "Approve", "chat", "SYNTHETIC-agent"),
+    ));
+    let calls = fixture.read(".stub-calls");
+    assert_eq!(
+        fixture.native_calls(),
+        1,
+        "edited delta must trigger fresh native approve: {calls}"
+    );
+    assert!(
+        calls.starts_with("change approve x --actor=SYNTHETIC-actor --note="),
+        "{calls}"
+    );
+
+    // Simulate SpecSync appending the second approval with the fresh v2 digest.
+    let ledger_v2 = serde_json::json!({
+        "approvals": [
+            {
+                "gate": "definition",
+                "actor": "SYNTHETIC-actor",
+                "note": "relayed=pi chat; decided-by=SYNTHETIC-human; words=Approve; where=chat",
+                "approved_delta_digests": {"cli": digest_v1},
+            },
+            {
+                "gate": "definition",
+                "actor": "SYNTHETIC-actor",
+                "note": "Approved by SYNTHETIC-human at the Chough gate \"Scope approval of x\": \"Approve\" (chat). Relayed and recorded by SYNTHETIC-agent at 2026-12-17T00:00:00Z through chough checkpoint --close-gate; a relayed claim, not authenticated.",
+                "approved_delta_digests": {"cli": digest_v2},
+            }
+        ],
+        "reopenings": []
+    });
+    fixture.write(
+        ".specsync/changes/x/approvals.json",
+        &format!("{ledger_v2}\n"),
+    );
+    let parsed: Value =
+        serde_json::from_str(&fixture.read(".specsync/changes/x/approvals.json")).unwrap();
+    assert_eq!(parsed["approvals"].as_array().unwrap().len(), 2);
+    assert_eq!(
+        parsed["approvals"][1]["approved_delta_digests"]["cli"],
+        digest_v2
+    );
+
+    // Now closing with the same decision against the fresh v2 ledger links without approving again.
+    fixture.ok(&["checkpoint", "--awaiting-human", "Scope approval of x"]);
+    fixture.write(".stub-count", "");
+    fixture.ok(&close(
+        "Scope approval of x",
+        &relay("SYNTHETIC-human", "Approve", "chat", "SYNTHETIC-agent"),
+    ));
+    assert_eq!(
+        fixture.native_calls(),
+        0,
+        "fresh v2 approval should link without running native approve"
+    );
+
+    // 3. Supersession: an older matching definition approval superseded by a later approval
+    // with different words must NOT skip native approve.
+    let superseded_ledger = serde_json::json!({
+        "approvals": [
+            {
+                "gate": "definition",
+                "actor": "SYNTHETIC-actor",
+                "note": "relayed=pi chat; decided-by=SYNTHETIC-human; words=Approve; where=chat",
+                "approved_delta_digests": {"cli": digest_v2},
+            },
+            {
+                "gate": "definition",
+                "actor": "SYNTHETIC-actor",
+                "note": "relayed=pi chat; decided-by=SYNTHETIC-human; words=Different; where=later",
+                "approved_delta_digests": {"cli": digest_v2},
+            }
+        ],
+        "reopenings": []
+    });
+    fixture.write(
+        ".specsync/changes/x/approvals.json",
+        &format!("{superseded_ledger}\n"),
+    );
+    fixture.ok(&["checkpoint", "--awaiting-human", "Scope approval of x"]);
+    fixture.write(".stub-count", "");
+    fixture.ok(&close(
+        "Scope approval of x",
+        &relay("SYNTHETIC-human", "Approve", "chat", "SYNTHETIC-agent"),
+    ));
+    assert_eq!(
+        fixture.native_calls(),
+        1,
+        "superseded approval must not skip native approve"
+    );
+
+    // 4. Actor mismatch: latest entry has a different actor -> must run native approve.
+    let wrong_actor_ledger = serde_json::json!({
+        "approvals": [{
+            "gate": "definition",
+            "actor": "other-actor",
+            "note": "relayed=pi chat; decided-by=SYNTHETIC-human; words=Approve; where=chat",
+            "approved_delta_digests": {"cli": digest_v2},
+        }],
+        "reopenings": []
+    });
+    fixture.write(
+        ".specsync/changes/x/approvals.json",
+        &format!("{wrong_actor_ledger}\n"),
+    );
+    fixture.ok(&["checkpoint", "--awaiting-human", "Scope approval of x"]);
+    fixture.write(".stub-count", "");
+    fixture.ok(&close(
+        "Scope approval of x",
+        &relay("SYNTHETIC-human", "Approve", "chat", "SYNTHETIC-agent"),
+    ));
+    assert_eq!(
+        fixture.native_calls(),
+        1,
+        "actor mismatch must not skip native approve"
+    );
+
+    // 5. Unanchored / quoted decision inside another note must NOT falsely match.
+    let quoted_ledger = serde_json::json!({
+        "approvals": [{
+            "gate": "definition",
+            "actor": "SYNTHETIC-actor",
+            "note": "Manual note quoting: \"Approve\" (chat). Relayed and recorded by bot",
+            "approved_delta_digests": {"cli": digest_v2},
+        }],
+        "reopenings": []
+    });
+    fixture.write(
+        ".specsync/changes/x/approvals.json",
+        &format!("{quoted_ledger}\n"),
+    );
+    fixture.ok(&["checkpoint", "--awaiting-human", "Scope approval of x"]);
+    fixture.write(".stub-count", "");
+    fixture.ok(&close(
+        "Scope approval of x",
+        &relay("SYNTHETIC-human", "Approve", "chat", "SYNTHETIC-agent"),
+    ));
+    assert_eq!(
+        fixture.native_calls(),
+        1,
+        "quoted decision in freeform note must not skip native approve"
     );
 }
 #[test]

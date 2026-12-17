@@ -1,0 +1,4 @@
+- Add the `v0.6.6` `references/stages.md` digest to `KNOWN_PREVIOUS` and pin `RELEASED_0_6_6` in `src/skill.rs` so pristine `v0.6.6` skill installs update cleanly via `chough skill update`.
+- Tighten `decision_already_approved` in `src/stage.rs` to verify the latest non-superseded definition approval, matching actor, matching current delta digests on disk, and an anchored structured `note_matches_decision` match.
+- Guard `pid_alive` in `src/doctor.rs` against `pid_t` overflow and restrict `temp_pid` to `.index.md.<digits>.tmp` and `.feed.xml.<digits>.tmp` so user-named temp files are never flagged or deleted.
+- Fall back to the parsed raw module name in `src/ready.rs::requirement_owner` when no `specs/` folder matches `REQ-<module>-<n>` so nonexistent-module links are still flagged.

@@ -1801,20 +1801,34 @@ fn stale_temp_findings(root: &Path) -> Result<Vec<Finding>> {
     Ok(found)
 }
 
-/// The writer's pid a temp file's name holds: `.{name}.{pid}.tmp`, digits only (#385).
+/// The writer's pid a generated knowledge temp file's name holds:
+/// `.index.md.<pid>.tmp` or `.feed.xml.<pid>.tmp`, digits only (#385).
 fn temp_pid(name: &str) -> Option<u32> {
-    let inner = name.strip_prefix('.')?.strip_suffix(".tmp")?;
-    let (_, pid) = inner.rsplit_once('.')?;
+    let pid = name
+        .strip_prefix(".index.md.")
+        .or_else(|| name.strip_prefix(".feed.xml."))?
+        .strip_suffix(".tmp")?;
+    if !pid.bytes().all(|byte| byte.is_ascii_digit()) {
+        return None;
+    }
     let pid: u32 = pid.parse().ok()?;
     (pid > 0).then_some(pid)
 }
 
 /// Whether a process with `pid` exists (#385): `kill(pid, 0)` says so without signalling.
-/// Off Unix the answer is yes, so a fix never removes a temp file it cannot check.
+/// PIDs above `pid_t::MAX` are treated as alive so they never wrap negative and probe a
+/// process group. Off Unix the answer is yes, so a fix never removes a temp file it
+/// cannot check.
 #[cfg(unix)]
 fn pid_alive(pid: u32) -> bool {
+    let Ok(pid) = libc::pid_t::try_from(pid) else {
+        return true;
+    };
+    if pid <= 0 {
+        return true;
+    }
     // SAFETY: kill(pid, 0) sends no signal; it only reports whether the process exists.
-    let result = unsafe { libc::kill(pid as libc::pid_t, 0) };
+    let result = unsafe { libc::kill(pid, 0) };
     result == 0 || std::io::Error::last_os_error().raw_os_error() == Some(libc::EPERM)
 }
 
@@ -2796,4 +2810,26 @@ pub(super) fn run(root: &Path, args: DoctorArgs) -> Result<bool> {
         "findings": found.iter().map(Finding::json).collect::<Vec<_>>(),
     }))?;
     Ok(unresolved)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn temp_pid_only_matches_generated_knowledge_temp_basenames() {
+        assert_eq!(temp_pid(".index.md.12345.tmp"), Some(12345));
+        assert_eq!(temp_pid(".feed.xml.42.tmp"), Some(42));
+        assert_eq!(temp_pid(".notes.12345.tmp"), None);
+        assert_eq!(temp_pid(".index.md.0.tmp"), None);
+        assert_eq!(temp_pid(".index.md.+12.tmp"), None);
+        assert_eq!(temp_pid(".index.md.abc.tmp"), None);
+        assert_eq!(temp_pid("index.md.12345.tmp"), None);
+    }
+
+    #[test]
+    fn pid_alive_treats_pid_t_overflow_as_alive() {
+        assert!(pid_alive(u32::MAX));
+        assert!(pid_alive((i32::MAX as u32) + 1));
+    }
 }

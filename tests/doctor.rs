@@ -2440,3 +2440,80 @@ fn doctor_fixes_a_dead_writers_temp_and_keeps_a_live_one() {
     );
     std::fs::remove_file(fixture.root().join(&live_temp)).unwrap();
 }
+
+/// Regression: doctor only inspects Chough's two generated knowledge temp basenames
+/// (`.index.md.<digits>.tmp` and `.feed.xml.<digits>.tmp`) so user-named files like
+/// `.notes.999999.tmp` are never flagged or deleted, and PIDs above `i32::MAX` (including
+/// `u32::MAX`) are treated as alive so they never wrap negative in `kill(pid, 0)`.
+#[cfg(unix)]
+#[test]
+fn doctor_ignores_user_named_tmp_and_treats_overflow_pid_as_alive() {
+    let fixture = Fixture::new();
+    fixture.init();
+    let user_note = "knowledge/.notes.999999.tmp";
+    let user_journal = "knowledge/journal/.draft.999999.tmp";
+    let overflow_max = format!("knowledge/.index.md.{}.tmp", u32::MAX);
+    let overflow_min = format!("knowledge/.index.md.{}.tmp", (i32::MAX as u32) + 1);
+    fixture.write(user_note, "user notes\n");
+    fixture.write(user_journal, "user draft\n");
+    fixture.write(&overflow_max, "partial\n");
+    fixture.write(&overflow_min, "partial\n");
+
+    let (code, report) = doctor(&fixture, &[]);
+    assert_eq!(code, 1, "{report}");
+    let temps: Vec<&Value> = report["findings"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter(|finding| finding["kind"] == "stale_temp")
+        .collect();
+    assert_eq!(
+        temps.len(),
+        2,
+        "only generated temps should be flagged: {report}"
+    );
+    assert!(
+        temps.iter().all(|finding| {
+            let target = finding["target"].as_str().unwrap_or_default();
+            target == overflow_max || target == overflow_min
+        }),
+        "user-named temp file was flagged: {report}"
+    );
+
+    let (code, fixed) = doctor(&fixture, &["--fix"]);
+    assert_eq!(code, 1, "{fixed}");
+    assert!(
+        fixture.exists(user_note),
+        "user-named .notes temp was deleted"
+    );
+    assert!(
+        fixture.exists(user_journal),
+        "user-named .draft temp was deleted"
+    );
+    assert!(
+        fixture.exists(&overflow_max),
+        "u32::MAX temp was deleted instead of treated as alive"
+    );
+    assert!(
+        fixture.exists(&overflow_min),
+        "(i32::MAX + 1) temp was deleted instead of treated as alive"
+    );
+    for target in [&overflow_max, &overflow_min] {
+        let kept = fixed["findings"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|finding| {
+                finding["kind"] == "stale_temp"
+                    && finding["target"].as_str() == Some(target.as_str())
+            })
+            .unwrap_or_else(|| panic!("no finding for {target}: {fixed}"));
+        assert_eq!(kept["status"], "skipped", "{kept}");
+        assert!(
+            kept["reason"]
+                .as_str()
+                .is_some_and(|reason| reason.contains("still running")),
+            "{kept}"
+        );
+    }
+}

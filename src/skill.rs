@@ -599,6 +599,12 @@ const KNOWN_PREVIOUS: &[(&str, &str)] = &[
         "references/accept.md",
         "9a9b15511cdec529fd2c55f83b44098d4a0658aa1460a34e34bd4db5dda54ebe",
     ),
+    // v0.6.6 (tag at 8fb38fcd): the released stages reference, replaced when the
+    // bundle updated stage guidance, so a pristine 0.6.6 install updates cleanly.
+    (
+        "references/stages.md",
+        "0ec77336b564de6b8c8a11600399bbdc7ca3678a2458363f6a6f31f8090b3382",
+    ),
 ];
 
 /// Host names and project skill directories, matching the CorvidLabs skills installer.
@@ -1371,11 +1377,111 @@ mod released_digests {
         ),
     ];
 
+    /// Every bundle file as release 0.6.6 shipped it (tag `v0.6.6`, 8fb38fcd).
+    const RELEASED_0_6_6: &[(&str, &str)] = &[
+        (
+            "SKILL.md",
+            "163f12335b9573a379b153f00713f5f5a4115ffbbd59ffdb3596f3f9e40c02c5",
+        ),
+        (
+            "agents/openai.yaml",
+            "e61ad96fe5e2933c538d1ac775e7541a025d81fcd02804dc7c4d0fd215ed10f0",
+        ),
+        (
+            "references/accept.md",
+            "51680087aa10637eba2412b8ed0cafb381bf7d23816c483b39ac13f97fc54052",
+        ),
+        (
+            "references/bugs.md",
+            "5f0256167d9282c13a39acfb0471497874ca9e3cb2fa5c548a9f98889ddcb0ac",
+        ),
+        (
+            "references/build.md",
+            "993937395d73eca3ac0e6d8071eadba4d27d1bba458bb444ce63261ab1ea487f",
+        ),
+        (
+            "references/checkpoint.md",
+            "9bb532bfb2ffd1226d65a768e8cea9361fa302dbe19e124a17344714b86e8e76",
+        ),
+        (
+            "references/design.md",
+            "ac8d5c162ec4340c82ebe534dc5f5e68ddb503ff4a8a690075bee515ccfb4717",
+        ),
+        (
+            "references/intent.md",
+            "10cd3cbe76a8a56e6e931bed15a42d4ec1a10ccc8a9091fac3f60ca507856069",
+        ),
+        (
+            "references/librarian.md",
+            "547f86fa50858a9cd3bb106a2592fd8cb3672464d73f4ca5100a5362f4204410",
+        ),
+        (
+            "references/lifecycle.md",
+            "08bd4d3a5e3e8782af56dad1d8f2ecf9eb38ab64dab4598813c90a9bfb6afa10",
+        ),
+        (
+            "references/plan.md",
+            "87076147423c4d4d22b26e13cdbe66f28112b6065a3fbfdc5de573eb22c83008",
+        ),
+        (
+            "references/release.md",
+            "77aaf7a6a8538b44f232f845b9bcbc609e2b369527aaf512b5d4f63316bb1ed9",
+        ),
+        (
+            "references/roles.md",
+            "4995658517849e80e567a73eaf0399ec51123549a7e94649a17afa35ec40f20d",
+        ),
+        (
+            "references/stages.md",
+            "0ec77336b564de6b8c8a11600399bbdc7ca3678a2458363f6a6f31f8090b3382",
+        ),
+        (
+            "references/testing.md",
+            "e0606a121532369b8fc82505d3170cdd1a3446439da03d6dcccad71dbc953c19",
+        ),
+        (
+            "references/validate.md",
+            "1fd485b0b4720f6016a84015df958e17a9edf5fb1ccaecb9c9d8b2ad7e784f45",
+        ),
+        (
+            "templates/brief.md",
+            "816e40ecd47f39ac62e8f0f5e84a9e6277e3470221df1d9c80fff9d6bccb378e",
+        ),
+        (
+            "templates/bug-report.md",
+            "9998443e61450f0383c211a49121bfb07256b35ba7972302a02d0d67cc099476",
+        ),
+        (
+            "templates/cases.toml",
+            "e1ee1997d7d1b2f247fa3e5634b197726dc2a031c4f34578a54a8e9b0da517f3",
+        ),
+        (
+            "templates/frd.md",
+            "1492e0c5368df8762f09b2bb590a049f6dc88649c6003686951dddf6fe34b2bf",
+        ),
+        (
+            "templates/prototype/COMPANION.md",
+            "3e249d2df0a95fd167712e54a2078e75a1ebebc5c1066ef6ec6a1228b32e9655",
+        ),
+        (
+            "templates/prototype/index.html",
+            "366259957ea1289ac4c9046a4c65b42cb4a7228ab93006ca9396bc5840d612e3",
+        ),
+        (
+            "templates/prototype/styles.css",
+            "33c5c3beba2fb94e8e4674ac56f8cda230a0d2f5d091fc11faa42781558ff3af",
+        ),
+        (
+            "templates/review-findings.md",
+            "8a50dd8a1ea1afadffaf8b56f86d0031ada23ecc1f72569df3c3ff24642448b4",
+        ),
+    ];
+
     /// #351 (the tester's finding on #359): a file the current bundle replaces must be
     /// known as a previous release's, or `skill status` calls an untouched install
-    /// `edited` and `skill update` never updates it. Each 0.6.1 and 0.6.2 file is either
-    /// still current or listed in [`KNOWN_PREVIOUS`]. Add the next release's table here
-    /// when it ships.
+    /// `edited` and `skill update` never updates it. Each 0.6.1, 0.6.2 and 0.6.6 file is
+    /// either still current or listed in [`KNOWN_PREVIOUS`]. Add the next release's table
+    /// here when it ships.
     #[test]
     fn every_released_file_the_bundle_replaces_is_known_previous() {
         for (release, name, released) in RELEASED_0_6_1
@@ -1385,6 +1491,11 @@ mod released_digests {
                 RELEASED_0_6_2
                     .iter()
                     .map(|(name, digest)| ("0.6.2", name, digest)),
+            )
+            .chain(
+                RELEASED_0_6_6
+                    .iter()
+                    .map(|(name, digest)| ("0.6.6", name, digest)),
             )
         {
             let Some((_, content)) = BUNDLE.iter().find(|(bundled, _)| bundled == name) else {
