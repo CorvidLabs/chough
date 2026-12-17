@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "workflow_version": 2,
+  "workflow_origin_version": 2,
+  "id": "fix-approval-handoffs",
+  "slug": "fix-approval-handoffs",
+  "title": "Fix-approval-handoffs",
+  "description": "fix-approval-handoffs",
+  "kind": "feature",
+  "state": "verifying",
+  "canonical_applied": true,
+  "base_commit": "8fb38fcd3470d3ad67b21eca995972519ca3df16",
+  "created_at": 1797534227,
+  "updated_at": 1797534770,
+  "affected_specs": [
+    "cli",
+    "records"
+  ],
+  "affected_paths": [
+    "src/change.rs",
+    "src/humans.rs",
+    "src/checkpoint.rs",
+    "src/stage.rs",
+    "tests/change.rs",
+    "tests/relay.rs",
+    "changelog.d/2026-12-17-fix-approval-handoffs.md"
+  ],
+  "no_spec_change": true,
+  "no_spec_change_rationale": "Fixes #475, #476, and #487 (relayed approval actor resolution, already-recorded approval linking, and native specsync handoff annotations) without changing canonical specs.",
+  "acceptance_criteria": [
+    "Native specsync handoffs are annotated with chough change commands without duplicate Next lines (#476), chough change approve resolves --actor like a gate close (#475), and gate close links an already-recorded approval via exact structured field-boundary matching instead of re-approving (#487); fmt, clippy, and targeted tests pass."
+  ],
+  "selected_artifacts": [
+    "context",
+    "requirements",
+    "plan",
+    "tasks",
+    "testing",
+    "docs"
+  ],
+  "dependencies": [],
+  "answers": {
+    "architecture_risk": "no",
+    "constraints": "none",
+    "public_contract": "no"
+  }
+}
