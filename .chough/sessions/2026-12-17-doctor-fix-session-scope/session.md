@@ -26,6 +26,9 @@ waiting_on_human:
     opened: 2026-12-17T00:51:27Z
 run_consents: []
 next: Read scoped intent and native status, then choose the next action within the authorized scope.
+title: Scope chough doctor's session sweep to --session
+summary:
+  - "doctor --session now accepts an archived story and scopes the finished_session and unfinished_archive findings and fixes to that session; other findings stay repository-wide; an unknown name refuses as refused:session-not-found (REQ-cli-080). Verified: red-first test, doctor 38/38, case TC-cli-doctor-fix-session-scope passed."
 ---
 # Scope chough doctor's session sweep (finished_session, unfinished_archive) to the session --session names, an open session or an archived story, so a feature branch's doctor --fix leaves other sessions' cleanups alone
 

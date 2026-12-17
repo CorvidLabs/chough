@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
-  "workflow_version": 2,
+  "workflow_version": 3,
   "workflow_origin_version": 2,
   "id": "scope-doctor-session-sweep-to-the-named-session",
   "slug": "scope-doctor-session-sweep-to-the-named-session",
   "title": "Scope doctor session sweep to the named session",
   "description": "scope doctor session sweep to the named session",
   "kind": "bug_fix",
-  "state": "verifying",
+  "state": "archived",
   "canonical_applied": true,
   "base_commit": "091fe723c20c14911e7a9cb285024a4586b6f174",
   "created_at": 1797468461,
-  "updated_at": 1797468701,
+  "updated_at": 1797470467,
   "affected_specs": [
     "cli"
   ],

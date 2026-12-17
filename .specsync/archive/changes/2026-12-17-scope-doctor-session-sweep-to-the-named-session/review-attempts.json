@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "reviews": [
+    {
+      "schema_version": 2,
+      "change_id": "scope-doctor-session-sweep-to-the-named-session",
+      "reviewer": "Kyntrin",
+      "provenance": {
+        "schema_version": 1,
+        "provider": "github_actions_check",
+        "required_check": "SpecSync scoped review"
+      },
+      "verdict": "pass",
+      "implementation_commit": "56339949814b502d4700e06cbd828e06aaccbfb9",
+      "contract_digest": "f97674ee98402cf495ac1db4e536fcb8ef67762aea96c9336a4d7f695595da51",
+      "execution_digest": "671ea87374c5d317a1e5468f51bc21c44f3889239995d06dd7028ac93ffe2d1f",
+      "workspace_digest": "c5aa44a1a5a1ea300c8f4066312c27504c08f1e9c345a7e8b9c9b085aae2afbf",
+      "timestamp": 1797470457,
+      "relayed_by": {
+        "decided_by": "Kyntrin",
+        "words": "Aprovar #480",
+        "where": "Claude project thread decision card, 2026-12-17 01:18:46 UTC, answering 'Aprova o review de implementação do #480 (doctor --fix --session)?'; relayed by the project coordinator session",
+        "recorded_by": "claude-code-trlcg"
+      }
+    }
+  ]
+}

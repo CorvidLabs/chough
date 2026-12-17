@@ -1,0 +1,12 @@
+{
+  "schema_version": 2,
+  "change_id": "scope-doctor-session-sweep-to-the-named-session",
+  "implementation_commit": "56339949814b502d4700e06cbd828e06aaccbfb9",
+  "implementation_tree": "29ccab517c8dbb6e01f00900a7d95635fb5c94f1",
+  "contract_digest": "f97674ee98402cf495ac1db4e536fcb8ef67762aea96c9336a4d7f695595da51",
+  "workspace_digest": "c5aa44a1a5a1ea300c8f4066312c27504c08f1e9c345a7e8b9c9b085aae2afbf",
+  "closing_digest": "5fca4f0a94de8d58e70c147e313fdac10c22f1a273e6e2ef2edbcc56fe0cf3be",
+  "review_digest": "281e74470ffac9115bfdccd73959303b33f0f2e22fecc92ff2c1ed403dd67442",
+  "finalization_digest": "cdfc970f19b264b28e70768e15e48dcdaca0550083b8ba52f3fa9acc6466d624",
+  "timestamp": 1797470466
+}
