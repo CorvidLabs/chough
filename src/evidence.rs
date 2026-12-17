@@ -3009,9 +3009,6 @@ pub(super) fn holds_token(text: &str, id: &str) -> bool {
         .any(|part| part == id || part.trim_end_matches('.') == id)
 }
 
-/// The module another companion would hold `id` for: `REQ-<module>-<part>`, a valid
-/// module name whose `requirements.md` (read at any size) is not among those searched and holds
-/// the ID as a token. Reads neither the checkpoint nor native deltas.
 /// The spec folder of a `REQ-<module>-<n>` ID (REQ-cli-005): `specs/<module>/` when
 /// that folder exists, otherwise the one folder directly under `specs/` whose name reads
 /// as `<module>` with each `_` taken as `-`, since SpecSync writes a hyphen in the IDs
@@ -3039,6 +3036,9 @@ fn requirement_module(root: &Path, id: &str) -> Option<String> {
     }
 }
 
+/// The module another companion would hold `id` for: `REQ-<module>-<part>`, a valid
+/// module name whose `requirements.md` (read at any size) is not among those searched and holds
+/// the ID as a token. Reads neither the checkpoint nor native deltas.
 fn owning_module(root: &Path, id: &str, searched: &[String]) -> Option<String> {
     let module = requirement_module(root, id)?;
     let companion = format!("specs/{module}/requirements.md");
