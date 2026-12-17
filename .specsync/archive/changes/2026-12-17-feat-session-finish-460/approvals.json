@@ -1,0 +1,55 @@
+{
+  "approvals": [
+    {
+      "gate": "definition",
+      "actor": "antigravity-agent",
+      "timestamp": 1797537578,
+      "digest": "54b6d275aaca64135f10f48cc382286737c55b084f37d5eeeb3b520a6550aef7",
+      "note": null,
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "feat-session-finish-460",
+        "title": "Feat-session-finish-460",
+        "description": "feat-session-finish-460",
+        "kind": "feature",
+        "affected_specs": [
+          "cli",
+          "history"
+        ],
+        "affected_paths": [
+          "README.md",
+          "changelog.d/2026-12-17-feat-session-finish-460.md",
+          "docs/cli.md",
+          "src/sessions.rs",
+          "src/stage.rs",
+          "tests/doctor.rs",
+          "tests/next.rs",
+          "tests/sessions.rs",
+          "tests/stages.rs"
+        ],
+        "no_spec_change": true,
+        "no_spec_change_rationale": "Implements session finish command to archive stranded sessions and withdraw open gates (#460); no canonical spec changes required.",
+        "acceptance_criteria": [
+          "chough session finish archives a stranded session, records the stages it never walked, withdraws its open gates, and all targeted tests, fmt, clippy, and chough doctor pass."
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "no",
+          "constraints": "none",
+          "public_contract": "no"
+        }
+      },
+      "approved_delta_digests": {},
+      "approved_delta_bases": {}
+    },
+    {
+      "gate": "finalization",
+      "actor": "specsync:finalization",
+      "timestamp": 1797538011,
+      "digest": "c904fbc2befd12bbd6c2eb5316f51f64cb8f6f4a9023acc57290c61bc12210c1",
+      "note": "Same-PR finalization closing digest"
+    }
+  ],
+  "reopenings": []
+}

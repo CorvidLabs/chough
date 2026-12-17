@@ -491,6 +491,8 @@ fn both_forms_stay_within_the_cap_with_totals_for_large_records() {
 /// done_action's new-cycle steps, shared by the archived-not-done action.
 const NEW_CYCLE: &str = "Start a new cycle: chough stage reset --to intent --reason \"<why>\" (or --to plan when the approved intent already covers the new work), then chough change new \"<outcome>\" --spec <module> --path <path>, then chough checkpoint --native-change <id> --next-action \"<next step>\".";
 const RESET: &str = "chough stage reset --to intent --reason \"<why>\"";
+/// #460: a session left behind at an earlier stage is finished, not reset.
+const FINISH_FIRST: &str = "Finish this session first: chough session finish archives it, recording the stages it never walked. Then: ";
 /// After done the session is archived, so the next piece of work starts a new session
 /// (REQ-cli-021, corrected in the 0.6.0 plan's Delta corrections).
 const NEXT_WORK: &str = "Start the next piece of work in a new session: chough session new <key> --objective \"<outcome>\", then chough change new \"<outcome>\" --spec <module> --path <path>, then chough checkpoint --native-change <id> --next-action \"<next step>\".";
@@ -791,7 +793,7 @@ fn an_archived_change_before_done_names_a_new_cycle_not_continue() {
                 "{opening}Record done first: chough stage advance (accept to done is allowed), which archives this session. Then: {NEXT_WORK}"
             )
         } else {
-            format!("{opening}{NEW_CYCLE}")
+            format!("{opening}{FINISH_FIRST}{NEW_CYCLE}")
         };
         assert_eq!(full, expected, "status at {stage}");
         assert_eq!(action["action"], expected, "next at {stage}");
@@ -817,7 +819,7 @@ fn an_archived_change_before_done_names_a_new_cycle_not_continue() {
             if stage == "accept" {
                 "chough stage advance"
             } else {
-                RESET
+                "chough session finish"
             },
             "{stage}"
         );
@@ -874,10 +876,27 @@ fn an_archived_change_before_done_names_a_new_cycle_not_continue() {
             );
             assert_eq!(fixture.session()["stage"]["current"], "intent");
         } else {
-            let reset = run_suggested(&fixture, command);
-            assert_eq!(reset["applied"]["to"], "intent", "{reset}");
-            assert_eq!(fixture.session()["stage"]["current"], "intent", "{stage}");
-            assert_after_reset(&fixture, stage);
+            // #460: the suggested command finishes the stranded session instead of
+            // resetting it: the story records the stages never walked and archives.
+            // The stub's archived status stands in for the real archive; the
+            // finalization record a real SpecSync leaves is what `finished` reads.
+            let id = fixture.active_id();
+            fixture.write(
+                ".specsync/archive/changes/2026-12-16-old-change/finalization.json",
+                "{\"schema_version\": 2, \"change_id\": \"old-change\", \"timestamp\": 700}\n",
+            );
+            fixture.commit("the archived cycle");
+            let finished = run_suggested(&fixture, command);
+            assert_eq!(finished["finished"], id, "{finished}");
+            let story = fixture.read(&format!(".chough/archive/sessions/{id}.md"));
+            assert!(
+                story.contains("Finished without walking"),
+                "{stage}: {story}"
+            );
+            assert!(
+                story.contains("old-change was archived with its terminal evidence"),
+                "{stage}: {story}"
+            );
         }
         // The `--to plan` route starts the new cycle the same way.
         let fixture = archived_at(stage);

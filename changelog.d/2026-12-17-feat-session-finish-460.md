@@ -1,0 +1,2 @@
+- Added `chough session finish [key]` to archive a stranded open session whose native change was already archived with terminal evidence before the session reached `done`, recording the stages it never walked as a decision in the archived story (#460).
+- `chough session finish` withdraws any open human gates on the stranded session, marking them with `(withdrawn)` and a `withdrawn:` detail line in the archived story timeline and reporting them in `withdrawn_gates`, matching `chough session close` (#460).

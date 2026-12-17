@@ -92,6 +92,13 @@ pub(super) enum SessionCommand {
         #[arg(long)]
         reason: String,
     },
+    /// Finish an open session whose native change was archived before the session
+    /// reached done: record the stages it never walked, then archive it the way
+    /// accept to done does (#460). No native read. Defaults to the active session.
+    Finish {
+        /// The session to finish; the active session when absent.
+        key: Option<String>,
+    },
     /// Move an oversized or unreadable session folder, unparsed and byte for byte, into
     /// `.chough/archive/shelved/`.
     Shelve {
@@ -913,6 +920,7 @@ pub(super) fn run(root: &Path, command: SessionCommand) -> Result<()> {
             print_json(&json!({"schema_version":1,"active":current,"sessions":sessions}))
         }
         SessionCommand::Close { key, reason } => print_json(&close_session(root, &key, &reason)?),
+        SessionCommand::Finish { key } => print_json(&finish_session(root, key.as_deref())?),
         SessionCommand::Shelve { key } => {
             lock_project(root)?;
             // REQ-cli-037 (#372): a session folder's name is that folder; any other key
@@ -1598,8 +1606,112 @@ pub(super) fn remove_archived_folder(
 
 /// Archive open session `id` as finished, for `chough doctor --fix`.
 pub(super) fn archive_open(root: &Path, id: &str) -> Result<()> {
-    let session = read_at(root, &session_file(id))?;
+    let mut session = read_at(root, &session_file(id))?;
+    record_missed_stages(&mut session)?;
     archive(root, id, &session, "done").map(|_| ())
+}
+
+/// #460: `chough session finish` — finish a session whose native change was archived
+/// with its terminal evidence before the session reached done. The story records the
+/// stages it never walked, so it never reads as a walked cycle; abandoned work still
+/// closes with `session close`, and unfinished open work refuses.
+pub(super) fn finish_session(root: &Path, key: Option<&str>) -> Result<serde_json::Value> {
+    lock_project(root)?;
+    let id = match key {
+        Some(key) => resolve_open(root, key)?,
+        None => active(root)?,
+    };
+    let count = unfolded(root, &id)?;
+    ensure!(
+        count == 0,
+        "session {id} has {count} unfolded inbox entries; run `chough session use {id}` and `chough inbox fold` first"
+    );
+    let mut session = read_at(root, &session_file(&id))?;
+    ensure!(
+        finished(root, &session),
+        "session {id} is not finished: its stage is {} and no archived native change finalizes it, so there is nothing to finish. Abandoned work closes with `chough session close {id} --reason <why>`",
+        session.stage.current
+    );
+    // An open human gate is withdrawn as `chough checkpoint --clear-awaiting-human`
+    // does, one gate-closed entry each with no relayed decision, and named in the
+    // report: a session that ends before its gates never drops one silently (the
+    // close rule, REQ-history-006/012).
+    let withdrawn = std::mem::take(&mut session.awaiting_human);
+    let current_stage = session.stage.current.clone();
+    let queued = session.pending.len();
+    for gate in &withdrawn {
+        crate::stage::log_gate(
+            root,
+            &mut session,
+            crate::stage::GATE_CLOSED,
+            &current_stage,
+            gate,
+            None,
+        )?;
+    }
+    let note = "withdrawn at finish: the session ended before its gates".to_string();
+    for entry in session.pending.iter_mut().skip(queued) {
+        if entry.kind == crate::stage::GATE_CLOSED && entry.withdrawn.is_none() {
+            entry.withdrawn = Some(note.clone());
+        }
+    }
+    record_missed_stages(&mut session)?;
+    let report = archive(root, &id, &session, "done")?;
+    Ok(json!({
+        "schema_version": 1,
+        "finished": id,
+        "archived": report.story,
+        "kept": report.kept,
+        "withdrawn_gates": withdrawn,
+    }))
+}
+
+/// #460: a session finished before it reached done never walked its remaining stages;
+/// the story records that as a decision, so the archived session never reads as a cycle
+/// that was walked. A session already at done records nothing.
+fn record_missed_stages(session: &mut Checkpoint) -> Result<()> {
+    if session.stage.current == "done" {
+        return Ok(());
+    }
+    let change = session
+        .native_change
+        .as_deref()
+        .unwrap_or("the native change");
+    let decision = format!(
+        "Finished without walking {}: native change {change} was archived with its terminal evidence before this session reached them",
+        missed_stages(&session.stage.current)
+    );
+    ensure_text("decision", &decision)?;
+    session.decisions.push(decision);
+    checkpoint::validate_v2(session)
+}
+
+/// The main stages between `current` and done, in order, as one readable list (#460).
+fn missed_stages(current: &str) -> String {
+    let mut names: Vec<&str> = Vec::new();
+    let mut seen = false;
+    for (name, kind) in crate::stage::STAGES {
+        if *name == current {
+            seen = true;
+            continue;
+        }
+        if *kind == "terminal" {
+            break;
+        }
+        if seen {
+            names.push(name);
+        }
+    }
+    match names.len() {
+        0 => "the remaining stages".to_string(),
+        1 => names[0].to_string(),
+        2 => format!("{} and {}", names[0], names[1]),
+        many => format!(
+            "{before} and {}",
+            names[many - 1],
+            before = names[..many - 1].join(", ")
+        ),
+    }
 }
 
 /// Remove each file under `folder` whose exact bytes are committed at HEAD, keeping each

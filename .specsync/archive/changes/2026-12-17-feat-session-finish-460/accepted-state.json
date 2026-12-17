@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "workflow_version": 2,
+  "workflow_origin_version": 2,
+  "id": "feat-session-finish-460",
+  "slug": "feat-session-finish-460",
+  "title": "Feat-session-finish-460",
+  "description": "feat-session-finish-460",
+  "kind": "feature",
+  "state": "accepted",
+  "canonical_applied": true,
+  "base_commit": "7ead80cff74cd318dc9343759089c186de41e5af",
+  "created_at": 1797537462,
+  "updated_at": 1797538011,
+  "affected_specs": [
+    "history",
+    "cli"
+  ],
+  "affected_paths": [
+    "src/sessions.rs",
+    "src/stage.rs",
+    "README.md",
+    "docs/cli.md",
+    "tests/sessions.rs",
+    "tests/next.rs",
+    "tests/stages.rs",
+    "tests/doctor.rs",
+    "changelog.d/2026-12-17-feat-session-finish-460.md"
+  ],
+  "no_spec_change": true,
+  "no_spec_change_rationale": "Implements session finish command to archive stranded sessions and withdraw open gates (#460); no canonical spec changes required.",
+  "acceptance_criteria": [
+    "chough session finish archives a stranded session, records the stages it never walked, withdraws its open gates, and all targeted tests, fmt, clippy, and chough doctor pass."
+  ],
+  "selected_artifacts": [
+    "context",
+    "requirements",
+    "plan",
+    "tasks",
+    "testing",
+    "docs"
+  ],
+  "dependencies": [],
+  "answers": {
+    "architecture_risk": "no",
+    "constraints": "none",
+    "public_contract": "no"
+  }
+}
