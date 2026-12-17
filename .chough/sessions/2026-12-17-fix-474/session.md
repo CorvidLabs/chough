@@ -5,11 +5,11 @@ aliases: [fix-474]
 objective: "Several open sessions with no pointer refuse naming session use, session new and session close, with a bounded id list (REQ-cli-037, #474)"
 intent_scope: ""
 modules: []
-stage: plan
+stage: accept
 stage_status: active
 iteration: 1
 callers: []
-native_change: ""
+native_change: fix-474
 pr: ""
 criteria: [DRIVE-3]
 requirements: []
@@ -19,9 +19,13 @@ files: []
 observations: [2026-12-17-tc-cli-several-open-sessions-hint]
 bugs: []
 blockers: []
-waiting_on_human: []
+waiting_on_human:
+  - gate: Implementation review of fix-474
+    holds: accept
+    drives: review
+    opened: 2026-12-17T01:09:28Z
 run_consents: []
-next: Read scoped intent and native status, then choose the next action within the authorized scope.
+next: Continue accept
 ---
 # Several open sessions with no pointer refuse naming session use, session new and session close, with a bounded id list (REQ-cli-037, #474)
 
@@ -32,6 +36,8 @@ Several open sessions with no pointer refuse naming session use, session new and
 ## Where it stands
 
 ## Decisions and why
+
+- Kyntrin decided "Approve scope of fix-474": "Approve fix-474 scope" (Orch session chat (Claude Desktop), relayed by Orch, 2026-12-16); recorded by claude-code-chough; a relayed claim, not authenticated; ran specsync change approve fix-474 as Kyntrin
 
 ## What was verified
 
@@ -49,4 +55,42 @@ Several open sessions with no pointer refuse naming session use, session new and
   - by: claude-code
 - 2026-12-17T00:55:58Z · skip · design → plan · CLI message only, nothing visual ^t-a77672
   - revision: 091fe723c20c14911e7a9cb285024a4586b6f174
+  - by: claude-code
+- 2026-12-17T01:09:24Z · gate-opened · plan → plan · Approve scope of fix-474 ^t-2ab067
+  - native_change: fix-474
+  - revision: e92f4a14cc5f7427a6656833438fe943a27f2d9c
+  - holds: plan
+  - drives: approve
+  - by: claude-code
+- 2026-12-17T01:09:24Z · gate-closed · plan → plan · Approve scope of fix-474 ^t-ac0751
+  - native_change: fix-474
+  - revision: e92f4a14cc5f7427a6656833438fe943a27f2d9c
+  - relayed_by:
+    - decided_by: Kyntrin
+    - words: Approve fix-474 scope
+    - where: Orch session chat (Claude Desktop), relayed by Orch, 2026-12-16
+    - recorded_by: claude-code-chough
+    - native: specsync change approve fix-474
+    - actor: Kyntrin
+  - by: claude-code
+- 2026-12-17T01:09:26Z · advance · plan → build · native:verifying ^t-b533a9
+  - native_change: fix-474
+  - gate: native:verifying
+  - revision: e92f4a14cc5f7427a6656833438fe943a27f2d9c
+  - by: claude-code
+- 2026-12-17T01:09:27Z · advance · build → test · native:verifying ^t-1c3dec
+  - native_change: fix-474
+  - gate: native:verifying
+  - revision: e92f4a14cc5f7427a6656833438fe943a27f2d9c
+  - by: claude-code
+- 2026-12-17T01:09:28Z · advance · test → accept · native:verifying ^t-3913af
+  - native_change: fix-474
+  - gate: native:verifying
+  - revision: e92f4a14cc5f7427a6656833438fe943a27f2d9c
+  - by: claude-code
+- 2026-12-17T01:09:28Z · gate-opened · accept → accept · Implementation review of fix-474 ^t-a19080
+  - native_change: fix-474
+  - revision: e92f4a14cc5f7427a6656833438fe943a27f2d9c
+  - holds: accept
+  - drives: review
   - by: claude-code
