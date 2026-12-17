@@ -306,8 +306,84 @@ fn a_relayed_decision_never_touches_native_state_or_its_gate() {
     assert!(refused.contains("refused:native-draft"), "{refused}");
 }
 
-/// Withdrawing gates keeps working and records no relay and no decision; closing the
-/// only gate with a relay lets the same advance apply, in the legacy log too.
+/// #487: when the change's definition is already approved by the same decision — the
+/// same words and citation in the approval ledger's note — closing the gate that drives
+/// the approval records the closure and links the existing approval instead of running
+/// the native approve again and appending a second record. A decision the ledger does
+/// not hold still approves natively.
+#[cfg(unix)]
+#[test]
+fn closing_an_already_approved_decision_links_it_without_approving_again() {
+    let fixture = Fixture::new();
+    fixture.configure_human();
+    fixture.stubs();
+    fixture.native("draft");
+    fixture.init();
+    fixture.ok(&["stage", "advance", "--json"]);
+    fixture.ok(&["stage", "advance", "--json"]);
+    fixture.ok(&["checkpoint", "--native-change", "x"]);
+    fixture.write(
+        ".specsync/changes/x/state.json",
+        "{\"id\":\"x\",\"state\":\"draft\"}\n",
+    );
+    // The definition approval a `chough change approve` relay left: its note holds the
+    // decision's words and citation.
+    let ledger = concat!(
+        "{\"approvals\":[{\"gate\":\"definition\",\"actor\":\"SYNTHETIC-approver\",",
+        "\"note\":\"relayed=pi chat; decided-by=SYNTHETIC-human; words=Approve the scope; where=orc tab\"}],",
+        "\"reopenings\":[]}\n"
+    );
+    fixture.write(".specsync/changes/x/approvals.json", ledger);
+    fixture.ok(&["checkpoint", "--awaiting-human", "Scope approval of x"]);
+    fixture.write(".stub-count", "");
+    let before = fixture
+        .read(".specsync/changes/x/approvals.json");
+    let closed = fixture.ok(&close(
+        "Scope approval of x",
+        &relay(
+            "SYNTHETIC-human",
+            "Approve the scope",
+            "orc tab",
+            "SYNTHETIC-agent",
+        ),
+    ));
+    let calls = fs::read_to_string(fixture.root().join(".stub-calls")).unwrap_or_default();
+    assert_eq!(
+        fixture.native_calls(),
+        0,
+        "the native approve ran again: {calls}"
+    );
+    assert_eq!(
+        fixture.read(".specsync/changes/x/approvals.json"),
+        before,
+        "the ledger grew a second record"
+    );
+    assert_eq!(fixture.session()["awaiting_human"], json!([]), "{closed}");
+    let text = closed.to_string();
+    assert!(
+        text.contains("already approved"),
+        "the close does not say why no approval ran: {text}"
+    );
+
+    // A decision the ledger does not hold still approves natively.
+    fixture.ok(&["checkpoint", "--awaiting-human", "Scope approval of x"]);
+    fixture.write(".stub-count", "");
+    fixture.ok(&close(
+        "Scope approval of x",
+        &relay(
+            "SYNTHETIC-human",
+            "A different decision",
+            "orc tab, later",
+            "SYNTHETIC-agent",
+        ),
+    ));
+    let calls = fixture.read(".stub-calls");
+    assert_eq!(fixture.native_calls(), 1, "{calls}");
+    assert!(
+        calls.starts_with("change approve x --actor=SYNTHETIC-actor --note="),
+        "{calls}"
+    );
+}
 #[test]
 fn clearing_records_no_relay_and_a_relayed_close_lets_advance_apply() {
     let fixture = Fixture::new();

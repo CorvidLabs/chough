@@ -888,6 +888,40 @@ fn approved_digests(
     }
 }
 
+/// #487: Whether `change`'s approval ledger already records a definition approval for
+/// the same relayed decision: one whose note holds the decision's words and citation,
+/// whether the relay came through `chough change approve` or an earlier gate close. It
+/// reads the native ledger only, starts no process and copies nothing; a missing,
+/// malformed or silent ledger reads as "not yet", so a close approves as before.
+pub(super) fn decision_already_approved(
+    root: &Path,
+    change: &str,
+    words: &str,
+    place: &str,
+) -> bool {
+    let (words, place) = (words.trim(), place.trim());
+    if words.is_empty() || place.is_empty() {
+        return false;
+    }
+    let ledger = format!(".specsync/changes/{change}/approvals.json");
+    let Ok(Some(bytes)) = native_file(root, &ledger) else {
+        return false;
+    };
+    let Ok(value) = serde_json::from_slice::<Value>(&bytes) else {
+        return false;
+    };
+    let Some(approvals) = value.get("approvals").and_then(Value::as_array) else {
+        return false;
+    };
+    approvals.iter().any(|approval| {
+        approval.get("gate").and_then(Value::as_str) == Some("definition")
+            && approval
+                .get("note")
+                .and_then(Value::as_str)
+                .is_some_and(|note| note.contains(words) && note.contains(place))
+    })
+}
+
 /// Compare the deltas of `change` with the digests its effective definition approval
 /// recorded, as SpecSync 6.1.1 does before verification (REQ-cli-022, BUG-0020). It reads the
 /// native approval ledger and deltas only, starts no process and copies nothing.
