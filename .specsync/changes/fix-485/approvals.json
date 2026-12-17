@@ -1,0 +1,40 @@
+{
+  "approvals": [
+    {
+      "gate": "definition",
+      "actor": "antigravity-agent",
+      "timestamp": 1797481854,
+      "digest": "655ff3f4639b0e1ec29e5df888ceea759914486626a9a3995a33959e8a12e979",
+      "note": "Approved under Leif's Option 1 direction on CorvidLabs/chough#485 ('decouple Product, MSRV, Host matrix, Fledge / HI / SpecSync, and CI gate fixtures from needs: [archive] in .github/workflows/ci.yml so reviewers see real test results while a PR is at accept, while keeping Archive as a required merge gate'); covered scope: .github/workflows/ci.yml, tests/package.rs, docs/ci.md, .chough/cases/cli.cases.toml, changelog.d/2026-12-17-fix-485.md; limits: do not merge PR, self-ship as agent actor. Recorded by antigravity-agent.",
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "fix-485",
+        "title": "Fix 485",
+        "description": "fix 485",
+        "kind": "bug_fix",
+        "affected_specs": [],
+        "affected_paths": [
+          ".chough/cases/cli.cases.toml",
+          ".github/workflows/ci.yml",
+          "changelog.d/2026-12-17-fix-485.md",
+          "docs/ci.md",
+          "tests/package.rs"
+        ],
+        "no_spec_change": true,
+        "no_spec_change_rationale": "CI workflow dependency adjustment in .github/workflows/ci.yml with matching package test and docs/ci.md updates; no canonical spec requirement changes",
+        "acceptance_criteria": [
+          "Product, MSRV, Fledge / HI / SpecSync, Host matrix self-test, and CI gate fixtures in .github/workflows/ci.yml do not depend on archive-gate; Archive remains a standalone required merge gate and SpecSync Archive shards still need archive-gate; ci.yml parses cleanly as YAML; tests/package.rs verifies the decoupled CI jobs; docs/ci.md reflects the decoupled workflow"
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "no",
+          "public_contract": "no"
+        }
+      },
+      "approved_delta_digests": {},
+      "approved_delta_bases": {}
+    }
+  ],
+  "reopenings": []
+}

@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "workflow_version": 2,
+  "workflow_origin_version": 2,
+  "id": "fix-485",
+  "slug": "fix-485",
+  "title": "Fix 485",
+  "description": "fix 485",
+  "kind": "bug_fix",
+  "state": "verifying",
+  "canonical_applied": true,
+  "base_commit": "651a6792c21af334440d339e3080608fcd542cbd",
+  "created_at": 1797481760,
+  "updated_at": 1797482060,
+  "affected_specs": [],
+  "affected_paths": [
+    ".github/workflows/ci.yml",
+    "tests/package.rs",
+    "docs/ci.md",
+    ".chough/cases/cli.cases.toml",
+    "changelog.d/2026-12-17-fix-485.md"
+  ],
+  "no_spec_change": true,
+  "no_spec_change_rationale": "CI workflow dependency adjustment in .github/workflows/ci.yml with matching package test and docs/ci.md updates; no canonical spec requirement changes",
+  "acceptance_criteria": [
+    "Product, MSRV, Fledge / HI / SpecSync, Host matrix self-test, and CI gate fixtures in .github/workflows/ci.yml do not depend on archive-gate; Archive remains a standalone required merge gate and SpecSync Archive shards still need archive-gate; ci.yml parses cleanly as YAML; tests/package.rs verifies the decoupled CI jobs; docs/ci.md reflects the decoupled workflow"
+  ],
+  "selected_artifacts": [
+    "context",
+    "testing",
+    "tasks",
+    "design"
+  ],
+  "dependencies": [],
+  "answers": {
+    "architecture_risk": "no",
+    "public_contract": "no"
+  }
+}
