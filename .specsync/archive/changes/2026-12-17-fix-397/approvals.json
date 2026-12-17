@@ -91,6 +91,13 @@
         "where": "Orch session chat (Claude Desktop), relayed by Orch, 2026-12-16",
         "recorded_by": "claude-code-chough"
       }
+    },
+    {
+      "gate": "finalization",
+      "actor": "specsync:finalization",
+      "timestamp": 1797470187,
+      "digest": "7ec57990f8bff08752f163538a7e6d295d73440717396df5848f8dcc92187f36",
+      "note": "Same-PR finalization closing digest"
     }
   ],
   "reopenings": []
