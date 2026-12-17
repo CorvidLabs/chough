@@ -1,0 +1,23 @@
+# REQ-cli-079 (DRIVE-24): the ephemeral_tmp_path advisory ignores project-relative
+# tmp folders and still reports absolute paths under the system temp root.
+profile = "chough-testing/1"
+module = "cli"
+
+[[case]]
+id = "TC-cli-doctor-tmp-path-relative"
+title = "ephemeral_tmp_path ignores project-relative tmp folders"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["DRIVE-24"]
+requirements = ["REQ-cli-079"]
+paths = ["src/doctor.rs", "tests/doctor.rs"]
+environments = ["local", "local-macos-arm64", "ci-linux"]
+artifacts = ["test-log"]
+expected = ["tests/doctor.rs::doctor_ephemeral_tmp_path_ignores_project_relative_tmp_folders passes"]
+
+[case.bind]
+adapter = "command"
+argv = ["cargo", "test", "--locked", "--test", "doctor", "--", "--exact", "doctor_ephemeral_tmp_path_ignores_project_relative_tmp_folders"]
+expect_output = ["test doctor_ephemeral_tmp_path_ignores_project_relative_tmp_folders ... ok", "test result: ok. 1 passed"]
+timeout_seconds = 600

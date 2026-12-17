@@ -1,0 +1,77 @@
+---
+kind: session
+id: 2026-12-17-doctor-tmp-path-relative
+aliases: [doctor-tmp-path-relative]
+objective: Stop chough doctor's ephemeral_tmp_path advisory from flagging project-relative paths such as ./tmp/ or target/tmp/; only absolute system temp roots count
+intent_scope: ""
+modules: []
+stage: accept
+stage_status: active
+iteration: 1
+callers: []
+native_change: ephemeral-tmp-path-ignores-project-relative-tmp-folders
+pr: ""
+criteria: [DRIVE-24]
+requirements: []
+cases: [TC-cli-doctor-tmp-path-relative]
+design: []
+files: []
+observations: [2026-12-17-tc-cli-doctor-tmp-path-relative]
+bugs: []
+blockers: []
+waiting_on_human:
+  - gate: Implementation review of ephemeral-tmp-path-ignores-project-relative-tmp-folders
+    holds: accept
+    drives: review
+    opened: 2026-12-17T01:01:11Z
+run_consents: []
+next: Read scoped intent and native status, then choose the next action within the authorized scope.
+---
+# Stop chough doctor's ephemeral_tmp_path advisory from flagging project-relative paths such as ./tmp/ or target/tmp/; only absolute system temp roots count
+
+## Goal
+
+Stop chough doctor's ephemeral_tmp_path advisory from flagging project-relative paths such as ./tmp/ or target/tmp/; only absolute system temp roots count
+
+## Where it stands
+
+## Decisions and why
+
+## What was verified
+
+- [Ran cargo test --locked --test doctor -- --exact doctor_ephemeral_tmp_path_ignores_project_relative_tmp_folders for TC-cli-doctor-tmp-path-relative: passed (exit 0).](evidence/2026-12-17-tc-cli-doctor-tmp-path-relative.md)
+
+## Open threads
+
+## Timeline
+
+- 2026-12-17T00:58:29Z · start · intent → intent · Stop chough doctor's ephemeral_tmp_path advisory from flagging project-relative paths such as ./tmp/ or target/tmp/; only absolute system temp roots count ^t-56720b
+  - revision: 091fe723c20c14911e7a9cb285024a4586b6f174
+  - by: claude-code (hc trlcg)
+- 2026-12-17T00:58:29Z · advance · intent → design · Intent held by DRIVE-24 and REQ-cli-079; a false-positive fix found in the audit of #472 ^t-d959cf
+  - revision: 091fe723c20c14911e7a9cb285024a4586b6f174
+  - by: claude-code (hc trlcg)
+- 2026-12-17T00:58:29Z · skip · design → plan · CLI JSON output only; no visuals ^t-8c94d4
+  - revision: 091fe723c20c14911e7a9cb285024a4586b6f174
+  - by: claude-code (hc trlcg)
+- 2026-12-17T00:59:05Z · advance · plan → build · native:approved ^t-7d3534
+  - native_change: ephemeral-tmp-path-ignores-project-relative-tmp-folders
+  - gate: native:approved
+  - revision: 091fe723c20c14911e7a9cb285024a4586b6f174
+  - by: claude-code (hc trlcg)
+- 2026-12-17T01:01:04Z · advance · build → test · native:approved ^t-9b36f8
+  - native_change: ephemeral-tmp-path-ignores-project-relative-tmp-folders
+  - gate: native:approved
+  - revision: 091fe723c20c14911e7a9cb285024a4586b6f174
+  - by: claude-code (hc trlcg)
+- 2026-12-17T01:01:11Z · advance · test → accept · native:approved ^t-745c4c
+  - native_change: ephemeral-tmp-path-ignores-project-relative-tmp-folders
+  - gate: native:approved
+  - revision: 091fe723c20c14911e7a9cb285024a4586b6f174
+  - by: claude-code (hc trlcg)
+- 2026-12-17T01:01:11Z · gate-opened · accept → accept · Implementation review of ephemeral-tmp-path-ignores-project-relative-tmp-folders ^t-e4993f
+  - native_change: ephemeral-tmp-path-ignores-project-relative-tmp-folders
+  - revision: 091fe723c20c14911e7a9cb285024a4586b6f174
+  - holds: accept
+  - drives: review
+  - by: claude-code (hc trlcg)

@@ -1,0 +1,42 @@
+{
+  "approvals": [
+    {
+      "gate": "definition",
+      "actor": "claude-code-trlcg",
+      "timestamp": 1797469144,
+      "digest": "8927fee5b5435638965f52234152e11d434ebe0d1e1816458b37c31a3116ec42",
+      "note": "relayed=pi chat; decided-by=claude-code-trlcg; words=Agent-driven scope approval on standing authority: Kyn asked (relayed by the project coordinator, 2026-12-17) to file or fix real defects from the audit of #469-#472 in their own cycle, under Leif's 2026-12-15 dogfood self-ship ruling as cited by merged PRs #469-#472. Scope: ephemeral_tmp_path ignores project-relative tmp folders; merge and release stay with Leif.; where=Project coordinator brief to claude-code-trlcg, 2026-12-17 about 00:35 UTC; no human decided at a Chough gate; recorded-by=claude-code-trlcg",
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "ephemeral-tmp-path-ignores-project-relative-tmp-folders",
+        "title": "Ephemeral tmp path ignores project relative tmp folders",
+        "description": "ephemeral tmp path ignores project relative tmp folders",
+        "kind": "bug_fix",
+        "affected_specs": [
+          "cli"
+        ],
+        "affected_paths": [
+          ".chough/cases/cli.doctor-tmp-path-relative.cases.toml",
+          "changelog.d/2026-12-17-doctor-tmp-path-relative.md",
+          "src/doctor.rs",
+          "tests/doctor.rs"
+        ],
+        "no_spec_change": true,
+        "no_spec_change_rationale": "REQ-cli-079 already says a system temp directory path; the check now matches that wording",
+        "acceptance_criteria": [
+          "chough doctor's advisory ephemeral_tmp_path finding fires for an open session evidence file naming an absolute path under the system temp root (tmp at the filesystem root, or macOS's private tmp) and not for a project-relative path whose segments include a tmp folder, such as a tmp folder under the project or under target."
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "no",
+          "constraints": "Advisory only; no native read (REQ-cli-079)",
+          "public_contract": "no"
+        }
+      },
+      "approved_delta_digests": {},
+      "approved_delta_bases": {}
+    }
+  ],
+  "reopenings": []
+}
