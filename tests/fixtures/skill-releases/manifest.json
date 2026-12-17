@@ -2,7 +2,7 @@
   "current_bundle_sha256": {
     "SKILL.md": "163f12335b9573a379b153f00713f5f5a4115ffbbd59ffdb3596f3f9e40c02c5",
     "agents/openai.yaml": "e61ad96fe5e2933c538d1ac775e7541a025d81fcd02804dc7c4d0fd215ed10f0",
-    "references/accept.md": "9a9b15511cdec529fd2c55f83b44098d4a0658aa1460a34e34bd4db5dda54ebe",
+    "references/accept.md": "51680087aa10637eba2412b8ed0cafb381bf7d23816c483b39ac13f97fc54052",
     "references/bugs.md": "5f0256167d9282c13a39acfb0471497874ca9e3cb2fa5c548a9f98889ddcb0ac",
     "references/build.md": "993937395d73eca3ac0e6d8071eadba4d27d1bba458bb444ce63261ab1ea487f",
     "references/checkpoint.md": "9bb532bfb2ffd1226d65a768e8cea9361fa302dbe19e124a17344714b86e8e76",

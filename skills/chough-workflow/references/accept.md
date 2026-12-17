@@ -82,6 +82,25 @@ If SpecSync refuses that actor, stop and report it; never retry as the human:
 specsync change review <id> --reviewer "<agent>-<terminal>" --verdict pass
 ```
 
+### Self-ship with no configured human
+
+On a dogfood repository with no configured `[[human]]`, an `--awaiting-human` review
+gate opened earlier cannot be closed: `--close-gate`, on `chough checkpoint` or
+`chough change ship`, needs `--decided-by` to name a configured human and refuses as
+`refused:human-identity-unknown`, and `chough change ship` without the relay refuses as
+`refused:gate-open`. Only when the standing authority above covers acceptance, recover
+in this order, and never name the human as the reviewer:
+
+1. `chough checkpoint --clear-awaiting-human`: withdraws the open gates and records no
+   decision.
+2. Record the review in the agent's own name, as above, quoting the authority.
+3. `chough change ship <id>`, with no relay, since no gate is open.
+4. If the session is still at accept, `chough stage advance --reason "<agent review:
+   who, the authority and where it was given>"`.
+
+The Timeline keeps the withdrawal, the direct native write and the reason, so a reader
+sees that an agent, not a human, accepted the change.
+
 To present several gates at once, run `chough gate list`. It numbers them, each with
 a one-screen summary and its digest. Record the human's one reply with `chough gate
 record <list> --gates <n>,… --decided-by … --words … --where … --recorded-by …`. For the

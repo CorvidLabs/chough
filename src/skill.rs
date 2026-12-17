@@ -592,6 +592,13 @@ const KNOWN_PREVIOUS: &[(&str, &str)] = &[
         "references/testing.md",
         "412d52c94f475024259674fa14637bfa6c47cba85cf262a3eb0f2989c9ce0344",
     ),
+    // v0.6.5 and main 091fe723, the accept reference before the self-ship recovery
+    // with no configured human. A pristine install of it is known-outdated, so
+    // `chough skill update` replaces it (REQ-cli-016).
+    (
+        "references/accept.md",
+        "9a9b15511cdec529fd2c55f83b44098d4a0658aa1460a34e34bd4db5dda54ebe",
+    ),
 ];
 
 /// Host names and project skill directories, matching the CorvidLabs skills installer.
