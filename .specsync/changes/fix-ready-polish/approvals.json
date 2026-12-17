@@ -1,0 +1,48 @@
+{
+  "approvals": [
+    {
+      "gate": "definition",
+      "actor": "antigravity-agent",
+      "timestamp": 1797534417,
+      "digest": "74ee34114a9f4b1815d904e10bc260e1dc74186088cd189a484ed44b9932bb24",
+      "note": null,
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "fix-ready-polish",
+        "title": "Fix-ready-polish",
+        "description": "fix-ready-polish",
+        "kind": "feature",
+        "affected_specs": [
+          "cli"
+        ],
+        "affected_paths": [
+          ".agents/skills/chough-workflow/references/stages.md",
+          "AGENTS.md",
+          "changelog.d/2026-12-17-fix-ready-polish.md",
+          "skills/chough-workflow/references/stages.md",
+          "src/evidence.rs",
+          "src/ready.rs",
+          "tests/fixtures/skill-releases/manifest.json",
+          "tests/native.rs",
+          "tests/ready.rs",
+          "tests/skill_releases.rs"
+        ],
+        "no_spec_change": true,
+        "no_spec_change_rationale": "Bug fixes and test/doc polish (#483, #484, #486) within existing canonical specs; no canonical spec changes.",
+        "acceptance_criteria": [
+          "Underscore module requirement owners resolve against specs/ (#483), fragment date rule is documented as the session's UTC date (#484), native test skips with a clear reason when hi is a fledge shim (#486), and fmt/clippy/targeted tests/chough doctor pass."
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "no",
+          "constraints": "none",
+          "public_contract": "no"
+        }
+      },
+      "approved_delta_digests": {},
+      "approved_delta_bases": {}
+    }
+  ],
+  "reopenings": []
+}
