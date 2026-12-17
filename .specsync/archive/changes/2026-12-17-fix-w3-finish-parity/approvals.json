@@ -1,0 +1,56 @@
+{
+  "approvals": [
+    {
+      "gate": "definition",
+      "actor": "antigravity-agent",
+      "timestamp": 1797541398,
+      "digest": "6cca5951d7e1c3e60cc09983a2da143661ddcf405ce7d9eebc0104c7ea399bac",
+      "note": null,
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "fix-w3-finish-parity",
+        "title": "Fix-w3-finish-parity",
+        "description": "fix-w3-finish-parity",
+        "kind": "feature",
+        "affected_specs": [
+          "cli",
+          "history"
+        ],
+        "affected_paths": [
+          ".agents/skills/chough-workflow/references/stages.md",
+          "changelog.d/2026-12-17-fix-w3-finish-parity.md",
+          "docs/cli.md",
+          "skills/chough-workflow/references/stages.md",
+          "src/doctor.rs",
+          "src/main.rs",
+          "src/sessions.rs",
+          "tests/fixtures/skill-releases/manifest.json",
+          "tests/sessions.rs",
+          "tests/skill_releases.rs"
+        ],
+        "no_spec_change": true,
+        "no_spec_change_rationale": "Parity and discoverability fixes for existing #460 session finish behavior without changing canonical specs",
+        "acceptance_criteria": [
+          "session finish writes the shipped journal post and deferred librarian hint, doctor --fix archives finished sessions through session finish's full path, session --help names finish, stages.md and its .agents mirror name session finish, and cargo fmt/clippy/targeted tests pass"
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "no",
+          "constraints": "none",
+          "public_contract": "no"
+        }
+      },
+      "approved_delta_digests": {},
+      "approved_delta_bases": {}
+    },
+    {
+      "gate": "finalization",
+      "actor": "specsync:finalization",
+      "timestamp": 1797541656,
+      "digest": "114dc4b8fd994f83ac7e06dae4b13c857a351ac8142e624bff8166034af292b0",
+      "note": "Same-PR finalization closing digest"
+    }
+  ],
+  "reopenings": []
+}

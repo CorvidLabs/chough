@@ -1604,13 +1604,6 @@ pub(super) fn remove_archived_folder(
     remove_committed_except(root, &format!("{DIR}/{id}"), unheld)
 }
 
-/// Archive open session `id` as finished, for `chough doctor --fix`.
-pub(super) fn archive_open(root: &Path, id: &str) -> Result<()> {
-    let mut session = read_at(root, &session_file(id))?;
-    record_missed_stages(&mut session)?;
-    archive(root, id, &session, "done").map(|_| ())
-}
-
 /// #460: `chough session finish` — finish a session whose native change was archived
 /// with its terminal evidence before the session reached done. The story records the
 /// stages it never walked, so it never reads as a walked cycle; abandoned work still
@@ -1657,12 +1650,18 @@ pub(super) fn finish_session(root: &Path, key: Option<&str>) -> Result<serde_jso
     }
     record_missed_stages(&mut session)?;
     let report = archive(root, &id, &session, "done")?;
+    // REQ-records-011: the journal post a move into done writes for its own session;
+    // the librarian refreshes the vault at release, not here, as #490 defers it.
+    let post = crate::journal::post_for_done(root, &id);
+    let index = crate::library::refresh_at_done(root);
     Ok(json!({
         "schema_version": 1,
         "finished": id,
         "archived": report.story,
         "kept": report.kept,
         "withdrawn_gates": withdrawn,
+        "journal_post": post,
+        "librarian_index": index,
     }))
 }
 

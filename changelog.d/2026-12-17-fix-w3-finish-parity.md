@@ -1,0 +1,3 @@
+- `chough session finish` now writes the shipped journal post and deferred librarian hint identically to moving a session into `done` (Refs #460).
+- `chough doctor --fix` now archives finished sessions through `chough session finish`'s full path for journal, gate-withdrawal, and story-archiving parity (Refs #460).
+- Surfaced `finish` in `chough session --help` and named `chough session finish` as the stranded-session exit in `stages.md` and its `.agents/` mirror (Refs #460).

@@ -57,6 +57,11 @@ intent, contract, acceptance criteria or scope change. Follow `chough change
 status`; Chough never changes native state. Dependent design approval, test
 observations and evidence named in the refresh list must be redone by their owners.
 
+A session whose native change was archived before the session reached done is
+stranded: `chough session finish [key]` (#460) records the stages it never
+walked, withdraws its open gates and archives the story the way a move into
+done does. `chough stage reset` is not that exit.
+
 ## intent
 
 - Purpose: capture what the human wants and derive an appropriately sized FRD.

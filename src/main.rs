@@ -193,7 +193,7 @@ enum Commands {
         #[command(subcommand)]
         command: skill::SkillCommand,
     },
-    /// Sessions per objective or native change: new, use, list, close, shelve.
+    /// Sessions per objective or native change: new, use, list, close, finish, shelve.
     Session {
         #[command(subcommand)]
         command: sessions::SessionCommand,
