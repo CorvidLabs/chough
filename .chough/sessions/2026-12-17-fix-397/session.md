@@ -5,7 +5,7 @@ aliases: [fix-397]
 objective: "evidence add --requirement resolves a module whose spec folder spells - as _ (REQ-cli-005, #397)"
 intent_scope: ""
 modules: []
-stage: accept
+stage: done
 stage_status: active
 iteration: 1
 callers: []
@@ -22,13 +22,9 @@ observations:
   - 2026-12-17-tc-cli-evidence-underscore-module-a6f6b7
 bugs: []
 blockers: []
-waiting_on_human:
-  - gate: Implementation review of fix-397
-    holds: accept
-    drives: review
-    opened: 2026-12-17T01:09:00Z
+waiting_on_human: []
 run_consents: []
-next: Continue accept
+next: Continue done
 ---
 # evidence add --requirement resolves a module whose spec folder spells - as _ (REQ-cli-005, #397)
 
@@ -41,6 +37,7 @@ evidence add --requirement resolves a module whose spec folder spells - as _ (RE
 ## Decisions and why
 
 - Kyntrin decided "Approve scope of fix-397: evidence add resolves REQ-<module>-<n> to a specs/ folder spelling - as _ (src/evidence.rs, tests/cli.rs, docs/cli.md, REQ-cli-005 delta, changelog fragment, case file)": "Approve fix-397 scope." (Orch session chat (Claude Desktop), relayed by Orch, 2026-12-16); recorded by claude-code-chough; a relayed claim, not authenticated; ran specsync change approve fix-397 as Kyntrin
+- Kyntrin decided "Implementation review of fix-397": "Fix the doc comment, then Ship fix-397 and Ship fix-474" (Orch session chat (Claude Desktop), relayed by Orch, 2026-12-16); recorded by claude-code-chough; a relayed claim, not authenticated; ran specsync change review fix-397 as Kyntrin with verdict pass
 
 ## What was verified
 
@@ -97,4 +94,20 @@ evidence add --requirement resolves a module whose spec folder spells - as _ (RE
   - revision: 1efa5ddb0fe7644013a681d70a2bc8068eb10ce4
   - holds: accept
   - drives: review
+  - by: claude-code
+- 2026-12-17T01:17:12Z · gate-closed · accept → accept · Implementation review of fix-397 ^t-c03ed1
+  - native_change: fix-397
+  - revision: 3a69839f0f4a0fb77b733d9cc061c5c662a33831
+  - relayed_by:
+    - decided_by: Kyntrin
+    - words: Fix the doc comment, then Ship fix-397 and Ship fix-474
+    - where: Orch session chat (Claude Desktop), relayed by Orch, 2026-12-16
+    - recorded_by: claude-code-chough
+    - native: specsync change review fix-397
+    - actor: Kyntrin
+  - by: claude-code
+- 2026-12-17T01:17:13Z · advance · accept → done · native:archived ^t-f7277d
+  - native_change: fix-397
+  - gate: native:archived
+  - revision: 3a69839f0f4a0fb77b733d9cc061c5c662a33831
   - by: claude-code
