@@ -1,0 +1,41 @@
+{
+  "approvals": [
+    {
+      "gate": "definition",
+      "actor": "antigravity-agent",
+      "timestamp": 1797541379,
+      "digest": "d29ccb70ccb05a2caa9fc77589cace6d758439b6120e1a7ff5a74729b163756b",
+      "note": null,
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "fix-journal-placeholder-slug",
+        "title": "Fix-journal-placeholder-slug",
+        "description": "fix-journal-placeholder-slug",
+        "kind": "feature",
+        "affected_specs": [
+          "records"
+        ],
+        "affected_paths": [
+          ".gitignore",
+          "changelog.d/2026-12-17-fix-journal-placeholder-slug.md",
+          "src/journal.rs",
+          "tests/journal.rs"
+        ],
+        "no_spec_change": true,
+        "no_spec_change_rationale": "Bug fix for placeholder objective journal slug fallback and gitignore hygiene; canonical specs do not change.",
+        "acceptance_criteria": [
+          "Closing or finishing a session whose objective is empty or still the default placeholder writes a journal post titled and slugged from the session ID rather than describe-the-current-objective-before-beginning-work; regression test in tests/journal.rs passes; .gitignore ignores __pycache__/ and *.pyc."
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "no",
+          "public_contract": "no"
+        }
+      },
+      "approved_delta_digests": {},
+      "approved_delta_bases": {}
+    }
+  ],
+  "reopenings": []
+}

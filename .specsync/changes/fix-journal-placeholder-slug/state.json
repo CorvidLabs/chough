@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "workflow_version": 2,
+  "workflow_origin_version": 2,
+  "id": "fix-journal-placeholder-slug",
+  "slug": "fix-journal-placeholder-slug",
+  "title": "Fix-journal-placeholder-slug",
+  "description": "fix-journal-placeholder-slug",
+  "kind": "feature",
+  "state": "verifying",
+  "canonical_applied": true,
+  "base_commit": "f720b68f807e51db90dd53a40ca1ff5a803231d2",
+  "created_at": 1797541272,
+  "updated_at": 1797541563,
+  "affected_specs": [
+    "records"
+  ],
+  "affected_paths": [
+    "src/journal.rs",
+    "tests/journal.rs",
+    ".gitignore",
+    "changelog.d/2026-12-17-fix-journal-placeholder-slug.md"
+  ],
+  "no_spec_change": true,
+  "no_spec_change_rationale": "Bug fix for placeholder objective journal slug fallback and gitignore hygiene; canonical specs do not change.",
+  "acceptance_criteria": [
+    "Closing or finishing a session whose objective is empty or still the default placeholder writes a journal post titled and slugged from the session ID rather than describe-the-current-objective-before-beginning-work; regression test in tests/journal.rs passes; .gitignore ignores __pycache__/ and *.pyc."
+  ],
+  "selected_artifacts": [
+    "context",
+    "requirements",
+    "plan",
+    "tasks",
+    "testing",
+    "docs"
+  ],
+  "dependencies": [],
+  "answers": {
+    "architecture_risk": "no",
+    "public_contract": "no"
+  }
+}
