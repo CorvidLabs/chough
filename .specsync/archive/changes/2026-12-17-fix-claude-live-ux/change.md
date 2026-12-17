@@ -1,6 +1,6 @@
 ---
 id: fix-claude-live-ux
-state: approved
+state: archived
 type: feature
 base_commit: ef45704596fdffb76953f58c9dcdf84c5e634171
 ---

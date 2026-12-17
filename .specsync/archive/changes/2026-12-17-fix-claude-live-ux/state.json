@@ -7,10 +7,11 @@
   "title": "Fix-claude-live-ux",
   "description": "fix-claude-live-ux",
   "kind": "feature",
-  "state": "approved",
+  "state": "archived",
+  "canonical_applied": true,
   "base_commit": "ef45704596fdffb76953f58c9dcdf84c5e634171",
   "created_at": 1797546524,
-  "updated_at": 1797546773,
+  "updated_at": 1797547371,
   "affected_specs": [
     "records",
     "cli"

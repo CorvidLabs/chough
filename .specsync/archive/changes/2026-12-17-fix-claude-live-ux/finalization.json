@@ -1,0 +1,12 @@
+{
+  "schema_version": 2,
+  "change_id": "fix-claude-live-ux",
+  "implementation_commit": "a30d60010582818c44eabb2110433a38babda8ec",
+  "implementation_tree": "c62b1917fd9a7725614250e74e73311a4ee79202",
+  "contract_digest": "a765d339cecd55b7f1b5f57cceeb497cc0ace817053b21d3e4bfcf403331106a",
+  "workspace_digest": "6d331b9d7964de0490556736d042e9a295a17c36d4fcd231d802530c4122592d",
+  "closing_digest": "f23fa632e421a1d0a535e0b8c9dda953ee2f25a419022a45b4287d63608c92b7",
+  "review_digest": "bd133c8ab20ce5e241ba24acbde13f932928782f03b08b8a9cf4db44a0ed3d78",
+  "finalization_digest": "de3e060fa9cef5fa9da293823f53e269700a6074cf81000c45f74907c2f063dd",
+  "timestamp": 1797547368
+}
