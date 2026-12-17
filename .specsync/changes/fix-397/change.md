@@ -1,6 +1,6 @@
 ---
 id: fix-397
-state: implementing
+state: verifying
 type: bug_fix
 base_commit: 091fe723c20c14911e7a9cb285024a4586b6f174
 ---
