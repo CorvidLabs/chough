@@ -1,0 +1,12 @@
+{
+  "schema_version": 2,
+  "change_id": "fix-ready-polish",
+  "implementation_commit": "1c8cf6177d486759f44e2d234e7e623c41d47f46",
+  "implementation_tree": "4b9405d0a8eed4486d9e994cb46b52bd0a812b2c",
+  "contract_digest": "74ee34114a9f4b1815d904e10bc260e1dc74186088cd189a484ed44b9932bb24",
+  "workspace_digest": "b0a5871f791ecaabda0b05751355d4ec7c5ea606a8c50dff47b4acd4e7646405",
+  "closing_digest": "e4a43d3f125d64e36e211bf0f5d29822ddb69477831ed2aa8a241e4e5d15527b",
+  "review_digest": "2761a5c3ff33b18a593bf6d9ac481c12e18214f07995556637f3fd867d345af0",
+  "finalization_digest": "e465ccd49992ffd93725e781be7693cfaad4c675f023c3d0ba4c749b608fa90c",
+  "timestamp": 1797534758
+}

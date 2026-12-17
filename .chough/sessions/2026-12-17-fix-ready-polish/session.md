@@ -5,7 +5,7 @@ aliases: [fix-ready-polish]
 objective: Resolve case requirement owners against specs/ folders (#483), document fragment date rule as session UTC date (#484), and skip native test cleanly when hi is a fledge shim (#486)
 intent_scope: ""
 modules: []
-stage: test
+stage: accept
 stage_status: active
 iteration: 1
 callers: []
@@ -72,4 +72,9 @@ Resolve case requirement owners against specs/ folders (#483), document fragment
   - native_change: fix-ready-polish
   - gate: native:approved
   - revision: b2af4d285e43fd8df974e9c110c9f672e6cae30f
+  - by: unknown agent (hc t1x6)
+- 2026-12-17T19:11:44Z · advance · test → accept · Verification evidence recorded and SpecSync change check passed ^t-81c354
+  - native_change: fix-ready-polish
+  - gate: native:verifying
+  - revision: 1c8cf6177d486759f44e2d234e7e623c41d47f46
   - by: unknown agent (hc t1x6)
