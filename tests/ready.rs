@@ -291,7 +291,7 @@ fn a_stale_delta_is_named_until_the_body_is_rewritten() {
         &[(
             "stale canonical text for cli REQ-cli-001",
             &format!(
-                "rewrite .specsync/changes/demo/deltas/cli.md and then chough change ready demo, or — when the canonical edit was never approved wording — restore the approved text with `git checkout {base} -- specs/cli/requirements.md` and run chough change ready demo again"
+                "rewrite .specsync/changes/demo/deltas/cli.md and then chough change ready demo, or — when the canonical edit was never approved wording — restore the approved text: git checkout {base} -- specs/cli/requirements.md (then chough change ready demo again)"
             ),
         )],
     );

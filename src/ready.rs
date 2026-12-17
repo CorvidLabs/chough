@@ -285,7 +285,7 @@ fn stale_findings(root: &Path, change: &Change) -> Vec<Finding> {
             );
             let fix = match &restore {
                 Some((commit, _)) => format!(
-                    "{rewrite}, or — when the canonical edit was never approved wording — restore the approved text with `git checkout {commit} -- {relative}` and run chough change ready {} again",
+                    "{rewrite}, or — when the canonical edit was never approved wording — restore the approved text: git checkout {commit} -- {relative} (then chough change ready {} again)",
                     change.id
                 ),
                 None => rewrite,
