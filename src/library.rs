@@ -731,6 +731,7 @@ pub(super) fn run(root: &Path, command: LibraryCommand) -> Result<()> {
         LibraryCommand::Merge { .. } => Ok(()),
         LibraryCommand::Init => {
             let index = regenerate(root, &dir)?;
+            warn_empty_posts(root, &dir)?;
             print_json(&json!({
                 "schema_version": 1,
                 "library": dir,
@@ -741,6 +742,7 @@ pub(super) fn run(root: &Path, command: LibraryCommand) -> Result<()> {
         LibraryCommand::Index { check: false } => {
             let index = regenerate(root, &dir)?;
             let folded = fold_generated_readme(root, &dir)?;
+            warn_empty_posts(root, &dir)?;
             print_json(&json!({
                 "schema_version": 1,
                 "index": index,
@@ -750,16 +752,46 @@ pub(super) fn run(root: &Path, command: LibraryCommand) -> Result<()> {
         }
         LibraryCommand::Index { check: true } => {
             let stale = stale_files(root, &dir)?;
-            ensure!(
-                stale.is_empty(),
-                "the knowledge directory is not what its sources generate; rebuild it with `chough library index` and commit it: {}",
-                stale.join(", ")
-            );
+            // #427: an empty journal post is named as empty with its way out, instead
+            // of the rebuild quietly turning it into an entry whose title is gone.
+            let empty = crate::journal::empty_posts(root, &dir)?;
+            let mut problems: Vec<String> = vec![];
+            if !stale.is_empty() {
+                problems.push(format!(
+                    "the knowledge directory is not what its sources generate; rebuild it with `chough library index` and commit it: {}",
+                    stale.join(", ")
+                ));
+            }
+            problems.extend(empty_posts_problem(&empty));
+            ensure!(problems.is_empty(), "{}", problems.join("; "));
             print_json(
                 &json!({"schema_version": 1, "index": format!("{dir}/index.md"), "current": true}),
             )
         }
     }
+}
+
+/// #427: the refusal `library index --check` gives for each empty journal post, with
+/// the way out, as #260 gives for an empty record a reader opens.
+fn empty_posts_problem(empty: &[String]) -> Vec<String> {
+    empty
+        .iter()
+        .map(|path| {
+            format!(
+                "{path} is empty, as a write cut off by a full disk or a size limit leaves a record; remove it, then run the command that writes it again"
+            )
+        })
+        .collect()
+}
+
+/// #427: a rebuild names each empty journal post on stderr instead of quietly carrying
+/// its stem as the title; it still exits 0, so nothing that regenerates the index —
+/// including a session close — breaks over an empty post.
+fn warn_empty_posts(root: &Path, dir: &str) -> Result<()> {
+    for line in empty_posts_problem(&crate::journal::empty_posts(root, dir)?) {
+        eprintln!("chough: {line}");
+    }
+    Ok(())
 }
 
 /// The knowledge pointer for start and resume views: the librarian state and the index.

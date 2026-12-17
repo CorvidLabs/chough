@@ -65,6 +65,7 @@ enum Kind {
     RelayedApprovals,
     PlaceholderObjective,
     EphemeralTmpPath,
+    EmptyJournalPost,
 }
 
 impl Kind {
@@ -94,6 +95,7 @@ impl Kind {
             Self::RelayedApprovals => "relayed_approvals",
             Self::PlaceholderObjective => "placeholder_objective",
             Self::EphemeralTmpPath => "ephemeral_tmp_path",
+            Self::EmptyJournalPost => "empty_journal_post",
         }
     }
 }
@@ -1704,6 +1706,28 @@ fn findings(root: &Path, args: &DoctorArgs) -> Result<Vec<Finding>> {
         found.extend(stale_bug_link_findings(root));
     }
     found.extend(skill_outdated(root));
+    found.extend(empty_journal_post_findings(root)?);
+    Ok(found)
+}
+
+/// #427: an empty journal post, as a write cut off by a full disk or a size limit
+/// leaves one. It has no fix: doctor never writes a post, so a person removes the empty
+/// file and runs the command that writes it again.
+fn empty_journal_post_findings(root: &Path) -> Result<Vec<Finding>> {
+    let dir = crate::prefs::effective(root, "library-dir")?.0;
+    let mut found = vec![];
+    for path in crate::journal::empty_posts(root, &dir)? {
+        let mut finding = Finding::new(
+            Kind::EmptyJournalPost,
+            &path,
+            "none: remove the empty post, then run the command that writes it again".into(),
+            false,
+        );
+        finding.blocked = Some(format!(
+            "{path} is empty; doctor never writes a journal post"
+        ));
+        found.push(finding);
+    }
     Ok(found)
 }
 
@@ -2290,7 +2314,8 @@ fn apply(root: &Path, finding: &Finding, _args: &DoctorArgs, reason: Option<&str
         | Kind::PossibleFencedConflict
         | Kind::RelayedApprovals
         | Kind::PlaceholderObjective
-        | Kind::EphemeralTmpPath => {
+        | Kind::EphemeralTmpPath
+        | Kind::EmptyJournalPost => {
             bail!("{} has no fix", finding.kind.name())
         }
         Kind::Leak => {
