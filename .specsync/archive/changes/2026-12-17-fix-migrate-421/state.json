@@ -7,11 +7,11 @@
   "title": "Fix-migrate-421",
   "description": "fix-migrate-421",
   "kind": "feature",
-  "state": "verifying",
+  "state": "archived",
   "canonical_applied": true,
   "base_commit": "7ead80cff74cd318dc9343759089c186de41e5af",
   "created_at": 1797538351,
-  "updated_at": 1797538798,
+  "updated_at": 1797538820,
   "affected_specs": [
     "cli"
   ],
