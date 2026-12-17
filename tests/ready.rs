@@ -396,6 +396,26 @@ fn a_case_in_an_underscore_module_folder_is_not_cross_module() {
     assert_report(&fixture, &[]);
 }
 
+/// Regression: when a case links `REQ-<module>-<n>` whose module has no folder under
+/// `specs/`, `requirement_owner` falls back to the parsed raw module name so the
+/// cross-module mismatch is still flagged instead of silently skipped.
+#[test]
+fn a_case_linking_a_nonexistent_modules_requirement_is_still_flagged() {
+    let path = ".chough/cases/cli.missing.cases.toml";
+    let fixture = project(OLD_REQ, &[path]);
+    fixture.write(
+        path,
+        "profile = \"chough-testing/1\"\nmodule = \"cli\"\n\n[[case]]\nid = \"TC-missing\"\nrequirements = [\"REQ-nonexistent-1\"]\n",
+    );
+    assert_report(
+        &fixture,
+        &[(
+            "TC-missing links REQ-nonexistent-1, owned by nonexistent",
+            "move TC-missing to .chough/cases/nonexistent.missing.cases.toml",
+        )],
+    );
+}
+
 /// REQ-cli-ready-bootstrap-1 (dogfood runs 1-2, 2026-12-14): chough's own bootstrap
 /// files — the skill bundle, chough records, the .specsync baseline, hi/ intent files,
 /// INTENT.md, knowledge/ scaffolding, .gitattributes — are never the change's product

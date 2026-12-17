@@ -706,8 +706,11 @@ fn case_topic(file_name: &str, module: &str) -> String {
 
 /// The module a `REQ-<module>-<n>` ID belongs to, resolved against the `specs/` folders
 /// through [`crate::evidence::requirement_module`], so a case linking an underscore
-/// module's hyphenated ID is not reported as a cross-module link (#483, #397). The
-/// returned module is spelled the way a cases file writes it: hyphens throughout.
+/// module's hyphenated ID is not reported as a cross-module link (#483, #397). When no
+/// `specs/` folder matches, falls back to the raw module parsed from `REQ-<module>-<n>`
+/// so a case linking a nonexistent module's requirement is still flagged rather than
+/// silently skipped. The returned module is spelled the way a cases file writes it:
+/// hyphens throughout.
 fn requirement_owner(root: &Path, id: &str) -> Option<String> {
     let rest = id.strip_prefix("REQ-")?;
     let (module, number) = rest.rsplit_once('-')?;
@@ -717,7 +720,8 @@ fn requirement_owner(root: &Path, id: &str) -> Option<String> {
     {
         return None;
     }
-    crate::evidence::requirement_module(root, id).map(|owner| owner.replace('_', "-"))
+    let owner = crate::evidence::requirement_module(root, id).unwrap_or_else(|| module.to_string());
+    Some(owner.replace('_', "-"))
 }
 
 fn path_findings(root: &Path, change: &Change) -> Vec<Finding> {

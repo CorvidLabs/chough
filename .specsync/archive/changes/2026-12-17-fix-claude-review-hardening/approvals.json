@@ -1,0 +1,54 @@
+{
+  "approvals": [
+    {
+      "gate": "definition",
+      "actor": "antigravity-agent",
+      "timestamp": 1797543713,
+      "digest": "bf0678b8604b42cc86f677013a19f0c0f7ace3998a79a134267341971c0fc4b2",
+      "note": null,
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "fix-claude-review-hardening",
+        "title": "Fix-claude-review-hardening",
+        "description": "fix-claude-review-hardening",
+        "kind": "feature",
+        "affected_specs": [
+          "cli"
+        ],
+        "affected_paths": [
+          "changelog.d/2026-12-17-fix-claude-review-hardening.md",
+          "src/checkpoint.rs",
+          "src/doctor.rs",
+          "src/ready.rs",
+          "src/skill.rs",
+          "src/stage.rs",
+          "tests/doctor.rs",
+          "tests/ready.rs",
+          "tests/relay.rs"
+        ],
+        "no_spec_change": true,
+        "no_spec_change_rationale": "Implementation and test hardening for v0.6.6 skill upgrade digests, #487 approval dedupe, doctor PID/temp bounds, and ready.rs fallback; no canonical spec changes.",
+        "acceptance_criteria": [
+          "All 5 Claude review findings fixed with regression tests, fmt/clippy/test suites green, chough doctor clean"
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "no",
+          "constraints": "none",
+          "public_contract": "no"
+        }
+      },
+      "approved_delta_digests": {},
+      "approved_delta_bases": {}
+    },
+    {
+      "gate": "finalization",
+      "actor": "specsync:finalization",
+      "timestamp": 1797544120,
+      "digest": "6a86304b71b7d1bc90388bf280d7bba144a4b7ce44d67df73aae4231ac0350b2",
+      "note": "Same-PR finalization closing digest"
+    }
+  ],
+  "reopenings": []
+}

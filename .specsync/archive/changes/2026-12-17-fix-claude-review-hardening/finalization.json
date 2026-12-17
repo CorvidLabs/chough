@@ -1,0 +1,12 @@
+{
+  "schema_version": 2,
+  "change_id": "fix-claude-review-hardening",
+  "implementation_commit": "53acdf954f62ccc39a2f570d5828cd3c403b4ab9",
+  "implementation_tree": "17a9ce21949f03deb3865c6f246c438e815abab5",
+  "contract_digest": "bf0678b8604b42cc86f677013a19f0c0f7ace3998a79a134267341971c0fc4b2",
+  "workspace_digest": "9b761f2fb3c985d675c6d1f8f9b8acec2b01067cfb80ecb6973f5aa35412d263",
+  "closing_digest": "6a86304b71b7d1bc90388bf280d7bba144a4b7ce44d67df73aae4231ac0350b2",
+  "review_digest": "71dcda10e13d620041bf51670da0561b4bb6d6019b1f3b2581c4fa4498722595",
+  "finalization_digest": "0f82c5bcf32fef01db8a0a3232f3668b1a60c0799c9c1a999a0bf10a855e584c",
+  "timestamp": 1797544120
+}

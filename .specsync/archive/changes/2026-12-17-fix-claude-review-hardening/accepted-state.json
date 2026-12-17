@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "workflow_version": 2,
+  "workflow_origin_version": 2,
+  "id": "fix-claude-review-hardening",
+  "slug": "fix-claude-review-hardening",
+  "title": "Fix-claude-review-hardening",
+  "description": "fix-claude-review-hardening",
+  "kind": "feature",
+  "state": "accepted",
+  "canonical_applied": true,
+  "base_commit": "92d91f2b198c31ffec9e376b1f2894f1571057d6",
+  "created_at": 1797543602,
+  "updated_at": 1797544120,
+  "affected_specs": [
+    "cli"
+  ],
+  "affected_paths": [
+    "src/skill.rs",
+    "src/stage.rs",
+    "src/checkpoint.rs",
+    "src/doctor.rs",
+    "src/ready.rs",
+    "tests/relay.rs",
+    "tests/doctor.rs",
+    "tests/ready.rs",
+    "changelog.d/2026-12-17-fix-claude-review-hardening.md"
+  ],
+  "no_spec_change": true,
+  "no_spec_change_rationale": "Implementation and test hardening for v0.6.6 skill upgrade digests, #487 approval dedupe, doctor PID/temp bounds, and ready.rs fallback; no canonical spec changes.",
+  "acceptance_criteria": [
+    "All 5 Claude review findings fixed with regression tests, fmt/clippy/test suites green, chough doctor clean"
+  ],
+  "selected_artifacts": [
+    "context",
+    "requirements",
+    "plan",
+    "tasks",
+    "testing",
+    "docs",
+    "design"
+  ],
+  "dependencies": [],
+  "answers": {
+    "architecture_risk": "no",
+    "constraints": "none",
+    "public_contract": "no"
+  }
+}

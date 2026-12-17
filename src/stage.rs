@@ -888,14 +888,18 @@ fn approved_digests(
     }
 }
 
-/// #487: Whether `change`'s approval ledger already records a definition approval for
-/// the same relayed decision: one whose note holds the decision's words and citation,
-/// whether the relay came through `chough change approve` or an earlier gate close. It
-/// reads the native ledger only, starts no process and copies nothing; a missing,
-/// malformed or silent ledger reads as "not yet", so a close approves as before.
+/// #487: Whether `change`'s approval ledger already records a current definition approval
+/// for the same relayed decision: the latest non-superseded definition approval matches
+/// the resolved human's actor, its `approved_delta_digests` match the change's current
+/// delta files on disk, and its note holds the exact decision words and citation (whether
+/// the relay came through `chough change approve` or an earlier gate close). It reads the
+/// native ledger and deltas only, starts no process and copies nothing; a missing,
+/// malformed or silent ledger or unreadable delta reads as "not yet", so a close approves
+/// as before.
 pub(super) fn decision_already_approved(
     root: &Path,
     change: &str,
+    human: &crate::humans::Human,
     words: &str,
     place: &str,
 ) -> bool {
@@ -913,36 +917,119 @@ pub(super) fn decision_already_approved(
     let Some(approvals) = value.get("approvals").and_then(Value::as_array) else {
         return false;
     };
-    approvals.iter().any(|approval| {
-        approval.get("gate").and_then(Value::as_str) == Some("definition")
-            && approval
-                .get("note")
-                .and_then(Value::as_str)
-                .is_some_and(|note| note_matches_decision(note, words, place))
-    })
+    let Some(latest) = approvals
+        .iter()
+        .rev()
+        .find(|approval| approval.get("gate").and_then(Value::as_str) == Some("definition"))
+    else {
+        return false;
+    };
+    if latest.get("superseded").and_then(Value::as_bool) == Some(true) {
+        return false;
+    }
+    let actor_matches = latest
+        .get("actor")
+        .and_then(Value::as_str)
+        .is_some_and(|actor| {
+            actor == human.specsync_actor
+                || actor == human.name
+                || human.aliases.iter().any(|alias| alias == actor)
+        });
+    if !actor_matches {
+        return false;
+    }
+    if !latest
+        .get("note")
+        .and_then(Value::as_str)
+        .is_some_and(|note| note_matches_decision(note, words, place))
+    {
+        return false;
+    }
+    let Some(current_deltas) = current_delta_digests(root, change) else {
+        return false;
+    };
+    let approved_deltas = match latest.get("approved_delta_digests") {
+        None | Some(Value::Null) => std::collections::BTreeMap::new(),
+        Some(Value::Object(map)) => {
+            let mut digests = std::collections::BTreeMap::new();
+            for (module, digest) in map {
+                match digest.as_str() {
+                    Some(digest)
+                        if module_name(module)
+                            && is_digest(digest)
+                            && !digest.bytes().any(|byte| byte.is_ascii_uppercase()) =>
+                    {
+                        digests.insert(module.clone(), digest.to_string());
+                    }
+                    _ => return false,
+                }
+            }
+            digests
+        }
+        Some(_) => return false,
+    };
+    approved_deltas == current_deltas
+}
+
+/// Current delta digests on disk for `.specsync/changes/{change}/deltas/*.md`. Returns
+/// `None` if the directory or any delta file cannot be read cleanly, so callers fail closed.
+fn current_delta_digests(
+    root: &Path,
+    change: &str,
+) -> Option<std::collections::BTreeMap<String, String>> {
+    let relative = format!(".specsync/changes/{change}/deltas");
+    let dir = local_path(root, &relative).ok()?;
+    let entries = match std::fs::read_dir(&dir) {
+        Ok(entries) => entries,
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => {
+            return Some(std::collections::BTreeMap::new());
+        }
+        Err(_) => return None,
+    };
+    let mut digests = std::collections::BTreeMap::new();
+    for entry in entries {
+        let entry = entry.ok()?;
+        let name = entry.file_name().to_str()?.to_string();
+        let Some(module) = name.strip_suffix(".md") else {
+            continue;
+        };
+        if !module_name(module) {
+            return None;
+        }
+        let bytes = native_file(root, &format!("{relative}/{name}")).ok()??;
+        digests.insert(module.to_string(), delta_digest(module, &bytes));
+    }
+    Some(digests)
 }
 
 /// Whether an approval ledger note records the exact `(words, place)` decision on
-/// structured field boundaries — either `chough change approve`'s `words=<words>; where=<place>`
-/// fields or `chough checkpoint --close-gate` / `chough gate record`'s
-/// `: "<words>" (<place>). Relayed and recorded by ` format — so a shorter prefix or
-/// substring (e.g. `"Approve"` vs `"Approve the scope"`) never falsely matches.
+/// anchored, structured field boundaries — either `chough change approve`'s
+/// `relayed=...; decided-by=...; words=<words>; where=<place>` prefix or
+/// `chough checkpoint --close-gate` / `chough gate record`'s
+/// `Approved by <human> at the Chough gate "<gate>": "<words>" (<place>). Relayed and recorded by `
+/// format — so a shorter prefix, substring, or quoted decision text inside another note
+/// never falsely matches.
 fn note_matches_decision(note: &str, words: &str, place: &str) -> bool {
     let relay_target = format!("words={words}; where={place}");
-    let mut rest = note;
-    loop {
-        if let Some(after) = rest.strip_prefix(&relay_target)
-            && (after.is_empty() || after.starts_with("; "))
-        {
-            return true;
-        }
-        let Some((_, next)) = rest.split_once("; ") else {
-            break;
-        };
-        rest = next;
+    if let Some(after_relayed) = note.strip_prefix("relayed=")
+        && let Some((_, after_decided_by)) = after_relayed.split_once("; decided-by=")
+        && let Some((_, after_actor)) = after_decided_by.split_once("; ")
+        && let Some(after_target) = after_actor.strip_prefix(&relay_target)
+        && (after_target.is_empty() || after_target.starts_with("; "))
+    {
+        return true;
     }
-    let gate_target = format!(": \"{words}\" ({place}). Relayed and recorded by ");
-    note.contains(&gate_target)
+    if let Some(after_prefix) = note.strip_prefix("Approved by ")
+        && let Some((_, after_gate_open)) = after_prefix.split_once(" at the Chough gate \"")
+        && let Some((_, after_gate_close)) = after_gate_open.split_once("\": \"")
+        && let Some(after_words) = after_gate_close.strip_prefix(words)
+        && let Some(after_open_paren) = after_words.strip_prefix("\" (")
+        && let Some(after_place) = after_open_paren.strip_prefix(place)
+        && after_place.starts_with("). Relayed and recorded by ")
+    {
+        return true;
+    }
+    false
 }
 
 /// Compare the deltas of `change` with the digests its effective definition approval
@@ -3606,5 +3693,27 @@ mod tests {
             assert!(module_name(name), "{name}");
         }
         assert!(module_name(&"m".repeat(247)) && !module_name(&"m".repeat(248)));
+    }
+
+    #[test]
+    fn note_matches_decision_is_anchored_to_structured_formats() {
+        let relay = "relayed=pi chat; decided-by=Alice; words=Approve the scope; where=orc tab; recorded-by=bot";
+        assert!(note_matches_decision(relay, "Approve the scope", "orc tab"));
+        assert!(!note_matches_decision(relay, "Approve", "orc tab"));
+        assert!(!note_matches_decision(relay, "Approve the scope", "orc"));
+
+        // Quoting another decision inside trailing note= must not match.
+        let relay_quoted = "relayed=pi chat; decided-by=Alice; words=Hold; where=chat; recorded-by=bot; note=words=Approve; where=orc tab";
+        assert!(!note_matches_decision(relay_quoted, "Approve", "orc tab"));
+
+        let gate = "Approved by Alice at the Chough gate \"Scope\": \"Approve\" (chat). Relayed and recorded by bot at 2026-12-17T00:00:00Z through chough checkpoint --close-gate; a relayed claim, not authenticated.";
+        assert!(note_matches_decision(gate, "Approve", "chat"));
+        assert!(!note_matches_decision(gate, "Approv", "chat"));
+
+        // Unanchored / quoted gate approval text must not match.
+        let spoofed = "Freeform note quoting: \"Approve\" (chat). Relayed and recorded by bot";
+        assert!(!note_matches_decision(spoofed, "Approve", "chat"));
+        let nested = "Approved by Alice at the Chough gate \"Scope\": \"Re-approve quoting: \\\"Approve\\\" (chat). Relayed and recorded by bot\" (later). Relayed and recorded by bot at 2026-12-17T00:00:00Z through chough checkpoint --close-gate; a relayed claim, not authenticated.";
+        assert!(!note_matches_decision(nested, "Approve", "chat"));
     }
 }

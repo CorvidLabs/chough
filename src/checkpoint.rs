@@ -1288,7 +1288,7 @@ pub(super) fn native_step_for(
             // relay came through `chough change approve` or an earlier gate close — the
             // close records the closure and links the existing approval instead of
             // approving again and appending a second record.
-            if stage::decision_already_approved(root, &change, &relay.words, &relay.place) {
+            if stage::decision_already_approved(root, &change, &human, &relay.words, &relay.place) {
                 return Ok((
                     None,
                     Some(format!(
