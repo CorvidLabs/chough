@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "workflow_version": 2,
+  "workflow_origin_version": 2,
+  "id": "fix-w3-lane-restore",
+  "slug": "fix-w3-lane-restore",
+  "title": "Fix-w3-lane-restore",
+  "description": "fix-w3-lane-restore",
+  "kind": "feature",
+  "state": "verifying",
+  "canonical_applied": true,
+  "base_commit": "f720b68f807e51db90dd53a40ca1ff5a803231d2",
+  "created_at": 1797541283,
+  "updated_at": 1797541702,
+  "affected_specs": [
+    "cli"
+  ],
+  "affected_paths": [
+    "src/prefs.rs",
+    "src/stage.rs",
+    "src/main.rs",
+    "src/ready.rs",
+    "tests/optional.rs",
+    "tests/next.rs",
+    "tests/ready.rs",
+    "changelog.d/2026-12-17-fix-w3-lane-restore.md"
+  ],
+  "no_spec_change": true,
+  "no_spec_change_rationale": "Implementation and test fixes for existing specs (required-lane validation and runnable hint in #384, stale canonical restore hint in #444, and change --help ship discoverability for REQ-cli-059); no canonical spec text changes.",
+  "acceptance_criteria": [
+    "pref set required-lane validates against fledge.toml lanes and next at test names the runnable lane command (#384); change --help docstring names ship (REQ-cli-059); stale canonical finding in change ready offers commit-named restore hint without inner backticks (#444); cargo fmt, clippy, and targeted tests pass."
+  ],
+  "selected_artifacts": [
+    "context",
+    "requirements",
+    "plan",
+    "tasks",
+    "testing",
+    "docs"
+  ],
+  "dependencies": [],
+  "answers": {
+    "architecture_risk": "no",
+    "constraints": "none",
+    "public_contract": "no"
+  }
+}
