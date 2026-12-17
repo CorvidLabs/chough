@@ -2486,7 +2486,11 @@ fn apply(root: &Path, finding: &Finding, _args: &DoctorArgs, reason: Option<&str
             sessions::unpin(root);
             result?;
         }
-        Kind::FinishedSession => sessions::archive_open(root, &finding.target)?,
+        // #460: the same path `chough session finish` takes — the stages it never
+        // walked are recorded, open gates withdrawn, and the journal post written.
+        Kind::FinishedSession => {
+            sessions::finish_session(root, Some(&finding.target))?;
+        }
         Kind::UnfinishedArchive => {
             let unheld = sessions::unheld_files(root, &finding.target)?;
             let kept = sessions::remove_archived_folder(root, &finding.target, &unheld)?;
@@ -2745,8 +2749,8 @@ pub(super) fn run(root: &Path, args: DoctorArgs) -> Result<bool> {
                             false,
                         );
                         match sessions::unfolded(root, &key) {
-                            Ok(0) => match sessions::archive_open(root, &key) {
-                                Ok(()) => archive.status = "fixed",
+                            Ok(0) => match sessions::finish_session(root, Some(&key)) {
+                                Ok(_) => archive.status = "fixed",
                                 Err(error) => archive.skip(format!("{error:#}")),
                             },
                             Ok(_) => {

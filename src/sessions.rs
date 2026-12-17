@@ -1604,13 +1604,6 @@ pub(super) fn remove_archived_folder(
     remove_committed_except(root, &format!("{DIR}/{id}"), unheld)
 }
 
-/// Archive open session `id` as finished, for `chough doctor --fix`.
-pub(super) fn archive_open(root: &Path, id: &str) -> Result<()> {
-    let mut session = read_at(root, &session_file(id))?;
-    record_missed_stages(&mut session)?;
-    archive(root, id, &session, "done").map(|_| ())
-}
-
 /// #460: `chough session finish` — finish a session whose native change was archived
 /// with its terminal evidence before the session reached done. The story records the
 /// stages it never walked, so it never reads as a walked cycle; abandoned work still
