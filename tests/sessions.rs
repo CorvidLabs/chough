@@ -3422,3 +3422,124 @@ fn session_new_warns_and_reports_previous_when_flipping_active_pointer() {
         "expected --session and CHOUGH_SESSION guidance, got: {second_stderr}"
     );
 }
+
+/// REQ-history-006, REQ-history-012 (#488): `chough session close` ingests valid
+/// top-level `evidence/*.md` entries into `## Receipts` and `What was verified` even when
+/// `session.md` does not reference them, moves `.jpeg` screenshots beside the story, and
+/// preserves + reports any unheld files under `evidence/` (such as non-`.md` artifacts or
+/// nested files) instead of silently deleting them.
+#[test]
+fn session_close_preserves_unheld_evidence_and_ingests_unreferenced_entries() {
+    let fixture = Fixture::new();
+    fixture.stubs();
+    fixture.init();
+    fixture.commit("start");
+    let id = fixture.active_id();
+
+    // 1. A valid evidence/*.md file that is NOT referenced from session.md.
+    let unref_id = "2026-12-10-unreferenced-check";
+    let unref_path = format!(".chough/sessions/{id}/evidence/{unref_id}.md");
+    fixture.write(
+        &unref_path,
+        &format!(
+            "---\n\
+kind: evidence\n\
+id: {unref_id}\n\
+aliases: []\n\
+claim: \"SYNTHETIC unreferenced check passed\"\n\
+result: passed\n\
+evidence_kind: structural\n\
+revision: 1111111111111111111111111111111111111111\n\
+environment: local\n\
+criteria: [LIFE-1]\n\
+requirements: []\n\
+contracts: []\n\
+limitations: []\n\
+observed: 2026-12-10T06:16:55Z\n\
+---\n\
+**SYNTHETIC unreferenced check passed**\n"
+        ),
+    );
+
+    // 2. A committed .jpeg screenshot beside the evidence entry.
+    let jpeg_path = format!(".chough/sessions/{id}/evidence/{unref_id}.jpeg");
+    let jpeg_bytes = b"\xff\xd8\xff\xd9";
+    std::fs::write(fixture.root().join(&jpeg_path), jpeg_bytes).unwrap();
+
+    // 3. Committed files under evidence/ that are neither valid top-level evidence/*.md
+    //    nor screenshots: a non-.md report and a file in a subdirectory.
+    let extra_path = format!(".chough/sessions/{id}/evidence/extra-report.txt");
+    let extra_body = "SYNTHETIC extra report that must never be silently dropped\n";
+    fixture.write(&extra_path, extra_body);
+    let nested_path = format!(".chough/sessions/{id}/evidence/nested/note.md");
+    let nested_body = "SYNTHETIC nested evidence note\n";
+    fixture.write(&nested_path, nested_body);
+
+    fixture.commit("seed unreferenced evidence, jpeg screenshot, and extra evidence files");
+
+    let closed = fixture.ok(&[
+        "session",
+        "close",
+        &id,
+        "--reason",
+        "SYNTHETIC work landed elsewhere",
+    ]);
+
+    // The valid unreferenced evidence/*.md entry was ingested into ## Receipts and
+    // ## What was verified, and its committed copy was removed.
+    let story_path = format!(".chough/archive/sessions/{id}.md");
+    let story_text = fixture.read(&story_path);
+    assert!(
+        story_text.contains(&format!("id: {unref_id}")),
+        "archived story missing receipt for unreferenced evidence entry:\n{story_text}"
+    );
+    assert!(
+        story_text.contains(&format!("^{unref_id}")),
+        "archived story What was verified missing line for unreferenced evidence entry:\n{story_text}"
+    );
+    assert!(
+        !fixture.exists(&unref_path),
+        "held committed evidence entry should be removed after archiving"
+    );
+
+    // The .jpeg screenshot was moved beside the story, not silently deleted.
+    let archived_jpeg = format!(".chough/archive/sessions/{id}/{unref_id}.jpeg");
+    assert_eq!(
+        std::fs::read(fixture.root().join(&archived_jpeg)).unwrap_or_default(),
+        jpeg_bytes,
+        "expected .jpeg screenshot moved to {archived_jpeg}"
+    );
+    assert!(!fixture.exists(&jpeg_path));
+
+    // The unheld files under evidence/ were preserved byte-identical and reported in kept.
+    let kept: Vec<&str> = closed["kept"]
+        .as_array()
+        .unwrap_or_else(|| panic!("{closed:#}"))
+        .iter()
+        .filter_map(serde_json::Value::as_str)
+        .collect();
+    assert!(
+        kept.contains(&extra_path.as_str()),
+        "expected {extra_path} in kept, got {kept:?}"
+    );
+    assert!(
+        kept.contains(&nested_path.as_str()),
+        "expected {nested_path} in kept, got {kept:?}"
+    );
+    assert_eq!(fixture.read(&extra_path), extra_body);
+    assert_eq!(fixture.read(&nested_path), nested_body);
+
+    // Committing the close and running `doctor --fix` also keeps both unheld files.
+    fixture.commit("archive session");
+    let output = fixture.run(&["doctor", "--fix"]);
+    let report: Value = serde_json::from_slice(&output.stdout).unwrap();
+    let finding = report["findings"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|finding| finding["kind"] == "unfinished_archive")
+        .unwrap_or_else(|| panic!("{report:#}"));
+    assert_eq!(finding["status"], "skipped", "{report:#}");
+    assert_eq!(fixture.read(&extra_path), extra_body);
+    assert_eq!(fixture.read(&nested_path), nested_body);
+}

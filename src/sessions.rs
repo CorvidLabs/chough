@@ -1077,8 +1077,9 @@ fn archive(root: &Path, id: &str, session: &Checkpoint, outcome: &str) -> Result
         eprintln!("chough: redacted {redacted} value(s) in the archived story {story} (--redact)");
     }
     let mut kept = crate::evidence::move_screenshots_at_finish(root, id)?;
+    let unheld = unheld_files(root, id)?;
     // A screenshot that is not committed yet is kept by both steps; list it once.
-    for file in remove_committed(root, &format!("{DIR}/{id}"))? {
+    for file in remove_committed_except(root, &format!("{DIR}/{id}"), &unheld)? {
         if !kept.contains(&file) {
             kept.push(file);
         }
@@ -1324,6 +1325,7 @@ pub(super) fn unheld_files(root: &Path, id: &str) -> Result<Vec<String>> {
         }
         _ => vec![],
     };
+    let mut held_names = std::collections::BTreeSet::new();
     let mut unheld_ids = vec![];
     for (name, receipt) in crate::evidence::entry_receipts(root, id)? {
         // An entry that cannot be read is not held: the finish keeps it and names it.
@@ -1354,25 +1356,58 @@ pub(super) fn unheld_files(root: &Path, id: &str) -> Result<Vec<String>> {
         };
         // Kept by the file that was read, which may be named other than its ID (renamed,
         // or its `id` edited), and by the ID, which names the files beside it (#381).
-        if !held.iter().any(holds) {
+        if held.iter().any(holds) {
+            held_names.insert(name);
+        } else {
             unheld_ids.push(name);
             unheld_ids.push(entry);
         }
     }
     let mut files = vec![];
+    let evidence_prefix = format!("{folder}/evidence/");
     collect_files(root, &format!("{folder}/evidence"), &mut files)?;
     let mut unheld: Vec<String> = files
         .into_iter()
         .filter(|file| {
-            // A file belongs to an entry when its name is the entry's name or ID and then
-            // a dot, so a name holding a dot of its own is kept too; over-keeping a sibling
-            // is the safe side (corvid-agent's review of #414).
-            let name = file.rsplit('/').next().unwrap_or_default();
-            !os_metadata(file)
-                && unheld_ids.iter().any(|entry| {
+            if os_metadata(file) {
+                return false;
+            }
+            // Fail closed (#488): under `evidence/`, only top-level `.md` entries held by
+            // the story's receipts and top-level screenshots already copied beside the
+            // story (and not belonging to an unheld entry) are safe to remove; any other
+            // file (non-`.md` artifacts, nested files, or unheld entries) is kept.
+            let Some(name) = file.strip_prefix(&evidence_prefix) else {
+                return true;
+            };
+            if name.contains('/') {
+                return true;
+            }
+            if let Some(stem) = name.strip_suffix(".md") {
+                return !held_names.contains(stem);
+            }
+            let is_screenshot =
+                name.ends_with(".png") || name.ends_with(".jpg") || name.ends_with(".jpeg");
+            if is_screenshot {
+                let belongs_to_unheld = unheld_ids.iter().any(|entry| {
                     name.strip_prefix(entry.as_str())
                         .is_some_and(|rest| rest.starts_with('.'))
-                })
+                });
+                if belongs_to_unheld {
+                    return true;
+                }
+                let archived_shot = format!(".chough/archive/sessions/{id}/{name}");
+                let copied = local_path(root, &archived_shot)
+                    .ok()
+                    .and_then(|target| fs::read(target).ok())
+                    .zip(
+                        local_path(root, file)
+                            .ok()
+                            .and_then(|src| fs::read(src).ok()),
+                    )
+                    .is_some_and(|(target, src)| target == src);
+                return !copied;
+            }
+            true
         })
         .collect();
     // Every file in the inbox, whatever its name: an unfolded entry renamed with a dot or
@@ -1567,15 +1602,10 @@ pub(super) fn archive_open(root: &Path, id: &str) -> Result<()> {
     archive(root, id, &session, "done").map(|_| ())
 }
 
-/// Remove each file under `folder` whose exact bytes are committed at HEAD, then the
-/// folders left empty; return the files kept (REQ-records-012).
-fn remove_committed(root: &Path, folder: &str) -> Result<Vec<String>> {
-    remove_committed_except(root, folder, &[])
-}
-
-/// As [`remove_committed`], keeping each file `keep` names, and removing macOS metadata
-/// whether committed or not, since it holds no work and would keep the folder forever
-/// (REQ-history-012, #377).
+/// Remove each file under `folder` whose exact bytes are committed at HEAD, keeping each
+/// file `keep` names, and removing macOS metadata whether committed or not, since it
+/// holds no work and would keep the folder forever (REQ-records-012, REQ-history-012,
+/// #377). Then remove the folders left empty and return the files kept.
 fn remove_committed_except(root: &Path, folder: &str, keep: &[String]) -> Result<Vec<String>> {
     let mut files = vec![];
     collect_files(root, folder, &mut files)?;
