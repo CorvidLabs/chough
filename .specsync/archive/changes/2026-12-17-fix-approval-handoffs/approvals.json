@@ -1,0 +1,53 @@
+{
+  "approvals": [
+    {
+      "gate": "definition",
+      "actor": "antigravity-agent",
+      "timestamp": 1797534696,
+      "digest": "d24c98753aeeb863b41b359672f0f911cdefddda7e542e482e70d37cf8b2f800",
+      "note": "Authorized self-driven run under antigravity-agent",
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "fix-approval-handoffs",
+        "title": "Fix-approval-handoffs",
+        "description": "fix-approval-handoffs",
+        "kind": "feature",
+        "affected_specs": [
+          "cli",
+          "records"
+        ],
+        "affected_paths": [
+          "changelog.d/2026-12-17-fix-approval-handoffs.md",
+          "src/change.rs",
+          "src/checkpoint.rs",
+          "src/humans.rs",
+          "src/stage.rs",
+          "tests/change.rs",
+          "tests/relay.rs"
+        ],
+        "no_spec_change": true,
+        "no_spec_change_rationale": "Fixes #475, #476, and #487 (relayed approval actor resolution, already-recorded approval linking, and native specsync handoff annotations) without changing canonical specs.",
+        "acceptance_criteria": [
+          "Native specsync handoffs are annotated with chough change commands without duplicate Next lines (#476), chough change approve resolves --actor like a gate close (#475), and gate close links an already-recorded approval via exact structured field-boundary matching instead of re-approving (#487); fmt, clippy, and targeted tests pass."
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "no",
+          "constraints": "none",
+          "public_contract": "no"
+        }
+      },
+      "approved_delta_digests": {},
+      "approved_delta_bases": {}
+    },
+    {
+      "gate": "finalization",
+      "actor": "specsync:finalization",
+      "timestamp": 1797534823,
+      "digest": "3f7aa8556c87909f876ad31c0400536ac532706579bc3756eab7195aa3cd710b",
+      "note": "Same-PR finalization closing digest"
+    }
+  ],
+  "reopenings": []
+}

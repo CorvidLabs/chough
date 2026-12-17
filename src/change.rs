@@ -333,8 +333,12 @@ fn write(root: &Path, step: &str, arguments: &[String]) -> Result<i32> {
     // CLI-2 (REQ-cli-076): on success, one stderr Next: line teaches the
     // chough-native next steps and the human-decision wrapper. Stdout stays SpecSync's
     // bytes, so JSON callers never see it.
-    if code == 0 && matches!(step, "new" | "answer") {
-        teach_next(step, arguments, &output.stdout);
+    if code == 0 {
+        if matches!(step, "new" | "answer") {
+            teach_next(step, arguments, &output.stdout);
+        } else {
+            teach_wrapped(&output.stdout);
+        }
     }
     Ok(code)
 }
@@ -375,6 +379,32 @@ fn teach_next(step: &str, arguments: &[String], stdout: &[u8]) {
     let _ = err.flush();
 }
 
+/// #476 / DRIVE-21: when a native document hands off with a raw `specsync change
+/// answer` or `specsync change approve` command, Chough annotates it on stderr with the
+/// chough-native command, so an agent following the last name it reads still runs the
+/// step whose records land in Chough's gates. Stdout stays SpecSync's bytes, and a
+/// document naming no native handoff is annotated with nothing.
+fn teach_wrapped(stdout: &[u8]) {
+    let text = String::from_utf8_lossy(stdout);
+    let mut steps = Vec::new();
+    if text.contains("specsync change answer") {
+        steps.push("answer with `chough change answer <id> <question> \"<answer>\"`");
+    }
+    if text.contains("specsync change approve") {
+        steps.push("approve with `chough change approve <id> --actor <who> --words \"<words>\" --where <citation> --recorded-by <who>`");
+    }
+    if steps.is_empty() {
+        return;
+    }
+    let mut err = crate::records::Quiet(io::stderr().lock());
+    let _ = writeln!(
+        err,
+        "Next: the output above names `specsync change` commands; {} so the decision is recorded through Chough's gates.",
+        steps.join(", and ")
+    );
+    let _ = err.flush();
+}
+
 /// The status read, within the native read bound.
 fn status(root: &Path, arguments: &[String], rerun: &str) -> Result<i32> {
     let deadline = match native_deadline(std::env::var_os(NATIVE_TIMEOUT_VARIABLE).as_deref()) {
@@ -401,7 +431,11 @@ fn status(root: &Path, arguments: &[String], rerun: &str) -> Result<i32> {
     }
     let stdout = with_approval_basis(&output.stdout);
     pass_through(&stdout, &output.stderr)?;
-    Ok(exit_code(output.exit_code, output.signal))
+    let code = exit_code(output.exit_code, output.signal);
+    if code == 0 {
+        teach_wrapped(&stdout);
+    }
+    Ok(code)
 }
 
 /// A definition approval as `chough change status`, `chough next` and `chough change
@@ -991,16 +1025,35 @@ fn approve(root: &Path, args: ApproveArgs) -> Result<i32> {
     let mut actor = actor.unwrap_or_default();
     let words = words.unwrap_or_default();
     let place = place.unwrap_or_default();
+    let spoken_actor = actor.clone();
     let mut redacted = guard_text("actor", &mut actor)?;
     let mut note = relay_note(&actor, &words, &place, &recorded_by, note.as_deref());
     redacted += guard_text("note", &mut note)?;
     say_redacted(redacted);
+    // #475: one identity rule for both. A relay names a configured human as every gate
+    // close does, and the native approval runs as that human's SpecSync actor; an
+    // unknown or ambiguous actor value refuses before anything runs. An actor that
+    // --redact replaced is no longer a name, so nothing resolves for it and the
+    // redacted relay runs as before.
+    let native_actor = if actor == spoken_actor {
+        crate::humans::resolve(root, &actor)?.specsync_actor
+    } else {
+        actor.clone()
+    };
     // REQ-cli-060: a direct write before the approval stays pending for the next
     // stage move.
     let before = crate::direct_writes::before_step(root, &id);
     let mut command = Command::new(SPECSYNC);
     command
-        .args(["change", "approve", &id, "--actor", &actor, "--note", &note])
+        .args([
+            "change",
+            "approve",
+            &id,
+            "--actor",
+            &native_actor,
+            "--note",
+            &note,
+        ])
         .current_dir(root);
     let output =
         records::run_owned(&mut command, None).map_err(|error| not_started("approve", &error))?;

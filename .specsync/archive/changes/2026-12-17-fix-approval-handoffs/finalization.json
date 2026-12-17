@@ -1,0 +1,12 @@
+{
+  "schema_version": 2,
+  "change_id": "fix-approval-handoffs",
+  "implementation_commit": "78fb3f53ba09c299080e2d781a985aaf60ff117c",
+  "implementation_tree": "127efe85df83a5130a8147ca0271690042a18a6a",
+  "contract_digest": "d24c98753aeeb863b41b359672f0f911cdefddda7e542e482e70d37cf8b2f800",
+  "workspace_digest": "80615cec6917e3f5b57aeb00ebd484d1996345e05b209c83c5d1ec73c88dc96d",
+  "closing_digest": "3f7aa8556c87909f876ad31c0400536ac532706579bc3756eab7195aa3cd710b",
+  "review_digest": "db99954948a9789c92b0608cdb29f5d336abc9441202c1bb1776431b45edee45",
+  "finalization_digest": "c950756c7959e166d43e9b9618d7506ac06a29dec4770f277689186ef0341733",
+  "timestamp": 1797534823
+}

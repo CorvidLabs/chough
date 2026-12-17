@@ -888,6 +888,63 @@ fn approved_digests(
     }
 }
 
+/// #487: Whether `change`'s approval ledger already records a definition approval for
+/// the same relayed decision: one whose note holds the decision's words and citation,
+/// whether the relay came through `chough change approve` or an earlier gate close. It
+/// reads the native ledger only, starts no process and copies nothing; a missing,
+/// malformed or silent ledger reads as "not yet", so a close approves as before.
+pub(super) fn decision_already_approved(
+    root: &Path,
+    change: &str,
+    words: &str,
+    place: &str,
+) -> bool {
+    let (words, place) = (words.trim(), place.trim());
+    if words.is_empty() || place.is_empty() {
+        return false;
+    }
+    let ledger = format!(".specsync/changes/{change}/approvals.json");
+    let Ok(Some(bytes)) = native_file(root, &ledger) else {
+        return false;
+    };
+    let Ok(value) = serde_json::from_slice::<Value>(&bytes) else {
+        return false;
+    };
+    let Some(approvals) = value.get("approvals").and_then(Value::as_array) else {
+        return false;
+    };
+    approvals.iter().any(|approval| {
+        approval.get("gate").and_then(Value::as_str) == Some("definition")
+            && approval
+                .get("note")
+                .and_then(Value::as_str)
+                .is_some_and(|note| note_matches_decision(note, words, place))
+    })
+}
+
+/// Whether an approval ledger note records the exact `(words, place)` decision on
+/// structured field boundaries — either `chough change approve`'s `words=<words>; where=<place>`
+/// fields or `chough checkpoint --close-gate` / `chough gate record`'s
+/// `: "<words>" (<place>). Relayed and recorded by ` format — so a shorter prefix or
+/// substring (e.g. `"Approve"` vs `"Approve the scope"`) never falsely matches.
+fn note_matches_decision(note: &str, words: &str, place: &str) -> bool {
+    let relay_target = format!("words={words}; where={place}");
+    let mut rest = note;
+    loop {
+        if let Some(after) = rest.strip_prefix(&relay_target)
+            && (after.is_empty() || after.starts_with("; "))
+        {
+            return true;
+        }
+        let Some((_, next)) = rest.split_once("; ") else {
+            break;
+        };
+        rest = next;
+    }
+    let gate_target = format!(": \"{words}\" ({place}). Relayed and recorded by ");
+    note.contains(&gate_target)
+}
+
 /// Compare the deltas of `change` with the digests its effective definition approval
 /// recorded, as SpecSync 6.1.1 does before verification (REQ-cli-022, BUG-0020). It reads the
 /// native approval ledger and deltas only, starts no process and copies nothing.

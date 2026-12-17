@@ -1282,15 +1282,31 @@ pub(super) fn native_step_for(
         );
     };
     let step = match drives {
-        Drives::Approve => Step::Approve {
-            note: crate::humans::approval_note(
-                &human,
-                gate,
-                relay,
-                &crate::session_md::iso_time(crate::records::now()?),
-            ),
-            relay: relay.into(),
-        },
+        Drives::Approve => {
+            // #487: when the change's approval ledger already records a definition
+            // approval for this same decision — the same words and citation, whether the
+            // relay came through `chough change approve` or an earlier gate close — the
+            // close records the closure and links the existing approval instead of
+            // approving again and appending a second record.
+            if stage::decision_already_approved(root, &change, &relay.words, &relay.place) {
+                return Ok((
+                    None,
+                    Some(format!(
+                        "native approve did not run: the definition was already approved for this decision; `chough change status {change}` links the record"
+                    )),
+                    Some(human),
+                ));
+            }
+            Step::Approve {
+                note: crate::humans::approval_note(
+                    &human,
+                    gate,
+                    relay,
+                    &crate::session_md::iso_time(crate::records::now()?),
+                ),
+                relay: relay.into(),
+            }
+        }
         _ => Step::Review {
             verdict: verdict.unwrap_or("pass").to_string(),
             relay: relay.into(),
