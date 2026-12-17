@@ -1,0 +1,16 @@
+{
+  "schema_version": 2,
+  "change_id": "feat-session-finish-460",
+  "reviewer": "antigravity-agent",
+  "provenance": {
+    "schema_version": 1,
+    "provider": "github_actions_check",
+    "required_check": "SpecSync scoped review"
+  },
+  "verdict": "pass",
+  "implementation_commit": "0cf9534c10f620fe70f9308cb21afa26b09c0d9e",
+  "contract_digest": "54b6d275aaca64135f10f48cc382286737c55b084f37d5eeeb3b520a6550aef7",
+  "execution_digest": "d178bee554506e2b0e917dd8d0d1a254e3ec2b76e163032e713183f1fe112729",
+  "workspace_digest": "ebea27019c5908fe4c6b5ed103b2580a92251e4a1a0910a7fb7bd163a45db2f6",
+  "timestamp": 1797537973
+}
