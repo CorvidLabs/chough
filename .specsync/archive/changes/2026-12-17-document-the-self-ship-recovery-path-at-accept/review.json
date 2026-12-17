@@ -1,0 +1,22 @@
+{
+  "schema_version": 2,
+  "change_id": "document-the-self-ship-recovery-path-at-accept",
+  "reviewer": "Kyntrin",
+  "provenance": {
+    "schema_version": 1,
+    "provider": "github_actions_check",
+    "required_check": "SpecSync scoped review"
+  },
+  "verdict": "pass",
+  "implementation_commit": "1ee704ce86757449d2524eaec2de3b7089567a86",
+  "contract_digest": "d76c22b2d566122961d59e1238481353680a33563e088c8a4b22e39e49c8684f",
+  "execution_digest": "45cf6565948bd93c9b6989e2503cd481e4ca9000de456553b2c15c043e39661f",
+  "workspace_digest": "dbea20e98819b30f9b24b39dc13c17ebeb9f42b77a46dc6fd0823ac9b8c15a01",
+  "timestamp": 1797470558,
+  "relayed_by": {
+    "decided_by": "Kyntrin",
+    "words": "Aprovar #481",
+    "where": "Claude project thread decision card, 2026-12-17 01:19:19 UTC, answering 'Aprova o review de implementação do #481 (recovery do self-ship no accept.md)?'; relayed by the project coordinator session",
+    "recorded_by": "claude-code-trlcg"
+  }
+}

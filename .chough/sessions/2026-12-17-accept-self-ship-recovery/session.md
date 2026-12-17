@@ -26,6 +26,9 @@ waiting_on_human:
     opened: 2026-12-17T00:58:05Z
 run_consents: []
 next: Read scoped intent and native status, then choose the next action within the authorized scope.
+title: Document the self-ship recovery at accept
+summary:
+  - "The accept reference names the recovery for a repository with no configured human and an open review gate: clear the gate, record the agent's own review under a standing authority, ship, advance with a reason. The 0.6.5 accept.md digest is known-outdated and the skill-release fixture is re-pinned. Verified: skill_releases, docs and optional tests green."
 ---
 # Document the dogfood self-ship recovery path in the accept reference: on a repo with no configured human, an open review gate is withdrawn with --clear-awaiting-human and the agent's own review under recorded standing authority closes the change
 

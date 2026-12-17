@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
-  "workflow_version": 2,
+  "workflow_version": 3,
   "workflow_origin_version": 2,
   "id": "document-the-self-ship-recovery-path-at-accept",
   "slug": "document-the-self-ship-recovery-path-at-accept",
   "title": "Document the self-ship recovery path at accept",
   "description": "document the self-ship recovery path at accept",
   "kind": "documentation",
-  "state": "verifying",
+  "state": "archived",
   "canonical_applied": true,
   "base_commit": "091fe723c20c14911e7a9cb285024a4586b6f174",
   "created_at": 1797468963,
-  "updated_at": 1797469093,
+  "updated_at": 1797470568,
   "affected_specs": [
     "cli"
   ],

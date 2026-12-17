@@ -1,6 +1,6 @@
 ---
 id: document-the-self-ship-recovery-path-at-accept
-state: implementing
+state: archived
 type: documentation
 base_commit: 091fe723c20c14911e7a9cb285024a4586b6f174
 ---
