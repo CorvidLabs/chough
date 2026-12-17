@@ -657,12 +657,17 @@ pub(super) fn entry_markdown(entry: &Entry) -> String {
 }
 
 fn render_entry(transition: &Transition, native_change: Option<&str>, id: &str) -> String {
-    let text = transition
+    let mut text = transition
         .reason
         .as_deref()
         .or(transition.gate.as_deref())
         .map(one_line)
         .unwrap_or_default();
+    // A withdrawn entry is marked on its own line, so it never reads as an approval
+    // (the `withdrawn` field below carries the words it was withdrawn with).
+    if transition.withdrawn.is_some() {
+        text.push_str(WITHDRAWN);
+    }
     let mut out = format!(
         "- {} · {} · {} → {} · {text} ^{id}\n",
         iso_time(transition.at_unix_seconds),

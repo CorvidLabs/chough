@@ -752,6 +752,13 @@ fn session_close_records_the_gates_it_withdraws() {
         .filter(|line| line.contains(" · gate-closed · ") && line.contains(GATE))
         .collect();
     assert_eq!(closed_entries.len(), 1, "{text}");
+    // The withdrawn gate is marked as withdrawn on its own line, so the archived story
+    // never reads as if the gate had been approved by a decision.
+    assert!(
+        closed_entries[0].contains("(withdrawn)"),
+        "gate-closed line is not marked withdrawn: {text}"
+    );
+    assert!(text.contains("  - withdrawn: "), "{text}");
     assert!(
         !text.contains("relayed_by"),
         "a decision was recorded: {text}"

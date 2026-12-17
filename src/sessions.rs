@@ -1705,6 +1705,7 @@ pub(super) fn close_session(root: &Path, key: &str, reason: &str) -> Result<serd
     // relayed decision, and named in the report, never dropped silently.
     let withdrawn = std::mem::take(&mut session.awaiting_human);
     let current_stage = session.stage.current.clone();
+    let queued = session.pending.len();
     for gate in &withdrawn {
         crate::stage::log_gate(
             root,
@@ -1714,6 +1715,15 @@ pub(super) fn close_session(root: &Path, key: &str, reason: &str) -> Result<serd
             gate,
             None,
         )?;
+    }
+    // A gate closed by this close is withdrawn, never an approval: each queued gate-closed
+    // entry carries `withdrawn`, the words the close was given, as
+    // `chough checkpoint --clear-awaiting-human` does (REQ-history-012).
+    let note = format!("withdrawn at close: {}", reason.trim());
+    for entry in session.pending.iter_mut().skip(queued) {
+        if entry.kind == crate::stage::GATE_CLOSED && entry.withdrawn.is_none() {
+            entry.withdrawn = Some(note.clone());
+        }
     }
     session.decisions.push(decision);
     checkpoint::validate_v2(&session)?;
