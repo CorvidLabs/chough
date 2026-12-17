@@ -2918,6 +2918,34 @@ fn next_finishes_an_ignored_story_as_printed() {
     panic!("next still names the archive finish after three rounds");
 }
 
+/// REQ-cli-037 (#474, jackdaw dogfood: 17 stale open sessions, no pointer): the refusal
+/// names the three ways on, `session use`, `session new` and `session close`, and lists
+/// at most five IDs, pointing at `chough session list` for the rest.
+#[test]
+fn several_open_sessions_without_a_pointer_name_every_way_on() {
+    let fixture = Fixture::new();
+    let mut ids = vec![];
+    for key in ["s1", "s2", "s3", "s4", "s5", "s6", "s7"] {
+        fixture.ok(&["session", "new", key, "--objective", &format!("Ship {key}")]);
+        ids.push(fixture.active_id());
+    }
+    std::fs::remove_file(fixture.root().join(".chough/local/active-session")).unwrap();
+    let output = fixture.run(&["next"]);
+    let error = String::from_utf8_lossy(&output.stderr).into_owned();
+    assert_eq!(output.status.code(), Some(1), "{error}");
+    for hint in [
+        "7 open sessions and no active pointer",
+        "and 2 more (chough session list)",
+        "`chough session use <id>`",
+        "`chough session new <key>`",
+        "`chough session close <id> --reason <why>`",
+    ] {
+        assert!(error.contains(hint), "expected {hint:?} in {error}");
+    }
+    let shown = ids.iter().filter(|id| error.contains(id.as_str())).count();
+    assert_eq!(shown, 5, "{error}");
+}
+
 /// REQ-history-012 (#381, tester2 on jackdaw: six open sessions, none active): with open
 /// sessions but no active pointer, the way out names them and says to pick one, with
 /// `chough session use <id>` or the move into `<id>`'s `evidence/`, never `chough session
