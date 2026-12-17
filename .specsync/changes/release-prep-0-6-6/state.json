@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "workflow_version": 2,
+  "workflow_origin_version": 2,
+  "id": "release-prep-0-6-6",
+  "slug": "release-prep-0-6-6",
+  "title": "Release-prep-0-6-6",
+  "description": "release-prep-0-6-6",
+  "kind": "documentation",
+  "state": "approved",
+  "base_commit": "d4300479f36a99ac473411a4853bc4f3a9135e2e",
+  "created_at": 1797522897,
+  "updated_at": 1797522969,
+  "affected_specs": [],
+  "affected_paths": [
+    "Cargo.toml",
+    "Cargo.lock",
+    "CHANGELOG.md",
+    "changelog.d",
+    "knowledge/index.md",
+    "knowledge/journal/feed.xml"
+  ],
+  "no_spec_change": true,
+  "no_spec_change_rationale": "A patch release preparation changes no canonical spec text: it bumps Cargo.toml and Cargo.lock to 0.6.6, assembles the 20 already-merged changelog.d fragments into CHANGELOG.md dated 2026-12-17, and rebuilds the generated knowledge index and journal feed.",
+  "acceptance_criteria": [
+    "Cargo.toml and Cargo.lock say 0.6.6; CHANGELOG.md has ## [0.6.6] - 2026-12-17 with all 20 changelog.d fragments assembled and [0.6.6] tag link at bottom; changelog.d/ is empty; cargo test --locked, cargo fmt --check, cargo clippy --locked --all-targets -- -D warnings, cargo package --list --locked, cargo publish --dry-run --locked, and fledge run release-check all pass; nothing is tagged or published."
+  ],
+  "selected_artifacts": [
+    "context",
+    "docs",
+    "design",
+    "tasks"
+  ],
+  "dependencies": [],
+  "answers": {
+    "architecture_risk": "no",
+    "public_contract": "no"
+  }
+}

@@ -1,1 +1,0 @@
-- Fixed: `chough next` names unfolded inbox entries, with up to three senders, and `chough inbox fold`. A report sitting in the inbox is no longer invisible until someone runs `chough inbox list`. Open threads still change only when the entries are folded.
