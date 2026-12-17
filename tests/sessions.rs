@@ -797,6 +797,37 @@ fn session_close_names_a_recorded_native_change() {
     assert!(story.contains("native_change: open-feature-489"), "{story}");
 }
 
+/// #460: `chough session finish` archives a session whose native change was archived
+/// before the session reached done, recording the stages it never walked; unfinished
+/// open work refuses, naming `session close` for abandoned work.
+#[test]
+fn session_finish_records_the_stages_it_never_walked() {
+    let fixture = Fixture::new();
+    sessions(&fixture);
+    finalized_change(&fixture, "alpha", "ch-alpha");
+    fixture.commit("alpha finished by its change");
+    // Beta is open work: there is nothing to finish.
+    assert!(
+        fixture
+            .fails(&["session", "finish", "beta"])
+            .contains("not finished")
+    );
+    let report = fixture.ok(&["session", "finish", "alpha"]);
+    let alpha = fixture.id_of("alpha");
+    assert_eq!(report["finished"], alpha, "{report}");
+    let text = fixture.read(&fixture.story_of("alpha"));
+    assert!(
+        text.contains("Finished without walking design, plan, build, test and accept"),
+        "{text}"
+    );
+    assert!(
+        text.contains("ch-alpha was archived with its terminal evidence"),
+        "{text}"
+    );
+    let story = parse_session(&text);
+    assert_eq!(story["outcome"], "done", "{text}");
+}
+
 #[test]
 fn inbox_entries_fold_once_without_touching_the_session() {
     let fixture = Fixture::new();

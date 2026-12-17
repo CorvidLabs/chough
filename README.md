@@ -243,7 +243,7 @@ without SpecSync configured, or with SDD disabled, is not gated.
 | `next`, `status`, `context` | Resume: stage, gates, freshness, open bugs, focused sources |
 | `checkpoint` | Keep the checkpoint; open human gates that hold a stage and drive SpecSync's approval or review; record a human's gate decision, which runs that step in their name |
 | `migrate` | Preview the one-way upgrade of a 0.5.x project, then apply the previewed plan with the human's consent |
-| `session new/use/list/close/shelve`, `inbox add/list/fold` | One session folder per change or objective, archived as one story when it finishes; subagents report through a create-only inbox |
+| `session new/use/list/close/finish/shelve`, `inbox add/list/fold` | One session folder per change or objective, archived as one story when it finishes; subagents report through a create-only inbox |
 | `doctor` | Find, and with `--fix` repair, the Chough debt that stops a fresh worktree from entering Chough; no flag or `--dry-run` only reports |
 | `gate list/record` | Number the open human gates, each with a one-screen summary and its digest, and record one relayed reply for listed gates only |
 | `change new/answer/check/status/ready/approve/ship` | Run SpecSync's change new, answer, check (with `--commit`) and status steps, passing their output, refusals and exit code through unchanged; `ready` lists everything still missing before approval and names each fix, writing nothing; `approve` records a relayed human approval of the change definition with its relay fields in SpecSync's note; `ship` ships after the review, closes the review gate with its relay and moves to done |

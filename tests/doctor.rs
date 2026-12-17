@@ -306,16 +306,26 @@ fn doctor_decision_fixes_need_a_reason_and_record_no_human_decision() {
             assert_eq!(echoed, None, "{finding:#}");
         }
     }
-    // Withdrawing a gate records no human decision.
+    // Withdrawing a gate records no human decision. The one decision the archived story
+    // holds is #460's automatic record that the session never walked its stages; it
+    // records no human and cites no gate.
+    let decisions: Vec<&str> = archived["decisions"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter_map(|decision| decision.as_str())
+        .collect();
     assert!(
-        !archived["decisions"]
-            .as_array()
-            .unwrap()
+        !decisions
             .iter()
-            .any(|decision| decision
-                .as_str()
-                .is_some_and(|text| text.contains("ch-alpha"))),
+            .any(|text| text.contains("ch-alpha") && !text.starts_with("Finished without walking")),
         "{archived:#}"
+    );
+    assert!(
+        decisions.iter().any(|text| text.starts_with(
+            "Finished without walking design, plan, build, test and accept"
+        )),
+        "#460 did not record the stages alpha never walked: {archived:#}"
     );
     let closed = fixture.session_json("gamma");
     assert!(

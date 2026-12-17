@@ -98,7 +98,7 @@ Chough prints its help with `--help` or `-h` on every command, and `chough -V` a
 | `timing [--json] [--cycle current\|all] [--stage S] [--case ID] [--bug ID]` | Read-only report of how long stages, tests, bug fixes and human gates took, from existing records; Markdown-style text by default. Every duration is elapsed wall-clock time, not effort. See [Timing](#timing). |
 | `history show` | The active session's Timeline, oldest first, each entry with its `id`, with what could not be read; an entry that is not a valid transition is refused. With no open session it shows the newest archived story's Timeline, marked `archived`. See [Transition history](#transition-history). |
 | `correct <entry> --reason <text>` | Appends a `correction` entry linked to `<entry>` (`^t-xxxxxx` in the active session, or `<session>#^t-xxxxxx` for any open session or archived story) and changes no earlier byte; `next` and `status` show the corrected text, marked. See [Corrections](#corrections). |
-| `session new\|use\|list\|close\|shelve`, `inbox add\|list\|fold` | Sessions in their own folders, setting aside an unreadable one, and the subagent inbox. Starting or switching work never touches another session. See [Sessions](#sessions). |
+| `session new\|use\|list\|close\|finish\|shelve`, `inbox add\|list\|fold` | Sessions in their own folders, setting aside an unreadable one, and the subagent inbox. Starting or switching work never touches another session. See [Sessions](#sessions). |
 | `doctor [--dry-run\|--fix] [--reason R] [--close KEY]... [--leaks]` | Finds and fixes the Chough debt that stops a fresh worktree from entering Chough. `--leaks` reports only the `leak` and `oversize` findings, changes nothing and exits 1 on any, for the verify lane's `leaks` step. See [Doctor](#doctor). |
 | `gate list\|record` | Numbers the open human gates, each with a one-screen summary and its digest, and records one relayed reply for listed gates only, with `--verdict` or `--no-native` for a gate that drives a native step. See [Gate lists](#gate-lists). |
 | `change new\|answer\|check\|status\|ready\|approve\|ship` | Runs SpecSync's change new, answer, check (with `--commit`) or status step in `--root` and passes its output, refusals and exit code through unchanged, except `status`, which adds `summary.approval_basis` (`relayed` or `direct`) and `summary.approval_relayed_by` when the reply's `recorded_claims` include a definition approval; `ready` lists everything still missing before approval and names each fix, writing nothing, and when a definition approval is recorded prints `Approved by <name>, relayed by <recorder>` or `Approved by <name> (direct)`; `approve` records a relayed human approval of the change definition, carrying who decided, their words, the citation and the recording agent in SpecSync's note, and refuses before SpecSync runs without them; `ship` checks first, runs the human's review when the gate drives one, ships, then closes the review gate with its relay and moves to done. See [SpecSync change steps](#specsync-change-steps). |
@@ -902,6 +902,14 @@ person's edit to an item's claim keeps the item.
   without done: <reason>`, archives the session with outcome `closed-without-done` and
   writes a `closed` journal post. A blank reason, an archived or missing session and one
   with unfolded inbox entries are refused with nothing changed.
+- `chough session finish [key]` (#460) finishes an open session whose native change
+  was archived with its terminal evidence before the session reached done: it records
+  the decision `Finished without walking <stages>: native change <change> was archived
+  with its terminal evidence before this session reached them`, then archives the
+  session with outcome `done`, the way its own move into done does. No native read.
+  Unfinished open work is refused, naming `chough session close` for abandoned work,
+  and a session with unfolded inbox entries is refused first. The default session is
+  the active one.
 - `chough session shelve <id>` moves an unreadable or oversized session folder,
   unparsed and byte for byte, to `.chough/archive/shelved/<id>/`, with `shelved.md`
   inside it giving the folder's size, each file's size and SHA-256, the time and the
@@ -913,7 +921,8 @@ person's edit to an item's claim keeps the item.
 A session is finished when it is at stage done, or when its native change is archived
 on HEAD at any stage, as the archive's `finalization.json` records, read without a
 native read (DRIVE-16). A session only ever closes itself: at its own move into done
-(see [Moving into done](#moving-into-done)) or with `chough session close`. Nothing
+(see [Moving into done](#moving-into-done)), with `chough session close`, or, when its
+native change was archived first, with `chough session finish` (#460). Nothing
 reads, moves or rewrites another session's folder or story, so the archive keeps every
 earlier story (KNOW-34, #165).
 

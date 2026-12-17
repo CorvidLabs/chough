@@ -1179,7 +1179,6 @@ pub(super) struct Action {
     pub(super) command: Option<String>,
 }
 
-const NEW_CYCLE_RESET: &str = "chough stage reset --to intent --reason \"<why>\"";
 /// The new-cycle steps, shared by the done stage and an archive left behind at an
 /// earlier main stage, so the wording cannot drift.
 const NEW_CYCLE_STEPS: &str = "Start a new cycle: chough stage reset --to intent --reason \"<why>\" (or --to plan when the approved intent already covers the new work)";
@@ -1836,6 +1835,13 @@ fn archived_action(session: &Checkpoint, state: &NativeState, native_next: Optio
     } else {
         ""
     };
+    // #460: a session left behind at an earlier stage is finished, not reset: the stages
+    // it never walked are recorded, and the session archives the way done does.
+    let finish_first = if at_accept {
+        ""
+    } else {
+        "Finish this session first: chough session finish archives it, recording the stages it never walked. Then: "
+    };
     let check_first = native_next
         .map(|text| format!(" Native next action, check it first: {text}."))
         .unwrap_or_default();
@@ -1843,7 +1849,7 @@ fn archived_action(session: &Checkpoint, state: &NativeState, native_next: Optio
     // whatever the change ID; the ID goes in the reason.
     Action {
         action: format!(
-            "The recorded native change is archived while the checkpoint is at {current}, so this cycle's work is closed. {record_done}{}",
+            "The recorded native change is archived while the checkpoint is at {current}, so this cycle's work is closed. {record_done}{finish_first}{}",
             if at_accept {
                 next_work(true)
             } else {
@@ -1857,7 +1863,7 @@ fn archived_action(session: &Checkpoint, state: &NativeState, native_next: Optio
         command: Some(if at_accept {
             "chough stage advance".into()
         } else {
-            NEW_CYCLE_RESET.into()
+            "chough session finish".into()
         }),
     }
 }

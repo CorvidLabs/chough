@@ -2769,7 +2769,10 @@ fn reset_after_an_archived_change_guides_to_a_new_change() {
         text.starts_with("The recorded native change is archived while the checkpoint is at"),
         "{text}"
     );
-    assert_eq!(next["next_valid_action"]["command"], RESET_COMMAND);
+    // #460: the guidance finishes the stranded session and records the stages it never
+    // walked; the reset it names afterwards stays the manual new-cycle route.
+    assert_eq!(next["next_valid_action"]["command"], "chough session finish");
+    assert!(text.contains("Finish this session first"), "{text}");
 }
 
 /// Review of #78: the previous-cycle rule uses the newest reset by recorded time, not
