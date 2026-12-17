@@ -26,6 +26,9 @@ waiting_on_human:
     opened: 2026-12-17T01:01:11Z
 run_consents: []
 next: Read scoped intent and native status, then choose the next action within the authorized scope.
+title: ephemeral_tmp_path ignores relative tmp folders
+summary:
+  - "The ephemeral_tmp_path doctor advisory counts a system temp root only where it starts a path, so project-relative tmp folders under the project or target are no longer reported (REQ-cli-079). Verified: red-first test, doctor 37/37, case TC-cli-doctor-tmp-path-relative passed."
 ---
 # Stop chough doctor's ephemeral_tmp_path advisory from flagging project-relative paths such as ./tmp/ or target/tmp/; only absolute system temp roots count
 

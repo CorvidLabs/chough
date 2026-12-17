@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "workflow_version": 3,
+  "workflow_origin_version": 2,
+  "id": "ephemeral-tmp-path-ignores-project-relative-tmp-folders",
+  "slug": "ephemeral-tmp-path-ignores-project-relative-tmp-folders",
+  "title": "Ephemeral tmp path ignores project relative tmp folders",
+  "description": "ephemeral tmp path ignores project relative tmp folders",
+  "kind": "bug_fix",
+  "state": "accepted",
+  "canonical_applied": true,
+  "base_commit": "091fe723c20c14911e7a9cb285024a4586b6f174",
+  "created_at": 1797469109,
+  "updated_at": 1797470627,
+  "affected_specs": [
+    "cli"
+  ],
+  "affected_paths": [
+    "src/doctor.rs",
+    "tests/doctor.rs",
+    ".chough/cases/cli.doctor-tmp-path-relative.cases.toml",
+    "changelog.d/2026-12-17-doctor-tmp-path-relative.md"
+  ],
+  "no_spec_change": true,
+  "no_spec_change_rationale": "REQ-cli-079 already says a system temp directory path; the check now matches that wording",
+  "acceptance_criteria": [
+    "chough doctor's advisory ephemeral_tmp_path finding fires for an open session evidence file naming an absolute path under the system temp root (tmp at the filesystem root, or macOS's private tmp) and not for a project-relative path whose segments include a tmp folder, such as a tmp folder under the project or under target."
+  ],
+  "selected_artifacts": [
+    "context",
+    "testing",
+    "tasks"
+  ],
+  "dependencies": [],
+  "answers": {
+    "architecture_risk": "no",
+    "constraints": "Advisory only; no native read (REQ-cli-079)",
+    "public_contract": "no"
+  }
+}
