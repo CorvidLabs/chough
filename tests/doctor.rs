@@ -2273,3 +2273,48 @@ fn doctor_reports_advisory_ephemeral_tmp_path_and_exits_zero() {
         "{clean_report:#}"
     );
 }
+
+/// REQ-cli-079: a project-relative path whose segments include a `tmp` folder is not an
+/// ephemeral system temp path, so it gives no `ephemeral_tmp_path` finding; an absolute
+/// path under the system temp root in the same file still does.
+#[test]
+fn doctor_ephemeral_tmp_path_ignores_project_relative_tmp_folders() {
+    let fixture = Fixture::new();
+    fixture.ok(&[
+        "init",
+        "--objective",
+        "Relative tmp folders",
+        "--module",
+        "cli",
+    ]);
+    let active = fixture.active_id();
+    let ev_path = format!(".chough/sessions/{active}/evidence/2026-12-17-relative-tmp.md");
+    fixture.write(
+        &ev_path,
+        "---\nkind: evidence\nid: 2026-12-17-relative-tmp\noutcome: passed\n---\nFixtures under ./tmp/out, target/tmp/cache and `build/tmp/x`.\n",
+    );
+    let (_, report) = doctor(&fixture, &[]);
+    assert!(
+        of_kind(&report, "ephemeral_tmp_path").is_empty(),
+        "{report:#}"
+    );
+
+    for absolute in [
+        "Report at /tmp/r.md",
+        "Report at (/private/tmp/r.md)",
+        "out=/tmp/r.md",
+    ] {
+        fixture.write(
+            &ev_path,
+            &format!(
+                "---\nkind: evidence\nid: 2026-12-17-relative-tmp\noutcome: passed\n---\n{absolute}\n"
+            ),
+        );
+        let (_, report) = doctor(&fixture, &[]);
+        assert_eq!(
+            of_kind(&report, "ephemeral_tmp_path").len(),
+            1,
+            "{absolute}: {report:#}"
+        );
+    }
+}

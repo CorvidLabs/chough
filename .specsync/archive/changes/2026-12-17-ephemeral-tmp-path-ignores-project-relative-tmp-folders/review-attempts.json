@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "reviews": [
+    {
+      "schema_version": 2,
+      "change_id": "ephemeral-tmp-path-ignores-project-relative-tmp-folders",
+      "reviewer": "Kyntrin",
+      "provenance": {
+        "schema_version": 1,
+        "provider": "github_actions_check",
+        "required_check": "SpecSync scoped review"
+      },
+      "verdict": "pass",
+      "implementation_commit": "6df4061e4d234719059d69a07b0f9cc5b8f7556a",
+      "contract_digest": "8927fee5b5435638965f52234152e11d434ebe0d1e1816458b37c31a3116ec42",
+      "execution_digest": "1736d1c618a940c6aae87cf41ee2b441bb556672a5fca6d337800e27a92ec551",
+      "workspace_digest": "b81579aabad319402d5884dfce85915aefeaa4b8d2722021b008f4fc3559145e",
+      "timestamp": 1797470620,
+      "relayed_by": {
+        "decided_by": "Kyntrin",
+        "words": "Aprovar #482",
+        "where": "Claude project thread decision card, 2026-12-17 01:19:40 UTC, answering 'Aprova o review de implementação do #482 (ephemeral_tmp_path com caminhos relativos)?'; relayed by the project coordinator session",
+        "recorded_by": "claude-code-trlcg"
+      }
+    }
+  ]
+}

@@ -1842,7 +1842,7 @@ fn ephemeral_tmp_path_findings(root: &Path) -> Vec<Finding> {
             let Ok(text) = std::fs::read_to_string(dir.join(&name)) else {
                 continue;
             };
-            if text.contains("/tmp/") || text.contains("/private/tmp/") {
+            if names_system_temp(&text) {
                 let mut finding = Finding::new(
                     Kind::EphemeralTmpPath,
                     &rel,
@@ -1855,6 +1855,20 @@ fn ephemeral_tmp_path_findings(root: &Path) -> Vec<Finding> {
         }
     }
     found
+}
+
+/// REQ-cli-079: whether `text` names an absolute path under a system temp root. The
+/// root must start a path: at the start of the text or after a character that cannot
+/// end a path segment, so a project-relative `tmp` folder (`./tmp/`, `target/tmp/`) is
+/// not one.
+fn names_system_temp(text: &str) -> bool {
+    ["/tmp/", "/private/tmp/"].iter().any(|root| {
+        text.match_indices(root).any(|(at, _)| {
+            text[..at].chars().next_back().is_none_or(|before| {
+                !(before.is_alphanumeric() || matches!(before, '.' | '_' | '-' | '/' | '~'))
+            })
+        })
+    })
 }
 
 /// REQ-history-012 (#347): one finding per bug whose body links an evidence entry that

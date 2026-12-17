@@ -1,0 +1,12 @@
+{
+  "schema_version": 2,
+  "change_id": "ephemeral-tmp-path-ignores-project-relative-tmp-folders",
+  "implementation_commit": "6df4061e4d234719059d69a07b0f9cc5b8f7556a",
+  "implementation_tree": "0fcd51503ea03500755dbfe1ec25a0c826cc88b2",
+  "contract_digest": "8927fee5b5435638965f52234152e11d434ebe0d1e1816458b37c31a3116ec42",
+  "workspace_digest": "b81579aabad319402d5884dfce85915aefeaa4b8d2722021b008f4fc3559145e",
+  "closing_digest": "f44e8034ae30d8ccfb4762e22b1ce9ad73c2b00fa44c184d56bf3369f6cdc351",
+  "review_digest": "026f892e83f43fe95a751fe31a28c818e0aaa98fa75271792665d6e2b8ce564f",
+  "finalization_digest": "f90c8c8b351df29b8c88e04684412b561529ebd4f2bce59e7007c89ed8e503f7",
+  "timestamp": 1797470627
+}
