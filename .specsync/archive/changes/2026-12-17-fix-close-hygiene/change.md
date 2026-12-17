@@ -1,6 +1,6 @@
 ---
 id: fix-close-hygiene
-state: verifying
+state: archived
 type: bug_fix
 base_commit: 8fb38fcd3470d3ad67b21eca995972519ca3df16
 ---

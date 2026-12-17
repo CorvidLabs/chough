@@ -1,0 +1,12 @@
+{
+  "schema_version": 2,
+  "change_id": "fix-close-hygiene",
+  "implementation_commit": "a39cee94cad9a33bcc080298a1e0acc4f3e61bec",
+  "implementation_tree": "d37dba2d59aa88ed43a7935833e46c912790e49c",
+  "contract_digest": "78bc475950572f5994cf0a69fe5cec03907333e0488ae61c2427ff462e4b17dc",
+  "workspace_digest": "63d347daba018d9d65c35ff2765fabb8d44269be89135d20c4c197e8aea85e86",
+  "closing_digest": "e4846180e7b9d12a13ccacd83851299526944b37e00ad865e263ecce611c87d9",
+  "review_digest": "ac994567e1e943093817c42b8aa0fd92149f52832b0b2932c4bf150197193268",
+  "finalization_digest": "c7b38b51c7e42bbb449bb2f2847d827981c8bc435ba4db0f34f281bd4808847b",
+  "timestamp": 1797534679
+}

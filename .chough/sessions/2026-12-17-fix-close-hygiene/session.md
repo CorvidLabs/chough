@@ -25,11 +25,7 @@ files:
 observations: []
 bugs: []
 blockers: []
-waiting_on_human:
-  - gate: Review fix-close-hygiene implementation
-    holds: accept
-    drives: review
-    opened: 2026-12-17T19:09:33Z
+waiting_on_human: []
 run_consents: []
 next: Read scoped intent and native status, then choose the next action within the authorized scope.
 title: "Fix session close hygiene (#489, #490, withdrawn gates)"
@@ -97,4 +93,8 @@ Cherry-pick 3 reviewed session-close hygiene fixes (#490, withdrawn-gate marking
   - native_change: fix-close-hygiene
   - gate: native:approved
   - revision: 071a82115b312b64d24a3550feb728ac7d9b0eea
+  - by: unknown agent (hc t1x6)
+- 2026-12-17T19:10:36Z · gate-closed · accept → accept · Review fix-close-hygiene implementation ^t-ac202a
+  - native_change: fix-close-hygiene
+  - revision: a39cee94cad9a33bcc080298a1e0acc4f3e61bec
   - by: unknown agent (hc t1x6)

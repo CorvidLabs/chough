@@ -1,0 +1,16 @@
+{
+  "schema_version": 2,
+  "change_id": "fix-close-hygiene",
+  "reviewer": "antigravity-agent",
+  "provenance": {
+    "schema_version": 1,
+    "provider": "github_actions_check",
+    "required_check": "SpecSync scoped review"
+  },
+  "verdict": "pass",
+  "implementation_commit": "a39cee94cad9a33bcc080298a1e0acc4f3e61bec",
+  "contract_digest": "78bc475950572f5994cf0a69fe5cec03907333e0488ae61c2427ff462e4b17dc",
+  "execution_digest": "adbcea2f2718e72c4b167822d39a1e18994112c4f9f996880c4e525471eb102a",
+  "workspace_digest": "63d347daba018d9d65c35ff2765fabb8d44269be89135d20c4c197e8aea85e86",
+  "timestamp": 1797534661
+}
