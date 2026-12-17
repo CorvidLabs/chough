@@ -1,0 +1,3 @@
+- Deferred `librarian_index` output on session close and done now includes a `hint` naming `chough library index` so callers know which command rebuilds the index at release (#490).
+- `chough session close` now marks gates it withdraws with `(withdrawn)` and a `withdrawn:` detail line in the archived story timeline, matching `chough checkpoint --clear-awaiting-human` so withdrawn gates never read as approvals.
+- `chough session close` now includes `native_change_note` naming any recorded `native_change` and `chough change status <id>` in its report so a bound SpecSync change is not quietly orphaned (#489).

@@ -572,7 +572,9 @@ fn a_session_closed_without_done_gets_a_closed_post() {
     );
     // #490: the deferred refresh names the command that performs it, so the agent is
     // never left guessing what refreshes the vault at release.
-    let hint = closed["librarian_index"]["hint"].as_str().unwrap_or_default();
+    let hint = closed["librarian_index"]["hint"]
+        .as_str()
+        .unwrap_or_default();
     assert!(hint.contains("chough library index"), "{closed:#}");
     // The librarian refreshes the vault at release, not here, so the release task
     // rebuilds before the check passes.

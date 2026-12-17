@@ -1,0 +1,46 @@
+{
+  "approvals": [
+    {
+      "gate": "definition",
+      "actor": "antigravity-agent",
+      "timestamp": 1797534433,
+      "digest": "78bc475950572f5994cf0a69fe5cec03907333e0488ae61c2427ff462e4b17dc",
+      "note": null,
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "fix-close-hygiene",
+        "title": "Fix close hygiene",
+        "description": "fix close hygiene",
+        "kind": "bug_fix",
+        "affected_specs": [
+          "cli",
+          "history",
+          "records"
+        ],
+        "affected_paths": [
+          "changelog.d/2026-12-17-fix-close-hygiene.md",
+          "src/library.rs",
+          "src/session_md.rs",
+          "src/sessions.rs",
+          "tests/journal.rs",
+          "tests/sessions.rs"
+        ],
+        "no_spec_change": true,
+        "no_spec_change_rationale": "Bug fixes aligning deferred librarian_index hint (#490), withdrawn-gate marking on session close, and native_change reporting on session close (#489) with existing contracts; no canonical spec changes.",
+        "acceptance_criteria": [
+          "Deferred librarian_index hint names chough library index (#490); session close marks withdrawn gates in archived story; session close names recorded native_change in report (#489); cargo fmt, clippy, and targeted tests pass."
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "no",
+          "constraints": "none",
+          "public_contract": "no"
+        }
+      },
+      "approved_delta_digests": {},
+      "approved_delta_bases": {}
+    }
+  ],
+  "reopenings": []
+}

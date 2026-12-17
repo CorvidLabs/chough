@@ -794,10 +794,7 @@ fn session_close_names_a_recorded_native_change() {
     );
     // The archived story keeps the binding in its front matter.
     let story = fixture.read(&fixture.story_of("alpha"));
-    assert!(
-        story.contains("native_change: open-feature-489"),
-        "{story}"
-    );
+    assert!(story.contains("native_change: open-feature-489"), "{story}");
 }
 
 #[test]
