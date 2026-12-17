@@ -5,7 +5,7 @@ aliases: [release-prep-0-6-6]
 objective: "Prepare Chough 0.6.6 release: bump Cargo.toml/Cargo.lock to 0.6.6, assemble changelog.d fragments into CHANGELOG.md, and rebuild knowledge index"
 intent_scope: ""
 modules: []
-stage: accept
+stage: done
 stage_status: active
 iteration: 1
 callers: []
@@ -88,4 +88,20 @@ Prepare Chough 0.6.6 release: bump Cargo.toml/Cargo.lock to 0.6.6, assemble chan
 - 2026-12-17T16:07:41Z · gate-closed · accept → accept · Implementation review of release-prep-0-6-6 ^t-ac7ea7
   - native_change: release-prep-0-6-6
   - revision: 8cf76d06500967d2a952e010029beeaf07d52048
+  - by: unknown agent (hc t1x6)
+- 2026-12-17T16:09:30Z · direct-native-write · accept → accept · release-prep-0-6-6's lifecycle records changed outside Chough: review.json added, review-attempts.json added; state stays verifying ^t-f4ba7f
+  - native_change: release-prep-0-6-6
+  - revision: 18ea27fa7eaeebc16c784cbae7dd0de1ae559aba
+  - direct_write:
+    - change: release-prep-0-6-6
+    - files:
+      - review.json: added
+      - review-attempts.json: added
+    - before_state: verifying
+    - after_state: verifying
+  - by: unknown agent (hc t1x6)
+- 2026-12-17T16:09:30Z · advance · accept → done · native:archived ^t-2615c8
+  - native_change: release-prep-0-6-6
+  - gate: native:archived
+  - revision: 18ea27fa7eaeebc16c784cbae7dd0de1ae559aba
   - by: unknown agent (hc t1x6)
