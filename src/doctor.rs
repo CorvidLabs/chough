@@ -33,6 +33,10 @@ pub(super) struct DoctorArgs {
     /// any, for the verify lane's `leaks` step.
     #[arg(long, conflicts_with_all = ["fix", "close", "reason"])]
     leaks: bool,
+    /// REQ-cli-080: the session `--session` or `CHOUGH_SESSION` names, an open session or
+    /// an archived story, resolved by `main`; it scopes the session sweep.
+    #[arg(skip)]
+    pub(super) scope: Option<String>,
 }
 
 #[derive(Clone, Copy, PartialEq)]
@@ -1968,8 +1972,12 @@ fn session_findings(root: &Path, args: &DoctorArgs) -> Result<Vec<Finding>> {
         let Ok(session) = sessions::read_at(root, &sessions::session_file(&key)) else {
             continue;
         };
+        // REQ-cli-080: a named session scopes the sweep (finished sessions and
+        // unfinished archives) to its own folder; stale gates stay repository-wide.
+        let out_of_scope = args.scope.as_ref().is_some_and(|scope| scope != &key);
         match session_check(root, &key, &session, || sessions::unfolded(root, &key))? {
             Some(finding) if finding.kind == Kind::StaleGates => gates.push(finding),
+            Some(_) if out_of_scope => {}
             Some(finding) => finished.push(finding),
             None => {}
         }
@@ -1979,6 +1987,9 @@ fn session_findings(root: &Path, args: &DoctorArgs) -> Result<Vec<Finding>> {
     // REQ-history-012: a session folder whose story exists still holds files the
     // archive could not remove because they were not committed (REQ-records-012).
     for id in sessions::unfinished_archives(root)? {
+        if args.scope.as_ref().is_some_and(|scope| scope != &id) {
+            continue;
+        }
         let mut finding = Finding::new(
             Kind::UnfinishedArchive,
             &id,

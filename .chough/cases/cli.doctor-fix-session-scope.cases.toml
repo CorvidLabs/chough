@@ -1,0 +1,23 @@
+# REQ-cli-080 (DRIVE-17): --session scopes chough doctor's session sweep
+# (finished_session, unfinished_archive) to the named open session or archived story.
+profile = "chough-testing/1"
+module = "cli"
+
+[[case]]
+id = "TC-cli-doctor-fix-session-scope"
+title = "doctor --fix --session finishes only the named session's archive"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["DRIVE-17"]
+requirements = ["REQ-cli-080"]
+paths = ["src/doctor.rs", "src/main.rs", "tests/doctor.rs"]
+environments = ["local", "local-macos-arm64", "ci-linux"]
+artifacts = ["test-log"]
+expected = ["tests/doctor.rs::doctor_fix_with_session_finishes_only_that_archive passes"]
+
+[case.bind]
+adapter = "command"
+argv = ["cargo", "test", "--locked", "--test", "doctor", "--", "--exact", "doctor_fix_with_session_finishes_only_that_archive"]
+expect_output = ["test doctor_fix_with_session_finishes_only_that_archive ... ok", "test result: ok. 1 passed"]
+timeout_seconds = 600
