@@ -1,0 +1,44 @@
+{
+  "approvals": [
+    {
+      "gate": "definition",
+      "actor": "claude-code-trlcg",
+      "timestamp": 1797468989,
+      "digest": "d76c22b2d566122961d59e1238481353680a33563e088c8a4b22e39e49c8684f",
+      "note": "relayed=pi chat; decided-by=claude-code-trlcg; words=Agent-driven scope approval on standing authority: Kyn asked (relayed by the project coordinator, 2026-12-17) to self-ship this dogfood polish item, under Leif's 2026-12-15 dogfood self-ship ruling as cited by merged PRs #469-#472. Scope: document the self-ship recovery path in accept.md; merge and release stay with Leif.; where=Project coordinator brief to claude-code-trlcg, 2026-12-17 about 00:35 UTC; no human decided at a Chough gate; recorded-by=claude-code-trlcg",
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "document-the-self-ship-recovery-path-at-accept",
+        "title": "Document the self-ship recovery path at accept",
+        "description": "document the self-ship recovery path at accept",
+        "kind": "documentation",
+        "affected_specs": [
+          "cli"
+        ],
+        "affected_paths": [
+          ".agents/skills/chough-workflow/references/accept.md",
+          "changelog.d/2026-12-17-accept-self-ship-recovery.md",
+          "skills/chough-workflow/references/accept.md",
+          "src/skill.rs",
+          "tests/fixtures/skill-releases/manifest.json",
+          "tests/skill_releases.rs"
+        ],
+        "no_spec_change": true,
+        "no_spec_change_rationale": "Workflow skill guidance only; no CLI contract changes",
+        "acceptance_criteria": [
+          "The accept reference (canonical and .agents copy, identical) names the recovery for a repo with no configured human and an open review gate: --close-gate refuses there, so the agent withdraws the gate with --clear-awaiting-human, records its own review only under a recorded standing authority, ships, and moves to done with stage advance --reason; the 0.6.5 accept.md digest is known-outdated so installed copies update, and the skill-release fixture pins the new current bundle."
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "no",
+          "constraints": "AGENTS.md: never record a decision no human made; the agent records only as itself",
+          "public_contract": "no"
+        }
+      },
+      "approved_delta_digests": {},
+      "approved_delta_bases": {}
+    }
+  ],
+  "reopenings": []
+}

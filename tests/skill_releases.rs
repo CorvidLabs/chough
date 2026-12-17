@@ -10,7 +10,7 @@ use std::path::{Path, PathBuf};
 use std::process::{Command, Output};
 use tempfile::TempDir;
 
-const MANIFEST_SHA256: &str = "3bc721720e461af0ebc8c495013a8f9a99f903bc69e39701350fe49af0e86dca";
+const MANIFEST_SHA256: &str = "d541a3047522fee73dd19605823065cdbca1b4f85d32b8a07857d492b5ca8416";
 const PINNED_RELEASES: &[(&str, &str, &str)] = &[
     (
         "v0.1.0",

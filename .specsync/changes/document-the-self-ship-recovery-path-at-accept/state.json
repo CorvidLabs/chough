@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "workflow_version": 2,
+  "workflow_origin_version": 2,
+  "id": "document-the-self-ship-recovery-path-at-accept",
+  "slug": "document-the-self-ship-recovery-path-at-accept",
+  "title": "Document the self-ship recovery path at accept",
+  "description": "document the self-ship recovery path at accept",
+  "kind": "documentation",
+  "state": "approved",
+  "base_commit": "091fe723c20c14911e7a9cb285024a4586b6f174",
+  "created_at": 1797468963,
+  "updated_at": 1797468989,
+  "affected_specs": [
+    "cli"
+  ],
+  "affected_paths": [
+    "skills/chough-workflow/references/accept.md",
+    ".agents/skills/chough-workflow/references/accept.md",
+    "src/skill.rs",
+    "tests/fixtures/skill-releases/manifest.json",
+    "tests/skill_releases.rs",
+    "changelog.d/2026-12-17-accept-self-ship-recovery.md"
+  ],
+  "no_spec_change": true,
+  "no_spec_change_rationale": "Workflow skill guidance only; no CLI contract changes",
+  "acceptance_criteria": [
+    "The accept reference (canonical and .agents copy, identical) names the recovery for a repo with no configured human and an open review gate: --close-gate refuses there, so the agent withdraws the gate with --clear-awaiting-human, records its own review only under a recorded standing authority, ships, and moves to done with stage advance --reason; the 0.6.5 accept.md digest is known-outdated so installed copies update, and the skill-release fixture pins the new current bundle."
+  ],
+  "selected_artifacts": [
+    "context",
+    "docs",
+    "design",
+    "tasks"
+  ],
+  "dependencies": [],
+  "answers": {
+    "architecture_risk": "no",
+    "constraints": "AGENTS.md: never record a decision no human made; the agent records only as itself",
+    "public_contract": "no"
+  }
+}
