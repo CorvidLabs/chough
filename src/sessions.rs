@@ -774,7 +774,9 @@ fn create_with_previous(
         modules.iter().all(|module| valid_module_name(module)),
         "invalid module name: use a module ID SpecSync accepts, such as cli or chat.service"
     );
-    lock_project(root)?;
+    // A busy refusal names the folder this creates, not another session's checkpoint
+    // (#352 s3 class).
+    lock_project_writing(root, ".chough/sessions/")?;
     let previous = active(root).ok();
     for id in open_ids(root)?.iter().chain(archived_ids(root)?.iter()) {
         let file = if local_path(root, &archive_file(id))?.is_file() {
@@ -867,7 +869,9 @@ pub(super) fn run(root: &Path, command: SessionCommand) -> Result<()> {
             print_json(&report)
         }
         SessionCommand::Use { key } => {
-            lock_project(root)?;
+            // `use` writes the active-session pointer, not a session's checkpoint
+            // (#352 s3 class).
+            lock_project_writing(root, ".chough/local/")?;
             ensure!(
                 enabled(root)?,
                 "no sessions; run `chough session new <key>`"

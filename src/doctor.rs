@@ -2708,7 +2708,9 @@ pub(super) fn run(root: &Path, args: DoctorArgs) -> Result<bool> {
         return Ok(!found.is_empty());
     }
     if args.fix {
-        sessions::lock_project(root)?;
+        // A busy refusal names the records folder the fixes rewrite: a fix touches
+        // cases, bugs and sessions alike, not one session's checkpoint (#352 s3 class).
+        sessions::lock_project_writing(root, ".chough/")?;
     }
     let mut found = findings(root, &args)?;
     if args.fix {

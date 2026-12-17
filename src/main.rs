@@ -572,7 +572,9 @@ fn init(
         draft.meta.aliases = vec![key.clone()];
         stage::log_start(root, &mut draft, &objective)?;
         checkpoint::render_counted(&draft)?;
-        checkpoint::lock_checkpoint(root)?;
+        // A busy refusal names the folder this creates, not another session's
+        // checkpoint (#352 s3 class).
+        checkpoint::lock_checkpoint_writing(root, ".chough/sessions/")?;
         ensure!(
             sessions::open_ids(root)?.is_empty(),
             "{OPEN_SESSION_REFUSAL}"
