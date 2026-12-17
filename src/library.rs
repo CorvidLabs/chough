@@ -665,6 +665,11 @@ pub(super) fn refresh_at_done(root: &Path) -> serde_json::Value {
             "status": "deferred",
             "reason": "the librarian refreshes the vault at release, not at closeout",
             "index": format!("{dir}/index.md"),
+            // #490: a deferred refresh must name the command that does it, so the agent
+            // is never left guessing what `chough library index` is for.
+            "hint": format!(
+                "run `chough library index` at release to rebuild {dir}/index.md"
+            ),
         }),
         Err(error) => json!({"status": "refused", "reason": format!("{error:#}")}),
     }

@@ -752,6 +752,13 @@ fn session_close_records_the_gates_it_withdraws() {
         .filter(|line| line.contains(" · gate-closed · ") && line.contains(GATE))
         .collect();
     assert_eq!(closed_entries.len(), 1, "{text}");
+    // The withdrawn gate is marked as withdrawn on its own line, so the archived story
+    // never reads as if the gate had been approved by a decision.
+    assert!(
+        closed_entries[0].contains("(withdrawn)"),
+        "gate-closed line is not marked withdrawn: {text}"
+    );
+    assert!(text.contains("  - withdrawn: "), "{text}");
     assert!(
         !text.contains("relayed_by"),
         "a decision was recorded: {text}"
@@ -760,6 +767,34 @@ fn session_close_records_the_gates_it_withdraws() {
         story["decisions"],
         json!(["Closed without done: Abandoned for beta"])
     );
+}
+
+/// #489: `chough session close` on a session with a recorded native change names the
+/// change and `chough change status` in its report, so a bound SpecSync change is never
+/// quietly orphaned by work that closes without done. Zero native reads: the recorded
+/// id is only named.
+#[test]
+fn session_close_names_a_recorded_native_change() {
+    let fixture = Fixture::new();
+    sessions(&fixture);
+    fixture.ok(&["session", "use", "alpha"]);
+    fixture.set_front("native_change", "open-feature-489");
+    fixture.commit("two sessions, alpha bound to a native change");
+    let out = fixture.ok_text(&[
+        "session",
+        "close",
+        "alpha",
+        "--reason",
+        "closing stale session",
+    ]);
+    assert!(out.contains("open-feature-489"), "{out}");
+    assert!(
+        out.contains("chough change status open-feature-489"),
+        "{out}"
+    );
+    // The archived story keeps the binding in its front matter.
+    let story = fixture.read(&fixture.story_of("alpha"));
+    assert!(story.contains("native_change: open-feature-489"), "{story}");
 }
 
 #[test]

@@ -1705,6 +1705,7 @@ pub(super) fn close_session(root: &Path, key: &str, reason: &str) -> Result<serd
     // relayed decision, and named in the report, never dropped silently.
     let withdrawn = std::mem::take(&mut session.awaiting_human);
     let current_stage = session.stage.current.clone();
+    let queued = session.pending.len();
     for gate in &withdrawn {
         crate::stage::log_gate(
             root,
@@ -1715,6 +1716,15 @@ pub(super) fn close_session(root: &Path, key: &str, reason: &str) -> Result<serd
             None,
         )?;
     }
+    // A gate closed by this close is withdrawn, never an approval: each queued gate-closed
+    // entry carries `withdrawn`, the words the close was given, as
+    // `chough checkpoint --clear-awaiting-human` does (REQ-history-012).
+    let note = format!("withdrawn at close: {}", reason.trim());
+    for entry in session.pending.iter_mut().skip(queued) {
+        if entry.kind == crate::stage::GATE_CLOSED && entry.withdrawn.is_none() {
+            entry.withdrawn = Some(note.clone());
+        }
+    }
     session.decisions.push(decision);
     checkpoint::validate_v2(&session)?;
     let report = archive(root, &id, &session, "closed-without-done")?;
@@ -1722,6 +1732,15 @@ pub(super) fn close_session(root: &Path, key: &str, reason: &str) -> Result<serd
     // vault at release, not here.
     let post = crate::journal::post_for_close(root, &id);
     let index = crate::library::refresh_at_done(root);
+    // #489: a close names any native change recorded on the session, so a bound SpecSync
+    // change is never quietly orphaned by work that closes without done. Zero native
+    // reads: the recorded id is only named, with the status command to check it with.
+    let native_change = session.native_change.clone();
+    let native_change_note = native_change.as_deref().map(|change| {
+        format!(
+            "native change {change} was not shipped or archived by this close; check `chough change status {change}`"
+        )
+    });
     Ok(json!({
         "schema_version": 1,
         "closed": id,
@@ -1731,6 +1750,7 @@ pub(super) fn close_session(root: &Path, key: &str, reason: &str) -> Result<serd
         "withdrawn_gates": withdrawn,
         "journal_post": post,
         "librarian_index": index,
+        "native_change_note": native_change_note,
     }))
 }
 
