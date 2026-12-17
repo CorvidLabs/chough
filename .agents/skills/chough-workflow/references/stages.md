@@ -30,7 +30,9 @@ reference `chough next` names, and the code. Local and small-context agents star
 5. Make the first code edit soon. Search for the names you need; don't survey.
 6. Add a test that fails without the fix and a case in its own
    `.chough/cases/<module>.<topic>.cases.toml`; add the changelog entry as
-   `changelog.d/<YYYY-MM-DD>-<change-id>.md` and update the docs.
+   `changelog.d/<YYYY-MM-DD>-<change-id>.md` and update the docs. The `<YYYY-MM-DD>`
+   is your session's date: every chough record date is UTC, so name the fragment with
+   the session id's date and the two never disagree by a day (#484).
 7. `fledge run fmt`, `fledge run test`, `fledge run lint`. Then `chough cases run`,
    open the review gate, commit the source with `.chough/`, run `chough change check
    <id>` (it commits the verification), and stop for the human's review.

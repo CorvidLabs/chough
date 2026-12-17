@@ -34,7 +34,8 @@ the same checkpoint (DRIVE-3, DRIVE-12):
   written and committed at any point of the native order; `chough next` says so.
 - Add a change's changelog entry as a fragment of its own,
   `changelog.d/<YYYY-MM-DD>-<change-id>.md`, not in `CHANGELOG.md`; a release assembles
-  the fragments into `CHANGELOG.md` with `fledge run changelog` (#290).
+  the fragments into `CHANGELOG.md` with `fledge run changelog` (#290). The date is the
+  session's UTC date, so a fragment and its session never disagree by a day (#484).
 
 For a local or small-context agent, including Flint, Nemotron, Ripple, and every host
 template under `integrations/`:
