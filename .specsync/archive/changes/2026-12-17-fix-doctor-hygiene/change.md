@@ -1,6 +1,6 @@
 ---
 id: fix-doctor-hygiene
-state: verifying
+state: archived
 type: feature
 base_commit: 7ead80cff74cd318dc9343759089c186de41e5af
 ---
