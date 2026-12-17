@@ -36,6 +36,16 @@ fn fixture() -> Fixture {
     fixture
 }
 
+/// Configure `SYNTHETIC-human` as a project-local human (#475): `chough change
+/// approve` resolves `--actor` through the identity files like every gate close, so a
+/// relay test runs the native approval as the human's SpecSync actor.
+fn configured_human(fixture: &Fixture) {
+    fixture.write(
+        ".chough/local/identity.toml",
+        "[[human]]\nname = \"SYNTHETIC Human\"\naliases = [\"SYNTHETIC-human\"]\nspecsync_actor = \"SYNTHETIC-actor\"\n",
+    );
+}
+
 /// `chough --root <root> <args>` with `bin/` first on PATH and `env` set.
 fn run_env(fixture: &Fixture, args: &[&str], env: &[(&str, &str)]) -> Output {
     let mut command = Command::new(env!("CARGO_BIN_EXE_chough"));
@@ -167,7 +177,7 @@ fn steps() -> Vec<(Vec<&'static str>, Vec<&'static str>)> {
                 "approve",
                 "free-shipping",
                 "--actor",
-                "SYNTHETIC-human",
+                "SYNTHETIC-actor",
                 "--note",
                 "relayed=pi chat; decided-by=SYNTHETIC-human; words=Yes, approved.; where=pi chat SYNTHETIC-session, message 2; recorded-by=probe t9",
             ],
@@ -178,6 +188,7 @@ fn steps() -> Vec<(Vec<&'static str>, Vec<&'static str>)> {
 #[test]
 fn change_new_answer_check_and_status_run_specsync_with_exact_arguments() {
     let fixture = fixture();
+    configured_human(&fixture);
     for (chough, specsync) in steps() {
         let output = run_env(&fixture, &chough, &[]);
         assert!(
@@ -197,6 +208,7 @@ fn change_new_answer_check_and_status_run_specsync_with_exact_arguments() {
 #[test]
 fn specsync_output_and_exit_code_pass_through_byte_for_byte() {
     let fixture = fixture();
+    configured_human(&fixture);
     // Bytes no text handling would keep as they are: no final newline, a CR, a NUL
     // and invalid UTF-8.
     let stdout: &[u8] = b"{\"summary\":{\"state\":\"draft\"}}\r\nsecond line\0\xff";
@@ -292,6 +304,7 @@ fn no_change_command_writes_a_tracked_file_under_dot_chough() {
     // approve runs through the same steps() table (REQ-cli-071), so its
     // "a tracked file under .chough/ is unchanged" criterion rests on this test.
     let fixture = fixture();
+    configured_human(&fixture);
     fixture.init();
     // A checkpoint save, as in any project past init: the writer's lock creates the
     // `.gitignore` that keeps `.chough/local/` untracked.
@@ -420,6 +433,7 @@ fn a_native_handoff_naming_specsync_commands_is_annotated_on_stderr() {
 #[test]
 fn a_missing_specsync_refuses_naming_install_and_the_step_to_rerun() {
     let fixture = Fixture::new();
+    configured_human(&fixture);
     // A PATH with the shell tools and no specsync.
     let without = "/usr/bin:/bin";
     for (chough, _) in steps() {
@@ -2292,6 +2306,7 @@ fn change_ship_names_a_close_gate_value_by_what_it_holds() {
 #[test]
 fn approve_runs_specsync_with_the_relay_in_the_note() {
     let fixture = fixture();
+    configured_human(&fixture);
     let output = run_env(
         &fixture,
         &[
@@ -2323,7 +2338,7 @@ fn approve_runs_specsync_with_the_relay_in_the_note() {
             "approve",
             "free-shipping",
             "--actor",
-            "SYNTHETIC-human",
+            "SYNTHETIC-actor",
             "--note",
             "relayed=pi chat; decided-by=SYNTHETIC-human; words=Yes, approved.; where=pi chat SYNTHETIC-session, message 2; recorded-by=probe t9; note=quest q-14-1"
         ]
@@ -2340,6 +2355,7 @@ fn approve_runs_specsync_with_the_relay_in_the_note() {
 #[test]
 fn approve_defaults_the_recorder_to_the_chough_version() {
     let fixture = fixture();
+    configured_human(&fixture);
     let output = run_env(
         &fixture,
         &[
@@ -2428,11 +2444,73 @@ fn approve_refuses_before_running_without_the_relay() {
     }
 }
 
+/// #475: one identity rule for both — `chough change approve` refuses an unconfigured
+/// `--actor` before SpecSync runs, naming the identity files the way a gate close does,
+/// and a configured actor runs the native approval as that human's SpecSync actor while
+/// the relay note still records the name given.
+#[test]
+fn approve_resolves_the_actor_like_a_gate_close_does() {
+    let fixture = fixture();
+    let relay = [
+        "change",
+        "approve",
+        "free-shipping",
+        "--actor",
+        "Kyn",
+        "--words",
+        "Yes.",
+        "--where",
+        "pi chat SYNTHETIC-session, message 2",
+    ];
+    let output = run_env(&fixture, &relay, &[]);
+    assert!(!output.status.success(), "an unconfigured actor was approved");
+    let said = String::from_utf8_lossy(&output.stderr);
+    assert!(
+        said.contains("refused:human-identity-unknown"),
+        "{said}"
+    );
+    assert!(said.contains("identity.toml"), "{said}");
+    assert!(said.contains("worktree"), "{said}");
+    assert!(
+        !fixture.exists(".stub-argv"),
+        "SpecSync ran for an unknown actor"
+    );
+
+    configured_human(&fixture);
+    let relay = [
+        "change",
+        "approve",
+        "free-shipping",
+        "--actor",
+        "SYNTHETIC-human",
+        "--words",
+        "Yes.",
+        "--where",
+        "pi chat SYNTHETIC-session, message 2",
+    ];
+    let output = run_env(&fixture, &relay, &[]);
+    assert!(
+        output.status.success(),
+        "{}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    let passed = argv(&fixture).join("\n");
+    assert!(
+        passed.contains("--actor\nSYNTHETIC-actor"),
+        "the native approval did not run as the SpecSync actor: {passed}"
+    );
+    assert!(
+        passed.contains("decided-by=SYNTHETIC-human"),
+        "the relay note lost the name given: {passed}"
+    );
+}
+
 /// REQ-cli-071: SpecSync's standard output, standard error and exit code pass
 /// through unchanged, as for every change step.
 #[test]
 fn approve_passes_specsync_output_and_exit_code_through() {
     let fixture = fixture();
+    configured_human(&fixture);
     // Bytes no text handling would keep as they are: no final newline, a CR, a NUL
     // and invalid UTF-8.
     let stdout: &[u8] = b"{\"summary\":{\"state\":\"approved\"}}\r\nsecond line\0\xff";
@@ -2472,6 +2550,7 @@ fn approve_passes_specsync_output_and_exit_code_through() {
 #[test]
 fn approve_refuses_a_leaking_argument_before_specsync_runs() {
     let fixture = fixture();
+    configured_human(&fixture);
     let token = concat!("x ghp_", "abcdefghij0123456789", "abcdefghij0123 y");
     let escape = "fix-\u{1b}[31m";
     fn case(extra: &[&'static str]) -> Vec<&'static str> {

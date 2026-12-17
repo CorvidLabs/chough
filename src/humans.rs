@@ -146,10 +146,10 @@ pub(crate) fn resolve(root: &Path, decided_by: &str) -> Result<Human> {
     match matches.as_slice() {
         [human] => Ok((*human).clone()),
         [] => bail!(
-            "refused:human-identity-unknown: {named} names no configured human, so no native step ran and nothing was written.\nAdd them to {LOCAL_FILE} or to {USER_FILE_SHOWN} as:\n[[human]]\nname = \"<display name>\"\naliases = [\"{alias}\"]\nspecsync_actor = \"<their SpecSync actor>\"\nThen close the gate again."
+            "refused:human-identity-unknown: {named} names no configured human, so no native step ran and nothing was written.\nAdd them to {LOCAL_FILE} or to {USER_FILE_SHOWN} as:\n[[human]]\nname = \"<display name>\"\naliases = [\"{alias}\"]\nspecsync_actor = \"<their SpecSync actor>\"\nThe user file covers every worktree of the project; the local file covers only this one (#475).\nThen run the step again."
         ),
         several => bail!(
-            "refused:human-identity-unknown: {named} names {} configured humans ({}), so no native step ran and nothing was written.\nMake the name or alias unique in {LOCAL_FILE} or {USER_FILE_SHOWN}, then close the gate again.",
+            "refused:human-identity-unknown: {named} names {} configured humans ({}), so no native step ran and nothing was written.\nMake the name or alias unique in {LOCAL_FILE} or {USER_FILE_SHOWN} (the user file covers every worktree), then run the step again.",
             several.len(),
             several
                 .iter()

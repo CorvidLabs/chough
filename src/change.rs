@@ -1024,16 +1024,35 @@ fn approve(root: &Path, args: ApproveArgs) -> Result<i32> {
     let mut actor = actor.unwrap_or_default();
     let words = words.unwrap_or_default();
     let place = place.unwrap_or_default();
+    let spoken_actor = actor.clone();
     let mut redacted = guard_text("actor", &mut actor)?;
     let mut note = relay_note(&actor, &words, &place, &recorded_by, note.as_deref());
     redacted += guard_text("note", &mut note)?;
     say_redacted(redacted);
+    // #475: one identity rule for both. A relay names a configured human as every gate
+    // close does, and the native approval runs as that human's SpecSync actor; an
+    // unknown or ambiguous actor value refuses before anything runs. An actor that
+    // --redact replaced is no longer a name, so nothing resolves for it and the
+    // redacted relay runs as before.
+    let native_actor = if actor == spoken_actor {
+        crate::humans::resolve(root, &actor)?.specsync_actor
+    } else {
+        actor.clone()
+    };
     // REQ-cli-060: a direct write before the approval stays pending for the next
     // stage move.
     let before = crate::direct_writes::before_step(root, &id);
     let mut command = Command::new(SPECSYNC);
     command
-        .args(["change", "approve", &id, "--actor", &actor, "--note", &note])
+        .args([
+            "change",
+            "approve",
+            &id,
+            "--actor",
+            &native_actor,
+            "--note",
+            &note,
+        ])
         .current_dir(root);
     let output =
         records::run_owned(&mut command, None).map_err(|error| not_started("approve", &error))?;
