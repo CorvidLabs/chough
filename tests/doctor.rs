@@ -322,9 +322,8 @@ fn doctor_decision_fixes_need_a_reason_and_record_no_human_decision() {
         "{archived:#}"
     );
     assert!(
-        decisions.iter().any(|text| text.starts_with(
-            "Finished without walking design, plan, build, test and accept"
-        )),
+        decisions.iter().any(|text| text
+            .starts_with("Finished without walking design, plan, build, test and accept")),
         "#460 did not record the stages alpha never walked: {archived:#}"
     );
     let closed = fixture.session_json("gamma");

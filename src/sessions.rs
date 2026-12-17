@@ -920,9 +920,7 @@ pub(super) fn run(root: &Path, command: SessionCommand) -> Result<()> {
             print_json(&json!({"schema_version":1,"active":current,"sessions":sessions}))
         }
         SessionCommand::Close { key, reason } => print_json(&close_session(root, &key, &reason)?),
-        SessionCommand::Finish { key } => {
-            print_json(&finish_session(root, key.as_deref())?)
-        }
+        SessionCommand::Finish { key } => print_json(&finish_session(root, key.as_deref())?),
         SessionCommand::Shelve { key } => {
             lock_project(root)?;
             // REQ-cli-037 (#372): a session folder's name is that folder; any other key

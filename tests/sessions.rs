@@ -847,9 +847,7 @@ fn session_finish_records_the_stages_it_never_walked() {
         "gate-closed line is not marked withdrawn: {text}"
     );
     assert!(
-        text.contains(
-            "  - withdrawn: withdrawn at finish: the session ended before its gates"
-        ),
+        text.contains("  - withdrawn: withdrawn at finish: the session ended before its gates"),
         "{text}"
     );
 }

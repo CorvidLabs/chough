@@ -888,8 +888,7 @@ fn an_archived_change_before_done_names_a_new_cycle_not_continue() {
             fixture.commit("the archived cycle");
             let finished = run_suggested(&fixture, command);
             assert_eq!(finished["finished"], id, "{finished}");
-            let story =
-                fixture.read(&format!(".chough/archive/sessions/{id}.md"));
+            let story = fixture.read(&format!(".chough/archive/sessions/{id}.md"));
             assert!(
                 story.contains("Finished without walking"),
                 "{stage}: {story}"
