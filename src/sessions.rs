@@ -1657,12 +1657,18 @@ pub(super) fn finish_session(root: &Path, key: Option<&str>) -> Result<serde_jso
     }
     record_missed_stages(&mut session)?;
     let report = archive(root, &id, &session, "done")?;
+    // REQ-records-011: the journal post a move into done writes for its own session;
+    // the librarian refreshes the vault at release, not here, as #490 defers it.
+    let post = crate::journal::post_for_done(root, &id);
+    let index = crate::library::refresh_at_done(root);
     Ok(json!({
         "schema_version": 1,
         "finished": id,
         "archived": report.story,
         "kept": report.kept,
         "withdrawn_gates": withdrawn,
+        "journal_post": post,
+        "librarian_index": index,
     }))
 }
 

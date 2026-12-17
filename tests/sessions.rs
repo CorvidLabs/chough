@@ -799,7 +799,8 @@ fn session_close_names_a_recorded_native_change() {
 
 /// #460: `chough session finish` archives a session whose native change was archived
 /// before the session reached done, recording the stages it never walked; unfinished
-/// open work refuses, naming `session close` for abandoned work.
+/// open work refuses, naming `session close` for abandoned work, and so does a session
+/// with unfolded inbox entries.
 #[test]
 fn session_finish_records_the_stages_it_never_walked() {
     let fixture = Fixture::new();
@@ -811,6 +812,14 @@ fn session_finish_records_the_stages_it_never_walked() {
         fixture
             .fails(&["session", "finish", "beta"])
             .contains("not finished")
+    );
+    // An unfolded inbox entry holds the finish, naming the fold.
+    finalized_change(&fixture, "beta", "ch-beta");
+    add_entry(&fixture, "beta", "question", "A report to fold");
+    assert!(
+        fixture
+            .fails(&["session", "finish", "beta"])
+            .contains("unfolded inbox entries")
     );
     // An open human gate is withdrawn, never dropped silently.
     fixture.ok(&["session", "use", "alpha"]);
@@ -835,6 +844,17 @@ fn session_finish_records_the_stages_it_never_walked() {
     let story = parse_session(&text);
     assert_eq!(story["outcome"], "done", "{text}");
     assert_eq!(story["awaiting_human"], serde_json::json!([]), "{text}");
+    // The finish carries the journal post a move into done writes and the deferred
+    // librarian hint, as the close report does (#490).
+    assert!(
+        ["written", "skipped", "refused"].contains(
+            &report["journal_post"]["status"]
+                .as_str()
+                .unwrap_or_default()
+        ),
+        "{report}"
+    );
+    assert!(report["librarian_index"].is_object(), "{report}");
     let closed_entries: Vec<&str> = text
         .lines()
         .filter(|line| line.contains(" · gate-closed · ") && line.contains("Publish alpha"))
