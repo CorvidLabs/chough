@@ -76,6 +76,7 @@ pub(super) enum PrefCommand {
     /// Remove a standing preference so the default applies again.
     Unset {
         key: String,
+        /// The human statement or reference this removal comes from.
         #[arg(long)]
         source: String,
     },
@@ -87,7 +88,9 @@ pub(super) enum ConsentCommand {
     Show,
     /// Record consent for this objective only; it never becomes a standing preference.
     Grant {
+        /// The consent to grant: repeat-validation, monitoring or release.
         key: String,
+        /// The human statement or reference this consent comes from.
         #[arg(long)]
         source: String,
     },
