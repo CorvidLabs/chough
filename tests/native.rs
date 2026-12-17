@@ -469,7 +469,9 @@ fn real_hi() -> bool {
             !String::from_utf8_lossy(&output.stderr).contains("unrecognized subcommand")
         });
     if !usable {
-        eprintln!("skipped: the `hi` on PATH cannot run `hi export` in this environment (a fledge shim, #486); the Fledge CI job runs this test");
+        eprintln!(
+            "skipped: the `hi` on PATH cannot run `hi export` in this environment (a fledge shim, #486); the Fledge CI job runs this test"
+        );
     }
     usable
 }
