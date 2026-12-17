@@ -1,0 +1,102 @@
+{
+  "timestamp": 1797541565,
+  "commit": "329cab61e7058925b8f05ff19507c85b39b2dec3",
+  "contract_digest": "d29ccb70ccb05a2caa9fc77589cace6d758439b6120e1a7ff5a74729b163756b",
+  "execution_digest": "5fadab986a7ea4e9a9323f97d20a194baf9c37ed49a61286bbfd9cebc6aa0a85",
+  "workspace_digest": "8e5f3c19de74fb3c96bbe930563074957b081ddc7111aac1e49fc0c5787b7d24",
+  "acceptance_input_digest": "4ee32edbdea5b52224f0bad15d84f024a05a4bf44b07164f4e2c1a5395966101",
+  "acceptance_manifest": {
+    "schema_version": 1,
+    "entries": [
+      {
+        "path": ".gitignore",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "bd5e1f4e8b22eb3d4c1fc0c641d32a7fda811b1650d453b50d8a3b3dce8ac103",
+        "entry_digest": "42e783c07b1d6559ad47b58d4fab816dbf9d78adb087d158e10665a37a02ee87",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "changelog.d/2026-12-17-fix-journal-placeholder-slug.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "f8544f47cc515fcb6137e5f747204e6f37978d215595e7dc16e5645c708d9173",
+        "entry_digest": "dc6aed7caf4a50a59083638f87b44c92bf2b86a369fa67a4adbb31c1da889b67",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "specs/records/history/fix-442-and-384.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "5dcb652d527e65f4c4942ab11624caf41c0a41588df58681cfc3c01584538e48",
+        "entry_digest": "7b3d676cb6a9ca81aeb9c1d7da8a3f00b4b58fd1becca784f80d1fdf89f75738",
+        "owners": [
+          "records"
+        ]
+      },
+      {
+        "path": "specs/records/history/leak-guard-repo-relative-paths-flagged-as-host-name-leaks.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "1e907103b5aea45e42a4eb734c627819c18f38cba0e103c7ba39839d47894ccf",
+        "entry_digest": "0751a6ea34ba641aae54993c35480c7fc7a1507ae0c44520190c4d8887216efc",
+        "owners": [
+          "records"
+        ]
+      },
+      {
+        "path": "specs/records/records.spec.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "e151328c975cf815f81955f69fbd62ee7e56cc88fb0297da9ba2b0ccb2e9669a",
+        "entry_digest": "0928903b2269dc60d943984af7a8a35f047bd70c286be0dd30a9b0ddcfd5fed0",
+        "owners": [
+          "records"
+        ]
+      },
+      {
+        "path": "specs/records/requirements.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "7565c5bebbb7b5ae35ae020fb7d26aed4def8028f19c358401488943279dd342",
+        "entry_digest": "9c2008c31bb39c325a1f1a9d0563009caefcd549e51a7e6e368a73915e00cf29",
+        "owners": [
+          "records"
+        ]
+      },
+      {
+        "path": "src/journal.rs",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "262144fabfe1172ac30999248468dc72d0eefa5c1d8e997bbe9ea8f54f2d269e",
+        "entry_digest": "be002fcd5402a090d5e9b38b927879fb3c7974740ea8e3f0249de9b9fe652b0a",
+        "owners": [
+          "records"
+        ]
+      },
+      {
+        "path": "tests/journal.rs",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "15ab443631305220f3b6b0f2f02987d96ec314d496490f5b85bd68142a818f76",
+        "entry_digest": "aa3ed752ae8d34648c3ec617657a112557424b0031861cb40a9cb1f5cc84f1b3",
+        "owners": [
+          "@exact:test"
+        ]
+      }
+    ]
+  },
+  "passed": true,
+  "commands": [
+    {
+      "command": "specsync check --spec records",
+      "success": true,
+      "exit_code": 0
+    }
+  ],
+  "requirement_ids": []
+}

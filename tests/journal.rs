@@ -1875,3 +1875,59 @@ fn generated_files_hold_stored_control_characters_as_printed() {
         raw_controls(&index)
     );
 }
+
+/// Regression: closing or finishing a session whose objective is still the default
+/// placeholder writes a journal post titled and named after the session slug rather than
+/// `describe-the-current-objective-before-beginning-work`.
+#[test]
+fn placeholder_objective_falls_back_to_session_slug_on_close_and_done() {
+    const PLACEHOLDER: &str = "Describe the current objective before beginning work.";
+
+    // 1. `session close` with the default placeholder objective.
+    let close_fixture = Fixture::new();
+    close_fixture.init();
+    close_fixture.ok(&["session", "new", "placeholder-close-slug"]);
+    let key = close_fixture.active_id();
+    let closed: Value =
+        close_fixture.ok(&["session", "close", &key, "--reason", "SYNTHETIC reason"]);
+    assert_eq!(closed["journal_post"]["status"], "written", "{closed:#}");
+    let close_path = closed["journal_post"]["post"]
+        .as_str()
+        .unwrap_or_default()
+        .to_string();
+    assert!(
+        !close_path.contains("describe-the-current-objective-before-beginning-work"),
+        "post path kept placeholder objective: {close_path}"
+    );
+    assert!(
+        close_path.ends_with("-placeholder-close-slug.md"),
+        "expected session slug in post path: {close_path}"
+    );
+    let close_text = close_fixture.read(&close_path);
+    let (close_front, _) = split(&close_text);
+    assert_eq!(
+        field(close_front, "title"),
+        "placeholder close slug",
+        "{close_text}"
+    );
+
+    // 2. `stage advance` (into `done`) with the default placeholder objective.
+    let done_fixture = at_accept();
+    done_fixture.set_front("objective", PLACEHOLDER);
+    done_fixture.commit("placeholder objective at accept");
+    let (done_path, done_text, _) = advance_to_done(&done_fixture);
+    assert!(
+        !done_path.contains("describe-the-current-objective-before-beginning-work"),
+        "post path kept placeholder objective: {done_path}"
+    );
+    let (done_front, _) = split(&done_text);
+    assert_ne!(
+        field(done_front, "title"),
+        "Describe the current objective before beginning work",
+        "{done_text}"
+    );
+    assert!(
+        !field(done_front, "title").is_empty(),
+        "post title should not be empty: {done_text}"
+    );
+}

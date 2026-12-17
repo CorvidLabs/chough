@@ -1,0 +1,12 @@
+{
+  "schema_version": 2,
+  "change_id": "fix-journal-placeholder-slug",
+  "implementation_commit": "329cab61e7058925b8f05ff19507c85b39b2dec3",
+  "implementation_tree": "2d92fc6192d03a74ade802cea99bf05355569bc1",
+  "contract_digest": "d29ccb70ccb05a2caa9fc77589cace6d758439b6120e1a7ff5a74729b163756b",
+  "workspace_digest": "8e5f3c19de74fb3c96bbe930563074957b081ddc7111aac1e49fc0c5787b7d24",
+  "closing_digest": "86a06648895967edb46dad1eaa1fbd42abb855e2d2127c59be2978f72e0d3145",
+  "review_digest": "920a776919a8a7f6a9f4f7e31c212847d6fc62acace0ca0d569938753ad612d5",
+  "finalization_digest": "4253785d21d1f1c53f8da71cb7d5927d02f543fa21a325d3a0b68d7a6bb165b6",
+  "timestamp": 1797541586
+}
