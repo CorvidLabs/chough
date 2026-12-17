@@ -1,0 +1,47 @@
+{
+  "approvals": [
+    {
+      "gate": "definition",
+      "actor": "antigravity-agent",
+      "timestamp": 1797538502,
+      "digest": "e3f70d4d1efcfae8755b1b7e1336a2bf1b758aa5dddb651387a647c4f45b0023",
+      "note": null,
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "fix-migrate-421",
+        "title": "Fix-migrate-421",
+        "description": "fix-migrate-421",
+        "kind": "feature",
+        "affected_specs": [
+          "cli"
+        ],
+        "affected_paths": [
+          "src/skill.rs",
+          "tests/migrate.rs"
+        ],
+        "no_spec_change": true,
+        "no_spec_change_rationale": "Bug fix aligning migrate skill follow-up advice with existing uninspected-host and actionable-state behavior; no canonical spec contract changes (#421).",
+        "acceptance_criteria": [
+          "migrate's skill follow-up skips uninspectable symlinked host skill folders and counts only known-outdated or missing files; cargo fmt --check, cargo clippy --locked --all-targets -- -D warnings, and cargo test --locked --test migrate --test skill_releases pass"
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "no",
+          "constraints": "none",
+          "public_contract": "no"
+        }
+      },
+      "approved_delta_digests": {},
+      "approved_delta_bases": {}
+    },
+    {
+      "gate": "finalization",
+      "actor": "specsync:finalization",
+      "timestamp": 1797538816,
+      "digest": "e2e3fef42599b7f823a0720061e0abb2a68a83f59c30412e48a7d81e0246f356",
+      "note": "Same-PR finalization closing digest"
+    }
+  ],
+  "reopenings": []
+}
