@@ -2928,7 +2928,7 @@ pub(super) fn move_screenshots_at_finish(root: &Path, session_id: &str) -> Resul
     let target_dir = format!(".chough/archive/sessions/{session_id}");
     for entry in entries.flatten() {
         let name = entry.file_name().to_string_lossy().into_owned();
-        if !name.ends_with(".png") && !name.ends_with(".jpg") {
+        if !name.ends_with(".png") && !name.ends_with(".jpg") && !name.ends_with(".jpeg") {
             continue;
         }
         let bytes = fs::read(entry.path())?;

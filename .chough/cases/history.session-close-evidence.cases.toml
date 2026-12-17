@@ -1,0 +1,20 @@
+profile = "chough-testing/1"
+module = "history"
+
+[[case]]
+id = "TC-history-session-close-preserves-unheld-evidence"
+title = "session close ingests unreferenced evidence entries, moves .jpeg screenshots, and preserves unheld files under evidence/"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["DRIVE-3", "DRIVE-16"]
+requirements = ["REQ-history-006", "REQ-history-012"]
+paths = ["src/sessions.rs", "src/evidence.rs", "tests/sessions.rs"]
+environments = ["local", "local-macos-arm64", "ci-linux"]
+artifacts = ["test-log"]
+expected = ["tests/sessions.rs::session_close_preserves_unheld_evidence_and_ingests_unreferenced_entries passes"]
+
+[case.bind]
+adapter = "command"
+argv = ["cargo", "test", "--locked", "--test", "sessions", "--", "--exact", "session_close_preserves_unheld_evidence_and_ingests_unreferenced_entries"]
+expect_output = ["test result: ok. 1 passed"]
