@@ -1,0 +1,12 @@
+{
+  "schema_version": 2,
+  "change_id": "fix-w3-lane-restore",
+  "implementation_commit": "57090ef5912ff0a4390b61100c2e0d167275861c",
+  "implementation_tree": "7d5568a94e93f799e329f726ae767e1139f93eec",
+  "contract_digest": "c2e434f6df3bd372f59599819bf1f77ad293c615829801291d55f7d53cfa5970",
+  "workspace_digest": "5229ecf9e8e72f11e7e174c327ae0a5851d31522d49042861ebde18efd97c4d6",
+  "closing_digest": "2f4ace893ba7970b37af21d593dce39aa13f4bb0e3a346b51a0261a77519ac0f",
+  "review_digest": "1bdaf8a194b4e7bb6cb635a2d3972e16cc42ae1edda653393460f8ef3e961e6b",
+  "finalization_digest": "7737f438d6019a578d9e24003d48f91e041af257eb4f4c94f6d8e30af7dfd030",
+  "timestamp": 1797541787
+}

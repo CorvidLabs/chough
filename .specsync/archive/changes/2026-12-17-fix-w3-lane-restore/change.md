@@ -1,6 +1,6 @@
 ---
 id: fix-w3-lane-restore
-state: verifying
+state: archived
 type: feature
 base_commit: f720b68f807e51db90dd53a40ca1ff5a803231d2
 ---
