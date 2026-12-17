@@ -455,6 +455,25 @@ fn real_specsync() -> bool {
     found
 }
 
+/// Whether the `hi` on PATH is a real `hi` that runs in this environment (#486): a
+/// `fledge hi` shim answers `--version` but fails `hi export` with "unrecognized
+/// subcommand" inside a test's environment, which would fail a criterion-validating
+/// test for a reason that has nothing to do with Chough. A real `hi` refuses outside a
+/// repository with a different message, which is a usable `hi`.
+#[cfg(unix)]
+fn real_hi() -> bool {
+    let usable = std::process::Command::new("hi")
+        .arg("export")
+        .output()
+        .is_ok_and(|output| {
+            !String::from_utf8_lossy(&output.stderr).contains("unrecognized subcommand")
+        });
+    if !usable {
+        eprintln!("skipped: the `hi` on PATH cannot run `hi export` in this environment (a fledge shim, #486); the Fledge CI job runs this test");
+    }
+    usable
+}
+
 /// The shipping sample under real SpecSync, its change `free-shipping-at-the-threshold`
 /// approved by a SYNTHETIC actor and implemented, everything committed. With `ENTRIES=yes`
 /// the seed commit lists Chough's three record folders in `verification_ignored_paths`.
@@ -697,7 +716,7 @@ fn chough_writes_after_check_commit_leave_verification_current() {
 #[cfg(unix)]
 #[test]
 fn chough_evidence_add_after_check_commit_leaves_verification_current() {
-    if !real_specsync() {
+    if !real_specsync() || !real_hi() {
         return;
     }
     let fixture = implemented(true);
