@@ -5,7 +5,7 @@ aliases: [fix-close-hygiene]
 objective: "Cherry-pick 3 reviewed session-close hygiene fixes (#490, withdrawn-gate marking, #489) into a clean PR"
 intent_scope: ""
 modules: []
-stage: accept
+stage: done
 stage_status: active
 iteration: 1
 callers: []
@@ -97,4 +97,20 @@ Cherry-pick 3 reviewed session-close hygiene fixes (#490, withdrawn-gate marking
 - 2026-12-17T19:10:36Z · gate-closed · accept → accept · Review fix-close-hygiene implementation ^t-ac202a
   - native_change: fix-close-hygiene
   - revision: a39cee94cad9a33bcc080298a1e0acc4f3e61bec
+  - by: unknown agent (hc t1x6)
+- 2026-12-17T19:12:51Z · direct-native-write · accept → accept · fix-close-hygiene's lifecycle records changed outside Chough: review.json added, review-attempts.json added; state stays verifying ^t-7c047c
+  - native_change: fix-close-hygiene
+  - revision: 61da1657ccac6e554f2b61610cf268b2cb15f10a
+  - direct_write:
+    - change: fix-close-hygiene
+    - files:
+      - review.json: added
+      - review-attempts.json: added
+    - before_state: verifying
+    - after_state: verifying
+  - by: unknown agent (hc t1x6)
+- 2026-12-17T19:12:51Z · advance · accept → done · native:archived ^t-322a11
+  - native_change: fix-close-hygiene
+  - gate: native:archived
+  - revision: 61da1657ccac6e554f2b61610cf268b2cb15f10a
   - by: unknown agent (hc t1x6)
