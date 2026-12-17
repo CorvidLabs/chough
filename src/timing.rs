@@ -51,6 +51,7 @@ const RUN_WALL_CLOCK: &str = "total run wall-clock, including intervals and resu
 
 #[derive(clap::Args)]
 pub(super) struct TimingArgs {
+    /// Print the report as JSON instead of the text summary.
     #[arg(long)]
     json: bool,
     /// Which cycles to show: the current one, or all of them.

@@ -3891,24 +3891,47 @@ fn pref_unset_help_documents_its_source() {
 #[test]
 fn help_documents_every_swept_input() {
     let fixture = Fixture::new();
-    for (args, expected) in [
-        (["consent", "revoke", "--help"], "The consent to withdraw"),
-        (["bug", "search", "--help"], "listed first"),
+    let cases: Vec<(&[&str], &str)> = vec![
+        (&["consent", "revoke", "--help"], "The consent to withdraw"),
+        (&["bug", "search", "--help"], "listed first"),
         (
-            ["bug", "show", "--help"],
+            &["bug", "show", "--help"],
             "The bug's name or any of its aliases",
         ),
         (
-            ["bug", "report", "--help"],
+            &["bug", "report", "--help"],
             "The bug's name or any of its aliases",
         ),
-        (["bug", "merge", "--help"], "The merge base (%O)"),
+        (&["bug", "merge", "--help"], "The merge base (%O)"),
         (
-            ["cases", "select", "--help"],
+            &["cases", "select", "--help"],
             "A criterion family ID the case cites",
         ),
-    ] {
-        let output = fixture.run(&args);
+        (
+            &["checkpoint", "--help"],
+            "The next action `chough next` shows",
+        ),
+        (
+            &["checkpoint", "--help"],
+            "The native change this session drives",
+        ),
+        (
+            &["context", "--help"],
+            "Print the context as JSON instead of Markdown",
+        ),
+        (&["init", "--help"], "A module the first session covers"),
+        (
+            &["next", "--help"],
+            "observations recorded in this environment",
+        ),
+        (
+            &["status", "--help"],
+            "observations recorded in this environment",
+        ),
+        (&["timing", "--help"], "Print the report as JSON instead"),
+    ];
+    for (args, expected) in cases {
+        let output = fixture.run(args);
         assert!(
             output.status.success(),
             "stderr: {}",

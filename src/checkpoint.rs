@@ -896,6 +896,7 @@ pub(super) struct CheckpointArgs {
     #[arg(long)]
     objective: Option<String>,
     #[arg(long)]
+    /// The next action `chough next` shows for the session, one line.
     next_action: Option<String>,
     /// The short human title of the journal post the move into done writes, one line of
     /// at most 72 bytes, such as "Chough 0.6.0: human-first records" (REQ-records-011);
@@ -911,6 +912,8 @@ pub(super) struct CheckpointArgs {
     /// (REQ-cli-007, #282).
     #[arg(long)]
     pr: Option<String>,
+    /// The native change this session drives, such as a SpecSync change ID; checked
+    /// against SpecSync before it is recorded.
     #[arg(long)]
     native_change: Option<String>,
     /// Record that this session's work needs no native change, with the reason, so its
@@ -939,6 +942,7 @@ pub(super) struct CheckpointArgs {
     /// A blocker the session hit; repeat the flag for each one.
     #[arg(long = "blocker")]
     blockers: Vec<String>,
+    /// Withdraw every blocker the session recorded.
     #[arg(long)]
     clear_blockers: bool,
     /// A real gate still waiting for a human decision.
