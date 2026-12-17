@@ -5,7 +5,7 @@ aliases: [fix-488]
 objective: "Never drop unheld evidence files when archiving or closing a session (REQ-history-006, REQ-history-012, #488)"
 intent_scope: ""
 modules: [history]
-stage: accept
+stage: done
 stage_status: active
 iteration: 1
 callers: []
@@ -75,4 +75,20 @@ Never drop unheld evidence files when archiving or closing a session (REQ-histor
   - native_change: fix-488
   - gate: native:approved
   - revision: 651a6792c21af334440d339e3080608fcd542cbd
+  - by: unknown agent (hc t1x6)
+- 2026-12-17T04:46:19Z · direct-native-write · accept → accept · fix-488's lifecycle records changed outside Chough: review.json added, review-attempts.json added; state stays verifying ^t-d82346
+  - native_change: fix-488
+  - revision: d049fea80741c6f729919167873a12f6fc1d2c4d
+  - direct_write:
+    - change: fix-488
+    - files:
+      - review.json: added
+      - review-attempts.json: added
+    - before_state: verifying
+    - after_state: verifying
+  - by: unknown agent (hc t1x6)
+- 2026-12-17T04:46:19Z · advance · accept → done · native:archived ^t-e15ee5
+  - native_change: fix-488
+  - gate: native:archived
+  - revision: d049fea80741c6f729919167873a12f6fc1d2c4d
   - by: unknown agent (hc t1x6)
