@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "workflow_version": 2,
+  "workflow_origin_version": 2,
+  "id": "fix-397",
+  "slug": "fix-397",
+  "title": "Fix 397",
+  "description": "fix 397",
+  "kind": "bug_fix",
+  "state": "approved",
+  "base_commit": "091fe723c20c14911e7a9cb285024a4586b6f174",
+  "created_at": 1797468524,
+  "updated_at": 1797468671,
+  "affected_specs": [
+    "cli"
+  ],
+  "affected_paths": [
+    "src/evidence.rs",
+    "tests/cli.rs",
+    "docs/cli.md",
+    "specs/cli/requirements.md",
+    "changelog.d/2026-12-16-fix-397.md",
+    ".chough/cases/cli.evidence-underscore-module.cases.toml"
+  ],
+  "no_spec_change": false,
+  "no_spec_change_rationale": null,
+  "acceptance_criteria": [
+    "chough evidence add --requirement REQ-<module>-<n> records when the module's spec folder spells a hyphen of the ID as an underscore (specs/hash_cache/ for REQ-hash-cache-006); an exact folder name still wins, and an ID no folder resolves is still refused."
+  ],
+  "selected_artifacts": [
+    "context",
+    "testing",
+    "tasks",
+    "design",
+    "requirements",
+    "docs"
+  ],
+  "dependencies": [],
+  "answers": {
+    "architecture_risk": "no",
+    "constraints": "No new dependency; resolution reads the specs/ folder only, never a pattern match outside it; an exact folder name wins over the hyphen-underscore match.",
+    "public_contract": "yes"
+  }
+}

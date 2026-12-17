@@ -1,0 +1,23 @@
+# REQ-cli-005: `chough evidence add --requirement REQ-<module>-<n>` resolves the
+# spec folder that spells the module's hyphens as underscores (#397).
+profile = "chough-testing/1"
+module = "cli"
+
+[[case]]
+id = "TC-cli-evidence-underscore-module"
+title = "evidence add links a requirement whose module folder is spelled with underscores"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["LIFE-5"]
+requirements = ["REQ-cli-005"]
+paths = ["src/evidence.rs", "tests/cli.rs"]
+environments = ["local", "local-macos-arm64", "ci-linux"]
+artifacts = ["test-log"]
+expected = ["tests/cli.rs::evidence_add_resolves_a_module_folder_spelled_with_underscores passes"]
+
+[case.bind]
+adapter = "command"
+argv = ["cargo", "test", "--locked", "--test", "cli", "--", "--exact", "evidence_add_resolves_a_module_folder_spelled_with_underscores"]
+expect_output = ["test evidence_add_resolves_a_module_folder_spelled_with_underscores ... ok", "test result: ok. 1 passed"]
+timeout_seconds = 600

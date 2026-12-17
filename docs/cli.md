@@ -2282,7 +2282,9 @@ same exit code, and the message names the companions searched,
 `requirement <ID> not found in specs/<module>/requirements.md`, then a likely cause:
 
 - When the ID has the form `REQ-<module>-NNN` (the module is what remains after
-  removing `REQ-` and the last `-NNN`, so `REQ-checkout-ui-004` names `checkout-ui`)
+  removing `REQ-` and the last `-NNN`, so `REQ-checkout-ui-004` names `checkout-ui`;
+  with no `specs/checkout-ui/` folder, the one folder that reads the same with `_` for
+  `-`, such as `specs/checkout_ui/`, as SpecSync spells such IDs, #397)
   and that module's `requirements.md` holds it, the message names the module and the
   fix. A cases file binds one module's contract, so `cases check`, `run` and `record`
   say to move the case to `.chough/cases/<module>.cases.toml`; `evidence add` says to
