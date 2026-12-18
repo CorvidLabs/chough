@@ -724,7 +724,10 @@ fn checkpoint_writer_final_cursor_byte_bound_is_checked_before_gate_events() {
     let added = common::timeline(&after).len() - entries;
     let gates = last_gate_entries(&after, added);
     for expected in [
-        ("gate-closed".to_string(), "existing-two".to_string()),
+        (
+            "gate-closed".to_string(),
+            "existing-two (withdrawn)".to_string(),
+        ),
         ("gate-opened".to_string(), "replacement".to_string()),
     ] {
         assert!(gates.contains(&expected), "{gates:?}");

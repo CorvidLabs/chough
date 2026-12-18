@@ -2061,6 +2061,7 @@ pub(super) fn checkpoint_command(root: &Path, args: CheckpointArgs) -> Result<()
                 native_text = Some("no native step ran (--dry-run)".to_string());
             }
         } else {
+            let queued = session.pending.len();
             queue_gate_events(
                 root,
                 &mut session,
@@ -2069,6 +2070,18 @@ pub(super) fn checkpoint_command(root: &Path, args: CheckpointArgs) -> Result<()
                 &opened,
                 relay_for,
             )?;
+            // #508: `--clear-awaiting-human` withdraws open gates with no human decision;
+            // mark each queued `gate-closed` entry as withdrawn so its Timeline line
+            // renders ` (withdrawn)` and carries `withdrawn`, never reading as a human
+            // decision.
+            if args.clear_awaiting_human {
+                let note = "cleared with --clear-awaiting-human".to_string();
+                for entry in session.pending.iter_mut().skip(queued) {
+                    if entry.kind == stage::GATE_CLOSED && entry.withdrawn.is_none() {
+                        entry.withdrawn = Some(note.clone());
+                    }
+                }
+            }
             if let Some(native) = &native {
                 // Every check the save makes, before the native step runs, so a refused
                 // save never follows a native write.
