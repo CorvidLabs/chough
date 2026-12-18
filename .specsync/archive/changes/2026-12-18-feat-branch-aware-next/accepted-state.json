@@ -7,11 +7,11 @@
   "title": "Feat-branch-aware-next",
   "description": "feat-branch-aware-next",
   "kind": "feature",
-  "state": "verifying",
+  "state": "accepted",
   "canonical_applied": true,
   "base_commit": "d7d2e5d6ff2c0d478f37af44da8b793696ef3e52",
   "created_at": 1797602997,
-  "updated_at": 1797603671,
+  "updated_at": 1797603767,
   "affected_specs": [
     "cli",
     "history"

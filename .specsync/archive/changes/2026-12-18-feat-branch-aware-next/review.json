@@ -1,0 +1,16 @@
+{
+  "schema_version": 2,
+  "change_id": "feat-branch-aware-next",
+  "reviewer": "antigravity-agent",
+  "provenance": {
+    "schema_version": 1,
+    "provider": "github_actions_check",
+    "required_check": "SpecSync scoped review"
+  },
+  "verdict": "pass",
+  "implementation_commit": "ab79815b27d50818a6eea9e52068fa7bb8476c97",
+  "contract_digest": "b3814d18422bb6f8b8b447286004a037b838be8e6a91177172f2079067679f8a",
+  "execution_digest": "dc01699122ac68522ebfbbcc40a29bbaa4a3937d4ebfbb8f2af6f4fb280d8a10",
+  "workspace_digest": "ecf97e8e1ae3806653778f4203e5dd31b10a7b4073d884b4244cdd2e65c9035c",
+  "timestamp": 1797603717
+}
