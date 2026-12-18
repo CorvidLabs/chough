@@ -24,16 +24,16 @@ changes. Changes archived before the journal began are in [.specsync/archive/cha
 
 Newest posts:
 
-- [Release prep: 0.6.6](journal/2026-12-17-release-prep-0-6-6.md) (2026-12-17, shipped)
-- [Never drop unheld evidence files when archiving or closing a session](journal/2026-12-17-never-drop-unheld-evidence-files-when-archiving-or-closing-a.md) (2026-12-17, shipped)
-- [Decouple CI product and check jobs from archive-gate](journal/2026-12-17-decouple-ci-product-and-check-jobs-from-archive-gate.md) (2026-12-17, shipped)
-- [ephemeral_tmp_path ignores relative tmp folders](journal/2026-12-17-ephemeral-tmp-path-ignores-relative-tmp-folders.md) (2026-12-17, shipped)
-- [Document the self-ship recovery at accept](journal/2026-12-17-document-the-self-ship-recovery-at-accept.md) (2026-12-17, shipped)
-- [Scope chough doctor's session sweep to --session](journal/2026-12-17-scope-chough-doctor-s-session-sweep-to-session.md) (2026-12-17, shipped)
-- [Several open sessions with no pointer refuse naming session use](journal/2026-12-17-several-open-sessions-with-no-pointer-refuse-naming-session.md) (2026-12-17, shipped)
-- [Bound the relayed_approvals doctor list](journal/2026-12-17-bound-the-relayed-approvals-doctor-list.md) (2026-12-17, shipped)
-- [evidence add --requirement resolves a module whose spec folder…](journal/2026-12-17-evidence-add-requirement-resolves-a-module-whose-spec-folder.md) (2026-12-17, shipped)
-- [Surface fork seam question and worker-report command on ungated plans](journal/2026-12-16-surface-fork-seam-question-and-worker-report-command-on.md) (2026-12-16, shipped)
+- [Prepare Chough 0.6.7 release](journal/2026-12-18-prepare-chough-0-6-7-release.md) (2026-12-18, shipped)
+- [Name actual write targets on busy refusals](journal/2026-12-18-name-actual-write-targets-on-busy-refusals.md) (2026-12-18, shipped)
+- [Live dogfood UX polish for journal, skill status, and done archive](journal/2026-12-17-live-dogfood-ux-polish-for-journal-skill-status-and-done.md) (2026-12-17, shipped)
+- [Harden v0.6.6 skill upgrade digests](journal/2026-12-17-harden-v0-6-6-skill-upgrade-digests.md) (2026-12-17, shipped)
+- [Validate required-lane pref and surface runnable lane command](journal/2026-12-17-validate-required-lane-pref-and-surface-runnable-lane-command.md) (2026-12-17, shipped)
+- [Give session finish full journal/doctor --fix parity and surface…](journal/2026-12-17-give-session-finish-full-journal-doctor-fix-parity-and-surface.md) (2026-12-17, shipped)
+- [Fall back to session slug when generating journal post titles for…](journal/2026-12-17-fall-back-to-session-slug-when-generating-journal-post-titles.md) (2026-12-17, shipped)
+- [Report empty journal posts](journal/2026-12-17-report-empty-journal-posts.md) (2026-12-17, shipped)
+- [Skip uninspectable symlinked host skill folders and count only…](journal/2026-12-17-skip-uninspectable-symlinked-host-skill-folders-and-count-only.md) (2026-12-17, shipped)
+- [Add chough session finish to archive stranded sessions and withdraw…](journal/2026-12-17-add-chough-session-finish-to-archive-stranded-sessions-and.md) (2026-12-17, shipped)
 
 ## Where things live
 
@@ -90,9 +90,9 @@ Lessons that span projects:
 
 Lesson bundles of the newest 3 archived changes:
 
-- [release-prep-0-6-6](../.specsync/archive/changes/2026-12-17-release-prep-0-6-6/lesson-bundle.md), Release-prep-0-6-6
-- [fix-488](../.specsync/archive/changes/2026-12-17-fix-488/lesson-bundle.md), Fix 488
-- [fix-485](../.specsync/archive/changes/2026-12-17-fix-485/lesson-bundle.md), Fix 485
+- [release-prep-0-6-7](../.specsync/archive/changes/2026-12-18-release-prep-0-6-7/lesson-bundle.md), Release-prep-0-6-7
+- [fix-w4-busy-ready-help](../.specsync/archive/changes/2026-12-18-fix-w4-busy-ready-help/lesson-bundle.md), Fix-w4-busy-ready-help
+- [fix-claude-live-ux](../.specsync/archive/changes/2026-12-17-fix-claude-live-ux/lesson-bundle.md), Fix-claude-live-ux
 
 ## Snapshots and briefs
 

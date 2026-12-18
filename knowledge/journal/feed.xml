@@ -2,9 +2,100 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
 <title>Project journal</title>
 <id>urn:chough:journal</id>
-<updated>2026-12-17T16:09:31Z</updated>
+<updated>2026-12-18T01:43:25Z</updated>
 <author><name>Chough</name></author>
 <link rel="self" href="feed.xml"/>
+  <entry>
+<title>Prepare Chough 0.6.7 release</title>
+<id>urn:chough:journal:2026-12-18-prepare-chough-0-6-7-release</id>
+<updated>2026-12-18T01:43:25Z</updated>
+<link href="2026-12-18-prepare-chough-0-6-7-release.md"/>
+<category term="shipped"/>
+</entry>
+  <entry>
+<title>Name actual write targets on busy refusals</title>
+<id>urn:chough:journal:2026-12-18-name-actual-write-targets-on-busy-refusals</id>
+<updated>2026-12-18T01:00:01Z</updated>
+<link href="2026-12-18-name-actual-write-targets-on-busy-refusals.md"/>
+<category term="shipped"/>
+</entry>
+  <entry>
+<title>Live dogfood UX polish for journal, skill status, and done archive</title>
+<id>urn:chough:journal:2026-12-17-live-dogfood-ux-polish-for-journal-skill-status-and-done</id>
+<updated>2026-12-17T22:43:29Z</updated>
+<link href="2026-12-17-live-dogfood-ux-polish-for-journal-skill-status-and-done.md"/>
+<category term="shipped"/>
+</entry>
+  <entry>
+<title>Harden v0.6.6 skill upgrade digests</title>
+<id>urn:chough:journal:2026-12-17-harden-v0-6-6-skill-upgrade-digests</id>
+<updated>2026-12-17T21:50:07Z</updated>
+<link href="2026-12-17-harden-v0-6-6-skill-upgrade-digests.md"/>
+<category term="shipped"/>
+</entry>
+  <entry>
+<title>Validate required-lane pref and surface runnable lane command</title>
+<id>urn:chough:journal:2026-12-17-validate-required-lane-pref-and-surface-runnable-lane-command</id>
+<updated>2026-12-17T21:11:13Z</updated>
+<link href="2026-12-17-validate-required-lane-pref-and-surface-runnable-lane-command.md"/>
+<category term="shipped"/>
+</entry>
+  <entry>
+<title>Give session finish full journal/doctor --fix parity and surface…</title>
+<id>urn:chough:journal:2026-12-17-give-session-finish-full-journal-doctor-fix-parity-and-surface</id>
+<updated>2026-12-17T21:09:16Z</updated>
+<link href="2026-12-17-give-session-finish-full-journal-doctor-fix-parity-and-surface.md"/>
+<category term="shipped"/>
+</entry>
+  <entry>
+<title>Fall back to session slug when generating journal post titles for…</title>
+<id>urn:chough:journal:2026-12-17-fall-back-to-session-slug-when-generating-journal-post-titles</id>
+<updated>2026-12-17T21:08:13Z</updated>
+<link href="2026-12-17-fall-back-to-session-slug-when-generating-journal-post-titles.md"/>
+<category term="shipped"/>
+</entry>
+  <entry>
+<title>Report empty journal posts</title>
+<id>urn:chough:journal:2026-12-17-report-empty-journal-posts</id>
+<updated>2026-12-17T20:22:14Z</updated>
+<link href="2026-12-17-report-empty-journal-posts.md"/>
+<category term="shipped"/>
+</entry>
+  <entry>
+<title>Skip uninspectable symlinked host skill folders and count only…</title>
+<id>urn:chough:journal:2026-12-17-skip-uninspectable-symlinked-host-skill-folders-and-count-only</id>
+<updated>2026-12-17T20:22:05Z</updated>
+<link href="2026-12-17-skip-uninspectable-symlinked-host-skill-folders-and-count-only.md"/>
+<category term="shipped"/>
+</entry>
+  <entry>
+<title>Add chough session finish to archive stranded sessions and withdraw…</title>
+<id>urn:chough:journal:2026-12-17-add-chough-session-finish-to-archive-stranded-sessions-and</id>
+<updated>2026-12-17T20:08:15Z</updated>
+<link href="2026-12-17-add-chough-session-finish-to-archive-stranded-sessions-and.md"/>
+<category term="shipped"/>
+</entry>
+  <entry>
+<title>Describe the current objective before beginning work</title>
+<id>urn:chough:journal:2026-12-17-describe-the-current-objective-before-beginning-work</id>
+<updated>2026-12-17T19:15:17Z</updated>
+<link href="2026-12-17-describe-the-current-objective-before-beginning-work.md"/>
+<category term="shipped"/>
+</entry>
+  <entry>
+<title>Resolve case requirement owners against specs/ folders</title>
+<id>urn:chough:journal:2026-12-17-resolve-case-requirement-owners-against-specs-folders</id>
+<updated>2026-12-17T19:14:13Z</updated>
+<link href="2026-12-17-resolve-case-requirement-owners-against-specs-folders.md"/>
+<category term="shipped"/>
+</entry>
+  <entry>
+<title>Fix session close hygiene (#489, #490, withdrawn gates)</title>
+<id>urn:chough:journal:2026-12-17-fix-session-close-hygiene-489-490-withdrawn-gates</id>
+<updated>2026-12-17T19:12:51Z</updated>
+<link href="2026-12-17-fix-session-close-hygiene-489-490-withdrawn-gates.md"/>
+<category term="shipped"/>
+</entry>
   <entry>
 <title>Release prep: 0.6.6</title>
 <id>urn:chough:journal:2026-12-17-release-prep-0-6-6</id>
@@ -52,97 +143,6 @@
 <id>urn:chough:journal:2026-12-17-several-open-sessions-with-no-pointer-refuse-naming-session</id>
 <updated>2026-12-17T01:22:20Z</updated>
 <link href="2026-12-17-several-open-sessions-with-no-pointer-refuse-naming-session.md"/>
-<category term="shipped"/>
-</entry>
-  <entry>
-<title>Bound the relayed_approvals doctor list</title>
-<id>urn:chough:journal:2026-12-17-bound-the-relayed-approvals-doctor-list</id>
-<updated>2026-12-17T01:20:14Z</updated>
-<link href="2026-12-17-bound-the-relayed-approvals-doctor-list.md"/>
-<category term="shipped"/>
-</entry>
-  <entry>
-<title>evidence add --requirement resolves a module whose spec folder…</title>
-<id>urn:chough:journal:2026-12-17-evidence-add-requirement-resolves-a-module-whose-spec-folder</id>
-<updated>2026-12-17T01:17:14Z</updated>
-<link href="2026-12-17-evidence-add-requirement-resolves-a-module-whose-spec-folder.md"/>
-<category term="shipped"/>
-</entry>
-  <entry>
-<title>Surface fork seam question and worker-report command on ungated plans</title>
-<id>urn:chough:journal:2026-12-16-surface-fork-seam-question-and-worker-report-command-on</id>
-<updated>2026-12-16T19:14:14Z</updated>
-<link href="2026-12-16-surface-fork-seam-question-and-worker-report-command-on.md"/>
-<category term="shipped"/>
-</entry>
-  <entry>
-<title>Doctor advisory checks for placeholder objectives and temp paths</title>
-<id>urn:chough:journal:2026-12-16-doctor-advisory-checks-for-placeholder-objectives-and-temp</id>
-<updated>2026-12-16T15:50:02Z</updated>
-<link href="2026-12-16-doctor-advisory-checks-for-placeholder-objectives-and-temp.md"/>
-<category term="shipped"/>
-</entry>
-  <entry>
-<title>Session new warns on stderr and reports previous on pointer flip</title>
-<id>urn:chough:journal:2026-12-16-session-new-warns-on-stderr-and-reports-previous-on-pointer</id>
-<updated>2026-12-16T15:41:01Z</updated>
-<link href="2026-12-16-session-new-warns-on-stderr-and-reports-previous-on-pointer.md"/>
-<category term="shipped"/>
-</entry>
-  <entry>
-<title>Inbox fold keeps from-attribution and skips unrecorded observations</title>
-<id>urn:chough:journal:2026-12-16-inbox-fold-keeps-from-attribution-and-skips-unrecorded</id>
-<updated>2026-12-16T15:09:22Z</updated>
-<link href="2026-12-16-inbox-fold-keeps-from-attribution-and-skips-unrecorded.md"/>
-<category term="shipped"/>
-</entry>
-  <entry>
-<title>Self-ship the evidence-gate change</title>
-<id>urn:chough:journal:2026-12-15-self-ship-the-evidence-gate-change</id>
-<updated>2026-12-15T14:19:46Z</updated>
-<link href="2026-12-15-self-ship-the-evidence-gate-change.md"/>
-<category term="closed"/>
-</entry>
-  <entry>
-<title>Plan the two-lane batch</title>
-<id>urn:chough:journal:2026-12-15-plan-the-two-lane-batch</id>
-<updated>2026-12-15T14:19:15Z</updated>
-<link href="2026-12-15-plan-the-two-lane-batch.md"/>
-<category term="shipped"/>
-</entry>
-  <entry>
-<title>Stage advance test-&gt;accept refuses</title>
-<id>urn:chough:journal:2026-12-15-stage-advance-test-accept-refuses</id>
-<updated>2026-12-15T02:33:05Z</updated>
-<link href="2026-12-15-stage-advance-test-accept-refuses.md"/>
-<category term="shipped"/>
-</entry>
-  <entry>
-<title>chough next names unfolded inbox entries so a second agent&apos;s report…</title>
-<id>urn:chough:journal:2026-12-14-chough-next-names-unfolded-inbox-entries-so-a-second-agent-s</id>
-<updated>2026-12-14T23:47:18Z</updated>
-<link href="2026-12-14-chough-next-names-unfolded-inbox-entries-so-a-second-agent-s.md"/>
-<category term="shipped"/>
-</entry>
-  <entry>
-<title>Make chough&apos;s own output teach the lifecycle to any newcomer agent</title>
-<id>urn:chough:journal:2026-12-14-make-chough-s-own-output-teach-the-lifecycle-to-any-newcomer</id>
-<updated>2026-12-14T15:05:39Z</updated>
-<link href="2026-12-14-make-chough-s-own-output-teach-the-lifecycle-to-any-newcomer.md"/>
-<category term="shipped"/>
-</entry>
-  <entry>
-<title>Dogfood run 3, chough on chough</title>
-<id>urn:chough:journal:2026-12-14-dogfood-run-3-chough-on-chough</id>
-<updated>2026-12-14T06:29:13Z</updated>
-<link href="2026-12-14-dogfood-run-3-chough-on-chough.md"/>
-<category term="shipped"/>
-</entry>
-  <entry>
-<title>Fix the Linux verify lane leak-check false-positive by renaming the…</title>
-<id>urn:chough:journal:2026-12-14-fix-the-linux-verify-lane-leak-check-false-positive-by</id>
-<updated>2026-12-14T00:47:30Z</updated>
-<link href="2026-12-14-fix-the-linux-verify-lane-leak-check-false-positive-by.md"/>
 <category term="shipped"/>
 </entry>
 </feed>

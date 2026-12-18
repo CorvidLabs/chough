@@ -1,0 +1,48 @@
+{
+  "approvals": [
+    {
+      "gate": "definition",
+      "actor": "antigravity-agent",
+      "timestamp": 1797557870,
+      "digest": "1c71fcb977d5569d5b9fc7f845dd4bb79c9856f87d564130afcc8863c151cb52",
+      "note": null,
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "release-prep-0-6-7",
+        "title": "Release-prep-0-6-7",
+        "description": "release-prep-0-6-7",
+        "kind": "documentation",
+        "affected_specs": [],
+        "affected_paths": [
+          "CHANGELOG.md",
+          "Cargo.lock",
+          "Cargo.toml",
+          "changelog.d",
+          "knowledge/index.md",
+          "knowledge/journal/feed.xml"
+        ],
+        "no_spec_change": true,
+        "no_spec_change_rationale": "A patch release preparation changes no canonical spec text: it bumps Cargo.toml and Cargo.lock to 0.6.7, assembles the 12 already-merged changelog.d fragments into CHANGELOG.md dated 2026-12-18, and rebuilds the generated knowledge index and journal feed.",
+        "acceptance_criteria": [
+          "Cargo.toml and Cargo.lock say 0.6.7; CHANGELOG.md has ## [0.6.7] - 2026-12-18 with all 12 changelog.d fragments assembled and [0.6.7] tag link at bottom; changelog.d/ is empty; cargo fmt --check, cargo clippy --locked --all-targets -- -D warnings, cargo test --locked, cargo package --list --locked, cargo publish --dry-run --locked, and fledge run release-check all pass; nothing is tagged or published."
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "no",
+          "public_contract": "no"
+        }
+      },
+      "approved_delta_digests": {},
+      "approved_delta_bases": {}
+    },
+    {
+      "gate": "finalization",
+      "actor": "specsync:finalization",
+      "timestamp": 1797558108,
+      "digest": "9321a9e7557be764247e2776cce366e7b9e46579bc04cea49bce7c4791cff300",
+      "note": "Same-PR finalization closing digest"
+    }
+  ],
+  "reopenings": []
+}
