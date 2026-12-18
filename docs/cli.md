@@ -165,15 +165,15 @@ like any recorded text, lands in the Timeline entry of the move (REQ-cli-031, #3
 Every transition of a session is one entry of its `session.md`'s `## Timeline`
 (REQ-history-002): `- <time> · <kind> · <from> → <to> · <text> ^t-xxxxxx`. `<time>` is
 UTC to the second in ISO 8601; `<kind>` is `start`, `advance`, `iterate`, `back`,
-`reset`, `pause`, `resume`, `skip`, `enter`, `return`, `gate-opened`, `gate-closed`,
-`direct-native-write` or `correction`; `<text>` is the reason, gate or note; and
+`reset`, `pause`, `resume`, `skip`, `enter`, `return`, `gate-opened`, `gate-moved`,
+`gate-closed`, `direct-native-write` or `correction`; `<text>` is the reason, gate or note; and
 `^t-xxxxxx` is the entry ID, `t-` and 6 lowercase hex digits from fresh random bits,
 unique in its file. `chough init --objective` and `chough session new` each write one
 `start` entry first, from and to the stage the session starts in, with its objective,
 or its key when none was given; `chough timing` reads it as the start of that stage's
 first segment. The structured fields follow as indented `- key: value` lines
 (`native_change`, `gate`, `revision`, `refresh`, a backfill's `recorded_at`, `commit`
-and `quote`, a gate-opened entry's `holds` and `drives`, a closed gate's
+and `quote`, a gate-opened or gate-moved entry's `holds` and `drives`, a closed gate's
 `relayed_by`, the direct-write fields, a correction's `corrects`, and `by`). A field
 with parts is a `- key:` line with one `- part: value` line per part under it, never
 JSON; a list of parts goes one level further, as a direct write's files, each
@@ -581,13 +581,27 @@ approve|review|none]` records a real gate still waiting for a person (REQ-cli-03
 the current stage. `--drives` names the native step a human's decision at it runs: by
 default `approve` for a gate held at plan, `review` for one held at accept and `none`
 otherwise. A gate that was not already open appends one `gate-opened` Timeline entry
-with its `holds` and `drives`.
+with its `holds` and `drives`. `--drives approve` away from plan, or `--drives review`
+away from accept, without `--holds`, is refused as `refused:gate-holds-unstated`: name
+`--holds plan` or `--holds accept`, or `--holds <current stage>` to keep the gate where
+the session is (#506).
+
+`chough checkpoint --move-gate "<gate>" --holds <stage> [--drives approve|review|none]`
+re-homes one open gate, by its exact text, to another stage and native step, `--drives`
+defaulting as above for the new stage. The gate stays open the whole time and no
+decision is recorded; one `gate-moved` Timeline entry records its new `holds` and
+`drives`. It refuses a gate that is not open (`refused:gate-not-open`), a stage that is
+not one and a move to where the gate already is (`refused:gate-not-moved`), and does not
+combine with `--awaiting-human`, `--clear-awaiting-human` or `--close-gate`. Use it
+when a gate was opened at a stage the session lagged at, such as an implementation
+review held at intent, instead of withdrawing it.
 
 While an open gate holds the stage a move would leave, `chough stage advance` and
 `chough stage skip` are refused as `refused:awaiting-human` before any native read; for
 `stage advance --to`, every stage the move would leave counts. The refusal names at most
 3 such gates, in recorded order, with the count of the rest, and says to record the
-human's decision with `chough checkpoint --close-gate` or to withdraw a gate no human
+human's decision with `chough checkpoint --close-gate`, to move a gate that belongs to a
+later stage with `chough checkpoint --move-gate`, or to withdraw a gate no human
 decision closes with `chough checkpoint --clear-awaiting-human`. No flag or reason
 bypasses it. A gate that holds a later stage does not refuse a move out of an earlier
 one, so a pending release or publication decision does not stop build, test or accept
@@ -1799,6 +1813,7 @@ stage on that response, and shows:
 | `skill_update` | Empty unless a skill folder was not inspected (doctor's `skill_uninspected`); then one `chough skill update --host <host>` for each installed copy that was inspected, which update exactly the copies doctor could inspect; plain `chough skill update` skips such a folder too and updates the rest (#403). The text view shows them on a line after the skill line |
 | `native` | `change`, `read` (the native section state), `state`, `approval_valid`, `correction_valid`, `terminal_evidence`, `next_action` and `approved_deltas` (`unchanged: <modules>`, `no semantic deltas (no_spec_change)`, `changed: ...`, `unverifiable: ...` or `not checked: <why>`; with SpecSync configured but SDD off, as `specsync init` leaves it, the reason is ``native SDD is disabled; run `specsync change adopt` to gate stages``, and the `ungated:sdd-disabled` gate detail says the same); when the status reply has a definition approval, also `approval_basis` (`relayed` or `direct`), `approval_relayed_by` (the recorder, or `null` when direct) and `approval_phrase` (`Approved by <name>, relayed by <recorder>`, or `Approved by <name> (direct)`), and the text line shows that phrase beside `approval_valid`; unknown values are `null` |
 | `native_check` | For a recorded native change with a workspace under `.specsync/changes/`, otherwise `null`: `last_attempt` (the latest attempt in its `verification-attempts.json` by timestamp: `passed`, `at_unix_seconds`, a 12-character `commit` and `failed_commands` with at most 3 `command` and `exit_code` entries and their `total`, or `null`), `not_passed_for_tree` (native state `approved` or `implementing`, or `verifying` while SpecSync's `handoff.readiness` from the same read is not `safe`, which it reports when the tree moved after the last check; a `verifying` reply with no readiness gives an "unknown" note instead), `note` and `unknown` (why the record could not be read; never shown as no failure). Chough reads only an attempt's commands, so for a refusal before verifying, such as incomplete tasks or missing requirement evidence, the note names `specsync change check <id>` (#86); SpecSync 6.4.0 records such a refusal's reason in the attempt, which Chough reads from `verification-attempts.json` and shows. It reads that one local file and no native command |
+| `stage_lag` | `null`, or, when the native change is `approved` or `implementing` while the session's main stage is before plan, or `verifying` while it is before build (#506, REQ-cli-081): `native_state`, `stage`, `advance_to` (`build` or `accept`), `gates` (open gates holding a stage that advance would leave, each with `gate` and `holds`) and `note`, which the text view shows as `Stage lag:` and which names `chough stage advance --to <stage>` and each such gate's `--move-gate` and `--close-gate`. `chough change approve` and `chough change check` print the same note on standard error after a successful native step. From the status read `next` already makes; it writes nothing, and a side stage or a paused session shows none |
 | `direct_writes` | Pending direct lifecycle writes; see [Direct lifecycle writes](#direct-lifecycle-writes) |
 | `native_verification_warning` | A sentence when the native check runs none of the project's commands, judged from the change's effective commands in the status read, otherwise `null`; `status` carries the same key. See [Native verification that runs no project command](#native-verification-that-runs-no-project-command) |
 | `next_valid_action` | `action`, `reason` and, when one applies, `command`; `status` reports the same `action` as its `next_valid_action` |

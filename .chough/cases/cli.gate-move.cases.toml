@@ -1,0 +1,95 @@
+profile = "chough-testing/1"
+module = "cli"
+
+# #506: a gate opened while the session lags at intent can be moved, a --drives that
+# belongs to another stage needs --holds, and a session behind its native change is told so.
+
+[[case]]
+id = "TC-cli-gate-move-rehomes-an-open-gate"
+title = "move-gate re-homes a gate held at intent to accept without closing it; advance is no longer refused (#506)"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["FLOW-13", "FLOW-16"]
+requirements = ["REQ-cli-030"]
+paths = ["src/checkpoint.rs", "src/stage.rs", "src/timing.rs", "tests/checkpoint.rs"]
+environments = ["local-linux-x86_64", "ci-linux"]
+artifacts = ["test-log"]
+expected = ["tests/checkpoint.rs::move_gate_rehomes_an_open_gate_without_closing_it passes"]
+
+[case.bind]
+adapter = "cargo-test"
+test_target = "checkpoint"
+test = "move_gate_rehomes_an_open_gate_without_closing_it"
+
+[[case]]
+id = "TC-cli-gate-move-refusals"
+title = "move-gate refuses a gate that is not open, a bad stage and a no-op move, with the session byte-identical"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["FLOW-13", "FLOW-16"]
+requirements = ["REQ-cli-030"]
+paths = ["src/checkpoint.rs", "tests/checkpoint.rs"]
+environments = ["local-linux-x86_64", "ci-linux"]
+artifacts = ["test-log"]
+expected = ["tests/checkpoint.rs::move_gate_refuses_what_it_cannot_move passes"]
+
+[case.bind]
+adapter = "cargo-test"
+test_target = "checkpoint"
+test = "move_gate_refuses_what_it_cannot_move"
+
+[[case]]
+id = "TC-cli-gate-holds-unstated"
+title = "--drives approve or review without --holds away from its stage is refused, byte-identical"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["FLOW-13", "FLOW-16"]
+requirements = ["REQ-cli-030"]
+paths = ["src/checkpoint.rs", "tests/checkpoint.rs"]
+environments = ["local-linux-x86_64", "ci-linux"]
+artifacts = ["test-log"]
+expected = ["tests/checkpoint.rs::drives_without_holds_is_refused_away_from_its_stage passes"]
+
+[case.bind]
+adapter = "cargo-test"
+test_target = "checkpoint"
+test = "drives_without_holds_is_refused_away_from_its_stage"
+
+[[case]]
+id = "TC-cli-stage-lag-in-next"
+title = "next names a session at intent behind an approved native change, and writes nothing"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["FLOW-13", "FLOW-16"]
+requirements = ["REQ-cli-081"]
+paths = ["src/drift.rs", "src/main.rs", "tests/change.rs"]
+environments = ["local-linux-x86_64", "ci-linux"]
+artifacts = ["test-log"]
+expected = ["tests/change.rs::next_names_a_session_behind_its_native_change passes"]
+
+[case.bind]
+adapter = "cargo-test"
+test_target = "change"
+test = "next_names_a_session_behind_its_native_change"
+
+[[case]]
+id = "TC-cli-stage-lag-after-check"
+title = "change check prints the lag and the gate's --move-gate on stderr for a verifying change"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["FLOW-13", "FLOW-16"]
+requirements = ["REQ-cli-081"]
+paths = ["src/drift.rs", "src/change.rs", "tests/change.rs"]
+environments = ["local-linux-x86_64", "ci-linux"]
+artifacts = ["test-log"]
+expected = ["tests/change.rs::change_check_names_the_lag_and_the_gate_to_move passes"]
+
+[case.bind]
+adapter = "cargo-test"
+test_target = "change"
+test = "change_check_names_the_lag_and_the_gate_to_move"

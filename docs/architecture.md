@@ -140,7 +140,9 @@ from the receipts of stories and bugs. The one record added for it is a pair of
 Timeline entry kinds: `chough checkpoint` appends `gate-opened` when an awaiting-human
 gate opens and `gate-closed` when it is closed, in the same save as the checkpoint
 change, so waiting time survives `--clear-awaiting-human`. They record when, and they
-start or end no stage segment. A gate closed with `--close-gate` also carries the
+start or end no stage segment. A `gate-moved` entry, from `checkpoint --move-gate`,
+records a gate re-homed to another stage while it stays open; timing skips it, so the
+gate's wait still runs from its opening to its close. A gate closed with `--close-gate` also carries the
 relay: who is said to have decided, their words, where, and the recording agent
 (REQ-cli-050), plus the SpecSync step it ran and the actor it ran as when the gate
 drove one (REQ-history-010). Timing does not report the relay, and Chough does not
