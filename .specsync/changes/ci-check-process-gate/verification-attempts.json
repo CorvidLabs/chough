@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "attempts": [
+    {
+      "timestamp": 1797603668,
+      "commit": "94dd046fec24d6c8cab1680f23c8c1ba0647d8c3",
+      "contract_digest": "",
+      "workspace_digest": "",
+      "passed": false,
+      "commands": [],
+      "requirement_ids": [],
+      "refusal": "verification cannot start: no requirement evidence for REQ-cli-082; add a row for it to the `## Requirement evidence` table in .specsync/changes/ci-check-process-gate/testing.md"
+    },
+    {
+      "timestamp": 1797603722,
+      "commit": "d6e2353f02bf24045cdc8c861526e3c84a709f05",
+      "contract_digest": "10e211b03973d44488352e78536a74ca626e85ac20d138d7a1f09348073dd0b3",
+      "execution_digest": "1e8beae52582c50429d78120a1ab195944b4f1dd79bc141a434aaf897721a1fb",
+      "workspace_digest": "a1516f2b31f98082ffe3f90888e0fe031a1ce1eae0a5130d1e389b3a15dfd568",
+      "passed": false,
+      "commands": [
+        {
+          "command": "specsync check --spec cli",
+          "success": true,
+          "exit_code": 0
+        },
+        {
+          "command": "specsync change check ci-check-process-gate (effective contract: cli)",
+          "success": false,
+          "exit_code": 1,
+          "output": "effective contract `cli`: 0/3 exports documented\neffective contract `cli`: Undocumented export 'CiCommand' from src/ci.rs\neffective contract `cli`: Undocumented export 'CiCheckArgs' from src/ci.rs\neffective contract `cli`: Undocumented export 'run' from src/ci.rs"
+        }
+      ],
+      "requirement_ids": [
+        "REQ-cli-082"
+      ]
+    },
+    {
+      "timestamp": 1797603782,
+      "commit": "ebab49004d9e86810d471835ab9c33d26e54e48d",
+      "contract_digest": "10e211b03973d44488352e78536a74ca626e85ac20d138d7a1f09348073dd0b3",
+      "execution_digest": "1e8beae52582c50429d78120a1ab195944b4f1dd79bc141a434aaf897721a1fb",
+      "workspace_digest": "6206897a23f35ab4b94858bea1dbd8cde4aa8a168c479e39754922b925ee0a4f",
+      "passed": true,
+      "commands": [
+        {
+          "command": "specsync check --spec cli",
+          "success": true,
+          "exit_code": 0
+        }
+      ],
+      "requirement_ids": [
+        "REQ-cli-082"
+      ]
+    }
+  ]
+}

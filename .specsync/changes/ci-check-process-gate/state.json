@@ -7,10 +7,11 @@
   "title": "Ci check process gate",
   "description": "ci check process gate",
   "kind": "feature",
-  "state": "approved",
+  "state": "verifying",
+  "canonical_applied": true,
   "base_commit": "d7d2e5d6ff2c0d478f37af44da8b793696ef3e52",
   "created_at": 1797602991,
-  "updated_at": 1797603169,
+  "updated_at": 1797603786,
   "affected_specs": [
     "cli"
   ],

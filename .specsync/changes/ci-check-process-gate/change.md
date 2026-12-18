@@ -1,6 +1,6 @@
 ---
 id: ci-check-process-gate
-state: approved
+state: verifying
 type: feature
 base_commit: d7d2e5d6ff2c0d478f37af44da8b793696ef3e52
 ---
