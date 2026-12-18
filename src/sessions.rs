@@ -24,17 +24,39 @@ use std::fs;
 use std::path::{Path, PathBuf};
 use std::sync::{Mutex, PoisonError};
 
-/// The session each project root resolved to in this process. A command resolves its
-/// session once, so a `session use` in another process partway through cannot
-/// redirect its save into a different session's file.
-static PINNED: Mutex<Option<HashMap<PathBuf, String>>> = Mutex::new(None);
+/// The session each project root resolved to in this process, together with the branch
+/// name when it was picked up automatically from the current git branch. A command
+/// resolves its session once, so a `session use` in another process partway through
+/// cannot redirect its save into a different session's file.
+#[derive(Clone)]
+struct PinnedSession {
+    relative: String,
+    branch: Option<String>,
+}
+
+static PINNED: Mutex<Option<HashMap<PathBuf, PinnedSession>>> = Mutex::new(None);
 
 fn pinned(root: &Path) -> Option<String> {
     PINNED
         .lock()
         .unwrap_or_else(PoisonError::into_inner)
         .as_ref()
-        .and_then(|map| map.get(root).cloned())
+        .and_then(|map| map.get(root).map(|entry| entry.relative.clone()))
+}
+
+/// If this process resolved the active session for `root` from the current git branch
+/// (with no pointer and no `--session`/`CHOUGH_SESSION`), returns `(session_id, branch)`.
+pub(super) fn picked_from_branch(root: &Path) -> Option<(String, String)> {
+    PINNED
+        .lock()
+        .unwrap_or_else(PoisonError::into_inner)
+        .as_ref()
+        .and_then(|map| {
+            let entry = map.get(root)?;
+            let branch = entry.branch.as_ref()?;
+            let id = id_of(&entry.relative)?;
+            Some((id, branch.clone()))
+        })
 }
 
 /// Forgets this process's resolved session for `root`, as a fresh process would start.
@@ -49,11 +71,21 @@ pub(super) fn unpin(root: &Path) {
 }
 
 pub(super) fn pin(root: &Path, relative: &str) {
+    pin_with_branch(root, relative, None);
+}
+
+fn pin_with_branch(root: &Path, relative: &str, branch: Option<String>) {
     PINNED
         .lock()
         .unwrap_or_else(PoisonError::into_inner)
         .get_or_insert_with(HashMap::new)
-        .insert(root.to_path_buf(), relative.to_string());
+        .insert(
+            root.to_path_buf(),
+            PinnedSession {
+                relative: relative.to_string(),
+                branch,
+            },
+        );
 }
 
 pub(super) const DIR: &str = ".chough/sessions";
@@ -427,8 +459,18 @@ pub(super) fn none_open(root: &Path) -> Result<bool> {
         && open_ids(root)?.is_empty())
 }
 
+struct Resolved {
+    id: String,
+    branch: Option<String>,
+}
+
 /// The active session's ID, or a refusal naming the next command.
 fn active(root: &Path) -> Result<String> {
+    resolve_active(root).map(|resolved| resolved.id)
+}
+
+/// Resolve the active session's ID and whether it was picked up from the current branch.
+fn resolve_active(root: &Path) -> Result<Resolved> {
     if let Some(id) = pointed(root)? {
         if local_path(root, &archive_file(&id))?.is_file() {
             bail!(
@@ -438,7 +480,7 @@ fn active(root: &Path) -> Result<String> {
         // A record that is there but is not a regular file is a session that cannot be
         // read, not a missing one: its reader refuses it with the recovery (#262).
         if local_path(root, &session_file(&id))?.exists() {
-            return Ok(id);
+            return Ok(Resolved { id, branch: None });
         }
         bail!(
             "the active session {id} does not exist; run `chough session use <id>` or `chough session new <key>`"
@@ -446,7 +488,10 @@ fn active(root: &Path) -> Result<String> {
     }
     let open = open_ids(root)?;
     if let [id] = open.as_slice() {
-        return Ok(id.clone());
+        return Ok(Resolved {
+            id: id.clone(),
+            branch: None,
+        });
     }
     // A finished session does not count toward several open ones (DRIVE-16); an
     // unreadable one does, so it is never skipped silently.
@@ -457,13 +502,22 @@ fn active(root: &Path) -> Result<String> {
         })
         .collect();
     match unfinished.as_slice() {
-        [id] => Ok((*id).clone()),
+        [id] => Ok(Resolved {
+            id: (*id).clone(),
+            branch: None,
+        }),
         [] if open.is_empty() => bail!("no open session; run `chough session new <key>`"),
         [] => bail!(
             "no unfinished open session (finished: {}); run `chough session new <key>`",
             open.join(", ")
         ),
         _ => {
+            if let Some((id, branch)) = branch_session(root, &unfinished) {
+                return Ok(Resolved {
+                    id,
+                    branch: Some(branch),
+                });
+            }
             // A bounded list: a checkout can keep dozens of stale sessions (#474).
             const SHOWN: usize = 5;
             let mut names = unfinished
@@ -483,6 +537,140 @@ fn active(root: &Path) -> Result<String> {
                 unfinished.len()
             )
         }
+    }
+}
+
+fn git_out(root: &Path, args: &[&str]) -> Option<Vec<u8>> {
+    let output = std::process::Command::new("git")
+        .arg("-C")
+        .arg(root)
+        .args(args)
+        .output()
+        .ok()?;
+    output.status.success().then_some(output.stdout)
+}
+
+fn git_line(root: &Path, args: &[&str]) -> Option<String> {
+    let text = String::from_utf8_lossy(&git_out(root, args)?)
+        .trim()
+        .to_string();
+    (!text.is_empty()).then_some(text)
+}
+
+fn has_commit(root: &Path, rev: &str) -> bool {
+    git_out(root, &["cat-file", "-e", &format!("{rev}^{{commit}}")]).is_some()
+}
+
+/// The default branch ref and its short branch name: `origin/HEAD` -> `origin/main` ->
+/// `origin/master` -> `main` -> `master`.
+fn default_branch_ref(root: &Path) -> Option<(String, String)> {
+    if let Some(target) = git_line(root, &["symbolic-ref", "-q", "refs/remotes/origin/HEAD"])
+        && has_commit(root, &target)
+    {
+        let short = target
+            .strip_prefix("refs/remotes/origin/")
+            .unwrap_or(&target)
+            .to_string();
+        return Some((target, short));
+    }
+    for (reference, short) in [
+        ("refs/remotes/origin/main", "main"),
+        ("refs/remotes/origin/master", "master"),
+        ("refs/heads/main", "main"),
+        ("refs/heads/master", "master"),
+    ] {
+        if has_commit(root, reference) {
+            return Some((reference.to_string(), short.to_string()));
+        }
+    }
+    None
+}
+
+fn session_id_from_path(path: &str) -> Option<&str> {
+    let rest = path.strip_prefix(".chough/sessions/")?;
+    let id = rest.split('/').next()?;
+    valid_change_id(id).then_some(id)
+}
+
+/// When on a non-default git branch, find the unique candidate session touched in
+/// `merge-base..HEAD` or in uncommitted working-tree paths under `.chough/sessions/`.
+/// Returns `None` outside a git repo, on the default branch, or when 0 or >1 match.
+fn branch_session(root: &Path, candidates: &[&String]) -> Option<(String, String)> {
+    let (default_ref, default_short) = default_branch_ref(root)?;
+    let on = git_line(root, &["symbolic-ref", "-q", "--short", "HEAD"]);
+    let upstream = git_line(
+        root,
+        &["rev-parse", "-q", "--symbolic-full-name", "@{upstream}"],
+    );
+    if on.as_deref() == Some(default_short.as_str())
+        || upstream.as_deref() == Some(default_ref.as_str())
+    {
+        return None;
+    }
+    if on.is_none()
+        && git_line(root, &["rev-parse", "HEAD"]) == git_line(root, &["rev-parse", &default_ref])
+    {
+        return None;
+    }
+    let merge_base = git_line(root, &["merge-base", "HEAD", &default_ref])?;
+
+    let mut touched = std::collections::BTreeSet::new();
+    if let Some(diff) = git_out(
+        root,
+        &[
+            "diff",
+            "--name-only",
+            "-z",
+            &format!("{merge_base}..HEAD"),
+            "--",
+            DIR,
+        ],
+    ) {
+        for raw in diff.split(|byte| *byte == 0) {
+            if raw.is_empty() {
+                continue;
+            }
+            let path = String::from_utf8_lossy(raw);
+            if let Some(id) = session_id_from_path(&path) {
+                touched.insert(id.to_string());
+            }
+        }
+    }
+    if let Some(status) = git_out(
+        root,
+        &[
+            "status",
+            "--porcelain=v1",
+            "-z",
+            "--untracked-files=all",
+            "--",
+            DIR,
+        ],
+    ) {
+        let mut entries = status.split(|byte| *byte == 0);
+        while let Some(entry) = entries.next() {
+            if entry.len() < 4 {
+                continue;
+            }
+            let (x, y) = (entry[0], entry[1]);
+            let path = String::from_utf8_lossy(&entry[3..]);
+            if let Some(id) = session_id_from_path(&path) {
+                touched.insert(id.to_string());
+            }
+            if matches!(x, b'R' | b'C') || matches!(y, b'R' | b'C') {
+                let _ = entries.next();
+            }
+        }
+    }
+
+    let matched: Vec<&String> = candidates
+        .iter()
+        .copied()
+        .filter(|id| touched.contains(id.as_str()))
+        .collect();
+    match matched.as_slice() {
+        [id] => Some(((*id).clone(), on.unwrap_or_else(|| "HEAD".to_string()))),
+        _ => None,
     }
 }
 
@@ -511,8 +699,9 @@ pub(super) fn checkpoint_path(root: &Path) -> Result<String> {
         }
         return Ok(relative);
     }
-    let relative = session_file(&active(root)?);
-    pin(root, &relative);
+    let resolved = resolve_active(root)?;
+    let relative = session_file(&resolved.id);
+    pin_with_branch(root, &relative, resolved.branch);
     Ok(relative)
 }
 
