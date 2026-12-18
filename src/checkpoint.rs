@@ -891,6 +891,7 @@ pub(super) fn save_checkpoint(root: &Path, session: &mut Checkpoint) -> Result<(
 }
 
 #[derive(clap::Args)]
+#[command(group(clap::ArgGroup::new("placement").args(["awaiting_human", "move_gate"]).multiple(true)))]
 pub(super) struct CheckpointArgs {
     /// Replace the objective; this clears run consents tied to the old objective.
     #[arg(long)]
@@ -996,15 +997,25 @@ pub(super) struct CheckpointArgs {
     /// The SpecSync actor the shipped review ran as.
     #[arg(long, hide = true, requires = "native_command")]
     native_actor: Option<String>,
-    /// The stage the gates added by --awaiting-human hold (REQ-cli-030); by default the
-    /// current stage.
-    #[arg(long, requires = "awaiting_human")]
+    /// The stage the gates added by --awaiting-human, or the gate --move-gate moves,
+    /// hold (REQ-cli-030); by default the current stage, and required with --move-gate.
+    #[arg(long, requires = "placement")]
     holds: Option<String>,
-    /// The native step the gates added by --awaiting-human drive when a human closes
-    /// them: approve, review or none; by default approve for a gate held at plan,
-    /// review for one held at accept and none otherwise.
-    #[arg(long, value_parser = ["approve", "review", "none"], requires = "awaiting_human")]
+    /// The native step the gates added by --awaiting-human, or the gate --move-gate
+    /// moves, drive when a human closes them: approve, review or none; by default
+    /// approve for a gate held at plan, review for one held at accept and none otherwise.
+    #[arg(long, value_parser = ["approve", "review", "none"], requires = "placement")]
     drives: Option<String>,
+    /// Move one open gate, by its exact text, to the stage --holds names and the step
+    /// --drives names, without closing it: it stays open and no decision is recorded
+    /// (REQ-cli-030, #506).
+    #[arg(
+        long,
+        allow_hyphen_values = true,
+        requires = "holds",
+        conflicts_with_all = ["clear_awaiting_human", "awaiting_human", "close_gate"]
+    )]
+    move_gate: Option<String>,
     /// The listed summary's digest the decision was given on (REQ-history-014), for
     /// `chough gate record` and `chough change ship --list`.
     #[arg(long, hide = true, requires_all = ["close_gate", "list"])]
@@ -1428,6 +1439,71 @@ fn gate_to_type(gate: &str) -> String {
     }
 }
 
+/// Refuse, before anything is written, gates added with `--drives approve` or `--drives
+/// review` and no `--holds` while the current stage is not the one that step belongs to,
+/// so a gate meant for a later decision is not held at the stage the session lags at
+/// (REQ-cli-030, #506).
+fn refuse_unstated_holds(session: &Checkpoint, args: &CheckpointArgs) -> Result<()> {
+    if args.awaiting_human.is_empty() || args.holds.is_some() {
+        return Ok(());
+    }
+    let Some(drives) = args.drives.as_deref() else {
+        return Ok(());
+    };
+    let stage_of = match drives {
+        "approve" => "plan",
+        "review" => "accept",
+        _ => return Ok(()),
+    };
+    let current = &session.stage.current;
+    if current == stage_of {
+        return Ok(());
+    }
+    bail!(
+        "refused:gate-holds-unstated: --drives {drives} belongs to a gate held at {stage_of}, but the session is at {current} and --holds was not given, so nothing was saved.\nAdd `--holds {stage_of}` for a decision made at {stage_of}, or `--holds {current}` to keep the gate at {current}; if the session has fallen behind its native change, `chough next` names the stage to advance to."
+    )
+}
+
+/// Re-home one open gate to the stage `--holds` names and the step `--drives` names, by
+/// default that stage's step, keeping it open and recording no decision (REQ-cli-030,
+/// #506). Returns the gate, for its `gate-moved` Timeline entry.
+fn move_gate(session: &mut Checkpoint, gate: &str, args: &CheckpointArgs) -> Result<String> {
+    if !session.awaiting_human.iter().any(|open| open == gate) {
+        bail!(
+            "refused:gate-not-open: no open gate has that exact text: {}; `chough gate list` names the open gates, so nothing was saved",
+            crate::leaks::shown("--move-gate", gate)
+        );
+    }
+    let holds = args
+        .holds
+        .clone()
+        .context("--move-gate needs --holds naming the stage the gate moves to")?;
+    let drives = args.drives.clone().unwrap_or_else(|| {
+        crate::humans::Drives::default_for(&holds)
+            .name()
+            .to_string()
+    });
+    let before = crate::session_md::gate(session, gate);
+    if before.holds == holds && before.drives == drives {
+        bail!(
+            "refused:gate-not-moved: the gate already holds {holds} and drives {drives}, so nothing was saved"
+        );
+    }
+    match session.meta.gates.iter_mut().find(|meta| meta.gate == gate) {
+        Some(meta) => {
+            meta.holds = holds;
+            meta.drives = drives;
+        }
+        None => session.meta.gates.push(crate::session_md::GateMeta {
+            gate: gate.to_string(),
+            holds,
+            drives,
+            opened: String::new(),
+        }),
+    }
+    Ok(gate.to_string())
+}
+
 /// Queue a gate-closed entry for each of `cleared` and a gate-opened entry for each of
 /// `opened` for the next save.
 fn queue_gate_events(
@@ -1647,6 +1723,7 @@ impl CheckpointArgs {
             native_actor,
             holds,
             drives,
+            move_gate,
             summary_digest,
             list,
             criteria,
@@ -1676,6 +1753,7 @@ impl CheckpointArgs {
             && native_actor.is_none()
             && holds.is_none()
             && drives.is_none()
+            && move_gate.is_none()
             && summary_digest.is_none()
             && list.is_none()
             && !clear_blockers
@@ -1825,7 +1903,12 @@ pub(super) fn checkpoint_command(root: &Path, args: CheckpointArgs) -> Result<()
             crate::leaks::shown("--holds", holds)
         );
     }
-    let mut changed = false;
+    refuse_unstated_holds(&session, &args)?;
+    let moved = match &args.move_gate {
+        Some(gate) => Some(move_gate(&mut session, gate, &args)?),
+        None => None,
+    };
+    let mut changed = moved.is_some();
     if let Some(objective) = args.objective {
         ensure_text("objective", &objective)?;
         if objective != session.objective {
@@ -2069,6 +2152,16 @@ pub(super) fn checkpoint_command(root: &Path, args: CheckpointArgs) -> Result<()
                 &opened,
                 relay_for,
             )?;
+            if let Some(gate) = &moved {
+                stage::log_gate(
+                    root,
+                    &mut session,
+                    stage::GATE_MOVED,
+                    &current_stage,
+                    gate,
+                    None,
+                )?;
+            }
             if let Some(native) = &native {
                 // Every check the save makes, before the native step runs, so a refused
                 // save never follows a native write.

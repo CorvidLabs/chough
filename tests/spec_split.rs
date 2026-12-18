@@ -22,8 +22,9 @@ const MOVED: [(&str, &str, &str); 4] = [
         // Modified by native change keep-one-session-per-objective (#77): per-session
         // cursor; then by chough-0-6-0-human-first-records-...: the append-only Timeline
         // of session.md; then by prepare-the-chough-0-6-0-release-...: labelled lines for
-        // fields with parts, and the start entry.
-        "336e87bfe0fe9d03609babc4f1bc68ed79b36243151b5a950f0c8a7ccf4f2347",
+        // fields with parts, and the start entry; then by fix-506 (#506): the
+        // `gate-moved` kind.
+        "239c1579fd4073a94a4cc5e43b6bf8da155d1a6ffb8ec75f8b595a4f95c42e97",
     ),
     (
         "REQ-cli-026",
@@ -52,7 +53,8 @@ const MOVED_REPORTING: [(&str, &str, &str); 3] = [
         // then by 0-6-1-chough-next-with-no-open-session-...: no gate-wait, segment or
         // estimate line repeats the elapsed wall-clock label.
         // then by control-and-echo (#366): text it shows from a record is printed escaped.
-        "c1a813a8ca55a4ef6ce8367f4fe2c325aad1c89a270792761631cfbdd66c5923",
+        // then by fix-506 (#506): a `gate-moved` entry neither opens nor closes a gate.
+        "995e3c87eddcd835de990deec4f8e4fd91384d08a3326408495b9f866590b42e",
     ),
     (
         "REQ-cli-024",

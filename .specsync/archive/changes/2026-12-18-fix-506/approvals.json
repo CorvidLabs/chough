@@ -1,0 +1,211 @@
+{
+  "approvals": [
+    {
+      "gate": "definition",
+      "actor": "Kyntrin",
+      "timestamp": 1797559524,
+      "digest": "558dd5ed9f0307d6d06d2471125ceb4e071e724a68dc63a0f7b60d5011de5fcb",
+      "note": "Approved by Kyntrin at the Chough gate \"Scope approval of fix-506 by Kyn\": \"No meio da nossa correção leif falou que o chough 0.6.7 tá live. Scope approved.\" (Claude project chat, 2026-12-18T02:04Z, replying to the scope summary of fix-506 (stage lag warning, --drives/--holds refusal, --move-gate with a gate-moved Timeline kind); relayed by the project coordinator). Relayed and recorded by claude-code at 2026-12-18T02:05:24Z through chough gate record a3591c140c1f; a relayed claim, not authenticated.",
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "fix-506",
+        "title": "Fix 506",
+        "description": "fix 506",
+        "kind": "bug_fix",
+        "affected_specs": [
+          "cli",
+          "history",
+          "reporting"
+        ],
+        "affected_paths": [
+          ".agents/skills/chough-workflow/references/accept.md",
+          ".agents/skills/chough-workflow/references/checkpoint.md",
+          ".chough/cases/cli.gate-move.cases.toml",
+          "changelog.d/2026-12-18-fix-506.md",
+          "docs/architecture.md",
+          "docs/cli.md",
+          "skills/chough-workflow/references/accept.md",
+          "skills/chough-workflow/references/checkpoint.md",
+          "src/change.rs",
+          "src/checkpoint.rs",
+          "src/drift.rs",
+          "src/history.rs",
+          "src/main.rs",
+          "src/stage.rs",
+          "src/timing.rs",
+          "tests/change.rs",
+          "tests/checkpoint.rs",
+          "tests/cli.rs",
+          "tests/gates.rs",
+          "tests/history.rs"
+        ],
+        "no_spec_change": false,
+        "no_spec_change_rationale": null,
+        "acceptance_criteria": [
+          "A session whose native change is approved, implementing or verifying while its stage lags behind is told so by chough change approve, chough change check and chough next, naming the stage advance or the gate to move; checkpoint --awaiting-human with --drives approve or review refuses without --holds when the current stage is not plan or accept respectively; checkpoint --move-gate re-homes an open gate to another stage and native step without closing it, logged as a gate-moved Timeline entry; the issue's repro gets out with --move-gate and stage advance and no withdrawal"
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "yes",
+          "constraints": "REQ-cli-030: no flag or reason bypasses an open gate, so moving a gate keeps it open and never records a human decision; REQ-history-002: the Timeline is append-only; #237: a gate that holds a later stage never refuses an earlier move",
+          "public_contract": "yes"
+        }
+      },
+      "approved_delta_digests": {
+        "cli": "e3b9fda64a4c0609ff8d7a46f19faba157b02baf1203ff1e9a2168f99ac9ed71",
+        "history": "d02b8962f95f47a371cd5786698007e4b2a2215b8c2b551e2c3cc8264b06a9a9",
+        "reporting": "2283a8f92c84ffa6415dc47cbf8e680684049f6b51226c99fc4ae455f42556e8"
+      },
+      "approved_delta_bases": {
+        "cli: REQUIREMENT REQ-cli-030": "a98548eeea5f893271adfb9ae6a5688b8b9e12d60887dd09c3f88ca26ef7829b",
+        "history: REQUIREMENT REQ-history-002": "a8e9a8631d71744e4f20cedfa8b1a564f22b866d9d22e224f6c995e5495ada8e",
+        "reporting: REQUIREMENT REQ-reporting-001": "906977717837fbde6e78c08e856ab2426ce04826217b96f10ecfebd37052b58d"
+      },
+      "relayed_by": {
+        "decided_by": "Kyntrin",
+        "words": "No meio da nossa correção leif falou que o chough 0.6.7 tá live. Scope approved.",
+        "where": "Claude project chat, 2026-12-18T02:04Z, replying to the scope summary of fix-506 (stage lag warning, --drives/--holds refusal, --move-gate with a gate-moved Timeline kind); relayed by the project coordinator",
+        "recorded_by": "claude-code"
+      }
+    },
+    {
+      "gate": "definition",
+      "actor": "Kyntrin",
+      "timestamp": 1797561089,
+      "digest": "da5b9b7f69e31c6e98eff2a2ffbf291afae76d808f86f83cc3ee59657d93aae5",
+      "note": "Approved by Kyntrin at the Chough gate \"Scope re-approval of fix-506 by Kyn after the send-back\": \"Approving the new scope.\" (Claude project thread for #506, 2026-12-18T02:31Z, replying to the re-approval summary after the send-back (three paths added)). Relayed and recorded by claude-code at 2026-12-18T02:31:28Z through chough gate record ba0f8e6917c1; a relayed claim, not authenticated.",
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "fix-506",
+        "title": "Fix 506",
+        "description": "fix 506",
+        "kind": "bug_fix",
+        "affected_specs": [
+          "cli",
+          "history",
+          "reporting"
+        ],
+        "affected_paths": [
+          ".agents/skills/chough-workflow/references/accept.md",
+          ".agents/skills/chough-workflow/references/checkpoint.md",
+          ".chough/cases/cli.gate-move.cases.toml",
+          "changelog.d/2026-12-18-fix-506.md",
+          "docs/architecture.md",
+          "docs/cli.md",
+          "skills/chough-workflow/references/accept.md",
+          "skills/chough-workflow/references/checkpoint.md",
+          "specs/cli/cli.spec.md",
+          "specs/cli/history/fix-506.md",
+          "specs/cli/requirements.md",
+          "specs/history/history/fix-506.md",
+          "specs/history/requirements.md",
+          "specs/reporting/history/fix-506.md",
+          "specs/reporting/requirements.md",
+          "src/change.rs",
+          "src/checkpoint.rs",
+          "src/drift.rs",
+          "src/history.rs",
+          "src/main.rs",
+          "src/skill.rs",
+          "src/stage.rs",
+          "src/timing.rs",
+          "tests/change.rs",
+          "tests/checkpoint.rs",
+          "tests/cli.rs",
+          "tests/gates.rs",
+          "tests/history.rs",
+          "tests/spec_split.rs"
+        ],
+        "no_spec_change": false,
+        "no_spec_change_rationale": null,
+        "acceptance_criteria": [
+          "A session whose native change is approved, implementing or verifying while its stage lags behind is told so by chough change approve, chough change check and chough next, naming the stage advance or the gate to move; checkpoint --awaiting-human with --drives approve or review refuses without --holds when the current stage is not plan or accept respectively; checkpoint --move-gate re-homes an open gate to another stage and native step without closing it, logged as a gate-moved Timeline entry; the issue's repro gets out with --move-gate and stage advance and no withdrawal"
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "yes",
+          "constraints": "REQ-cli-030: no flag or reason bypasses an open gate, so moving a gate keeps it open and never records a human decision; REQ-history-002: the Timeline is append-only; #237: a gate that holds a later stage never refuses an earlier move",
+          "public_contract": "yes"
+        }
+      },
+      "approved_delta_digests": {
+        "cli": "e3b9fda64a4c0609ff8d7a46f19faba157b02baf1203ff1e9a2168f99ac9ed71",
+        "history": "d02b8962f95f47a371cd5786698007e4b2a2215b8c2b551e2c3cc8264b06a9a9",
+        "reporting": "2283a8f92c84ffa6415dc47cbf8e680684049f6b51226c99fc4ae455f42556e8"
+      },
+      "approved_delta_bases": {
+        "cli: REQUIREMENT REQ-cli-030": "a98548eeea5f893271adfb9ae6a5688b8b9e12d60887dd09c3f88ca26ef7829b",
+        "history: REQUIREMENT REQ-history-002": "a8e9a8631d71744e4f20cedfa8b1a564f22b866d9d22e224f6c995e5495ada8e",
+        "reporting: REQUIREMENT REQ-reporting-001": "906977717837fbde6e78c08e856ab2426ce04826217b96f10ecfebd37052b58d"
+      },
+      "relayed_by": {
+        "decided_by": "Kyntrin",
+        "words": "Approving the new scope.",
+        "where": "Claude project thread for #506, 2026-12-18T02:31Z, replying to the re-approval summary after the send-back (three paths added)",
+        "recorded_by": "claude-code"
+      }
+    },
+    {
+      "gate": "finalization",
+      "actor": "specsync:finalization",
+      "timestamp": 1797564118,
+      "digest": "57aaf508530987f4102de1778738582d57e2eb79f95cae01580c0f14a1399de3",
+      "note": "Same-PR finalization closing digest"
+    }
+  ],
+  "reopenings": [],
+  "send_backs": [
+    {
+      "schema_version": 1,
+      "change_id": "fix-506",
+      "actor": "Kyntrin",
+      "reason": "Kyn ('Lets do it.', project thread, 2026-12-18T02:28Z): declare tests/spec_split.rs (moved-requirement digests), specs/cli/cli.spec.md (src/drift.rs coverage) and src/skill.rs (released skill digests); recorded by claude-code",
+      "timestamp": 1797560934,
+      "from_state": "verifying",
+      "to_state": "draft",
+      "cancelled_approvals": 1,
+      "cancelled_review_attempts": 0,
+      "canonical_applied": true,
+      "applied_items": [
+        {
+          "module": "cli",
+          "operation": "modified",
+          "target": "requirement",
+          "key": "REQ-cli-030",
+          "content": "Open human gates hold the stage they name. Each awaiting-human gate SHALL name the stage it holds and the native step it drives: `chough checkpoint --awaiting-human \"<gate>\" [--holds <stage>] [--drives approve|review|none]` SHALL record `holds`, a main stage, release or a side stage, defaulting to the current stage, and `drives`, defaulting to `approve` for a gate held at plan, `review` for one held at accept and `none` otherwise (REQ-records-008). While an open gate holds the stage a move would leave, `chough stage advance` and `chough stage skip` SHALL be refused with `refused:awaiting-human` before any native read; for `stage advance --to`, every stage the move would leave counts. The refusal SHALL name at most 3 such gates, in recorded order, with the count of the rest, and SHALL say to record the human's decision on a gate with `chough checkpoint --close-gate \"<gate>\" --decided-by \"<who>\" --words \"<their words>\" --where \"<where>\" --recorded-by \"<agent>\"` (REQ-cli-050), and to withdraw a gate no human decision closes with `chough checkpoint --clear-awaiting-human`, re-passing gates still waiting with `--awaiting-human`; a gate that `chough doctor --fix --reason` withdraws keeps that reason on its `gate-closed` entry (REQ-history-012). No flag or reason SHALL bypass it. A gate that holds a later stage SHALL NOT refuse a move out of an earlier one, so a pending release or publication decision does not stop build, test or accept (#237). Iterate, back, reset, pause, resume and side-stage enter and return SHALL NOT be refused by any gate. `chough checkpoint --awaiting-human` given `--drives approve` while the current stage is not plan, or `--drives review` while it is not accept, without `--holds`, SHALL be refused as `refused:gate-holds-unstated` with nothing saved, naming `--holds plan` or `--holds accept` and `--holds <current stage>` to keep the gate where it is, so a gate meant for a later decision is never held at the stage the session lags at (#506). `chough checkpoint --move-gate \"<gate>\" --holds <stage> [--drives approve|review|none]` SHALL re-home one open gate, by its exact text, to the stage given, with `drives` defaulting as above for that stage, without closing it: the gate SHALL stay in `awaiting_human` throughout, no decision SHALL be recorded, and one `gate-moved` Timeline entry SHALL record the gate with its new `holds` and `drives` (REQ-history-002). It SHALL refuse, with nothing saved, a gate that is not open, naming `chough gate list`, a stage that is not one, and a move that changes neither `holds` nor `drives`; it SHALL NOT be combined with `--awaiting-human`, `--clear-awaiting-human` or `--close-gate`. The `refused:awaiting-human` message SHALL also name `--move-gate` for a gate that belongs to a later stage. Once no open gate holds the stage being left, the move SHALL be applied and gated as before. `chough next`, `chough status` and `chough gate list` SHALL list every open gate with the stage it holds; while a gate holds the current stage, the waiting next action SHALL say not to decide it for the human, SHALL name `chough checkpoint --close-gate` for recording their decision, and SHALL say that advance and skip are refused until it is closed. Trace: FLOW-3, FLOW-5, FLOW-13, FLOW-2, FLOW-16, FLOW-23.\n\n#### Acceptance Criteria\n- With one open gate holding the current stage, advance and skip are refused with `refused:awaiting-human` at intent, design, plan with SDD disabled, and release; the stage and the timeline are unchanged and the message names the gate, the `--close-gate` command and the clearing command.\n- With 5 open gates holding the current stage the message names the first 3 and says 2 more.\n- Regression for issue 237: with a gate opened at build that holds release, the advances from build to test and from test to accept apply as usual, the gate stays open and `next` lists it, and the move out of release is refused until it is closed; `stage advance --to accept` from plan is refused while a gate holds build.\n- A gate opened without `--holds` holds the current stage, and a gate migrated from 0.5.x holds the stage its session was at.\n- After `chough checkpoint --clear-awaiting-human`, or after `--close-gate` closes the only gate holding the stage, the same advance is applied with its usual gate label; back, iterate, pause and resume, and side-stage enter and return, still work with a gate open.\n- `chough next` and `chough status` give the same waiting action, which names `--close-gate` and says advance and skip are refused until the gate is closed.\n- At build, `checkpoint --awaiting-human \"<gate>\" --drives review` without `--holds` is refused as `refused:gate-holds-unstated` naming `--holds accept`, with the session file byte-identical; with `--holds accept` it saves; at accept, `--drives review` alone saves.\n- Regression for issue 506: a gate opened at intent with the default `holds: intent` and `drives: none` is moved with `--move-gate \"<gate>\" --holds accept`; it then holds accept and drives review, stays listed by `next` and `gate list`, the Timeline gains one `gate-moved` entry and no `gate-closed` entry, and `stage advance --to accept` from intent is no longer refused by it.\n- `--move-gate` for a gate that is not open, with a stage that is not one, or to the gate's current `holds` and `drives`, is refused with the session file byte-identical.",
+          "previous_content": "Open human gates hold the stage they name. Each awaiting-human gate SHALL name the stage it holds and the native step it drives: `chough checkpoint --awaiting-human \"<gate>\" [--holds <stage>] [--drives approve|review|none]` SHALL record `holds`, a main stage, release or a side stage, defaulting to the current stage, and `drives`, defaulting to `approve` for a gate held at plan, `review` for one held at accept and `none` otherwise (REQ-records-008). While an open gate holds the stage a move would leave, `chough stage advance` and `chough stage skip` SHALL be refused with `refused:awaiting-human` before any native read; for `stage advance --to`, every stage the move would leave counts. The refusal SHALL name at most 3 such gates, in recorded order, with the count of the rest, and SHALL say to record the human's decision on a gate with `chough checkpoint --close-gate \"<gate>\" --decided-by \"<who>\" --words \"<their words>\" --where \"<where>\" --recorded-by \"<agent>\"` (REQ-cli-050), and to withdraw a gate no human decision closes with `chough checkpoint --clear-awaiting-human`, re-passing gates still waiting with `--awaiting-human`; a gate that `chough doctor --fix --reason` withdraws keeps that reason on its `gate-closed` entry (REQ-history-012). No flag or reason SHALL bypass it. A gate that holds a later stage SHALL NOT refuse a move out of an earlier one, so a pending release or publication decision does not stop build, test or accept (#237). Iterate, back, reset, pause, resume and side-stage enter and return SHALL NOT be refused by any gate. Once no open gate holds the stage being left, the move SHALL be applied and gated as before. `chough next`, `chough status` and `chough gate list` SHALL list every open gate with the stage it holds; while a gate holds the current stage, the waiting next action SHALL say not to decide it for the human, SHALL name `chough checkpoint --close-gate` for recording their decision, and SHALL say that advance and skip are refused until it is closed. Trace: FLOW-3, FLOW-5, FLOW-13, FLOW-2, FLOW-16, FLOW-23.\n\nAcceptance Criteria\n- With one open gate holding the current stage, advance and skip are refused with `refused:awaiting-human` at intent, design, plan with SDD disabled, and release; the stage and the timeline are unchanged and the message names the gate, the `--close-gate` command and the clearing command.\n- With 5 open gates holding the current stage the message names the first 3 and says 2 more.\n- Regression for issue 237: with a gate opened at build that holds release, the advances from build to test and from test to accept apply as usual, the gate stays open and `next` lists it, and the move out of release is refused until it is closed; `stage advance --to accept` from plan is refused while a gate holds build.\n- A gate opened without `--holds` holds the current stage, and a gate migrated from 0.5.x holds the stage its session was at.\n- After `chough checkpoint --clear-awaiting-human`, or after `--close-gate` closes the only gate holding the stage, the same advance is applied with its usual gate label; back, iterate, pause and resume, and side-stage enter and return, still work with a gate open.\n- `chough next` and `chough status` give the same waiting action, which names `--close-gate` and says advance and skip are refused until the gate is closed."
+        },
+        {
+          "module": "cli",
+          "operation": "added",
+          "target": "requirement",
+          "key": "REQ-cli-081",
+          "content": "Stage lag warning. When the session's native change is `approved` or `implementing` while its current main stage is before plan, or `verifying` while its current main stage is before build, the session lags behind the native lifecycle (#506). `chough change approve` and `chough change check`, after the native step succeeds, SHALL say so on standard error; `chough next` SHALL show it as a `Stage lag:` line and as `stage_lag` in its JSON, `null` when there is none, from the native status read it already makes. The note SHALL name the native state, the session's stage and `chough stage advance --to build` for an approved or implementing change or `chough stage advance --to accept` for a verifying one, and, while an open gate holds a stage that move would leave, SHALL name that gate's `chough checkpoint --move-gate` and its `--close-gate` (REQ-cli-030). It SHALL never move the stage, change a gate or change native state, and a side stage, a paused session or a native read that fails SHALL show no lag. Trace: FLOW-13, FLOW-16.\n\n#### Acceptance Criteria\n\n- With an approved native change and the session at intent, `chough next` shows `Stage lag:` naming `approved`, `intent` and `chough stage advance --to build`, and `stage_lag` in JSON; at plan or build it shows none.\n- With a verifying change and the session at intent holding an open gate, the lag names `chough stage advance --to accept` and that gate's `--move-gate` command; `chough change check` prints the same note on standard error after a passing check.\n- No command that reports the lag writes the session or runs a native step for it."
+        },
+        {
+          "module": "history",
+          "operation": "modified",
+          "target": "requirement",
+          "key": "REQ-history-002",
+          "content": "Append-only timeline. Each session's transitions SHALL be recorded as entries of the `## Timeline` section of its `session.md` (REQ-records-004), and those entries, carried into the archived story at finish, SHALL be the session's only transition history: no event file, cycle directory, cursor or transitions log SHALL be written. Each entry SHALL be one list item, `- <time> · <kind> · <from> → <to> · <text> ^<entry id>`, where `<time>` is the UTC time to the second in ISO 8601, `<kind>` is a transition kind (`start`, `advance`, `iterate`, `back`, `reset`, `pause`, `resume`, `skip`, `enter`, `return`, `gate-opened`, `gate-moved`, `gate-closed`, `direct-native-write`, `correction`), `<text>` is the reason, gate or note, and `<entry id>` is `t-` and 6 lowercase hexadecimal digits from fresh random bits, unique in the file. Its structured fields SHALL follow as indented `- <key>: <value>` lines, plain text and never JSON: a field with parts, such as `relayed_by` and `direct_write`, SHALL be a `- <key>:` line with one `- <part>: <value>` line per part indented under it, and a list of parts one level further; a value that holds a line break, or starts or ends with a space or a `\"`, SHALL be written as a JSON string, and Chough SHALL still read the JSON value of an entry written before this rule. The fields are `by` for the actor (REQ-records-007), `native_change` when one is recorded, and the fields of REQ-history-005, REQ-history-010, REQ-history-013, REQ-history-014 and REQ-history-015. A `gate-moved` entry, written by `chough checkpoint --move-gate` (REQ-cli-030), carries the gate's new `holds` and `drives` as a `gate-opened` entry does, starts and ends no stage segment, and neither opens nor closes the gate for `chough timing`. `chough init` and `chough session new` SHALL each append one `start` entry, whose `<from>` and `<to>` are the stage the session starts in and whose text is its objective or key, and `chough timing` SHALL read it as the start of that stage's first segment. The entry and the checkpoint change it goes with SHALL be written in the same atomic replace of `session.md`, so a refused or failed save leaves neither. Chough SHALL only append entries: it SHALL never edit, reorder or remove an existing entry line, and an entry ID SHALL never be reused in its file. A timeline entry is what other requirements call a transition, and the session file's Timeline is what they call its transition log. `chough doctor` SHALL report a session or story whose Timeline at HEAD is not an exact prefix of its Timeline in the working tree (REQ-history-012). Trace: LIFE-2, LIFE-3, LIFE-6, LIFE-7, FLOW-2, FLOW-13, DRIVE-3, DRIVE-24.\n\n#### Acceptance Criteria\n- Every transition kind written in a fixture session appears once, in order, as an entry with its time, kind, stages, text, unique entry ID and structured fields, and no file is written under `.chough/history/` or `.chough/transitions.jsonl`.\n- A save refused after its native read leaves `session.md` byte-identical, with no entry and no checkpoint change.\n- Two branches that each advance a different session merge with no conflict and keep both timelines.\n- Editing an earlier entry by hand and committing nothing else makes `chough doctor` report the session's timeline as rewritten.\n- Each session's timeline holds only its own entries, and a stage move in one session leaves every other session's file unchanged.\n- A gate closed with a relayed decision and a direct lifecycle write each add an entry whose `relayed_by` and `direct_write` parts are labelled lines with no JSON object, and `history show`, `timing` and `doctor` read both those entries and entries written with JSON values.\n- `chough init` and `chough session new` each write one `start` entry, and `chough timing` right after reports the intent segment as started at that entry's time, not unknown.\n- A `gate-moved` entry is read back with its `holds` and `drives`, `chough timing` counts the gate's waiting time from its `gate-opened` entry to its `gate-closed` entry across the move, and `holds` or `drives` on any kind other than `gate-opened` and `gate-moved` is still refused.",
+          "previous_content": "Append-only timeline. Each session's transitions SHALL be recorded as entries of the `## Timeline` section of its `session.md` (REQ-records-004), and those entries, carried into the archived story at finish, SHALL be the session's only transition history: no event file, cycle directory, cursor or transitions log SHALL be written. Each entry SHALL be one list item, `- <time> · <kind> · <from> → <to> · <text> ^<entry id>`, where `<time>` is the UTC time to the second in ISO 8601, `<kind>` is a transition kind (`start`, `advance`, `iterate`, `back`, `reset`, `pause`, `resume`, `skip`, `enter`, `return`, `gate-opened`, `gate-closed`, `direct-native-write`, `correction`), `<text>` is the reason, gate or note, and `<entry id>` is `t-` and 6 lowercase hexadecimal digits from fresh random bits, unique in the file. Its structured fields SHALL follow as indented `- <key>: <value>` lines, plain text and never JSON: a field with parts, such as `relayed_by` and `direct_write`, SHALL be a `- <key>:` line with one `- <part>: <value>` line per part indented under it, and a list of parts one level further; a value that holds a line break, or starts or ends with a space or a `\"`, SHALL be written as a JSON string, and Chough SHALL still read the JSON value of an entry written before this rule. The fields are `by` for the actor (REQ-records-007), `native_change` when one is recorded, and the fields of REQ-history-005, REQ-history-010, REQ-history-013, REQ-history-014 and REQ-history-015. `chough init` and `chough session new` SHALL each append one `start` entry, whose `<from>` and `<to>` are the stage the session starts in and whose text is its objective or key, and `chough timing` SHALL read it as the start of that stage's first segment. The entry and the checkpoint change it goes with SHALL be written in the same atomic replace of `session.md`, so a refused or failed save leaves neither. Chough SHALL only append entries: it SHALL never edit, reorder or remove an existing entry line, and an entry ID SHALL never be reused in its file. A timeline entry is what other requirements call a transition, and the session file's Timeline is what they call its transition log. `chough doctor` SHALL report a session or story whose Timeline at HEAD is not an exact prefix of its Timeline in the working tree (REQ-history-012). Trace: LIFE-2, LIFE-3, LIFE-6, LIFE-7, FLOW-2, FLOW-13, DRIVE-3, DRIVE-24.\n\nAcceptance Criteria\n- Every transition kind written in a fixture session appears once, in order, as an entry with its time, kind, stages, text, unique entry ID and structured fields, and no file is written under `.chough/history/` or `.chough/transitions.jsonl`.\n- A save refused after its native read leaves `session.md` byte-identical, with no entry and no checkpoint change.\n- Two branches that each advance a different session merge with no conflict and keep both timelines.\n- Editing an earlier entry by hand and committing nothing else makes `chough doctor` report the session's timeline as rewritten.\n- Each session's timeline holds only its own entries, and a stage move in one session leaves every other session's file unchanged.\n- A gate closed with a relayed decision and a direct lifecycle write each add an entry whose `relayed_by` and `direct_write` parts are labelled lines with no JSON object, and `history show`, `timing` and `doctor` read both those entries and entries written with JSON values.\n- `chough init` and `chough session new` each write one `start` entry, and `chough timing` right after reports the intent segment as started at that entry's time, not unknown."
+        },
+        {
+          "module": "reporting",
+          "operation": "modified",
+          "target": "requirement",
+          "key": "REQ-reporting-001",
+          "content": "Timing report. The helper SHALL provide a read-only timing report derived from existing records: stage segments from transitions, including iterations, back, reset, skip, pause and resume, and side-stage enter and return; case observations and repeated-run summaries; bug creation, reproduction and verification; and the native lifecycle times native SpecSync exposes. A session's `start` entry (REQ-history-002) SHALL start its first stage segment, in Cycle 1; a timeline without one, such as a migrated or older one, SHALL leave that segment's start unknown. The text report SHALL say once, in its header, that its durations are elapsed wall-clock time, and its JSON SHALL keep that label on every value; no gate-wait, segment or estimate line SHALL repeat it. It SHALL append a timestamped transition when an awaiting-human gate opens and one when it is cleared, and a `gate-moved` entry (REQ-cli-030) SHALL neither open nor close the gate, start or end a segment, nor count as an unrecognised kind, so a moved gate's waiting time runs from its opening to its close, and SHALL report active time separately from paused time and from time waiting on a human, without recording who decided or what. Every duration SHALL be labelled elapsed wall-clock time, not effort; history summaries SHALL give ranges with their sample count, labelled estimates rather than targets; a missing, unparseable or out-of-order timestamp SHALL be reported unknown, never zero. Transitions SHALL be read from each session's timeline, in open sessions and archived stories alike (REQ-history-002), and case observations, with their run times from `duration_seconds` when known, from evidence entries and the receipts of archived stories and bugs (REQ-cli-017), within the bounds of REQ-history-003; a session or story that cannot be read SHALL be named and the report marked partial. Inputs SHALL be bounded, and the report SHALL write no record. Text the report shows from a record, such as a gate's name, SHALL be printed as REQ-records-016 says, so no terminal acts on a control character in it (#366). Trace: LIFE-10, DRIVE-24, LIFE-3, LIFE-6, LIFE-7.\n\n#### Acceptance Criteria\n- Fixture transitions with fixed timestamps for every transition kind yield the expected segments, gate records and `direct-native-write` events (REQ-history-013) start or end no segment, a `direct-native-write` event is not counted as an unrecognised kind, and paused and waiting-on-human time are excluded from active time.\n- Opening a gate appends one gate-opened transition and clearing it one gate-closed transition; the report shows its waiting time, and a gate-opened record whose gate is no longer awaiting a human, with no gate-closed record, is reported closed at an unknown time.\n- A missing timestamp or an end before its start is reported unknown, not zero, and fewer than three samples are reported too few to estimate.\n- Running the report leaves every Chough and SpecSync record byte-identical, and input beyond its bound is reported partial.\n- With one open session and three archived stories, the report gives each session's stage segments and gate waits from its timeline and each case's runs from entries and receipts; an unreadable story is named and the report is marked partial.\n- No file under `.chough/history/` or `.chough/transitions.jsonl` is read.\n- After `chough init`, the timing report starts Cycle 1's first segment at the `start` entry's time, a timeline without a `start` entry leaves it unknown, and the text says elapsed wall-clock once, in its header, while the JSON labels every value.\n- `chough timing`'s text says elapsed wall-clock once, in its header, and no gate-wait, segment or estimate line repeats it.\n- With a gate's name holding ESC and U+202E, `chough timing` prints neither raw, in text or JSON, and its JSON parses back to the stored name.\n- A gate opened, moved with `--move-gate` and then closed is reported as one gate waiting from its `gate-opened` to its `gate-closed` time, and the `gate-moved` entry is not counted as an unrecognised kind.",
+          "previous_content": "Timing report. The helper SHALL provide a read-only timing report derived from existing records: stage segments from transitions, including iterations, back, reset, skip, pause and resume, and side-stage enter and return; case observations and repeated-run summaries; bug creation, reproduction and verification; and the native lifecycle times native SpecSync exposes. A session's `start` entry (REQ-history-002) SHALL start its first stage segment, in Cycle 1; a timeline without one, such as a migrated or older one, SHALL leave that segment's start unknown. The text report SHALL say once, in its header, that its durations are elapsed wall-clock time, and its JSON SHALL keep that label on every value; no gate-wait, segment or estimate line SHALL repeat it. It SHALL append a timestamped transition when an awaiting-human gate opens and one when it is cleared, and SHALL report active time separately from paused time and from time waiting on a human, without recording who decided or what. Every duration SHALL be labelled elapsed wall-clock time, not effort; history summaries SHALL give ranges with their sample count, labelled estimates rather than targets; a missing, unparseable or out-of-order timestamp SHALL be reported unknown, never zero. Transitions SHALL be read from each session's timeline, in open sessions and archived stories alike (REQ-history-002), and case observations, with their run times from `duration_seconds` when known, from evidence entries and the receipts of archived stories and bugs (REQ-cli-017), within the bounds of REQ-history-003; a session or story that cannot be read SHALL be named and the report marked partial. Inputs SHALL be bounded, and the report SHALL write no record. Text the report shows from a record, such as a gate's name, SHALL be printed as REQ-records-016 says, so no terminal acts on a control character in it (#366). Trace: LIFE-10, DRIVE-24, LIFE-3, LIFE-6, LIFE-7.\n\nAcceptance Criteria\n- Fixture transitions with fixed timestamps for every transition kind yield the expected segments, gate records and `direct-native-write` events (REQ-history-013) start or end no segment, a `direct-native-write` event is not counted as an unrecognised kind, and paused and waiting-on-human time are excluded from active time.\n- Opening a gate appends one gate-opened transition and clearing it one gate-closed transition; the report shows its waiting time, and a gate-opened record whose gate is no longer awaiting a human, with no gate-closed record, is reported closed at an unknown time.\n- A missing timestamp or an end before its start is reported unknown, not zero, and fewer than three samples are reported too few to estimate.\n- Running the report leaves every Chough and SpecSync record byte-identical, and input beyond its bound is reported partial.\n- With one open session and three archived stories, the report gives each session's stage segments and gate waits from its timeline and each case's runs from entries and receipts; an unreadable story is named and the report is marked partial.\n- No file under `.chough/history/` or `.chough/transitions.jsonl` is read.\n- After `chough init`, the timing report starts Cycle 1's first segment at the `start` entry's time, a timeline without a `start` entry leaves it unknown, and the text says elapsed wall-clock once, in its header, while the JSON labels every value.\n- `chough timing`'s text says elapsed wall-clock once, in its header, and no gate-wait, segment or estimate line repeats it.\n- With a gate's name holding ESC and U+202E, `chough timing` prints neither raw, in text or JSON, and its JSON parses back to the stored name."
+        }
+      ],
+      "applied_modules": [
+        "cli",
+        "history",
+        "reporting"
+      ]
+    }
+  ]
+}

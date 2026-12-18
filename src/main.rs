@@ -25,6 +25,7 @@ mod checkpoint;
 mod context;
 mod direct_writes;
 mod doctor;
+mod drift;
 mod evidence;
 mod evidence_migrate;
 mod gates;
@@ -1538,6 +1539,13 @@ fn next(root: &Path, environment: Option<&str>, as_json: bool) -> Result<String>
             "command": finish["command"],
         })),
         "native_check": native_check::view(root, change.as_deref(), summary)?,
+        // REQ-cli-081 (#506): the stage behind the native change, from the status read
+        // already made.
+        "stage_lag": match (checkpoint, change.as_deref(), field("/state").and_then(Value::as_str)) {
+            (Some(checkpoint), Some(change), Some(state)) => drift::lag(checkpoint, state)
+                .map_or(Value::Null, |lag| lag.to_json(change)),
+            _ => Value::Null,
+        },
         "direct_writes": direct_writes::view(root, change.as_deref()),
         "native": native,
         // REQ-cli-021 (#351): why the session needs no native change, once it said so.
@@ -1742,6 +1750,9 @@ fn next_text(view: &Value) -> String {
         ));
     }
     lines.extend(native_check::lines(&view["native_check"]));
+    if view["stage_lag"]["note"].is_string() {
+        lines.push(format!("Stage lag: {}", text(&view["stage_lag"]["note"])));
+    }
     let action = &view["next_valid_action"];
     if let Ok(actor) = serde_json::from_value::<actor::Actor>(view["last_actor"].clone()) {
         // An unauthenticated claim of which agent wrote the newest entry (REQ-records-007).

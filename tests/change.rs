@@ -2642,3 +2642,67 @@ fn approve_refuses_a_leaking_argument_before_specsync_runs() {
         }
     }
 }
+
+/// A project with the shared SpecSync stub reporting `state` for `lag-change`, the
+/// change recorded on the session.
+fn lagging(state: &str) -> Fixture {
+    let fixture = Fixture::new();
+    fixture.stubs();
+    fixture.native(state);
+    fixture.init();
+    fixture.ok(&["checkpoint", "--native-change", "lag-change"]);
+    fixture
+}
+
+/// REQ-cli-081 (#506), TC-cli-stage-lag-in-next: an approved change with the session at
+/// intent shows a `Stage lag:` line naming the state, the stage and the advance to
+/// build, and `stage_lag` in JSON; at plan it shows none. Reporting it writes nothing.
+#[test]
+fn next_names_a_session_behind_its_native_change() {
+    let fixture = lagging("approved");
+    let file = fixture.session_file();
+    let before = fixture.read(&file);
+    let next = fixture.ok(&["next", "--json"]);
+    let lag = &next["stage_lag"];
+    assert_eq!(lag["native_state"], "approved", "{next:#}");
+    assert_eq!(lag["stage"], "intent");
+    assert_eq!(lag["advance_to"], "build");
+    let text = String::from_utf8_lossy(&fixture.run(&["next"]).stdout).to_string();
+    assert!(
+        text.contains("Stage lag: native change lag-change is approved, but the session is still at intent: run `chough stage advance --to build`."),
+        "{text}"
+    );
+    assert_eq!(fixture.read(&file), before);
+    fixture.ok(&[
+        "stage",
+        "reset",
+        "--json",
+        "--to",
+        "plan",
+        "--reason",
+        "Caught up",
+    ]);
+    assert!(fixture.ok(&["next", "--json"])["stage_lag"].is_null());
+}
+
+/// REQ-cli-081 (#506), TC-cli-stage-lag-after-check: with a verifying change and a gate
+/// opened at intent, a passing `chough change check` prints the lag on standard error,
+/// naming the advance to accept and the gate's `--move-gate`; stdout stays SpecSync's.
+#[test]
+fn change_check_names_the_lag_and_the_gate_to_move() {
+    let fixture = lagging("verifying");
+    fixture.ok(&["checkpoint", "--awaiting-human", "Implementation review"]);
+    let output = fixture.run(&["change", "check", "lag-change", "--no-commit"]);
+    assert!(output.status.success());
+    let stderr = String::from_utf8_lossy(&output.stderr);
+    assert!(
+        stderr.contains("Stage lag: native change lag-change is verifying, but the session is still at intent: run `chough stage advance --to accept`."),
+        "{stderr}"
+    );
+    assert!(
+        stderr
+            .contains("`chough checkpoint --move-gate \"Implementation review\" --holds <stage>`"),
+        "{stderr}"
+    );
+    assert!(!String::from_utf8_lossy(&output.stdout).contains("Stage lag"));
+}

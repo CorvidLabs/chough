@@ -691,6 +691,9 @@ fn a_scope_gate_summary_names_the_changes_delta_and_plan_first() {
         SCOPE,
         "--drives",
         "approve",
+        // #506: a scope gate opened before plan names the stage it holds.
+        "--holds",
+        "intent",
     ]);
     fixture.commit("the scope to approve");
     let listed = list(&fixture);
@@ -814,6 +817,9 @@ fn a_scope_gate_summary_names_each_delta_first_with_its_requirements() {
         SCOPE,
         "--drives",
         "approve",
+        // #506: a scope gate opened before plan names the stage it holds.
+        "--holds",
+        "intent",
     ]);
     fixture.commit("the scope to approve");
     let summary = list(&fixture)["gates"][0]["summary"]
@@ -1023,6 +1029,9 @@ fn a_scope_gate_summary_says_what_each_delta_adds_and_what_it_modifies() {
         SCOPE,
         "--drives",
         "approve",
+        // #506: a scope gate opened before plan names the stage it holds.
+        "--holds",
+        "intent",
     ]);
     fixture.commit("the scope to approve");
     let summary = list(&fixture)["gates"][0]["summary"]
@@ -1085,6 +1094,9 @@ fn a_scope_gate_summary_counts_uncommitted_and_untracked_change_files() {
         SCOPE,
         "--drives",
         "approve",
+        // #506: a scope gate opened before plan names the stage it holds.
+        "--holds",
+        "intent",
     ]);
     let changed = |summary: &str| -> Vec<String> {
         let lines: Vec<&str> = summary.lines().collect();
@@ -1208,6 +1220,9 @@ fn an_uncommitted_definition_is_shown_by_the_diff_line_at_scope_approval() {
         SCOPE,
         "--drives",
         "approve",
+        // #506: a scope gate opened before plan names the stage it holds.
+        "--holds",
+        "intent",
     ]);
     let state: Value = serde_json::from_str(&fixture.read(&format!("{DIR}/state.json"))).unwrap();
     let base = state["base_commit"].as_str().unwrap().to_string();
