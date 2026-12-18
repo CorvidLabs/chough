@@ -4234,3 +4234,82 @@ fn ungated_plan_surfaces_fork_seam_and_worker_report_advisory() {
     assert!(stderr.contains(WORKER_REPORT_SHAPE), "{stderr}");
     assert_eq!(stage(&fixture), "build");
 }
+
+/// Regression: when `stage advance --to done` archives a session and leaves kept files
+/// under `.chough/sessions/<id>/` until the archive is committed, both the JSON report
+/// (`applied.finish_archive`) and the default text summary (`Finish archive:`) tell the
+/// caller to commit the archived story and journal post and run
+/// `chough doctor --fix --session <id>`.
+#[test]
+fn stage_advance_to_done_emits_finish_archive_hint_in_json_and_text() {
+    // 1. JSON mode via `stage advance --to done --json`.
+    let json_fixture = Fixture::new();
+    json_fixture.init();
+    json_fixture.ok(&[
+        "session",
+        "new",
+        "done-hint-json",
+        "--objective",
+        "Verify finish_archive hint in JSON",
+    ]);
+    let json_id = json_fixture.active_id();
+    json_fixture.ok(&[
+        "checkpoint",
+        "--no-native-change",
+        "No SpecSync in this fixture",
+    ]);
+    let moved = json_fixture.ok(&[
+        "stage",
+        "advance",
+        "--to",
+        "done",
+        "--reason",
+        "Self-driven test run",
+        "--json",
+    ]);
+    assert_eq!(moved["stage"]["current"], "done", "{moved:#}");
+    assert_eq!(
+        moved["applied"]["session_archive"]["status"], "archived",
+        "{moved:#}"
+    );
+    let hint = moved["applied"]["finish_archive"]
+        .as_str()
+        .unwrap_or_else(|| panic!("missing applied.finish_archive: {moved:#}"));
+    assert!(
+        hint.contains(&format!("chough doctor --fix --session {json_id}")),
+        "finish_archive hint missing doctor command: {hint}"
+    );
+
+    // 2. Default text mode via `stage advance --to done`.
+    let text_fixture = Fixture::new();
+    text_fixture.init();
+    text_fixture.ok(&[
+        "session",
+        "new",
+        "done-hint-text",
+        "--objective",
+        "Verify finish_archive hint in text summary",
+    ]);
+    let text_id = text_fixture.active_id();
+    text_fixture.ok(&[
+        "checkpoint",
+        "--no-native-change",
+        "No SpecSync in this fixture",
+    ]);
+    let text = text_fixture.ok_text(&[
+        "stage",
+        "advance",
+        "--to",
+        "done",
+        "--reason",
+        "Self-driven test run",
+    ]);
+    let lines = text.lines().count();
+    assert!((1..=10).contains(&lines), "{lines} lines:\n{text}");
+    assert!(
+        text.contains(&format!(
+            "Finish archive: commit the archived story and journal post, then run `chough doctor --fix --session {text_id}`"
+        )),
+        "expected Finish archive hint in text summary:\n{text}"
+    );
+}

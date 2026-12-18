@@ -688,3 +688,62 @@ fn legacy_status_update_and_explicit_removal_keep_the_existing_policy() {
         "explicit removal keeps edited and unknown bytes/modes"
     );
 }
+
+#[test]
+fn skill_status_emits_update_hint_when_outdated_or_missing_and_omits_when_current() {
+    let corpus = corpus();
+    let temporary = TempDir::new().unwrap();
+    let root = temporary.path();
+    let base = HOSTS[0].1;
+    seed(root, base, &corpus.current);
+
+    // 1. All files current -> no top-level hint.
+    let current_status = cli(&corpus, root, &["skill", "status", "--host", "openai"]);
+    assert!(
+        current_status.get("hint").is_none(),
+        "current install should not emit an update hint: {current_status:#}"
+    );
+
+    // 2. Known-outdated file -> action stays "none", top-level hint names `chough skill update`.
+    write_bytes(
+        &root.join(base).join("references/build.md"),
+        &corpus.releases["v0.2.0"]["references/build.md"],
+    );
+    let outdated_status = cli(&corpus, root, &["skill", "status", "--host", "openai"]);
+    let entry = row(&outdated_status["hosts"][0]["files"], "references/build.md");
+    assert_eq!(entry["state"], "known-outdated");
+    assert_eq!(entry["action"], "none");
+    let hint = outdated_status["hint"]
+        .as_str()
+        .expect("expected update hint for known-outdated skill");
+    assert!(
+        hint.contains("chough skill update"),
+        "expected `chough skill update` in hint: {outdated_status:#}"
+    );
+
+    // 3. After `skill update`, hint disappears.
+    let updated = cli(&corpus, root, &["skill", "update", "--host", "openai"]);
+    assert!(
+        updated.get("hint").is_none(),
+        "skill update should not emit a stale status hint: {updated:#}"
+    );
+    let after_update = cli(&corpus, root, &["skill", "status", "--host", "openai"]);
+    assert!(
+        after_update.get("hint").is_none(),
+        "hint should be omitted once all files are current: {after_update:#}"
+    );
+
+    // 4. Missing file -> top-level hint names `chough skill update`.
+    fs::remove_file(root.join(base).join("templates/brief.md")).unwrap();
+    let missing_status = cli(&corpus, root, &["skill", "status", "--host", "openai"]);
+    assert_eq!(
+        row(&missing_status["hosts"][0]["files"], "templates/brief.md")["state"],
+        "missing"
+    );
+    assert!(
+        missing_status["hint"]
+            .as_str()
+            .is_some_and(|hint| hint.contains("chough skill update")),
+        "expected update hint for missing skill file: {missing_status:#}"
+    );
+}

@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "workflow_version": 2,
+  "workflow_origin_version": 2,
+  "id": "fix-claude-live-ux",
+  "slug": "fix-claude-live-ux",
+  "title": "Fix-claude-live-ux",
+  "description": "fix-claude-live-ux",
+  "kind": "feature",
+  "state": "archived",
+  "canonical_applied": true,
+  "base_commit": "ef45704596fdffb76953f58c9dcdf84c5e634171",
+  "created_at": 1797546524,
+  "updated_at": 1797547371,
+  "affected_specs": [
+    "records",
+    "cli"
+  ],
+  "affected_paths": [
+    "src/journal.rs",
+    "src/skill.rs",
+    "src/stage.rs",
+    "tests/journal.rs",
+    "tests/skill_releases.rs",
+    "tests/stages.rs",
+    "changelog.d/2026-12-17-fix-claude-live-ux.md"
+  ],
+  "no_spec_change": true,
+  "no_spec_change_rationale": "UX paper-cut fixes in journal placeholder rendering, skill status hint, and done-stage archive follow-up message without changing canonical spec contracts",
+  "acceptance_criteria": [
+    "1) Journal posts generated from sessions with empty or placeholder objectives use the derived slug title in both title and body and never print the placeholder text. 2) chough skill status emits a top-level hint naming chough skill update whenever any file is known-outdated or missing while preserving action=none. 3) chough stage advance into done includes an explicit finish_archive hint naming chough doctor --fix --session <id> in both JSON and text summary when archived session files remain kept."
+  ],
+  "selected_artifacts": [
+    "context",
+    "requirements",
+    "plan",
+    "tasks",
+    "testing",
+    "docs"
+  ],
+  "dependencies": [],
+  "answers": {
+    "architecture_risk": "no",
+    "constraints": "none",
+    "public_contract": "no"
+  }
+}

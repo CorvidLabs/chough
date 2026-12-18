@@ -2281,6 +2281,9 @@ fn move_summary(session: &Checkpoint, applied: &Value) -> String {
             status("librarian_index")
         ));
     }
+    if let Some(hint) = applied["finish_archive"].as_str() {
+        lines.push(format!("Finish archive: {hint}"));
+    }
     if let Some(stages) = applied["unattended"]
         .as_array()
         .filter(|stages| !stages.is_empty())
@@ -3547,6 +3550,14 @@ pub(super) fn run(root: &Path, command: StageCommand, as_json: bool) -> Result<(
                 .map(str::to_string)
         {
             applied["journal_post"] = crate::journal::post_for_done(root, &id);
+            if applied["session_archive"]["kept"]
+                .as_array()
+                .is_some_and(|kept| !kept.is_empty())
+            {
+                applied["finish_archive"] = json!(format!(
+                    "commit the archived story and journal post, then run `chough doctor --fix --session {id}`"
+                ));
+            }
         }
         applied["librarian_index"] = crate::library::refresh_at_done(root);
     }

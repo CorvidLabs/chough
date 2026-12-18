@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "reviews": [
+    {
+      "schema_version": 2,
+      "change_id": "fix-claude-live-ux",
+      "reviewer": "antigravity-agent",
+      "provenance": {
+        "schema_version": 1,
+        "provider": "github_actions_check",
+        "required_check": "SpecSync scoped review"
+      },
+      "verdict": "pass",
+      "implementation_commit": "a30d60010582818c44eabb2110433a38babda8ec",
+      "contract_digest": "a765d339cecd55b7f1b5f57cceeb497cc0ace817053b21d3e4bfcf403331106a",
+      "execution_digest": "baa90ea7fdd386cd80a66d41f075cbe2de107d44b0583a7456993ff0354fe1f2",
+      "workspace_digest": "6d331b9d7964de0490556736d042e9a295a17c36d4fcd231d802530c4122592d",
+      "timestamp": 1797547362
+    }
+  ]
+}
