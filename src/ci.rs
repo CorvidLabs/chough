@@ -27,31 +27,31 @@ const DEFAULT_EXCLUDED_PREFIXES: &[&str] = &[
 ];
 
 #[derive(Subcommand)]
-pub(crate) enum CiCommand {
+pub(super) enum CiCommand {
     /// Verify that a diff touching product code or configuration carries Chough session,
     /// SpecSync change, and HI criterion records (REQ-cli-082).
     Check(CiCheckArgs),
 }
 
 #[derive(Args)]
-pub(crate) struct CiCheckArgs {
+pub(super) struct CiCheckArgs {
     /// Base Git ref to diff against (defaults to auto-detected origin/main, main,
     /// origin/master, or master).
     #[arg(long)]
-    pub(crate) base: Option<String>,
+    pub(super) base: Option<String>,
     /// Path prefix considered product code or configuration (repeatable). When omitted,
     /// `.chough/policy.toml` is consulted if present; otherwise non-docs/process paths count.
     #[arg(long = "code-path")]
-    pub(crate) code_paths: Vec<String>,
+    pub(super) code_paths: Vec<String>,
     /// Actor granting an explicit process waiver (requires --waiver-reason).
     #[arg(long)]
-    pub(crate) waived_by: Option<String>,
+    pub(super) waived_by: Option<String>,
     /// Reason for an explicit process waiver (requires --waived-by).
     #[arg(long)]
-    pub(crate) waiver_reason: Option<String>,
+    pub(super) waiver_reason: Option<String>,
     /// Print the check result as JSON.
     #[arg(long)]
-    pub(crate) json: bool,
+    pub(super) json: bool,
 }
 
 #[derive(Deserialize, Default)]
@@ -100,7 +100,7 @@ struct DiffEntries {
 
 /// Run a `chough ci` subcommand. Returns `Ok(true)` when the command should exit 1
 /// (gate failed after printing its report), `Ok(false)` when it exits 0.
-pub(crate) fn run(root: &Path, command: CiCommand) -> Result<bool> {
+pub(super) fn run(root: &Path, command: CiCommand) -> Result<bool> {
     match command {
         CiCommand::Check(args) => check(root, args),
     }
