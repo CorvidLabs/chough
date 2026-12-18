@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "attempts": [
+    {
+      "timestamp": 1797563647,
+      "commit": "bd411f4b76bf7dcbc4a3a6002c8903bdee8bb449",
+      "contract_digest": "",
+      "workspace_digest": "",
+      "passed": false,
+      "commands": [],
+      "requirement_ids": [],
+      "refusal": "tasks.md contains incomplete tasks: finish the 4 open tasks in `.specsync/changes/fix-510-test-isolation/tasks.md` (line 8: \"Verify 'tests/common/mod.rs' isolates 'XDG_CONFIG_HOME' in 'Fixture::run'.\"; line 9: \"Cherry-pick '991b5ca2' into 'tests/change.rs' and 'tests/timing.rs'.\"; line 10: \"Add 'changelog.d/2026-12-18-fix-510-test-isolation.md'.\"; line 11: \"Run 'cargo fmt --check', 'cargo clippy --locked --all-targets -- -D warnings', a...\") and mark each one `[x]`, then re-run `specsync change check fix-510-test-isolation --commit`"
+    },
+    {
+      "timestamp": 1797563693,
+      "commit": "bd411f4b76bf7dcbc4a3a6002c8903bdee8bb449",
+      "contract_digest": "da2cbcbe0c104c779ffeb85b44883503b45ac33d30a7ff39e706f6ad1a500e3c",
+      "execution_digest": "8095e2856e8ef69cfa6f0704051768dc2ce296e890ab46e5194e0286a7570d07",
+      "workspace_digest": "aaa0aa6d1c2077b32ca2ab42163b16cbef15142a4245d47fe7e9bc151e77de3a",
+      "passed": true,
+      "commands": [
+        {
+          "command": "specsync check --spec cli --spec reporting",
+          "success": true,
+          "exit_code": 0
+        }
+      ],
+      "requirement_ids": []
+    },
+    {
+      "timestamp": 1797563696,
+      "commit": "c6b94c46371ec7171a725ad480941df6e4243284",
+      "contract_digest": "da2cbcbe0c104c779ffeb85b44883503b45ac33d30a7ff39e706f6ad1a500e3c",
+      "execution_digest": "8095e2856e8ef69cfa6f0704051768dc2ce296e890ab46e5194e0286a7570d07",
+      "workspace_digest": "aaa0aa6d1c2077b32ca2ab42163b16cbef15142a4245d47fe7e9bc151e77de3a",
+      "passed": true,
+      "commands": [
+        {
+          "command": "specsync check --spec cli --spec reporting",
+          "success": true,
+          "exit_code": 0
+        }
+      ],
+      "requirement_ids": []
+    },
+    {
+      "timestamp": 1797563757,
+      "commit": "c1d5704a33196155f8a13d93c12877da73caf8a4",
+      "contract_digest": "da2cbcbe0c104c779ffeb85b44883503b45ac33d30a7ff39e706f6ad1a500e3c",
+      "execution_digest": "8095e2856e8ef69cfa6f0704051768dc2ce296e890ab46e5194e0286a7570d07",
+      "workspace_digest": "6f1ec3d895e787d97b6a2f9b8329621781e05f1217bcd03008db3dd2c8616a9a",
+      "passed": true,
+      "commands": [
+        {
+          "command": "specsync check --spec cli --spec reporting",
+          "success": true,
+          "exit_code": 0
+        }
+      ],
+      "requirement_ids": []
+    },
+    {
+      "timestamp": 1797563761,
+      "commit": "f227a31d56d9239fbf4b20cbe1e06f25e7b924ab",
+      "contract_digest": "da2cbcbe0c104c779ffeb85b44883503b45ac33d30a7ff39e706f6ad1a500e3c",
+      "execution_digest": "8095e2856e8ef69cfa6f0704051768dc2ce296e890ab46e5194e0286a7570d07",
+      "workspace_digest": "6f1ec3d895e787d97b6a2f9b8329621781e05f1217bcd03008db3dd2c8616a9a",
+      "passed": true,
+      "commands": [
+        {
+          "command": "specsync check --spec cli --spec reporting",
+          "success": true,
+          "exit_code": 0
+        }
+      ],
+      "requirement_ids": []
+    },
+    {
+      "timestamp": 1797563761,
+      "commit": "9b2aca218c5aa5d4259886bb79f49f8985cb4aab",
+      "contract_digest": "da2cbcbe0c104c779ffeb85b44883503b45ac33d30a7ff39e706f6ad1a500e3c",
+      "execution_digest": "8095e2856e8ef69cfa6f0704051768dc2ce296e890ab46e5194e0286a7570d07",
+      "workspace_digest": "6f1ec3d895e787d97b6a2f9b8329621781e05f1217bcd03008db3dd2c8616a9a",
+      "acceptance_input_digest": "9b0bdbcfd51d18231a43d749c13f77f49dc66cf5d83c577f21b7a6cf6b7813f1",
+      "acceptance_manifest": {
+        "schema_version": 1,
+        "entries": [
+          {
+            "path": "changelog.d/2026-12-18-fix-510-test-isolation.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "4eb5ce44ab9c3f463723096a3299e56c6aae885018808dfd3bccdc8f3afd7c0b",
+            "entry_digest": "23bc87d07e93fd5d6cd309cdaf2cf3562fca8c2449a306a90e884b9fd1f41ee4",
+            "owners": [
+              "@exact:delivery"
+            ]
+          },
+          {
+            "path": "tests/change.rs",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "1b5efbfeb109480a0403350c0a8e6f15424c694702b8e30da2d5a262b7620364",
+            "entry_digest": "f007c567e6e7c13fc0414171024c24f66a89ff8f769324b28b0409dc81df71f5",
+            "owners": [
+              "@exact:test"
+            ]
+          },
+          {
+            "path": "tests/timing.rs",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "780bc4b11f8f220292a905b5cce7b77dafc517a6fa85f8bc5084acd303d78d09",
+            "entry_digest": "6dec2d86aacb4226269eff4e9394a69278747bfe1f03118e77c62c473d2c5e3b",
+            "owners": [
+              "@exact:test"
+            ]
+          }
+        ]
+      },
+      "passed": true,
+      "commands": [
+        {
+          "command": "specsync check --spec cli --spec reporting",
+          "success": true,
+          "exit_code": 0
+        }
+      ],
+      "requirement_ids": []
+    }
+  ]
+}

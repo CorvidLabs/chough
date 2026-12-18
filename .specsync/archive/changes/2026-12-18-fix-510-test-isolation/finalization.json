@@ -1,0 +1,12 @@
+{
+  "schema_version": 2,
+  "change_id": "fix-510-test-isolation",
+  "implementation_commit": "9b2aca218c5aa5d4259886bb79f49f8985cb4aab",
+  "implementation_tree": "25ed6c197bb249b62d3e8194d7c9cafd97a26565",
+  "contract_digest": "da2cbcbe0c104c779ffeb85b44883503b45ac33d30a7ff39e706f6ad1a500e3c",
+  "workspace_digest": "6f1ec3d895e787d97b6a2f9b8329621781e05f1217bcd03008db3dd2c8616a9a",
+  "closing_digest": "5e24bbfdc7e04303aeaf05affdd6c78651f24afbd357aeec97c6fb74c5293de4",
+  "review_digest": "1dc688b8cc6c061bfdc1504fa8784144603c64577ff6680a581dfbefce8828a0",
+  "finalization_digest": "b8d8ea3fc7352e844ee58e32ed4037b94f1544611aa2a6d9e95554ca7272959e",
+  "timestamp": 1797563885
+}

@@ -9,6 +9,7 @@ files:
   - src/checkpoint.rs
   - src/context.rs
   - src/doctor.rs
+  - src/drift.rs
   - src/change.rs
   - src/ready.rs
   - src/gates.rs
