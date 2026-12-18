@@ -605,13 +605,6 @@ const KNOWN_PREVIOUS: &[(&str, &str)] = &[
         "references/stages.md",
         "0ec77336b564de6b8c8a11600399bbdc7ca3678a2458363f6a6f31f8090b3382",
     ),
-    // v0.6.2 to v0.6.7 (unchanged since 0.6.2): the checkpoint reference before it
-    // named `--move-gate` and `refused:gate-holds-unstated` (#506), so a pristine
-    // install updates cleanly.
-    (
-        "references/checkpoint.md",
-        "9bb532bfb2ffd1226d65a768e8cea9361fa302dbe19e124a17344714b86e8e76",
-    ),
 ];
 
 /// Host names and project skill directories, matching the CorvidLabs skills installer.
