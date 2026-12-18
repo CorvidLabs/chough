@@ -1,0 +1,38 @@
+{
+  "approvals": [
+    {
+      "gate": "definition",
+      "actor": "antigravity-agent",
+      "timestamp": 1797563504,
+      "digest": "da2cbcbe0c104c779ffeb85b44883503b45ac33d30a7ff39e706f6ad1a500e3c",
+      "note": null,
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "fix-510-test-isolation",
+        "title": "Fix-510-test-isolation",
+        "description": "fix-510-test-isolation",
+        "kind": "feature",
+        "affected_specs": [],
+        "affected_paths": [
+          "changelog.d/2026-12-18-fix-510-test-isolation.md",
+          "tests/change.rs",
+          "tests/timing.rs"
+        ],
+        "no_spec_change": true,
+        "no_spec_change_rationale": "Test-harness isolation only: point XDG_CONFIG_HOME at fixture dir in change and timing tests and use synthetic actor name (#510)",
+        "acceptance_criteria": [
+          "tests/change.rs and tests/timing.rs isolate XDG_CONFIG_HOME to fixture.root().join(common::USER_CONFIG), unconfigured-actor test uses SYNTHETIC-unconfigured, and cargo fmt/clippy/test pass"
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "no",
+          "public_contract": "no"
+        }
+      },
+      "approved_delta_digests": {},
+      "approved_delta_bases": {}
+    }
+  ],
+  "reopenings": []
+}

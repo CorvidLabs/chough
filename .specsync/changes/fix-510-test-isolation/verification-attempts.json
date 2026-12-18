@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "attempts": [
+    {
+      "timestamp": 1797563647,
+      "commit": "bd411f4b76bf7dcbc4a3a6002c8903bdee8bb449",
+      "contract_digest": "",
+      "workspace_digest": "",
+      "passed": false,
+      "commands": [],
+      "requirement_ids": [],
+      "refusal": "tasks.md contains incomplete tasks: finish the 4 open tasks in `.specsync/changes/fix-510-test-isolation/tasks.md` (line 8: \"Verify 'tests/common/mod.rs' isolates 'XDG_CONFIG_HOME' in 'Fixture::run'.\"; line 9: \"Cherry-pick '991b5ca2' into 'tests/change.rs' and 'tests/timing.rs'.\"; line 10: \"Add 'changelog.d/2026-12-18-fix-510-test-isolation.md'.\"; line 11: \"Run 'cargo fmt --check', 'cargo clippy --locked --all-targets -- -D warnings', a...\") and mark each one `[x]`, then re-run `specsync change check fix-510-test-isolation --commit`"
+    },
+    {
+      "timestamp": 1797563693,
+      "commit": "bd411f4b76bf7dcbc4a3a6002c8903bdee8bb449",
+      "contract_digest": "da2cbcbe0c104c779ffeb85b44883503b45ac33d30a7ff39e706f6ad1a500e3c",
+      "execution_digest": "8095e2856e8ef69cfa6f0704051768dc2ce296e890ab46e5194e0286a7570d07",
+      "workspace_digest": "aaa0aa6d1c2077b32ca2ab42163b16cbef15142a4245d47fe7e9bc151e77de3a",
+      "passed": true,
+      "commands": [
+        {
+          "command": "specsync check --spec cli --spec reporting",
+          "success": true,
+          "exit_code": 0
+        }
+      ],
+      "requirement_ids": []
+    }
+  ]
+}
