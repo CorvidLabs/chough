@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "workflow_version": 2,
+  "workflow_origin_version": 2,
+  "id": "fix-w4-busy-ready-help",
+  "slug": "fix-w4-busy-ready-help",
+  "title": "Fix-w4-busy-ready-help",
+  "description": "fix-w4-busy-ready-help",
+  "kind": "bug_fix",
+  "state": "verifying",
+  "canonical_applied": true,
+  "base_commit": "9ca0273e32829df90d70424e84d4217e226ab381",
+  "created_at": 1797555027,
+  "updated_at": 1797555419,
+  "affected_specs": [
+    "cli",
+    "records",
+    "history",
+    "reporting"
+  ],
+  "affected_paths": [
+    "src/bugs.rs",
+    "src/cases.rs",
+    "src/checkpoint.rs",
+    "src/doctor.rs",
+    "src/journal.rs",
+    "src/main.rs",
+    "src/migrate.rs",
+    "src/prefs.rs",
+    "src/ready.rs",
+    "src/sessions.rs",
+    "src/stage.rs",
+    "src/timing.rs",
+    "tests/cases.rs",
+    "tests/cli.rs",
+    "tests/next.rs",
+    "tests/ready.rs",
+    "changelog.d/2026-12-17-fix-w4-busy-ready-help.md"
+  ],
+  "no_spec_change": true,
+  "no_spec_change_rationale": "Cherry-pick 9 Wave 4 bug fixes and CLI help documentation completions with no canonical spec changes.",
+  "acceptance_criteria": [
+    "Busy refusals name actual write targets (#352); test-stage advice says 'this work' when no native change is recorded; change ready exempts SpecSync 6.4.x init/adopt baseline files; cases check missing-field refusal points at cases.toml template; all CLI help flags are documented; cargo fmt, clippy, and tests pass."
+  ],
+  "selected_artifacts": [
+    "context",
+    "testing",
+    "tasks"
+  ],
+  "dependencies": [],
+  "answers": {
+    "architecture_risk": "no",
+    "constraints": "none",
+    "public_contract": "no"
+  }
+}
