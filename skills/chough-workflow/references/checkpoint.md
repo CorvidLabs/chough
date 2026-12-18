@@ -48,16 +48,7 @@ stage it holds, the current stage by default; only a move out of that stage wait
 it, so a release decision opened at build never stops build, test or accept.
 `--drives approve|review|none` names the native step a human's decision runs:
 `approve` by default for a gate held at plan, `review` for one held at accept, and
-`none` otherwise. Open a review gate with `--holds accept` and a scope gate with
-`--holds plan` unless the session is already there: `--drives` without `--holds` away
-from that stage is refused as `refused:gate-holds-unstated`.
-
-A gate opened at the wrong stage, such as an implementation review held at intent
-because the session never advanced, is moved, not withdrawn:
-`chough checkpoint --move-gate "<gate>" --holds accept` keeps it open, records no
-decision and appends one `gate-moved` entry. `chough next` shows `Stage lag:` when the
-native change is ahead of the session's stage, naming the advance to run and any gate
-to move first.
+`none` otherwise.
 
 When the human decides a gate, record their decision on their behalf:
 
