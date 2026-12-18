@@ -1,2 +1,0 @@
-- Journal posts generated on session close and completion now fall back to a human-readable title derived from the session ID slug when the session objective is empty or still the default placeholder, preventing `describe-the-current-objective-before-beginning-work.md` posts.
-- Added `__pycache__/` and `*.pyc` to `.gitignore` so Python helper script bytecode caches are not left untracked.

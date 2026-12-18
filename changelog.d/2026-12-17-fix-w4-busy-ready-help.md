@@ -1,5 +1,0 @@
-- Busy refusals for bug and journal writers, `pref set/unset`, `migrate --apply`, `doctor --fix`, and `session new/use` now name their actual write target instead of a session checkpoint (Refs #352).
-- `chough next` test-stage advice now says "this work" when no native change is recorded.
-- `chough change ready` now exempts SpecSync 6.4.x init/adopt baseline files from dirty-tree refusals.
-- `chough cases check` missing-field refusals now point at the skill's `templates/cases.toml` template.
-- Completed CLI `--help` documentation for `consent grant/revoke`, `pref unset`, `bug search/show/report/merge`, `cases select`, and `context/init/next/status/timing/checkpoint` flags.
