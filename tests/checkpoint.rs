@@ -502,4 +502,16 @@ fn drives_without_holds_is_refused_away_from_its_stage() {
         fixture.ok(&["next", "--json"])["gates"][1],
         serde_json::json!({"gate": "Review", "holds": "accept", "drives": "review"})
     );
+    // #513 review: re-passing that open gate with `--drives review` and no `--holds` is
+    // refused too, as REQ-cli-030 says, and leaves it as it was.
+    let before = fixture.read(&file);
+    let refused = fixture.fails(&[
+        "checkpoint",
+        "--awaiting-human",
+        "Review",
+        "--drives",
+        "review",
+    ]);
+    assert!(refused.contains("refused:gate-holds-unstated"), "{refused}");
+    assert_eq!(fixture.read(&file), before);
 }
