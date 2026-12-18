@@ -6,6 +6,49 @@ All notable changes to Chough are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.6.7] - 2026-12-18
+
+- Added `chough session finish [key]` to archive a stranded open session whose native change was already archived with terminal evidence before the session reached `done`, recording the stages it never walked as a decision in the archived story (#460).
+- `chough session finish` withdraws any open human gates on the stranded session, marking them with `(withdrawn)` and a `withdrawn:` detail line in the archived story timeline and reporting them in `withdrawn_gates`, matching `chough session close` (#460).
+- Skip uninspectable host skill folders (such as symlinked `.codex/skills`) during `chough migrate`'s skill follow-up advice instead of failing the migration plan, and count only actionable file states (`known-outdated` and `missing`) that `chough skill update` acts on (#421).
+- Busy refusals for bug and journal writers, `pref set/unset`, `migrate --apply`, `doctor --fix`, and `session new/use` now name their actual write target instead of a session checkpoint (Refs #352).
+- `chough next` test-stage advice now says "this work" when no native change is recorded.
+- `chough change ready` now exempts SpecSync 6.4.x init/adopt baseline files from dirty-tree refusals.
+- `chough cases check` missing-field refusals now point at the skill's `templates/cases.toml` template.
+- Completed CLI `--help` documentation for `consent grant/revoke`, `pref unset`, `bug search/show/report/merge`, `cases select`, and `context/init/next/status/timing/checkpoint` flags.
+- `chough pref set required-lane` now validates that the lane is defined in `fledge.toml`, and `chough next` at the `test` stage surfaces the standing required lane as a runnable command (#384).
+- `chough change --help` top-level docstring now names `ship` (`REQ-cli-059`).
+- `chough change ready` stale canonical findings now offer restoring the approved base text from git history with the base commit named (formatted consistently without inner backticks) (#444).
+- `chough session finish` now writes the shipped journal post and deferred librarian hint identically to moving a session into `done` (Refs #460).
+- `chough doctor --fix` now archives finished sessions through `chough session finish`'s full path for journal, gate-withdrawal, and story-archiving parity (Refs #460).
+- Surfaced `finish` in `chough session --help` and named `chough session finish` as the stranded-session exit in `stages.md` and its `.agents/` mirror (Refs #460).
+- `chough ready` now resolves case `REQ-<module>-<n>` owners against `specs/` folders using `evidence`'s module lookup so underscore module folders (#397) are no longer flagged as cross-module links (#483).
+- Documented the changelog/fragment date rule as the session's UTC date in `AGENTS.md` and `skills/chough-workflow/references/stages.md` (and mirrored `.agents/` copy + skill-release fixture) (#484).
+- `tests/native.rs` now skips cleanly with an explicit reason when `hi` on `PATH` is a `fledge` shim (#486).
+- Journal posts generated on session close and completion now fall back to a human-readable title derived from the session ID slug when the session objective is empty or still the default placeholder, preventing `describe-the-current-objective-before-beginning-work.md` posts.
+- Added `__pycache__/` and `*.pyc` to `.gitignore` so Python helper script bytecode caches are not left untracked.
+- `chough library index --check`, `chough doctor`, and library index rebuilds now report empty journal posts by name so empty files are surfaced instead of silently skipped (#427).
+- `chough doctor` now names stale `kill -9` temp files by their exact writer PID, and `chough doctor --fix` removes stale temp files left by dead writers while leaving live writers untouched (#385).
+- `chough doctor` root-code detection now recognizes every `files:` style SpecSync accepts (`./` prefix, inline flow lists, and CRLF frontmatter) while ignoring indented nested `files:` keys (#357).
+- Deferred `librarian_index` output on session close and done now includes a `hint` naming `chough library index` so callers know which command rebuilds the index at release (#490).
+- `chough session close` now marks gates it withdraws with `(withdrawn)` and a `withdrawn:` detail line in the archived story timeline, matching `chough checkpoint --clear-awaiting-human` so withdrawn gates never read as approvals.
+- `chough session close` now includes `native_change_note` naming any recorded `native_change` and `chough change status <id>` in its report so a bound SpecSync change is not quietly orphaned (#489).
+- Add the `v0.6.6` `references/stages.md` digest to `KNOWN_PREVIOUS` and pin `RELEASED_0_6_6` in `src/skill.rs` so pristine `v0.6.6` skill installs update cleanly via `chough skill update`.
+- Tighten `decision_already_approved` in `src/stage.rs` to verify the latest non-superseded definition approval, matching actor, matching current delta digests on disk, and an anchored structured `note_matches_decision` match.
+- Guard `pid_alive` in `src/doctor.rs` against `pid_t` overflow and restrict `temp_pid` to `.index.md.<digits>.tmp` and `.feed.xml.<digits>.tmp` so user-named temp files are never flagged or deleted.
+- Fall back to the parsed raw module name in `src/ready.rs::requirement_owner` when no `specs/` folder matches `REQ-<module>-<n>` so nonexistent-module links are still flagged.
+- Journal posts generated from sessions with an empty or default placeholder objective now also use the derived session-slug title in their body, preventing `"Describe the current objective before beginning work."` from appearing in generated journal posts.
+- `chough skill status` now includes a top-level `hint` naming `chough skill update` whenever any installed skill file is `known-outdated` or `missing` while keeping per-file `action: "none"` intact, and omits `hint` when all files are current.
+- `chough stage advance` into `done` now includes an explicit `finish_archive` hint in `--json` output and a `Finish archive:` line in the default text summary telling callers to commit the archived story and journal post and then run `chough doctor --fix --session <id>` whenever archived session files remain kept.
+- Annotate native `specsync change answer` and `specsync change approve` handoffs on stderr
+  with the corresponding `chough change` commands without modifying stdout or emitting
+  duplicate `Next:` lines on `new`/`answer` (#476).
+- Resolve `--actor` in `chough change approve` through the configured human identity table
+  just like a relayed gate close (#475).
+- Link an already-recorded definition approval on gate close when the approval ledger's
+  structured note fields match the exact decision words and citation instead of running a
+  duplicate native approve (#487).
+
 ## [0.6.6] - 2026-12-17
 
 - `chough session close` and session archiving now check `unheld_files` before removing
@@ -1661,6 +1704,7 @@ Release steps are in [docs/releasing.md](docs/releasing.md).
 
 See [Known limitations](README.md#known-limitations) in the README.
 
+[0.6.7]: https://github.com/CorvidLabs/chough/releases/tag/v0.6.7
 [0.6.6]: https://github.com/CorvidLabs/chough/releases/tag/v0.6.6
 [0.6.5]: https://github.com/CorvidLabs/chough/releases/tag/v0.6.5
 [0.6.4]: https://github.com/CorvidLabs/chough/releases/tag/v0.6.4

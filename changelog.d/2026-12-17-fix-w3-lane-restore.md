@@ -1,3 +1,0 @@
-- `chough pref set required-lane` now validates that the lane is defined in `fledge.toml`, and `chough next` at the `test` stage surfaces the standing required lane as a runnable command (#384).
-- `chough change --help` top-level docstring now names `ship` (`REQ-cli-059`).
-- `chough change ready` stale canonical findings now offer restoring the approved base text from git history with the base commit named (formatted consistently without inner backticks) (#444).
