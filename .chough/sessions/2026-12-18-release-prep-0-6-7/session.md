@@ -5,7 +5,7 @@ aliases: [release-prep-0-6-7]
 objective: "Prepare Chough 0.6.7 release: bump version, assemble 12 changelog fragments, and rebuild knowledge index"
 intent_scope: ""
 modules: []
-stage: test
+stage: accept
 stage_status: active
 iteration: 1
 callers: []
@@ -16,7 +16,7 @@ requirements: []
 cases: []
 design: []
 files: []
-observations: []
+observations: [2026-12-18-0-6-7-release-prep-verified-cargo-fmt-check-cargo-clippy]
 bugs: []
 blockers: []
 waiting_on_human: []
@@ -34,6 +34,8 @@ Prepare Chough 0.6.7 release: bump version, assemble 12 changelog fragments, and
 ## Decisions and why
 
 ## What was verified
+
+- [0.6.7 release prep verified: cargo fmt --check, cargo clippy --locked --all-targets -- -D warnings, cargo test --locked (--bin chough 139 passed; package 38, skill_releases 8, changelog 19, docs 23 all passed), cargo package --list --locked (64 files), cargo publish --dry-run --locked](evidence/2026-12-18-0-6-7-release-prep-verified-cargo-fmt-check-cargo-clippy.md)
 
 ## Open threads
 
@@ -68,4 +70,9 @@ Prepare Chough 0.6.7 release: bump version, assemble 12 changelog fragments, and
   - native_change: release-prep-0-6-7
   - gate: native:approved
   - revision: 1d0f3179ddf15ac24b9fd1218ad44e7630109c3e
+  - by: unknown agent (hc t1x6)
+- 2026-12-18T01:40:31Z · advance · test → accept · native:approved ^t-1bcdfb
+  - native_change: release-prep-0-6-7
+  - gate: native:approved
+  - revision: 2ed4273711887c60c7763e5b79db3e332d0116d1
   - by: unknown agent (hc t1x6)
