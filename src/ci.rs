@@ -420,8 +420,12 @@ fn resolve_base_ref(root: &Path, explicit: Option<&str>) -> Result<String> {
         let base = base.trim();
         ensure!(!base.is_empty(), "--base must not be blank");
         ensure!(
+            !base.chars().any(char::is_control),
+            "--base must not contain control characters"
+        );
+        ensure!(
             git_ref_exists(root, base),
-            "base ref `{base}` does not resolve in this Git repository"
+            "the given --base ref does not resolve in this Git repository"
         );
         return Ok(base.to_string());
     }
