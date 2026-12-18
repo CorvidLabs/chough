@@ -139,7 +139,7 @@ pub(super) fn run(root: &Path, id: &str) -> Result<i32> {
     } else {
         for finding in &findings {
             writeln!(out, "- {}", finding.text)?;
-            writeln!(out, "  Fix: `{}`", finding.fix)?;
+            writeln!(out, "  Fix: `{}`", wrapped_fix(&finding.fix))?;
         }
         writeln!(out)?;
         let noun = if findings.len() == 1 {
@@ -219,6 +219,7 @@ fn collect(root: &Path, change: &Change) -> Vec<Finding> {
     findings.extend(specsync_findings(root, change));
     findings.extend(case_findings(root, change));
     findings.extend(path_findings(root, change));
+    findings.extend(companion_findings(root, change));
     findings.extend(artifact_findings(root, change));
     findings
 }
@@ -453,14 +454,14 @@ fn approval_findings(root: &Path, change: &Change) -> Vec<Finding> {
                 text: format!(
                     "the approval's {} check refuses: {}",
                     crate::leaks::printable(name, true),
-                    crate::leaks::printable(message, true)
+                    wrapped_fix(&crate::leaks::printable(message, true))
                 ),
                 // SpecSync's own fix is shown, never run: it may hold a placeholder.
-                // CLI-3 (REQ-cli-076): a raw specsync answer/approve fix
-                // is shown as the chough form, naming the wrapper for a human decision
-                // and the run's own actor for an authorized self-driven step.
+                // CLI-3 (REQ-cli-076), #509 (DRIVE-21): raw specsync answer/approve
+                // commands are rewritten to the chough wrappers so `change ready` never
+                // recommends direct native writes.
                 fix: match check.get("fix").and_then(Value::as_str) {
-                    Some(fix) => wrapped_fix(&crate::leaks::printable(fix, true), &change.id),
+                    Some(fix) => wrapped_fix(&crate::leaks::printable(fix, true)),
                     None => format!("chough change ready {}", change.id),
                 },
             }
@@ -468,22 +469,13 @@ fn approval_findings(root: &Path, change: &Change) -> Vec<Finding> {
         .collect()
 }
 
-/// CLI-3 (REQ-cli-076): SpecSync's fix string shown as the chough form.
-/// A raw `specsync change answer` names the chough wrapper; a raw `specsync change
-/// approve` names both layers, because a human decides the scope at the gate and an
-/// authorized self-driven run records its own actor (Leif's ruling: raw approve
-/// trusting `--actor` is by design for a self-driven run; the chough gate is the layer
-/// for human decisions).
-fn wrapped_fix(fix: &str, id: &str) -> String {
-    if let Some(rest) = fix.strip_prefix("specsync change answer") {
-        format!("chough change answer{rest}")
-    } else if fix.starts_with("specsync change approve") {
-        format!(
-            "chough checkpoint --awaiting-human \"Approve the scope of {id}\" --drives approve (human decision) or specsync change approve {id} --actor \"<your-agent-actor>\" (authorized self-driven run only)"
-        )
-    } else {
-        fix.to_string()
-    }
+/// CLI-3 (REQ-cli-076), #509 (DRIVE-21): rewrite any leading or embedded
+/// `specsync change answer` / `specsync change approve` in SpecSync's findings and Fix
+/// lines to the chough wrappers so `chough change ready` never recommends direct native
+/// writes.
+fn wrapped_fix(fix: &str) -> String {
+    fix.replace("specsync change answer", "chough change answer")
+        .replace("specsync change approve", "chough change approve")
 }
 
 /// CLI-3 (REQ-cli-076): a change that declares specs but holds no delta
@@ -788,6 +780,219 @@ fn path_findings(root: &Path, change: &Change) -> Vec<Finding> {
             fix: fix.clone(),
         })
         .collect()
+}
+
+/// #511: pre-approval companion-path advisories so hidden companion files are declared
+/// before approval rather than forcing a post-approval send-back.
+fn companion_findings(root: &Path, change: &Change) -> Vec<Finding> {
+    if !change.state.eq_ignore_ascii_case("draft") {
+        return Vec::new();
+    }
+    let mut findings = Vec::new();
+    findings.extend(skill_companion_findings(root, change));
+    findings.extend(uncovered_src_findings(root, change));
+    findings.extend(spec_split_findings(root, change));
+    findings
+}
+
+const SKILL_COMPANIONS: [&str; 3] = [
+    "src/skill.rs",
+    "tests/fixtures/skill-releases/manifest.json",
+    "tests/skill_releases.rs",
+];
+
+fn skill_companion_findings(root: &Path, change: &Change) -> Vec<Finding> {
+    let touches_skill = change.affected_paths.iter().any(|entry| {
+        let norm = entry.replace('\\', "/");
+        let norm = norm.trim_end_matches('/');
+        covers(norm, "skills/chough-workflow")
+    });
+    if !touches_skill {
+        return Vec::new();
+    }
+    let missing: Vec<&str> = SKILL_COMPANIONS
+        .into_iter()
+        .filter(|companion| root.join(companion).is_file())
+        .filter(|companion| {
+            !change
+                .affected_paths
+                .iter()
+                .any(|scope| covers(companion, scope))
+        })
+        .collect();
+    if missing.is_empty() {
+        return Vec::new();
+    }
+    let mut declared = change.affected_paths.clone();
+    for path in &missing {
+        declared.push((*path).to_string());
+    }
+    vec![Finding {
+        text: format!(
+            "affected_paths includes skills/chough-workflow/ without companion path(s): {}",
+            missing.join(", ")
+        ),
+        fix: format!(
+            "chough change answer {} affected_paths \"{}\"",
+            change.id,
+            declared.join(",")
+        ),
+    }]
+}
+
+fn uncovered_src_findings(root: &Path, change: &Change) -> Vec<Finding> {
+    let Some(covered) = spec_covered_files(root) else {
+        return Vec::new();
+    };
+    let mut findings = Vec::new();
+    for entry in &change.affected_paths {
+        let norm = entry.replace('\\', "/");
+        if !(norm.starts_with("src/") && norm.ends_with(".rs")) {
+            continue;
+        }
+        if covered.iter().any(|listed| covers(&norm, listed)) {
+            continue;
+        }
+        findings.push(Finding {
+            text: format!(
+                "declared path {norm} is in no specs/*/*.spec.md files: list; specsync check --require-coverage 100 will require adding it to a spec's files:"
+            ),
+            fix: format!(
+                "add {norm} to a specs/<module>/<module>.spec.md files: list and include that spec in affected_paths"
+            ),
+        });
+    }
+    findings
+}
+
+fn spec_covered_files(root: &Path) -> Option<Vec<String>> {
+    let dir = root.join(specs_dir(root));
+    let entries = fs::read_dir(dir).ok()?;
+    let mut files = Vec::new();
+    for entry in entries.flatten() {
+        let path = entry.path();
+        if !path.is_dir() {
+            continue;
+        }
+        let Ok(children) = fs::read_dir(path) else {
+            continue;
+        };
+        for child in children.flatten() {
+            let child_path = child.path();
+            let Some(name) = child_path.file_name().and_then(|name| name.to_str()) else {
+                continue;
+            };
+            if !child_path.is_file() || !name.ends_with(".spec.md") {
+                continue;
+            }
+            if let Ok(text) = fs::read_to_string(&child_path) {
+                files.extend(frontmatter_files(&text));
+            }
+        }
+    }
+    (!files.is_empty()).then_some(files)
+}
+
+fn frontmatter_files(content: &str) -> Vec<String> {
+    let Some(rest) = content
+        .strip_prefix("---\n")
+        .or_else(|| content.strip_prefix("---\r\n"))
+    else {
+        return Vec::new();
+    };
+    let Some(end) = rest.find("\n---").or_else(|| rest.find("\r\n---")) else {
+        return Vec::new();
+    };
+    let frontmatter = &rest[..end];
+    let mut files = Vec::new();
+    let mut in_files = false;
+    for line in frontmatter.lines() {
+        let trimmed = line.trim();
+        if !in_files {
+            if let Some(after) = trimmed.strip_prefix("files:") {
+                let after = after.trim();
+                if let Some(inline) = after.strip_prefix('[').and_then(|s| s.strip_suffix(']')) {
+                    for item in inline.split(',') {
+                        let path = item.trim().trim_matches(['"', '\'']).replace('\\', "/");
+                        if !path.is_empty() {
+                            files.push(path);
+                        }
+                    }
+                } else if after.is_empty() {
+                    in_files = true;
+                }
+            }
+            continue;
+        }
+        if trimmed.is_empty() || trimmed.starts_with('#') {
+            continue;
+        }
+        if let Some(item) = trimmed.strip_prefix("- ") {
+            let path = item.trim().trim_matches(['"', '\'']).replace('\\', "/");
+            if !path.is_empty() {
+                files.push(path);
+            }
+        } else if !line.starts_with([' ', '\t']) {
+            in_files = false;
+        }
+    }
+    files
+}
+
+fn spec_split_findings(root: &Path, change: &Change) -> Vec<Finding> {
+    if change.no_spec_change {
+        return Vec::new();
+    }
+    let spec_split_path = root.join("tests/spec_split.rs");
+    if !spec_split_path.is_file() {
+        return Vec::new();
+    }
+    if change
+        .affected_paths
+        .iter()
+        .any(|scope| covers("tests/spec_split.rs", scope))
+    {
+        return Vec::new();
+    }
+    let Ok(spec_split_text) = fs::read_to_string(&spec_split_path) else {
+        return Vec::new();
+    };
+    let mut matched = BTreeSet::new();
+    for module in &change.affected_specs {
+        let path = change_dir(root, &change.id)
+            .join("deltas")
+            .join(format!("{module}.md"));
+        let Ok(delta) = fs::read_to_string(&path) else {
+            continue;
+        };
+        let Ok(items) = parse_delta(&delta) else {
+            continue;
+        };
+        for item in items {
+            if item.target == Target::Requirement
+                && matches!(item.operation, Operation::Modified | Operation::Removed)
+                && spec_split_text.contains(&format!("\"{}\"", item.key))
+            {
+                matched.insert(item.key);
+            }
+        }
+    }
+    if matched.is_empty() {
+        return Vec::new();
+    }
+    let mut declared = change.affected_paths.clone();
+    declared.push("tests/spec_split.rs".into());
+    vec![Finding {
+        text: format!(
+            "delta modifies {} mentioned in tests/spec_split.rs; tests/spec_split.rs is not in affected_paths and will need its digest updated",
+            matched.into_iter().collect::<Vec<_>>().join(", ")
+        ),
+        fix: format!(
+            "chough change answer {} affected_paths \"{}\"",
+            change.id,
+            declared.join(",")
+        ),
+    }]
 }
 
 /// SpecSync's own files (#406), exempt unconditionally since
@@ -1772,5 +1977,38 @@ mod tests {
         assert!(covers("src/ready.rs", "src/ready.rs"));
         assert!(!covers("src-extra/ready.rs", "src"));
         assert!(!covers(".chough/sessions/a.md", ".chough/archive/"));
+    }
+
+    #[test]
+    fn wrapped_fix_rewrites_leading_and_embedded_specsync_change_commands() {
+        assert_eq!(
+            wrapped_fix("specsync change answer demo affected_specs \"cli\""),
+            "chough change answer demo affected_specs \"cli\""
+        );
+        assert_eq!(
+            wrapped_fix(
+                "On this draft, declare them with `specsync change answer 'demo' affected_specs 'cli'`."
+            ),
+            "On this draft, declare them with `chough change answer 'demo' affected_specs 'cli'`."
+        );
+        assert_eq!(
+            wrapped_fix("run `specsync change approve demo --actor <name>`"),
+            "run `chough change approve demo --actor <name>`"
+        );
+        assert_eq!(
+            wrapped_fix("specsync change send-back demo --actor <name> --reason \"x\""),
+            "specsync change send-back demo --actor <name> --reason \"x\""
+        );
+    }
+
+    #[test]
+    fn frontmatter_files_reads_block_and_inline_yaml_lists() {
+        let block = "---\nmodule: cli\nfiles:\n  - src/main.rs\n  - \"src/ready.rs\"\nstatus: active\n---\n# Title\n";
+        assert_eq!(
+            frontmatter_files(block),
+            vec!["src/main.rs", "src/ready.rs"]
+        );
+        let inline = "---\nmodule: cli\nfiles: [src/a.rs, 'src/b.rs']\n---\n";
+        assert_eq!(frontmatter_files(inline), vec!["src/a.rs", "src/b.rs"]);
     }
 }

@@ -1096,3 +1096,223 @@ fn ready_makes_no_hash_file_for_specsync_to_find() {
     );
     assert_eq!(std::fs::read_to_string(&log).unwrap(), "absent\n");
 }
+
+/// #509 (DRIVE-21): `chough change ready` rewrites every `specsync change answer` and
+/// `specsync change approve` in dry-run refusals (including ownership and constraints
+/// findings with embedded commands) to the `chough change` wrappers.
+#[test]
+fn ready_rewrites_specsync_answer_and_approve_in_ownership_and_constraints_findings() {
+    let fixture = project(OLD_REQ, &["src/"]);
+    let dry_run = serde_json::json!({
+        "id": ID,
+        "dry_run": true,
+        "would_approve": false,
+        "checks": [
+            {
+                "check": "ownership",
+                "result": "refused",
+                "message": "no declared module owns src/ready.rs; run `specsync change answer demo affected_specs 'cli'`",
+                "fix": "run `specsync change answer demo affected_specs 'cli'`"
+            },
+            {
+                "check": "definition",
+                "result": "refused",
+                "message": "interview incomplete (constraints); run `specsync change answer demo constraints none` then `specsync change approve demo`",
+                "fix": "specsync change answer demo constraints none && specsync change approve demo --actor <name>"
+            }
+        ]
+    })
+    .to_string();
+    fixture.write(&format!(".specsync/changes/{ID}/dry-run.json"), &dry_run);
+    let output = fixture.run(&["change", "ready", ID]);
+    let stdout = String::from_utf8(output.stdout).unwrap();
+    let stderr = String::from_utf8(output.stderr).unwrap();
+    assert_eq!(output.status.code(), Some(1), "{stdout}{stderr}");
+    assert!(stderr.is_empty(), "{stderr}");
+    assert!(!stdout.contains("specsync change answer"), "{stdout}");
+    assert!(!stdout.contains("specsync change approve"), "{stdout}");
+    assert!(
+        stdout.contains("chough change answer demo affected_specs 'cli'"),
+        "{stdout}"
+    );
+    assert!(
+        stdout.contains("chough change answer demo constraints none"),
+        "{stdout}"
+    );
+    assert!(
+        stdout.contains("chough change approve demo --actor <name>"),
+        "{stdout}"
+    );
+}
+
+/// #509: `chough change answer <id> affected_paths <value>` notes on stderr when
+/// replacing existing declared paths, warns when none of the supplied paths exist on
+/// disk and none were previously declared, and leaves stdout and exit code unchanged.
+#[test]
+fn change_answer_affected_paths_warns_on_replacement_and_missing_paths() {
+    let fixture = project(OLD_REQ, &["src/a.rs", "src/b.rs"]);
+    fixture.write("src/real.rs", "fn real() {}\n");
+
+    // Replacing 2 previously declared paths with 1 path.
+    let output = fixture.run(&["change", "answer", ID, "affected_paths", "src/real.rs"]);
+    assert_eq!(output.status.code(), Some(0));
+    assert_eq!(String::from_utf8(output.stdout).unwrap(), "{}\n");
+    let stderr = String::from_utf8(output.stderr).unwrap();
+    assert!(
+        stderr.contains("chough: replaced 2 declared affected_paths with 1 path(s)"),
+        "{stderr}"
+    );
+
+    // No previously declared paths + nonexistent probe path `x`.
+    let base = head(&fixture);
+    write_change(&fixture, &base, "draft", &[], false);
+    let output = fixture.run(&["change", "answer", ID, "affected_paths", "x"]);
+    assert_eq!(output.status.code(), Some(0));
+    assert_eq!(String::from_utf8(output.stdout).unwrap(), "{}\n");
+    let stderr = String::from_utf8(output.stderr).unwrap();
+    assert!(
+        stderr.contains("chough: warning: none of the supplied affected_paths exist on disk"),
+        "{stderr}"
+    );
+
+    // No previously declared paths + existing path emits no warning or replacement note.
+    let output = fixture.run(&["change", "answer", ID, "affected_paths", "src/real.rs"]);
+    assert_eq!(output.status.code(), Some(0));
+    let stderr = String::from_utf8(output.stderr).unwrap();
+    assert!(!stderr.contains("chough: replaced"), "{stderr}");
+    assert!(!stderr.contains("chough: warning:"), "{stderr}");
+}
+
+/// #511: pre-approval warning when `skills/chough-workflow/` is declared without
+/// existing companion files, with no false positive on repos without those files.
+#[test]
+fn ready_warns_on_missing_skill_companion_paths_only_when_they_exist() {
+    // Repo without companion files: no false positive.
+    let fixture = project(OLD_REQ, &["skills/chough-workflow/SKILL.md"]);
+    assert_report(&fixture, &[]);
+
+    // Repo with companion files present: warns until declared in affected_paths.
+    fixture.write("src/skill.rs", "// skill\n");
+    fixture.write("tests/fixtures/skill-releases/manifest.json", "{}\n");
+    fixture.write("tests/skill_releases.rs", "// test\n");
+    fixture.commit("add skill companion files");
+    let base = head(&fixture);
+    write_change(
+        &fixture,
+        &base,
+        "draft",
+        &["skills/chough-workflow/SKILL.md"],
+        false,
+    );
+    assert_report(
+        &fixture,
+        &[(
+            "affected_paths includes skills/chough-workflow/ without companion path(s): src/skill.rs, tests/fixtures/skill-releases/manifest.json, tests/skill_releases.rs",
+            "chough change answer demo affected_paths \"skills/chough-workflow/SKILL.md,src/skill.rs,tests/fixtures/skill-releases/manifest.json,tests/skill_releases.rs\"",
+        )],
+    );
+
+    // Once all companion paths are declared, the warning clears.
+    write_change(
+        &fixture,
+        &base,
+        "draft",
+        &[
+            "skills/chough-workflow/SKILL.md",
+            "src/skill.rs",
+            "tests/fixtures/skill-releases/manifest.json",
+            "tests/skill_releases.rs",
+        ],
+        false,
+    );
+    assert_report(&fixture, &[]);
+}
+
+/// #511: pre-approval warning when a declared `src/*.rs` file is absent from every
+/// `specs/*/*.spec.md` `files:` list, with no false positive on repos without specs.
+#[test]
+fn ready_warns_on_uncovered_src_file_only_when_specs_exist() {
+    // Repo without any `specs/*/*.spec.md`: no false positive.
+    let fixture = project(OLD_REQ, &["src/new_mod.rs"]);
+    assert_report(&fixture, &[]);
+
+    // Repo with a `specs/cli/cli.spec.md` that does not list `src/new_mod.rs`.
+    fixture.write(
+        "specs/cli/cli.spec.md",
+        "---\nmodule: cli\nversion: 1\nstatus: active\nfiles:\n  - src/main.rs\n---\n\n# CLI\n",
+    );
+    fixture.commit("add cli spec");
+    let base = head(&fixture);
+    write_change(&fixture, &base, "draft", &["src/new_mod.rs"], false);
+    assert_report(
+        &fixture,
+        &[(
+            "declared path src/new_mod.rs is in no specs/*/*.spec.md files: list; specsync check --require-coverage 100 will require adding it to a spec's files:",
+            "add src/new_mod.rs to a specs/<module>/<module>.spec.md files: list and include that spec in affected_paths",
+        )],
+    );
+
+    // Once `src/new_mod.rs` is listed in `files:`, the warning clears.
+    fixture.write(
+        "specs/cli/cli.spec.md",
+        "---\nmodule: cli\nversion: 1\nstatus: active\nfiles:\n  - src/main.rs\n  - src/new_mod.rs\n---\n\n# CLI\n",
+    );
+    fixture.commit("cover new_mod.rs");
+    let base = head(&fixture);
+    write_change(&fixture, &base, "draft", &["src/new_mod.rs"], false);
+    assert_report(&fixture, &[]);
+}
+
+/// #511: pre-approval warning when a delta modifies a requirement ID mentioned in
+/// `tests/spec_split.rs` and `tests/spec_split.rs` is not in `affected_paths`, with no
+/// false positive on repos without `tests/spec_split.rs`.
+#[test]
+fn ready_warns_when_delta_modifies_requirement_in_spec_split_test() {
+    // Repo without `tests/spec_split.rs`: no false positive.
+    let fixture = project(OLD_REQ, &["specs/cli/requirements.md"]);
+    fixture.write(
+        &format!(".specsync/changes/{ID}/deltas/cli.md"),
+        "## MODIFIED\n\n### REQUIREMENT REQ-cli-001\n\nUpdated requirement.\n",
+    );
+    assert_report(&fixture, &[]);
+
+    // Repo with `tests/spec_split.rs` mentioning `REQ-cli-001`.
+    fixture.write(
+        "tests/spec_split.rs",
+        "const MOVED: [(&str, &str); 1] = [(\"REQ-cli-001\", \"digest\")];\n",
+    );
+    fixture.commit("add spec_split test");
+    let base = head(&fixture);
+    write_change(
+        &fixture,
+        &base,
+        "draft",
+        &["specs/cli/requirements.md"],
+        false,
+    );
+    fixture.write(
+        &format!(".specsync/changes/{ID}/deltas/cli.md"),
+        "## MODIFIED\n\n### REQUIREMENT REQ-cli-001\n\nUpdated requirement.\n",
+    );
+    assert_report(
+        &fixture,
+        &[(
+            "delta modifies REQ-cli-001 mentioned in tests/spec_split.rs; tests/spec_split.rs is not in affected_paths and will need its digest updated",
+            "chough change answer demo affected_paths \"specs/cli/requirements.md,tests/spec_split.rs\"",
+        )],
+    );
+
+    // Once `tests/spec_split.rs` is in `affected_paths`, the warning clears.
+    write_change(
+        &fixture,
+        &base,
+        "draft",
+        &["specs/cli/requirements.md", "tests/spec_split.rs"],
+        false,
+    );
+    fixture.write(
+        &format!(".specsync/changes/{ID}/deltas/cli.md"),
+        "## MODIFIED\n\n### REQUIREMENT REQ-cli-001\n\nUpdated requirement.\n",
+    );
+    assert_report(&fixture, &[]);
+}
