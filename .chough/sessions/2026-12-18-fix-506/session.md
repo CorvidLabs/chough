@@ -34,6 +34,10 @@ waiting_on_human:
     holds: accept
     drives: review
     opened: 2026-12-18T02:20:27Z
+  - gate: Scope re-approval of fix-506 by Kyn after the send-back
+    holds: accept
+    drives: approve
+    opened: 2026-12-18T02:30:08Z
 run_consents: []
 next: Continue accept
 ---
@@ -52,6 +56,7 @@ Keep a gate opened while the session lags at intent from trapping it: warn on na
 - Kyntrin decided "Scope choice for #506: which of the issue's four fixes this change carries": "Topo." (Claude project chat, 2026-12-18T01:49Z, answering the question 'Topa 1+2+3, com a 4 em issue?' (fixes 1 drift warning, 2 narrow --drives/--holds refusal, 3 --move-gate in this change; fix 4 to its own issue); relayed by the project coordinator); recorded by claude-code; a relayed claim, not authenticated
 - Scope of #506: fixes 1 (warn on native/stage drift), 2 narrow (refuse --drives approve/review whose default holds is not plan/accept without explicit --holds) and 3 (checkpoint --move-gate); fix 4 (gate-withdrawn Timeline kind) goes to its own issue
 - Kyntrin decided "Scope approval of fix-506 by Kyn": "No meio da nossa correção leif falou que o chough 0.6.7 tá live. Scope approved." (Claude project chat, 2026-12-18T02:04Z, replying to the scope summary of fix-506 (stage lag warning, --drives/--holds refusal, --move-gate with a gate-moved Timeline kind); relayed by the project coordinator); recorded by claude-code; a relayed claim, not authenticated; ran specsync change approve fix-506 as Kyntrin
+- Kyntrin decided "Send-back of fix-506 to draft to declare tests/spec_split.rs, specs/cli/cli.spec.md and src/skill.rs": "Lets do it." (Claude project thread for #506, 2026-12-18T02:28Z, answering the proposal to send fix-506 back to draft, add the three paths and re-approve); recorded by claude-code; a relayed claim, not authenticated
 
 ## What was verified
 
@@ -126,4 +131,37 @@ Keep a gate opened while the session lags at intent from trapping it: warn on na
   - revision: c218ddce7b54f01410af1bca70f9ab806948f24e
   - holds: accept
   - drives: review
+  - by: claude-code
+- 2026-12-18T02:28:54Z · gate-opened · accept → accept · Send-back of fix-506 to draft to declare tests/spec_split.rs, specs/cli/cli.spec.md and src/skill.rs ^t-097394
+  - native_change: fix-506
+  - revision: f98da264b4698dd9e21fe3ac8b72d3ebcf7d93fe
+  - holds: accept
+  - drives: none
+  - by: claude-code
+- 2026-12-18T02:28:54Z · direct-native-write · accept → accept · fix-506's lifecycle records changed outside Chough: state.json changed, verification.json changed, verification-attempts.json changed; state stays verifying ^t-36083b
+  - native_change: fix-506
+  - revision: f98da264b4698dd9e21fe3ac8b72d3ebcf7d93fe
+  - direct_write:
+    - change: fix-506
+    - files:
+      - state.json: changed
+      - verification.json: changed
+      - verification-attempts.json: changed
+    - before_state: verifying
+    - after_state: verifying
+  - by: claude-code
+- 2026-12-18T02:28:54Z · gate-closed · accept → accept · Send-back of fix-506 to draft to declare tests/spec_split.rs, specs/cli/cli.spec.md and src/skill.rs ^t-51367a
+  - native_change: fix-506
+  - revision: f98da264b4698dd9e21fe3ac8b72d3ebcf7d93fe
+  - relayed_by:
+    - decided_by: Kyn
+    - words: Lets do it.
+    - where: Claude project thread for #506, 2026-12-18T02:28Z, answering the proposal to send fix-506 back to draft, add the three paths and re-approve
+    - recorded_by: claude-code
+  - by: claude-code
+- 2026-12-18T02:30:08Z · gate-opened · accept → accept · Scope re-approval of fix-506 by Kyn after the send-back ^t-a1a555
+  - native_change: fix-506
+  - revision: f98da264b4698dd9e21fe3ac8b72d3ebcf7d93fe
+  - holds: accept
+  - drives: approve
   - by: claude-code
