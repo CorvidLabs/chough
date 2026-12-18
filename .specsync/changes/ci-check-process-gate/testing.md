@@ -15,3 +15,9 @@ Integration tests in `tests/ci_check.rs` cover:
 - Custom `--code-path` and `.chough/policy.toml` configuration.
 
 Existing suites `tests/cli.rs` and `tests/docs.rs` verify CLI behavior and help/docs parity.
+
+## Requirement evidence
+
+| Requirement | Evidence |
+|---|---|
+| REQ-cli-082 | `tests/ci_check.rs` (7 integration tests covering code-only failure, docs-only pass, active and archived session/change + HI ID pass, unknown HI ID rejection, waivers, `--code-path`/`.chough/policy.toml`, and `--json`), `tests/cli.rs` (78 tests), `tests/docs.rs` (23 tests), and `src/ci.rs` unit tests |
