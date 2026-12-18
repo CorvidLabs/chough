@@ -1,6 +1,6 @@
 ---
 id: fix-w4-busy-ready-help
-state: verifying
+state: archived
 type: bug_fix
 base_commit: 9ca0273e32829df90d70424e84d4217e226ab381
 ---

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "reviews": [
+    {
+      "schema_version": 2,
+      "change_id": "fix-w4-busy-ready-help",
+      "reviewer": "antigravity-agent",
+      "provenance": {
+        "schema_version": 1,
+        "provider": "github_actions_check",
+        "required_check": "SpecSync scoped review"
+      },
+      "verdict": "pass",
+      "implementation_commit": "37a5a71e4b82047e0447e5e151bfe2ff955d2d1b",
+      "contract_digest": "d133eb4df72bcd0ca5d5074393809228f5fe9c4afc7b01197e32636171d82492",
+      "execution_digest": "adac80d6f07a7de33ed5da270cc5354975061de82b8fe00c1db4fdb99d8e98c9",
+      "workspace_digest": "4b8669a5f097793b1b2e823f7cbd26d3ffa60fd7221b32630972e7cff8887510",
+      "timestamp": 1797555428
+    }
+  ]
+}

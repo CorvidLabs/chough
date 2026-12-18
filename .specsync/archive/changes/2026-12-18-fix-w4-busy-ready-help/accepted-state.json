@@ -7,11 +7,11 @@
   "title": "Fix-w4-busy-ready-help",
   "description": "fix-w4-busy-ready-help",
   "kind": "bug_fix",
-  "state": "verifying",
+  "state": "accepted",
   "canonical_applied": true,
   "base_commit": "9ca0273e32829df90d70424e84d4217e226ab381",
   "created_at": 1797555027,
-  "updated_at": 1797555423,
+  "updated_at": 1797555508,
   "affected_specs": [
     "cli",
     "records",

@@ -1,0 +1,12 @@
+{
+  "schema_version": 2,
+  "change_id": "fix-w4-busy-ready-help",
+  "implementation_commit": "37a5a71e4b82047e0447e5e151bfe2ff955d2d1b",
+  "implementation_tree": "006465b38047eb4e5e755ed303e1cb5596a2c2c2",
+  "contract_digest": "d133eb4df72bcd0ca5d5074393809228f5fe9c4afc7b01197e32636171d82492",
+  "workspace_digest": "4b8669a5f097793b1b2e823f7cbd26d3ffa60fd7221b32630972e7cff8887510",
+  "closing_digest": "1d14a792563676550b18a173b9d585af91760037c40c21692cb46399af47228d",
+  "review_digest": "e47f0167ad61f4144db8eb1f6976f1bafb34ca5a20841efaa92cc76c80a76900",
+  "finalization_digest": "ff1d7ffd15727010daa8a34f53985c6e3556fa77913f1184038d7695b81fb02a",
+  "timestamp": 1797555508
+}
