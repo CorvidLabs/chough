@@ -5,7 +5,7 @@ aliases: [fix-506]
 objective: "Keep a gate opened while the session lags at intent from trapping it: warn on native/stage drift and let a gate move to another stage without withdrawing it (#506)"
 intent_scope: ""
 modules: []
-stage: build
+stage: accept
 stage_status: active
 iteration: 1
 callers: []
@@ -13,15 +13,29 @@ native_change: fix-506
 pr: ""
 criteria: [FLOW-13, FLOW-16]
 requirements: [REQ-cli-030]
-cases: []
+cases:
+  - TC-cli-gate-move-rehomes-an-open-gate
+  - TC-cli-gate-move-refusals
+  - TC-cli-gate-holds-unstated
+  - TC-cli-stage-lag-in-next
+  - TC-cli-stage-lag-after-check
 design: []
 files: []
-observations: []
+observations:
+  - 2026-12-18-tc-cli-gate-move-rehomes-an-open-gate
+  - 2026-12-18-tc-cli-gate-move-refusals
+  - 2026-12-18-tc-cli-gate-holds-unstated
+  - 2026-12-18-tc-cli-stage-lag-in-next
+  - 2026-12-18-tc-cli-stage-lag-after-check
 bugs: []
 blockers: []
-waiting_on_human: []
+waiting_on_human:
+  - gate: Implementation review of fix-506 by Kyn
+    holds: accept
+    drives: review
+    opened: 2026-12-18T02:20:27Z
 run_consents: []
-next: Continue build
+next: Continue accept
 ---
 # Keep a gate opened while the session lags at intent from trapping it: warn on native/stage drift and let a gate move to another stage without withdrawing it (#506)
 
@@ -31,6 +45,8 @@ Keep a gate opened while the session lags at intent from trapping it: warn on na
 
 ## Where it stands
 
+- Implemented --move-gate, gate-moved, refused:gate-holds-unstated and the stage lag note; 5 cases passed locally
+
 ## Decisions and why
 
 - Kyntrin decided "Scope choice for #506: which of the issue's four fixes this change carries": "Topo." (Claude project chat, 2026-12-18T01:49Z, answering the question 'Topa 1+2+3, com a 4 em issue?' (fixes 1 drift warning, 2 narrow --drives/--holds refusal, 3 --move-gate in this change; fix 4 to its own issue); relayed by the project coordinator); recorded by claude-code; a relayed claim, not authenticated
@@ -38,6 +54,12 @@ Keep a gate opened while the session lags at intent from trapping it: warn on na
 - Kyntrin decided "Scope approval of fix-506 by Kyn": "No meio da nossa correção leif falou que o chough 0.6.7 tá live. Scope approved." (Claude project chat, 2026-12-18T02:04Z, replying to the scope summary of fix-506 (stage lag warning, --drives/--holds refusal, --move-gate with a gate-moved Timeline kind); relayed by the project coordinator); recorded by claude-code; a relayed claim, not authenticated; ran specsync change approve fix-506 as Kyntrin
 
 ## What was verified
+
+- [Ran cargo test --locked --test checkpoint -- --exact move_gate_rehomes_an_open_gate_without_closing_it for TC-cli-gate-move-rehomes-an-open-gate: passed (exit 0, tests run 1).](evidence/2026-12-18-tc-cli-gate-move-rehomes-an-open-gate.md)
+- [Ran cargo test --locked --test checkpoint -- --exact move_gate_refuses_what_it_cannot_move for TC-cli-gate-move-refusals: passed (exit 0, tests run 1).](evidence/2026-12-18-tc-cli-gate-move-refusals.md)
+- [Ran cargo test --locked --test checkpoint -- --exact drives_without_holds_is_refused_away_from_its_stage for TC-cli-gate-holds-unstated: passed (exit 0, tests run 1).](evidence/2026-12-18-tc-cli-gate-holds-unstated.md)
+- [Ran cargo test --locked --test change -- --exact next_names_a_session_behind_its_native_change for TC-cli-stage-lag-in-next: passed (exit 0, tests run 1).](evidence/2026-12-18-tc-cli-stage-lag-in-next.md)
+- [Ran cargo test --locked --test change -- --exact change_check_names_the_lag_and_the_gate_to_move for TC-cli-stage-lag-after-check: passed (exit 0, tests run 1).](evidence/2026-12-18-tc-cli-stage-lag-after-check.md)
 
 ## Open threads
 
@@ -88,4 +110,20 @@ Keep a gate opened while the session lags at intent from trapping it: warn on na
   - native_change: fix-506
   - gate: native:approved
   - revision: 8c59719481cf3e51e38cbecd2d7bf8e57325e737
+  - by: claude-code
+- 2026-12-18T02:20:26Z · advance · build → test · native:verifying ^t-e80647
+  - native_change: fix-506
+  - gate: native:verifying
+  - revision: c218ddce7b54f01410af1bca70f9ab806948f24e
+  - by: claude-code
+- 2026-12-18T02:20:27Z · advance · test → accept · native:verifying ^t-dbb32f
+  - native_change: fix-506
+  - gate: native:verifying
+  - revision: c218ddce7b54f01410af1bca70f9ab806948f24e
+  - by: claude-code
+- 2026-12-18T02:20:27Z · gate-opened · accept → accept · Implementation review of fix-506 by Kyn ^t-fee8ad
+  - native_change: fix-506
+  - revision: c218ddce7b54f01410af1bca70f9ab806948f24e
+  - holds: accept
+  - drives: review
   - by: claude-code

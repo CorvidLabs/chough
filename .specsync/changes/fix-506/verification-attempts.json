@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "attempts": [
+    {
+      "timestamp": 1797560369,
+      "commit": "c218ddce7b54f01410af1bca70f9ab806948f24e",
+      "contract_digest": "",
+      "workspace_digest": "",
+      "passed": false,
+      "commands": [],
+      "requirement_ids": [],
+      "refusal": "tasks.md contains incomplete tasks: finish the 7 open tasks in `.specsync/changes/fix-506/tasks.md` (line 8: \"Red tests in 'tests/checkpoint.rs'/'tests/gates.rs' for '--move-gate' and the re...\"; line 9: \"'gate-moved' kind in 'src/stage.rs', skipped in 'src/timing.rs'.\"; line 10: \"'--move-gate' and 'refused:gate-holds-unstated' in 'src/checkpoint.rs'.\"; line 11: \"'src/drift.rs', wired into 'next' ('src/main.rs') and 'change approve'/'check' (...\"; line 12: \"Docs, skill references and their installed copies.\"; and 2 more) and mark each one `[x]`, then re-run `specsync change check fix-506`"
+    },
+    {
+      "timestamp": 1797560417,
+      "commit": "c218ddce7b54f01410af1bca70f9ab806948f24e",
+      "contract_digest": "558dd5ed9f0307d6d06d2471125ceb4e071e724a68dc63a0f7b60d5011de5fcb",
+      "execution_digest": "11439a2b98ed325894013a30cc435bc8ab4bf58f41a016e5329be0018ce1aa0b",
+      "workspace_digest": "6d480a06408fc360f4d4fd22eba5d9a8ae662ebbcb00f11c37bdaf7f7fb7e71c",
+      "passed": true,
+      "commands": [
+        {
+          "command": "specsync check --spec cli --spec history --spec reporting",
+          "success": true,
+          "exit_code": 0
+        }
+      ],
+      "requirement_ids": [
+        "REQ-cli-030",
+        "REQ-cli-081",
+        "REQ-history-002",
+        "REQ-reporting-001"
+      ]
+    }
+  ]
+}
