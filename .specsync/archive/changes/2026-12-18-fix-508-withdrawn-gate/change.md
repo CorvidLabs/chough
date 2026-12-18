@@ -1,6 +1,6 @@
 ---
 id: fix-508-withdrawn-gate
-state: verifying
+state: archived
 type: bug_fix
 base_commit: ec22503441e242bb6118c567fb3f561e8aff0ce0
 ---

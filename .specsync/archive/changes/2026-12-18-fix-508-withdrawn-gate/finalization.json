@@ -1,0 +1,12 @@
+{
+  "schema_version": 2,
+  "change_id": "fix-508-withdrawn-gate",
+  "implementation_commit": "ac9d42088847d6d0f0064e88f286b07e4a13faf7",
+  "implementation_tree": "f5ffffdcc3bb085036d35d4d0f5d1f7ce68c8409",
+  "contract_digest": "8447baf8d778c28ce3d629d800ea2ec71c388a2df5c970d430ed685034ea383e",
+  "workspace_digest": "defe4c939b34dea0c0c7c61e4211f63915a17541b6999317d922c7742e1d9296",
+  "closing_digest": "1381567cc8bf1fe1f78fb8ecec5b33963e4c5921e4ddda4fb91fc540119cd21f",
+  "review_digest": "76da50f31e6502b597fd01df90ec341b0ef15ce94c245f9e6c9290084ed8b28b",
+  "finalization_digest": "a2e1e537edb8e772ec8283fc08678d0bc686fa3cf0cd5b06f5fb5625cbe86fe8",
+  "timestamp": 1797564115
+}
