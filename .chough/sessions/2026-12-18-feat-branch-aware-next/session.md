@@ -5,7 +5,7 @@ aliases: [feat-branch-aware-next]
 objective: Add branch-aware session pickup in chough next and session resolution (Refs CorvidLabs/jackdaw#368)
 intent_scope: ""
 modules: [cli]
-stage: accept
+stage: done
 stage_status: active
 iteration: 1
 callers: []
@@ -77,4 +77,22 @@ Add branch-aware session pickup in chough next and session resolution (Refs Corv
   - native_change: feat-branch-aware-next
   - gate: native:approved
   - revision: d7d2e5d6ff2c0d478f37af44da8b793696ef3e52
+  - by: unknown agent (hc t1x6)
+- 2026-12-18T14:25:34Z · direct-native-write · accept → accept · feat-branch-aware-next's lifecycle records changed outside Chough: state.json removed, approvals.json removed, verification.json removed, verification-attempts.json removed; state verifying → none ^t-05c264
+  - native_change: feat-branch-aware-next
+  - revision: 9383e12f023d2507fd1d1ce9541f123d0ff0748e
+  - direct_write:
+    - change: feat-branch-aware-next
+    - files:
+      - state.json: removed
+      - approvals.json: removed
+      - verification.json: removed
+      - verification-attempts.json: removed
+    - before_state: verifying
+    - after_state: none
+  - by: unknown agent (hc t1x6)
+- 2026-12-18T14:25:34Z · advance · accept → done · Verified, reviewed, and finalized feat-branch-aware-next ^t-aac8dc
+  - native_change: feat-branch-aware-next
+  - gate: native:archived
+  - revision: 9383e12f023d2507fd1d1ce9541f123d0ff0748e
   - by: unknown agent (hc t1x6)
