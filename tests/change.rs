@@ -56,6 +56,10 @@ fn run_env(fixture: &Fixture, args: &[&str], env: &[(&str, &str)]) -> Output {
     ));
     command.env("PATH", std::env::join_paths(paths).unwrap());
     command.env_remove("CHOUGH_NATIVE_TIMEOUT_SECONDS");
+    // No test reads this machine's identity file (REQ-records-008, #510): point
+    // XDG_CONFIG_HOME at a folder inside the fixture, as `Fixture::run` does, before
+    // the test's own `env` pairs so an explicit one still overrides it.
+    command.env("XDG_CONFIG_HOME", fixture.root().join(common::USER_CONFIG));
     for (name, value) in env {
         command.env(name, value);
     }
@@ -2456,7 +2460,7 @@ fn approve_resolves_the_actor_like_a_gate_close_does() {
         "approve",
         "free-shipping",
         "--actor",
-        "Kyn",
+        "SYNTHETIC-unconfigured",
         "--words",
         "Yes.",
         "--where",

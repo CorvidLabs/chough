@@ -208,6 +208,10 @@ fn run_env(fixture: &Fixture, args: &[&str], env: &[(&str, &str)]) -> std::proce
     for name in NATIVE_VARIABLES {
         command.env_remove(name);
     }
+    // No test reads this machine's identity file (REQ-records-008, #510): as
+    // `Fixture::run` does, point XDG_CONFIG_HOME at a folder inside the fixture,
+    // before the test's own `env` pairs so an explicit one still overrides it.
+    command.env("XDG_CONFIG_HOME", fixture.root().join(common::USER_CONFIG));
     command.envs(env.iter().copied());
     command.env(
         "PATH",
@@ -2257,6 +2261,8 @@ fn measure(fixture: &Fixture, args: &[&Path], env: &[(&str, &str)]) -> std::proc
     for name in NATIVE_VARIABLES {
         command.env_remove(name);
     }
+    // As `run_env`: the script's chough never reads this machine's identity file (#510).
+    command.env("XDG_CONFIG_HOME", fixture.root().join(common::USER_CONFIG));
     command.envs(env.iter().copied());
     command.env(
         "PATH",
