@@ -25,7 +25,7 @@ changelog fragment.
 
 ## Risks
 
-- A new Timeline kind is not readable by chough 0.6.5 or older; a session holding a
+- A new Timeline kind is not readable by chough 0.6.7 or older; a session holding a
   `gate-moved` entry needs this release to be read.
 - The lag note adds one native status read after `change approve` and `change check`.
 
