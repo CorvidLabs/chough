@@ -7,11 +7,11 @@
   "title": "Fix-509-511-ready",
   "description": "fix-509-511-ready",
   "kind": "bug_fix",
-  "state": "verifying",
+  "state": "accepted",
   "canonical_applied": true,
   "base_commit": "ec22503441e242bb6118c567fb3f561e8aff0ce0",
   "created_at": 1797563398,
-  "updated_at": 1797563926,
+  "updated_at": 1797563999,
   "affected_specs": [
     "cli"
   ],
