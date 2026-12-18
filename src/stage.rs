@@ -50,7 +50,7 @@ pub(super) fn is_side(name: &str) -> bool {
         .any(|(stage, kind)| *stage == name && *kind == "side")
 }
 
-fn position(name: &str) -> Option<usize> {
+pub(super) fn position(name: &str) -> Option<usize> {
     ORDER.iter().position(|stage| *stage == name)
 }
 
@@ -298,13 +298,13 @@ pub(super) fn validate_records(transition: &Transition) -> Result<()> {
     validate_gate_and_correction(transition)
 }
 
-/// `holds` and `drives` belong to gate-opened entries, and `corrects`, which a
-/// correction needs, to corrections only.
+/// `holds` and `drives` belong to gate-opened and gate-moved entries, and `corrects`,
+/// which a correction needs, to corrections only.
 fn validate_gate_and_correction(transition: &Transition) -> Result<()> {
-    let gate_opened = transition.kind == GATE_OPENED;
+    let placed = transition.kind == GATE_OPENED || transition.kind == GATE_MOVED;
     ensure!(
-        gate_opened || (transition.holds.is_none() && transition.drives.is_none()),
-        "invalid transition payload: holds and drives are only allowed on gate-opened, not {}",
+        placed || (transition.holds.is_none() && transition.drives.is_none()),
+        "invalid transition payload: holds and drives are only allowed on gate-opened and gate-moved, not {}",
         transition.kind
     );
     if let Some(holds) = &transition.holds {
@@ -391,7 +391,15 @@ pub(super) const START: &str = "start";
 /// Whether `kind` is a Timeline entry kind (REQ-history-002).
 pub(super) fn is_kind(kind: &str) -> bool {
     STAGE_KINDS.contains(&kind)
-        || [START, GATE_OPENED, GATE_CLOSED, DIRECT_WRITE, CORRECTION].contains(&kind)
+        || [
+            START,
+            GATE_OPENED,
+            GATE_MOVED,
+            GATE_CLOSED,
+            DIRECT_WRITE,
+            CORRECTION,
+        ]
+        .contains(&kind)
 }
 
 /// Queue a new session's `start` entry, from and to the stage it starts in, with
@@ -2095,6 +2103,9 @@ pub(super) const STAGE_KINDS: [&str; 9] = [
 pub(super) const GATE_OPENED: &str = "gate-opened";
 /// A human gate was cleared from `awaiting_human`.
 pub(super) const GATE_CLOSED: &str = "gate-closed";
+/// An open human gate was re-homed to another stage and step without closing
+/// (REQ-cli-030, #506); it starts or ends no stage segment and no gate wait.
+pub(super) const GATE_MOVED: &str = "gate-moved";
 
 /// Append a gate record: when a gate opened or was cleared, in the current stage, with
 /// the gate text as its reason. It never records who decided or what was decided.
@@ -2107,7 +2118,7 @@ pub(super) fn log_gate(
     relayed_by: Option<RelayedBy>,
 ) -> Result<()> {
     ensure!(
-        kind == GATE_OPENED || kind == GATE_CLOSED,
+        kind == GATE_OPENED || kind == GATE_MOVED || kind == GATE_CLOSED,
         "not a gate record kind: {kind}"
     );
     log_transition_at(
@@ -2121,8 +2132,9 @@ pub(super) fn log_gate(
         None,
         relayed_by,
     )?;
-    // A gate-opened entry records what the gate holds and drives (REQ-cli-030).
-    if kind == GATE_OPENED {
+    // A gate-opened or gate-moved entry records what the gate holds and drives
+    // (REQ-cli-030).
+    if kind == GATE_OPENED || kind == GATE_MOVED {
         let meta = crate::session_md::gate(session, gate);
         if let Some(entry) = session.pending.last_mut() {
             entry.holds = Some(meta.holds);
@@ -2524,7 +2536,7 @@ fn ensure_no_open_human_gate(session: &Checkpoint, kind: &str, leaving: &[&str])
         rest => format!(" (and {rest} more)"),
     };
     bail!(
-        "{kind} refused (refused:awaiting-human): waiting for a human decision: {}{more}; record the human's decision on a gate with `{CLOSE_GATE_COMMAND}`, or withdraw gates no human decision closes with `chough checkpoint --clear-awaiting-human` (re-pass gates still waiting with --awaiting-human)",
+        "{kind} refused (refused:awaiting-human): waiting for a human decision: {}{more}; record the human's decision on a gate with `{CLOSE_GATE_COMMAND}`, move a gate that belongs to a later stage with `chough checkpoint --move-gate \"<gate>\" --holds <stage>` (it stays open), or withdraw gates no human decision closes with `chough checkpoint --clear-awaiting-human` (re-pass gates still waiting with --awaiting-human)",
         gates
             .iter()
             .take(3)
@@ -3574,6 +3586,44 @@ pub(super) fn run(root: &Path, command: StageCommand, as_json: bool) -> Result<(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// REQ-history-002 (#506): `holds` and `drives` are kept on gate-opened and
+    /// gate-moved entries and refused on every other kind.
+    #[test]
+    fn holds_and_drives_belong_to_gate_opened_and_gate_moved() {
+        let entry = |kind: &str| Transition {
+            schema_version: 1,
+            at_unix_seconds: 0,
+            kind: kind.into(),
+            from: "intent".into(),
+            to: "intent".into(),
+            reason: Some("Review".into()),
+            gate: None,
+            revision: None,
+            refresh: vec![],
+            backfill: None,
+            relayed_by: None,
+            direct_write: None,
+            actor: None,
+            holds: Some("accept".into()),
+            drives: Some("review".into()),
+            corrects: None,
+            withdrawn: None,
+        };
+        assert!(is_kind(GATE_MOVED));
+        validate_records(&entry(GATE_OPENED)).unwrap();
+        validate_records(&entry(GATE_MOVED)).unwrap();
+        let refused = validate_records(&entry(GATE_CLOSED))
+            .unwrap_err()
+            .to_string();
+        assert!(
+            refused.contains("only allowed on gate-opened and gate-moved"),
+            "{refused}"
+        );
+        let mut moved = entry(GATE_MOVED);
+        moved.holds = Some("later".into());
+        assert!(validate_records(&moved).is_err());
+    }
 
     const DELTA: &str = "## ADDED\n\n### REQUIREMENT REQ-cli-090\n\nThe helper SHALL do it.\n";
 

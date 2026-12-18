@@ -339,6 +339,11 @@ fn write(root: &Path, step: &str, arguments: &[String]) -> Result<i32> {
         } else {
             teach_wrapped(&output.stdout);
         }
+        if step == "check"
+            && let Some(change) = named_change(step, arguments)
+        {
+            say_lag(root, change);
+        }
     }
     Ok(code)
 }
@@ -1061,7 +1066,19 @@ fn approve(root: &Path, args: ApproveArgs) -> Result<i32> {
         let _ = crate::direct_writes::after_step(root, before);
     }
     pass_through(&output.stdout, &output.stderr)?;
-    Ok(exit_code(output.status.code(), signal(&output.status)))
+    let code = exit_code(output.status.code(), signal(&output.status));
+    if code == 0 {
+        say_lag(root, &id);
+    }
+    Ok(code)
+}
+
+/// REQ-cli-081 (#506): after `approve` or `check` succeeds, one stderr note when the
+/// session's stage lags behind the native change. Stdout stays SpecSync's bytes.
+fn say_lag(root: &Path, change: &str) {
+    if let Some(note) = crate::drift::after_native_step(root, change) {
+        eprintln!("Stage lag: {note}");
+    }
 }
 
 /// The note a relayed approval carries (REQ-cli-071): the relay's fields, in one

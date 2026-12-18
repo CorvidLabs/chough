@@ -264,8 +264,9 @@ fn read_transitions(_root: &Path, session: &Session, all: bool) -> Result<Transi
         };
         // A direct lifecycle write (REQ-history-013, REQ-reporting-001) and a correction
         // (REQ-history-015) are known kinds that start or end no segment: skipped, never
-        // counted as unrecognised.
-        if kind == stage::DIRECT_WRITE || kind == CORRECTION {
+        // counted as unrecognised; so is a gate move (REQ-cli-030, #506), which neither
+        // opens nor closes the gate it moves.
+        if kind == stage::DIRECT_WRITE || kind == CORRECTION || kind == stage::GATE_MOVED {
             continue;
         }
         if !stage::STAGE_KINDS.contains(&kind.as_str())

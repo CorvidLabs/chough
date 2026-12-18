@@ -337,3 +337,169 @@ fn flags_stay_booleans_and_either_form_still_reads() {
         );
     }
 }
+
+/// Regression for issue 506, TC-cli-gate-move-rehomes-an-open-gate: a gate opened at
+/// intent holds intent and drives none, so it refuses the advance; `--move-gate` moves it
+/// to accept, where it drives review, without closing it. It stays listed, the Timeline
+/// gains one `gate-moved` entry and no `gate-closed`, and the advance out of intent is
+/// no longer refused by it (REQ-cli-030, REQ-history-002).
+#[test]
+fn move_gate_rehomes_an_open_gate_without_closing_it() {
+    let fixture = Fixture::new();
+    fixture.init();
+    let gate = "Implementation review by a human";
+    fixture.ok(&["checkpoint", "--awaiting-human", gate]);
+    assert_eq!(
+        fixture.ok(&["next", "--json"])["gates"],
+        serde_json::json!([{"gate": gate, "holds": "intent", "drives": "none"}])
+    );
+    let refused = fixture.fails(&["stage", "advance", "--to", "accept", "--reason", "repro"]);
+    assert!(refused.contains("refused:awaiting-human"), "{refused}");
+    assert!(refused.contains("--move-gate"), "{refused}");
+    let before = common::timeline(&fixture.read(&fixture.session_file())).len();
+
+    fixture.ok(&["checkpoint", "--move-gate", gate, "--holds", "accept"]);
+
+    let next = fixture.ok(&["next", "--json"]);
+    assert_eq!(
+        next["gates"],
+        serde_json::json!([{"gate": gate, "holds": "accept", "drives": "review"}])
+    );
+    assert_eq!(
+        fixture.checkpoint()["awaiting_human"],
+        serde_json::json!([gate])
+    );
+    let text = fixture.read(&fixture.session_file());
+    let entries = common::timeline(&text);
+    assert_eq!(entries.len(), before + 1, "{text}");
+    let moved = entries.last().unwrap();
+    assert!(
+        moved.contains(" · gate-moved · intent → intent · "),
+        "{moved}"
+    );
+    assert!(
+        !entries.iter().any(|entry| entry.contains("gate-closed")),
+        "{text}"
+    );
+    assert!(text.contains("- holds: accept"), "{text}");
+    assert!(text.contains("- drives: review"), "{text}");
+    // The move recorded no decision.
+    assert_eq!(fixture.checkpoint()["decisions"], serde_json::json!([]));
+
+    // Out of intent the moved gate no longer refuses; it holds accept.
+    fixture.ok(&["stage", "advance", "--json"]);
+    assert_eq!(fixture.checkpoint()["stage"]["current"], "design");
+    // Timing pairs nothing for the move and counts no unrecognised kind.
+    let timing = fixture.ok(&["timing", "--json"]);
+    let gates = timing["gates"].as_array().unwrap();
+    assert_eq!(gates.len(), 1, "{timing:#}");
+    assert_eq!(gates[0]["state"], "open", "{timing:#}");
+    assert!(
+        !timing.to_string().contains("unrecognised kind"),
+        "{timing:#}"
+    );
+}
+
+/// TC-cli-gate-move-refusals: `--move-gate` for a gate that is not open, with a stage that
+/// is not one, or to where the gate already is, is refused with the session file
+/// byte-identical; it needs `--holds` and does not combine with the other gate flags.
+#[test]
+fn move_gate_refuses_what_it_cannot_move() {
+    let fixture = Fixture::new();
+    fixture.init();
+    fixture.ok(&[
+        "checkpoint",
+        "--awaiting-human",
+        "Review",
+        "--holds",
+        "accept",
+    ]);
+    let file = fixture.session_file();
+    let before = fixture.read(&file);
+    let refused = fixture.fails(&["checkpoint", "--move-gate", "Nope", "--holds", "accept"]);
+    assert!(refused.contains("refused:gate-not-open"), "{refused}");
+    assert!(refused.contains("chough gate list"), "{refused}");
+    let refused = fixture.fails(&["checkpoint", "--move-gate", "Review", "--holds", "later"]);
+    assert!(refused.contains("--holds must name a stage"), "{refused}");
+    let refused = fixture.fails(&["checkpoint", "--move-gate", "Review", "--holds", "accept"]);
+    assert!(refused.contains("refused:gate-not-moved"), "{refused}");
+    fixture.fails(&["checkpoint", "--move-gate", "Review"]);
+    fixture.fails(&[
+        "checkpoint",
+        "--move-gate",
+        "Review",
+        "--holds",
+        "plan",
+        "--clear-awaiting-human",
+    ]);
+    fixture.fails(&[
+        "checkpoint",
+        "--move-gate",
+        "Review",
+        "--holds",
+        "plan",
+        "--awaiting-human",
+        "Other",
+    ]);
+    assert_eq!(fixture.read(&file), before);
+    // --drives is kept when given.
+    fixture.ok(&[
+        "checkpoint",
+        "--move-gate",
+        "Review",
+        "--holds",
+        "accept",
+        "--drives",
+        "none",
+    ]);
+    assert_eq!(
+        fixture.ok(&["next", "--json"])["gates"],
+        serde_json::json!([{"gate": "Review", "holds": "accept", "drives": "none"}])
+    );
+}
+
+/// TC-cli-gate-holds-unstated: at build, a gate opened with `--drives review` and no
+/// `--holds` is refused naming `--holds accept`, with the session file byte-identical;
+/// with `--holds accept` it saves, and at accept `--drives review` alone saves
+/// (REQ-cli-030, #506).
+#[test]
+fn drives_without_holds_is_refused_away_from_its_stage() {
+    let fixture = Fixture::new();
+    fixture.init();
+    let file = fixture.session_file();
+    let before = fixture.read(&file);
+    let refused = fixture.fails(&[
+        "checkpoint",
+        "--awaiting-human",
+        "Review",
+        "--drives",
+        "review",
+    ]);
+    assert!(refused.contains("refused:gate-holds-unstated"), "{refused}");
+    assert!(refused.contains("--holds accept"), "{refused}");
+    assert!(refused.contains("--holds intent"), "{refused}");
+    let refused = fixture.fails(&[
+        "checkpoint",
+        "--awaiting-human",
+        "Scope",
+        "--drives",
+        "approve",
+    ]);
+    assert!(refused.contains("--holds plan"), "{refused}");
+    assert_eq!(fixture.read(&file), before);
+    // `none` belongs to no stage, so it needs no --holds.
+    fixture.ok(&["checkpoint", "--awaiting-human", "Note", "--drives", "none"]);
+    fixture.ok(&[
+        "checkpoint",
+        "--awaiting-human",
+        "Review",
+        "--drives",
+        "review",
+        "--holds",
+        "accept",
+    ]);
+    assert_eq!(
+        fixture.ok(&["next", "--json"])["gates"][1],
+        serde_json::json!({"gate": "Review", "holds": "accept", "drives": "review"})
+    );
+}
