@@ -969,3 +969,15 @@ Stage lag warning. When the session's native change is `approved` or `implementi
 - With a verifying change and the session at intent holding an open gate, the lag names `chough stage advance --to accept` and that gate's `--move-gate` command; `chough change check` prints the same note on standard error after a passing check.
 - No command that reports the lag writes the session or runs a native step for it.
 
+### REQ-cli-082
+
+Reusable CI process gate. `chough ci check` SHALL inspect the Git diff from `merge-base(<base>, HEAD)..HEAD` and verify that pull requests touching product code or configuration carry the repository's process records, without modifying any file. `--base <REF>` SHALL select the base ref, defaulting to the auto-detected default branch (`origin/main`, `main`, `origin/master`, or `master`). Repeatable `--code-path <PREFIX>` SHALL select path prefixes treated as code or configuration; when omitted, `.chough/policy.toml` SHALL be consulted if present, and otherwise paths outside docs-only and process paths (`docs/**`, `*.md`, `knowledge/**`, `changelog.d/**`, `.chough/**`, `.specsync/**`, `hi/**`, `specs/**`) SHALL count as code or configuration. When no code or configuration files changed, `chough ci check` SHALL exit 0 with mode `docs-only`. When code or configuration files changed, it SHALL pass with mode `verified` and exit 0 only when: (a) at least one Chough session file was added or modified (`.chough/sessions/*/session.md` or `.chough/archive/sessions/*.md`), (b) when `.specsync/` exists in the repository, at least one SpecSync change file was added, modified, or archived (`.specsync/changes/**` or `.specsync/archive/changes/**`), and (c) when `hi/` or `INTENT.md` exists in the repository, at least one existing HI criterion ID matching `[A-Z][A-Z0-9_-]*-[0-9]+(\.[a-z0-9]+)*` is cited in the touched session or change files; otherwise it SHALL exit 1 with mode `failed` and list every missing requirement. `--waived-by <ACTOR>` and `--waiver-reason <TEXT>` SHALL provide an explicit escape hatch: both SHALL be non-empty when either is given, reporting the waiver with mode `waived` and exiting 0, and a partial or blank waiver SHALL exit 1. `--json` SHALL emit machine-readable JSON with `passed`, `mode`, `base`, `touched_code`, `sessions`, `changes`, `hi_ids`, `missing`, and `waiver`. Trace: FLOW-18, DRIVE-1.
+
+#### Acceptance Criteria
+
+- A code-only diff without a touched Chough session, SpecSync change, or cited HI criterion ID exits 1 with mode `failed` and names each missing requirement.
+- A docs-only diff exits 0 with mode `docs-only`.
+- A code diff with a touched session (active or archived), a touched SpecSync change (active or archived), and a cited existing HI criterion ID exits 0 with mode `verified`.
+- `--waived-by` with `--waiver-reason` exits 0 with mode `waived` and reports the waiver; supplying only one or a blank value fails with exit 1.
+- `--json` outputs `passed`, `mode`, `base`, `touched_code`, `sessions`, `changes`, `hi_ids`, `missing`, and `waiver`.
+

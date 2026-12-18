@@ -7,6 +7,7 @@ files:
   - src/bugs.rs
   - src/cases.rs
   - src/checkpoint.rs
+  - src/ci.rs
   - src/context.rs
   - src/doctor.rs
   - src/drift.rs
@@ -26,6 +27,7 @@ files:
   - src/validate.rs
   - src/vault.rs
   - tests/cli.rs
+  - tests/ci_check.rs
   - tests/bugs.rs
   - tests/cases.rs
   - tests/optional.rs
@@ -143,7 +145,7 @@ See requirements.md and docs/FRD.md.
 The binary exposes CLI commands; it does not export a Rust library API. The
 observable command contract is `chough --help`, docs/cli.md and README.md. The
 command groups are init, context, status, next, migrate, checkpoint, stage, history, cases,
-evidence, bug, pref, consent, validate, library, skill and timing.
+evidence, bug, pref, consent, validate, library, skill, timing and ci.
 
 Internal modules under src/ make their entry points visible to the crate root only.
 They are implementation details of the binary, not exports or library promises, and

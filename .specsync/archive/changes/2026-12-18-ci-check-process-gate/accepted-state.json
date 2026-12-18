@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "workflow_version": 2,
+  "workflow_origin_version": 2,
+  "id": "ci-check-process-gate",
+  "slug": "ci-check-process-gate",
+  "title": "Ci check process gate",
+  "description": "ci check process gate",
+  "kind": "feature",
+  "state": "accepted",
+  "canonical_applied": true,
+  "base_commit": "d7d2e5d6ff2c0d478f37af44da8b793696ef3e52",
+  "created_at": 1797602991,
+  "updated_at": 1797603892,
+  "affected_specs": [
+    "cli"
+  ],
+  "affected_paths": [
+    "src/ci.rs",
+    "src/main.rs",
+    "tests/ci_check.rs",
+    "docs/cli.md",
+    "README.md",
+    "specs/cli/cli.spec.md",
+    "specs/cli/requirements.md",
+    "specs/cli/history/ci-check-process-gate.md",
+    "changelog.d/2026-12-18-ci-check-process-gate.md"
+  ],
+  "no_spec_change": false,
+  "no_spec_change_rationale": null,
+  "acceptance_criteria": [
+    "chough ci check enforces session, SpecSync change, and HI criterion ID presence on code/config diffs, passes docs-only diffs, supports explicit --waived-by/--waiver-reason waivers, and emits structured --json output with integration tests and updated CLI docs"
+  ],
+  "selected_artifacts": [
+    "context",
+    "requirements",
+    "plan",
+    "tasks",
+    "testing",
+    "docs",
+    "design"
+  ],
+  "dependencies": [],
+  "answers": {
+    "architecture_risk": "no",
+    "constraints": "FLOW-18: README.md, docs/cli.md, and --help must stay in sync; DRIVE-1: HI criterion IDs accept general family/suffix syntax; internal src/ modules keep crate-private visibility",
+    "public_contract": "yes"
+  }
+}

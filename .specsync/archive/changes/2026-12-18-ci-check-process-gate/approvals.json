@@ -1,0 +1,56 @@
+{
+  "approvals": [
+    {
+      "gate": "definition",
+      "actor": "antigravity-agent",
+      "timestamp": 1797603169,
+      "digest": "10e211b03973d44488352e78536a74ca626e85ac20d138d7a1f09348073dd0b3",
+      "note": "Authorized autonomous implementation of chough ci check (Refs CorvidLabs/jackdaw#368)",
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "ci-check-process-gate",
+        "title": "Ci check process gate",
+        "description": "ci check process gate",
+        "kind": "feature",
+        "affected_specs": [
+          "cli"
+        ],
+        "affected_paths": [
+          "README.md",
+          "changelog.d/2026-12-18-ci-check-process-gate.md",
+          "docs/cli.md",
+          "specs/cli/cli.spec.md",
+          "specs/cli/history/ci-check-process-gate.md",
+          "specs/cli/requirements.md",
+          "src/ci.rs",
+          "src/main.rs",
+          "tests/ci_check.rs"
+        ],
+        "no_spec_change": false,
+        "no_spec_change_rationale": null,
+        "acceptance_criteria": [
+          "chough ci check enforces session, SpecSync change, and HI criterion ID presence on code/config diffs, passes docs-only diffs, supports explicit --waived-by/--waiver-reason waivers, and emits structured --json output with integration tests and updated CLI docs"
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "no",
+          "constraints": "FLOW-18: README.md, docs/cli.md, and --help must stay in sync; DRIVE-1: HI criterion IDs accept general family/suffix syntax; internal src/ modules keep crate-private visibility",
+          "public_contract": "yes"
+        }
+      },
+      "approved_delta_digests": {
+        "cli": "3bc6c041e5cb5d8aa6f596ddcc8008a43e64369e97faec772aad33480f0f6684"
+      },
+      "approved_delta_bases": {}
+    },
+    {
+      "gate": "finalization",
+      "actor": "specsync:finalization",
+      "timestamp": 1797603892,
+      "digest": "114b22cc0c29ea846710a8cd9504381c9606d109001f25d8fe8c226c4df8a96a",
+      "note": "Same-PR finalization closing digest"
+    }
+  ],
+  "reopenings": []
+}
