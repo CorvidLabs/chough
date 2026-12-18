@@ -146,6 +146,13 @@
         "where": "Claude project thread for #506, 2026-12-18T02:31Z, replying to the re-approval summary after the send-back (three paths added)",
         "recorded_by": "claude-code"
       }
+    },
+    {
+      "gate": "finalization",
+      "actor": "specsync:finalization",
+      "timestamp": 1797564118,
+      "digest": "57aaf508530987f4102de1778738582d57e2eb79f95cae01580c0f14a1399de3",
+      "note": "Same-PR finalization closing digest"
     }
   ],
   "reopenings": [],

@@ -1,0 +1,22 @@
+{
+  "schema_version": 2,
+  "change_id": "fix-506",
+  "reviewer": "Kyntrin",
+  "provenance": {
+    "schema_version": 1,
+    "provider": "github_actions_check",
+    "required_check": "SpecSync scoped review"
+  },
+  "verdict": "pass",
+  "implementation_commit": "9e8bfb58c04d6286de064547ac3fdad412bbf93d",
+  "contract_digest": "da5b9b7f69e31c6e98eff2a2ffbf291afae76d808f86f83cc3ee59657d93aae5",
+  "execution_digest": "7be6f6321b962b189285d5a5e050a9bb7e0d88891fb283919b84af2ba0bb0040",
+  "workspace_digest": "f1bc9499cb7e4a8a5e6e4f702e84cec8c574844566ad90dbae38c00fbb83c928",
+  "timestamp": 1797564109,
+  "relayed_by": {
+    "decided_by": "Kyntrin",
+    "words": "Approved again.",
+    "where": "Claude project thread for #506, 2026-12-18T03:21Z, confirming his implementation review (first given 03:18Z as 'Approved the implementation.') on PR 513 after the review fixes in its latest commit; relayed by claude-code",
+    "recorded_by": "claude-code"
+  }
+}
