@@ -308,6 +308,7 @@ fn write(root: &Path, step: &str, arguments: &[String]) -> Result<i32> {
     // REQ-cli-060: what the records were before this step, against the baseline.
     let before = named_change(step, arguments)
         .and_then(|change| crate::direct_writes::before_step(root, change));
+    let affected_paths_before = affected_paths_context(root, step, arguments);
     let mut command = Command::new(SPECSYNC);
     command.args(arguments).current_dir(root);
     let output =
@@ -334,6 +335,14 @@ fn write(root: &Path, step: &str, arguments: &[String]) -> Result<i32> {
     // chough-native next steps and the human-decision wrapper. Stdout stays SpecSync's
     // bytes, so JSON callers never see it.
     if code == 0 {
+        if let Some(note) = affected_paths_before
+            .as_ref()
+            .and_then(|context| affected_paths_notice(root, context))
+        {
+            let mut err = crate::records::Quiet(io::stderr().lock());
+            let _ = writeln!(err, "{note}");
+            let _ = err.flush();
+        }
         if matches!(step, "new" | "answer") {
             teach_next(step, arguments, &output.stdout);
         } else {
@@ -346,6 +355,72 @@ fn write(root: &Path, step: &str, arguments: &[String]) -> Result<i32> {
         }
     }
     Ok(code)
+}
+
+/// #509: pre-write state for `chough change answer <id> affected_paths <value>`.
+struct AffectedPathsAnswer {
+    previous_count: usize,
+    supplied: Vec<String>,
+}
+
+fn affected_paths_context(
+    root: &Path,
+    step: &str,
+    arguments: &[String],
+) -> Option<AffectedPathsAnswer> {
+    if step != "answer" || arguments.get(3).map(String::as_str) != Some("affected_paths") {
+        return None;
+    }
+    let id = arguments.get(2)?.as_str();
+    let value = arguments.get(4)?.as_str();
+    let previous_count = existing_affected_paths_count(root, id);
+    let supplied = value
+        .split(',')
+        .map(str::trim)
+        .filter(|path| !path.is_empty())
+        .map(str::to_string)
+        .collect();
+    Some(AffectedPathsAnswer {
+        previous_count,
+        supplied,
+    })
+}
+
+fn existing_affected_paths_count(root: &Path, id: &str) -> usize {
+    if id.is_empty() || id.contains('/') || id.contains('\\') || id.contains("..") {
+        return 0;
+    }
+    let path = root.join(".specsync/changes").join(id).join("state.json");
+    let Ok(text) = std::fs::read_to_string(path) else {
+        return 0;
+    };
+    let Ok(value) = serde_json::from_str::<serde_json::Value>(&text) else {
+        return 0;
+    };
+    value
+        .get("affected_paths")
+        .and_then(serde_json::Value::as_array)
+        .map_or(0, Vec::len)
+}
+
+/// #509: when `chough change answer <id> affected_paths <value>` succeeds, note on
+/// stderr if it replaced previously declared paths, or warn if none of the supplied
+/// paths exist on disk and none were previously declared.
+fn affected_paths_notice(root: &Path, answer: &AffectedPathsAnswer) -> Option<String> {
+    if answer.previous_count > 0 {
+        return Some(format!(
+            "chough: replaced {} declared affected_paths with {} path(s)",
+            answer.previous_count,
+            answer.supplied.len()
+        ));
+    }
+    if !answer.supplied.is_empty() && !answer.supplied.iter().any(|path| root.join(path).exists()) {
+        return Some(
+            "chough: warning: none of the supplied affected_paths exist on disk; check the paths before approving"
+                .to_string(),
+        );
+    }
+    None
 }
 
 /// CLI-2 (REQ-cli-076): the one stderr Next: line after a successful
@@ -1575,5 +1650,50 @@ mod tests {
         assert_eq!(rerun("status", &with), "chough change status free-shipping");
         assert_eq!(rerun("status", &without), "chough change status");
         assert_eq!(rerun("check", &with), "chough change check");
+    }
+
+    #[test]
+    fn affected_paths_notice_reports_replacement_and_missing_paths() {
+        let dir = tempfile::tempdir().unwrap();
+        let root = dir.path();
+        std::fs::create_dir_all(root.join("src")).unwrap();
+        std::fs::write(root.join("src/lib.rs"), "").unwrap();
+
+        // Replacing existing declared paths emits a clear count note.
+        std::fs::create_dir_all(root.join(".specsync/changes/demo")).unwrap();
+        std::fs::write(
+            root.join(".specsync/changes/demo/state.json"),
+            r#"{"affected_paths":["src/a.rs","src/b.rs"]}"#,
+        )
+        .unwrap();
+        let args = ["change", "answer", "demo", "affected_paths", "src/lib.rs"].map(String::from);
+        let ctx = affected_paths_context(root, "answer", &args).unwrap();
+        assert_eq!(ctx.previous_count, 2);
+        assert_eq!(
+            affected_paths_notice(root, &ctx).as_deref(),
+            Some("chough: replaced 2 declared affected_paths with 1 path(s)")
+        );
+
+        // No previously declared paths + nonexistent probe path warns.
+        std::fs::write(
+            root.join(".specsync/changes/demo/state.json"),
+            r#"{"affected_paths":[]}"#,
+        )
+        .unwrap();
+        let probe = ["change", "answer", "demo", "affected_paths", "x"].map(String::from);
+        let ctx = affected_paths_context(root, "answer", &probe).unwrap();
+        assert_eq!(ctx.previous_count, 0);
+        let warning = affected_paths_notice(root, &ctx).unwrap();
+        assert!(warning.contains("warning:"), "{warning}");
+        assert!(warning.contains("exist on disk"), "{warning}");
+
+        // No previously declared paths + existing path emits nothing.
+        let valid = ["change", "answer", "demo", "affected_paths", "src/lib.rs"].map(String::from);
+        let ctx = affected_paths_context(root, "answer", &valid).unwrap();
+        assert_eq!(affected_paths_notice(root, &ctx), None);
+
+        // Other questions produce no context.
+        let other = ["change", "answer", "demo", "constraints", "none"].map(String::from);
+        assert!(affected_paths_context(root, "answer", &other).is_none());
     }
 }
