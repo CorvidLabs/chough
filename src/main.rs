@@ -1531,7 +1531,7 @@ fn next(root: &Path, environment: Option<&str>, as_json: bool) -> Result<String>
     let modules = match session {
         Session::V2(checkpoint) => &checkpoint.modules,
     };
-    let view = json!({
+    let mut view = json!({
         "schema_version": 1,
         "view": "next",
         "objective": cut(session.objective()),
@@ -1616,6 +1616,12 @@ fn next(root: &Path, environment: Option<&str>, as_json: bool) -> Result<String>
         "full_view": "chough status",
         "truncated": false,
     });
+    if let Some((session_id, branch)) = sessions::picked_from_branch(root) {
+        view["session_branch"] = json!({
+            "session": session_id,
+            "branch": cut(&branch),
+        });
+    }
     let phase = std::time::Instant::now();
     let output = if as_json {
         fit(view, |view| {
@@ -1661,6 +1667,13 @@ fn next_text(view: &Value) -> String {
         other => other.to_string(),
     };
     let mut lines = vec![format!("Objective: {}", text(&view["objective"]))];
+    if let Some(picked) = view.get("session_branch").filter(|value| value.is_object()) {
+        lines.push(format!(
+            "Session: {} (from branch {})",
+            text(&picked["session"]),
+            text(&picked["branch"])
+        ));
+    }
     // REQ-cli-007 (#353): the session's pull request, when it has one.
     if let Some(pr) = view["pr"].as_str() {
         lines.push(format!("PR: {pr}"));

@@ -3653,3 +3653,125 @@ observed: 2026-12-10T06:16:55Z\n\
     assert_eq!(fixture.read(&extra_path), extra_body);
     assert_eq!(fixture.read(&nested_path), nested_body);
 }
+
+/// REQ-cli-037 (CorvidLabs/jackdaw#368): on a non-default git branch with no local
+/// active-session pointer and multiple open sessions, `chough next` and session
+/// resolution automatically pick up the unique open unfinished session touched on
+/// that branch (uncommitted or committed in `merge-base..HEAD`), without writing the
+/// pointer.
+#[test]
+fn feature_branch_picks_up_its_unique_open_session_without_a_pointer() {
+    let fixture = Fixture::new();
+    fixture.ok(&["session", "new", "alpha", "--objective", "Ship alpha"]);
+    fixture.commit("open session alpha on main");
+
+    fixture.git(&["checkout", "-b", "feat/beta"]);
+    fixture.ok(&["session", "new", "beta", "--objective", "Ship beta"]);
+    let beta = fixture.active_id();
+    std::fs::remove_file(fixture.root().join(".chough/local/active-session")).unwrap();
+
+    // Uncommitted session on the feature branch is picked up automatically.
+    let next_json = fixture.ok(&["next", "--json"]);
+    assert_eq!(next_json["objective"], "Ship beta", "{next_json:#}");
+    assert_eq!(
+        next_json["session_branch"]["session"], beta,
+        "{next_json:#}"
+    );
+    assert_eq!(
+        next_json["session_branch"]["branch"], "feat/beta",
+        "{next_json:#}"
+    );
+    assert!(
+        !fixture.exists(".chough/local/active-session"),
+        "branch pickup must not write the local pointer"
+    );
+
+    let next_out = fixture.run(&["next"]);
+    assert!(
+        next_out.status.success(),
+        "{}",
+        String::from_utf8_lossy(&next_out.stderr)
+    );
+    let next_text = String::from_utf8_lossy(&next_out.stdout);
+    assert!(next_text.contains("Objective: Ship beta"), "{next_text}");
+    assert!(
+        next_text.contains(&format!("Session: {beta} (from branch feat/beta)")),
+        "{next_text}"
+    );
+
+    // After committing the session on the feature branch, `merge-base..HEAD` still picks it up.
+    fixture.commit("open session beta on feat/beta");
+    let next_committed = fixture.ok(&["next", "--json"]);
+    assert_eq!(
+        next_committed["objective"], "Ship beta",
+        "{next_committed:#}"
+    );
+    assert_eq!(
+        next_committed["session_branch"]["session"], beta,
+        "{next_committed:#}"
+    );
+    assert_eq!(
+        next_committed["session_branch"]["branch"], "feat/beta",
+        "{next_committed:#}"
+    );
+    let list = fixture.ok(&["session", "list"]);
+    assert_eq!(list["active"], beta, "{list:#}");
+}
+
+/// REQ-cli-037 (CorvidLabs/jackdaw#368): when a feature branch touches two open
+/// sessions and there is no active pointer, Chough never guesses and refuses with
+/// every way on.
+#[test]
+fn feature_branch_touching_two_open_sessions_still_refuses_without_a_pointer() {
+    let fixture = Fixture::new();
+    fixture.ok(&["session", "new", "alpha", "--objective", "Ship alpha"]);
+    fixture.commit("open session alpha on main");
+
+    fixture.git(&["checkout", "-b", "feat/two"]);
+    fixture.ok(&["session", "new", "beta", "--objective", "Ship beta"]);
+    fixture.ok(&["session", "new", "gamma", "--objective", "Ship gamma"]);
+    fixture.commit("open two sessions on feat/two");
+    std::fs::remove_file(fixture.root().join(".chough/local/active-session")).unwrap();
+
+    let output = fixture.run(&["next"]);
+    let error = String::from_utf8_lossy(&output.stderr).into_owned();
+    assert_eq!(output.status.code(), Some(1), "{error}");
+    for hint in [
+        "3 open sessions and no active pointer",
+        "`chough session use <id>`",
+        "`chough session new <key>`",
+        "`chough session close <id> --reason <why>`",
+    ] {
+        assert!(error.contains(hint), "expected {hint:?} in {error}");
+    }
+}
+
+/// REQ-cli-037 (CorvidLabs/jackdaw#368): on the default branch itself with two open
+/// sessions and no active pointer, branch-aware pickup is skipped so Chough still
+/// refuses with every way on, even when one session is uncommitted.
+#[test]
+fn default_branch_with_two_open_sessions_still_refuses_without_a_pointer() {
+    let fixture = Fixture::new();
+    fixture.ok(&["session", "new", "alpha", "--objective", "Ship alpha"]);
+    fixture.commit("open session alpha on main");
+
+    fixture.ok(&["session", "new", "beta", "--objective", "Ship beta"]);
+    std::fs::remove_file(fixture.root().join(".chough/local/active-session")).unwrap();
+
+    for step in ["uncommitted on main", "committed on main"] {
+        let output = fixture.run(&["next"]);
+        let error = String::from_utf8_lossy(&output.stderr).into_owned();
+        assert_eq!(output.status.code(), Some(1), "{step}: {error}");
+        for hint in [
+            "2 open sessions and no active pointer",
+            "`chough session use <id>`",
+            "`chough session new <key>`",
+            "`chough session close <id> --reason <why>`",
+        ] {
+            assert!(error.contains(hint), "{step}: expected {hint:?} in {error}");
+        }
+        if step == "uncommitted on main" {
+            fixture.commit("open session beta on main");
+        }
+    }
+}

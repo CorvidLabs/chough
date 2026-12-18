@@ -1,0 +1,16 @@
+{
+  "schema_version": 2,
+  "change_id": "fix-512",
+  "reviewer": "antigravity-agent",
+  "provenance": {
+    "schema_version": 1,
+    "provider": "github_actions_check",
+    "required_check": "SpecSync scoped review"
+  },
+  "verdict": "pass",
+  "implementation_commit": "3adb5aab0cf27f8c0b6a7b54ad17a4e675823a44",
+  "contract_digest": "39fc7447077948b1e2aca02a78050cfd8d5bd2b58fc1648702747cd70e20e44d",
+  "execution_digest": "9fe122dc580d8893a07e57c6aba5bee7819447db65b009a57919ca4a660a1605",
+  "workspace_digest": "9fab8c6ae6f1222d7cb630d9c8b402608aa5fe76075e82ceb2a991a23d07b8b8",
+  "timestamp": 1797603979
+}
