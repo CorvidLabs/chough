@@ -1,0 +1,42 @@
+{
+  "approvals": [
+    {
+      "gate": "definition",
+      "actor": "antigravity-agent",
+      "timestamp": 1797563614,
+      "digest": "ab17e3308e365cf4a209e36344e4fb9be3167b8d3550a5390b752aeeadea0bb2",
+      "note": null,
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "fix-509-511-ready",
+        "title": "Fix-509-511-ready",
+        "description": "fix-509-511-ready",
+        "kind": "bug_fix",
+        "affected_specs": [
+          "cli"
+        ],
+        "affected_paths": [
+          "changelog.d/2026-12-18-fix-509-511-ready.md",
+          "src/change.rs",
+          "src/ready.rs",
+          "tests/ready.rs"
+        ],
+        "no_spec_change": true,
+        "no_spec_change_rationale": "CLI UX and pre-approval advisory improvements in chough change ready and chough change answer without changing canonical specs",
+        "acceptance_criteria": [
+          "1. chough change ready rewrites all occurrences of specsync change answer and specsync change approve in Fix lines to chough change answer and chough change approve. 2. chough change answer <id> affected_paths prints a clear stderr note when replacing existing declared paths and warns when none of the supplied paths exist on disk and none were previously declared. 3. chough change ready emits pre-approval companion-path warnings for skills/chough-workflow/, uncovered src/*.rs files, and requirement deltas referenced in tests/spec_split.rs without false positives."
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "no",
+          "constraints": "none",
+          "public_contract": "no"
+        }
+      },
+      "approved_delta_digests": {},
+      "approved_delta_bases": {}
+    }
+  ],
+  "reopenings": []
+}
