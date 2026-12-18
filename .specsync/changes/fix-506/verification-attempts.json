@@ -73,6 +73,27 @@
         "REQ-history-002",
         "REQ-reporting-001"
       ]
+    },
+    {
+      "timestamp": 1797561094,
+      "commit": "ddb8ac7d7901f31523eb083394ef050ed6faa75d",
+      "contract_digest": "da5b9b7f69e31c6e98eff2a2ffbf291afae76d808f86f83cc3ee59657d93aae5",
+      "execution_digest": "7be6f6321b962b189285d5a5e050a9bb7e0d88891fb283919b84af2ba0bb0040",
+      "workspace_digest": "e11e6cb785d198c5b0225e0adb4ea434c9baa1e55105790727b97bd06236f8af",
+      "passed": true,
+      "commands": [
+        {
+          "command": "specsync check --spec cli --spec history --spec reporting",
+          "success": true,
+          "exit_code": 0
+        }
+      ],
+      "requirement_ids": [
+        "REQ-cli-030",
+        "REQ-cli-081",
+        "REQ-history-002",
+        "REQ-reporting-001"
+      ]
     }
   ]
 }

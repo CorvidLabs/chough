@@ -7,10 +7,11 @@
   "title": "Fix 506",
   "description": "fix 506",
   "kind": "bug_fix",
-  "state": "approved",
+  "state": "verifying",
+  "canonical_applied": true,
   "base_commit": "1d0f3179ddf15ac24b9fd1218ad44e7630109c3e",
   "created_at": 1797558605,
-  "updated_at": 1797561089,
+  "updated_at": 1797561095,
   "affected_specs": [
     "cli",
     "history",
