@@ -3014,9 +3014,6 @@ fn cases_check_names_a_conflict_marker_in_a_definition() {
     );
 }
 
-/// REQ-cli-009, REQ-cli-055 (#339): a case definition that parses as TOML may quote a
-/// conflict marker inside a string, as before #339; markers count only in a definition
-/// Git left unparsable. `cases check` accepts it, and doctor reports no conflict in it.
 #[cfg(unix)]
 #[test]
 fn a_missing_required_field_points_at_the_skill_template() {
@@ -3044,6 +3041,9 @@ fn a_missing_required_field_points_at_the_skill_template() {
     );
 }
 
+/// REQ-cli-009, REQ-cli-055 (#339): a case definition that parses as TOML may quote a
+/// conflict marker inside a string, as before #339; markers count only in a definition
+/// Git left unparsable. `cases check` accepts it, and doctor reports no conflict in it.
 #[cfg(unix)]
 #[test]
 fn a_valid_case_definition_may_quote_a_marker_in_a_string() {
