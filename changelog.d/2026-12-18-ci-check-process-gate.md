@@ -1,0 +1,1 @@
+- Add `chough ci check` reusable CI process gate verifying Chough session, SpecSync change, and existing HI criterion ID coverage on code/config diffs, with docs-only pass, explicit `--waived-by`/`--waiver-reason` waivers, `.chough/policy.toml` support, and `--json` output (Refs CorvidLabs/jackdaw#368).

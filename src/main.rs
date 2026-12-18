@@ -22,6 +22,7 @@ mod bugs;
 mod cases;
 mod change;
 mod checkpoint;
+mod ci;
 mod context;
 mod direct_writes;
 mod doctor;
@@ -229,6 +230,12 @@ enum Commands {
     /// Find the Chough debt that stops a fresh worktree from entering Chough; `--fix`
     /// fixes it, and decision fixes also need `--reason` (DRIVE-17).
     Doctor(Box<doctor::DoctorArgs>),
+    /// Reusable CI process gates (`check` verifies session, SpecSync change, and HI
+    /// criterion coverage on code/config diffs, REQ-cli-082).
+    Ci {
+        #[command(subcommand)]
+        command: ci::CiCommand,
+    },
 }
 
 /// The command line, parsed. A usage error is printed as the argument parser words it,
@@ -345,6 +352,7 @@ fn run() -> Result<()> {
             ..
         } => true,
         Commands::Checkpoint(args) => args.only_shows(),
+        Commands::Ci { .. } => true,
         _ => false,
     } {
         checkpoint::reads_only();
@@ -370,6 +378,7 @@ fn run() -> Result<()> {
                 | Commands::Migrate(_)
                 | Commands::Skill { .. }
                 | Commands::Doctor(_)
+                | Commands::Ci { .. }
                 | Commands::Inbox {
                     command: sessions::InboxCommand::Add { .. }
                 }
@@ -520,6 +529,11 @@ fn run() -> Result<()> {
         Commands::Gate { command } => gates::run(&root, command)?,
         Commands::Doctor(args) => {
             if doctor::run(&root, *args)? {
+                std::process::exit(1);
+            }
+        }
+        Commands::Ci { command } => {
+            if ci::run(&root, command)? {
                 std::process::exit(1);
             }
         }

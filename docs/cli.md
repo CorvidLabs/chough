@@ -102,6 +102,7 @@ Chough prints its help with `--help` or `-h` on every command, and `chough -V` a
 | `doctor [--dry-run\|--fix] [--reason R] [--close KEY]... [--leaks]` | Finds and fixes the Chough debt that stops a fresh worktree from entering Chough. `--leaks` reports only the `leak` and `oversize` findings, changes nothing and exits 1 on any, for the verify lane's `leaks` step. See [Doctor](#doctor). |
 | `gate list\|record` | Numbers the open human gates, each with a one-screen summary and its digest, and records one relayed reply for listed gates only, with `--verdict` or `--no-native` for a gate that drives a native step. See [Gate lists](#gate-lists). |
 | `change new\|answer\|check\|status\|ready\|approve\|ship` | Runs SpecSync's change new, answer, check (with `--commit`) or status step in `--root` and passes its output, refusals and exit code through unchanged, except `status`, which adds `summary.approval_basis` (`relayed` or `direct`) and `summary.approval_relayed_by` when the reply's `recorded_claims` include a definition approval; `ready` lists everything still missing before approval and names each fix, writing nothing, and when a definition approval is recorded prints `Approved by <name>, relayed by <recorder>` or `Approved by <name> (direct)`; `approve` records a relayed human approval of the change definition, carrying who decided, their words, the citation and the recording agent in SpecSync's note, and refuses before SpecSync runs without them; `ship` checks first, runs the human's review when the gate drives one, ships, then closes the review gate with its relay and moves to done. See [SpecSync change steps](#specsync-change-steps). |
+| `ci check [--base REF] [--code-path PREFIX]... [--waived-by ACTOR --waiver-reason TEXT] [--json]` | Read-only CI process gate: verifies that a diff touching product code or configuration carries a Chough session, a SpecSync change (when `.specsync/` exists), and a cited existing HI criterion ID (when `hi/` or `INTENT.md` exists). Passes docs-only diffs and explicit waivers; exits 1 listing missing requirements on failure. See [CI process gate](#ci-process-gate). |
 
 ## Backfilled moves
 
@@ -2463,5 +2464,38 @@ qualification even when the reporting command exits zero; a sum of zero complete
 native calls is not zero native work. Request-local case reuse alone does not fix
 expensive native authentication, and authenticated archived reuse never proves that a
 later live gate or native check passed.
+
+## CI process gate
+
+`chough ci check [--base REF] [--code-path PREFIX]... [--waived-by ACTOR --waiver-reason TEXT] [--json]`
+is a read-only CI check that inspects `merge-base(<base>, HEAD)..HEAD` and verifies that
+pull requests touching product code or configuration carry the repository's process
+records (REQ-cli-082).
+
+- `--base REF`: base Git ref to diff against. When omitted, Chough checks `origin/HEAD`,
+  `origin/main`, `main`, `origin/master` and `master` in order.
+- `--code-path PREFIX` (repeatable): explicit path prefixes treated as product code or
+  configuration. When omitted, Chough reads `code_paths` and `ignore_paths` from
+  `.chough/policy.toml` (top-level or under `[ci]`) if present, and otherwise treats any
+  changed path outside `docs/**`, `*.md`, `knowledge/**`, `changelog.d/**`, `.chough/**`,
+  `.specsync/**`, `hi/**` and `specs/**` as code or configuration.
+- When no code or configuration files changed, the command exits 0 with mode `docs-only`.
+- When code or configuration files changed, the command passes (exit 0, mode `verified`)
+  only when all applicable records are present:
+  1. At least one Chough session file added or modified
+     (`.chough/sessions/*/session.md` or `.chough/archive/sessions/*.md`).
+  2. When `.specsync/` exists in the repository, at least one SpecSync change added,
+     modified or archived (`.specsync/changes/**` or `.specsync/archive/changes/**`).
+  3. When `hi/` or `INTENT.md` exists in the repository, at least one existing HI
+     criterion ID (`[A-Z][A-Z0-9_-]*-[0-9]+(\.[a-z0-9]+)*`) cited in the touched session
+     or change files.
+  Otherwise it prints each missing requirement and exits 1 (mode `failed`).
+- `--waived-by ACTOR` and `--waiver-reason TEXT`: explicit escape hatch for CI workflows
+  (for example after verifying a `process-waiver` label actor through the GitHub API).
+  Both flags must be non-empty when either is given; a complete waiver prints the waiver
+  and exits 0 (mode `waived`), while a partial or blank waiver exits 1.
+- `--json`: prints a JSON object with `passed`, `mode` (`docs-only`, `verified`,
+  `waived` or `failed`), `base`, `touched_code`, `sessions`, `changes`, `hi_ids`,
+  `missing` and `waiver`.
 
 See the [walkthrough](walkthrough.md) and [exercises](exercises/feature-bug-loop.md).
