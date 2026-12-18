@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "workflow_version": 2,
+  "workflow_origin_version": 2,
+  "id": "fix-506",
+  "slug": "fix-506",
+  "title": "Fix 506",
+  "description": "fix 506",
+  "kind": "bug_fix",
+  "state": "draft",
+  "base_commit": "1d0f3179ddf15ac24b9fd1218ad44e7630109c3e",
+  "created_at": 1797558605,
+  "updated_at": 1797558745,
+  "affected_specs": [
+    "cli",
+    "history",
+    "reporting"
+  ],
+  "affected_paths": [
+    "src/checkpoint.rs",
+    "src/stage.rs",
+    "src/timing.rs",
+    "src/change.rs",
+    "src/main.rs",
+    "src/drift.rs",
+    "src/history.rs",
+    "tests/checkpoint.rs",
+    "tests/gates.rs",
+    "tests/change.rs",
+    "tests/history.rs",
+    "tests/cli.rs",
+    "docs/cli.md",
+    "docs/architecture.md",
+    "skills/chough-workflow/references/checkpoint.md",
+    "skills/chough-workflow/references/accept.md",
+    ".agents/skills/chough-workflow/references/checkpoint.md",
+    ".agents/skills/chough-workflow/references/accept.md",
+    "changelog.d/2026-12-18-fix-506.md",
+    ".chough/cases/cli.gate-move.cases.toml"
+  ],
+  "no_spec_change": false,
+  "no_spec_change_rationale": null,
+  "acceptance_criteria": [
+    "A session whose native change is approved, implementing or verifying while its stage lags behind is told so by chough change approve, chough change check and chough next, naming the stage advance or the gate to move; checkpoint --awaiting-human with --drives approve or review refuses without --holds when the current stage is not plan or accept respectively; checkpoint --move-gate re-homes an open gate to another stage and native step without closing it, logged as a gate-moved Timeline entry; the issue's repro gets out with --move-gate and stage advance and no withdrawal"
+  ],
+  "selected_artifacts": [
+    "context",
+    "testing",
+    "tasks",
+    "design",
+    "requirements",
+    "docs",
+    "research",
+    "plan"
+  ],
+  "dependencies": [],
+  "answers": {
+    "architecture_risk": "yes",
+    "constraints": "REQ-cli-030: no flag or reason bypasses an open gate, so moving a gate keeps it open and never records a human decision; REQ-history-002: the Timeline is append-only; #237: a gate that holds a later stage never refuses an earlier move",
+    "public_contract": "yes"
+  }
+}
