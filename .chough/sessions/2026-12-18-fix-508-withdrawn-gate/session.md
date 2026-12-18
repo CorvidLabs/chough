@@ -5,7 +5,7 @@ aliases: [fix-508-withdrawn-gate]
 objective: Mark gates cleared by --clear-awaiting-human as withdrawn in Timeline so they never read as human decisions (#508)
 intent_scope: ""
 modules: []
-stage: accept
+stage: done
 stage_status: active
 iteration: 1
 callers: []
@@ -77,4 +77,23 @@ Mark gates cleared by --clear-awaiting-human as withdrawn in Timeline so they ne
   - native_change: fix-508-withdrawn-gate
   - gate: native:approved
   - revision: ec22503441e242bb6118c567fb3f561e8aff0ce0
+  - by: unknown agent (hc t1x6)
+- 2026-12-18T03:23:29Z · direct-native-write · accept → accept · fix-508-withdrawn-gate's lifecycle records changed outside Chough: state.json changed, review.json added, review-attempts.json added, verification.json added, verification-attempts.json added; state approved → verifying ^t-d7691e
+  - native_change: fix-508-withdrawn-gate
+  - revision: 1b1c1dc6b9798db568af3ecb0d3fbea27807c8f6
+  - direct_write:
+    - change: fix-508-withdrawn-gate
+    - files:
+      - state.json: changed
+      - review.json: added
+      - review-attempts.json: added
+      - verification.json: added
+      - verification-attempts.json: added
+    - before_state: approved
+    - after_state: verifying
+  - by: unknown agent (hc t1x6)
+- 2026-12-18T03:23:29Z · advance · accept → done · native:archived ^t-417e2a
+  - native_change: fix-508-withdrawn-gate
+  - gate: native:archived
+  - revision: 1b1c1dc6b9798db568af3ecb0d3fbea27807c8f6
   - by: unknown agent (hc t1x6)
