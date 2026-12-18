@@ -1,0 +1,65 @@
+{
+  "approvals": [
+    {
+      "gate": "definition",
+      "actor": "antigravity-agent",
+      "timestamp": 1797555136,
+      "digest": "d133eb4df72bcd0ca5d5074393809228f5fe9c4afc7b01197e32636171d82492",
+      "note": null,
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "fix-w4-busy-ready-help",
+        "title": "Fix-w4-busy-ready-help",
+        "description": "fix-w4-busy-ready-help",
+        "kind": "bug_fix",
+        "affected_specs": [
+          "cli",
+          "history",
+          "records",
+          "reporting"
+        ],
+        "affected_paths": [
+          "changelog.d/2026-12-17-fix-w4-busy-ready-help.md",
+          "src/bugs.rs",
+          "src/cases.rs",
+          "src/checkpoint.rs",
+          "src/doctor.rs",
+          "src/journal.rs",
+          "src/main.rs",
+          "src/migrate.rs",
+          "src/prefs.rs",
+          "src/ready.rs",
+          "src/sessions.rs",
+          "src/stage.rs",
+          "src/timing.rs",
+          "tests/cases.rs",
+          "tests/cli.rs",
+          "tests/next.rs",
+          "tests/ready.rs"
+        ],
+        "no_spec_change": true,
+        "no_spec_change_rationale": "Cherry-pick 9 Wave 4 bug fixes and CLI help documentation completions with no canonical spec changes.",
+        "acceptance_criteria": [
+          "Busy refusals name actual write targets (#352); test-stage advice says 'this work' when no native change is recorded; change ready exempts SpecSync 6.4.x init/adopt baseline files; cases check missing-field refusal points at cases.toml template; all CLI help flags are documented; cargo fmt, clippy, and tests pass."
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "no",
+          "constraints": "none",
+          "public_contract": "no"
+        }
+      },
+      "approved_delta_digests": {},
+      "approved_delta_bases": {}
+    },
+    {
+      "gate": "finalization",
+      "actor": "specsync:finalization",
+      "timestamp": 1797555508,
+      "digest": "1d14a792563676550b18a173b9d585af91760037c40c21692cb46399af47228d",
+      "note": "Same-PR finalization closing digest"
+    }
+  ],
+  "reopenings": []
+}

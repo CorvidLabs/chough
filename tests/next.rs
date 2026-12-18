@@ -2402,6 +2402,13 @@ fn next_at_test_names_the_required_lane() {
         !text.contains("required lane"),
         "no lane is set, so the advice names none: {text}"
     );
+    // No native change is recorded, so the advice names the work, not a change
+    // (live dogfood, 2026-12-17).
+    assert!(
+        text.contains("Select the cases this work affects"),
+        "{text}"
+    );
+    assert!(!text.contains("this change affects"), "{text}");
     fixture.write(
         "fledge.toml",
         "[tasks]\ntest = \"cargo test\"\n\n[lanes.verify]\ntasks = [\"test\"]\n",

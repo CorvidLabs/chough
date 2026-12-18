@@ -3014,6 +3014,33 @@ fn cases_check_names_a_conflict_marker_in_a_definition() {
     );
 }
 
+#[cfg(unix)]
+#[test]
+fn a_missing_required_field_points_at_the_skill_template() {
+    let fixture = Fixture::new();
+    fixture.stubs();
+    fixture.init();
+    // A first definition authored from memory misses required fields; the refusal
+    // names the first and points at the complete template instead of making the
+    // author iterate one field per run (live case authoring, 2026-12-17).
+    fixture.write(
+        ".chough/cases/cli.cases.toml",
+        &format!(
+            "{HEADER}\n[[case]]\nid = \"TC-cli-0001\"\ntitle = \"Case\"\nstatus = \"active\"\n"
+        ),
+    );
+    let refused = fixture.fails(&["cases", "check"]);
+    assert!(
+        refused.contains("invalid chough-testing definition"),
+        "{refused}"
+    );
+    assert!(refused.contains("missing field"), "{refused}");
+    assert!(
+        refused.contains("templates/cases.toml"),
+        "the refusal points at the template: {refused}"
+    );
+}
+
 /// REQ-cli-009, REQ-cli-055 (#339): a case definition that parses as TOML may quote a
 /// conflict marker inside a string, as before #339; markers count only in a definition
 /// Git left unparsable. `cases check` accepts it, and doctor reports no conflict in it.

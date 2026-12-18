@@ -792,11 +792,25 @@ fn path_findings(root: &Path, change: &Change) -> Vec<Finding> {
 
 /// SpecSync's own files (#406), exempt unconditionally since
 /// REQ-cli-ready-bootstrap-1: the first change's records commit tracks them
-/// mid-change, so a tracking condition re-flagged them and grew the fix line.
-const SPECSYNC_OWN: [&str; 2] = [
+/// mid-change, so a tracking condition re-flagged them and grew the fix line. SpecSync
+/// 6.4.x's own `init` and `change adopt` baseline writes join them (live dogfood,
+/// 2026-12-17): flagging them pushed the baseline into every first change's
+/// affected_paths fix line.
+const SPECSYNC_OWN: [&str; 8] = [
     ".specsync/change.lock",
     ".specsync/workflow-v2-baseline.json",
+    ".specsync/config.toml",
+    ".specsync/sdd.json",
+    ".specsync/version",
+    ".specsync/bootstrap.json",
+    ".specsync/adoption-report.json",
+    ".specsync/.gitignore",
 ];
+
+/// Folders SpecSync's `init` and `change adopt` write under `.specsync/` (#444-era
+/// dogfood): the adoption archive and the lifecycle states are SpecSync's own, never a
+/// change's product surface.
+const SPECSYNC_OWN_PREFIXES: [&str; 2] = [".specsync/archive/", ".specsync/lifecycle/"];
 
 /// Chough's own bootstrap surface (REQ-cli-ready-bootstrap-1): what `chough init` and
 /// the lifecycle write, never a change's product surface. The dogfood runs of
@@ -828,6 +842,9 @@ fn specsync_own(path: &str) -> bool {
     // commit of the first change tracks both mid-change, and flagging them after that
     // commit is the growth loop the dogfood runs hit. They are SpecSync's own writes.
     SPECSYNC_OWN.contains(&path)
+        || SPECSYNC_OWN_PREFIXES
+            .iter()
+            .any(|prefix| path.starts_with(prefix))
 }
 
 /// What the other active changes hold (#406): each one's own folder under

@@ -154,10 +154,13 @@ pub(super) enum CasesCommand {
     List,
     /// Select the cases affected by criteria, requirements or paths.
     Select {
+        /// A criterion family ID the case cites, such as TOB-3.
         #[arg(long = "criterion")]
         criteria: Vec<String>,
+        /// A requirement ID the case cites, such as REQ-cli-001.
         #[arg(long = "requirement")]
         requirements: Vec<String>,
+        /// A changed path the case's paths cover, such as src/.
         #[arg(long = "path")]
         paths: Vec<String>,
         /// Add a relevant optional track: copy-localization or design-qa.
@@ -257,8 +260,21 @@ pub(super) fn load(root: &Path) -> Result<Vec<Located>> {
                 "{file} line {line} holds the Git conflict marker `{marker}`; resolve the conflict by hand, then run `chough cases check` again"
             );
         }
-        let parsed: CaseFile = toml::from_str(&text)
-            .with_context(|| format!("{file}: invalid chough-testing definition"))?;
+        let parsed: CaseFile = match toml::from_str(&text) {
+            Ok(parsed) => parsed,
+            Err(error) => {
+                // A first definition usually misses a required field, and the parser
+                // names them one at a time; the pointer ends the iteration loop in
+                // one refusal (live case authoring, 2026-12-17).
+                if error.to_string().contains("missing field") {
+                    bail!(
+                        "{file}: invalid chough-testing definition: {error:#}; a complete definition to copy is the workflow skill's templates/cases.toml"
+                    );
+                }
+                return Err(anyhow::Error::new(error)
+                    .context(format!("{file}: invalid chough-testing definition")));
+            }
+        };
         ensure!(
             parsed.profile == PROFILE,
             "{file}: unsupported profile {}; expected {PROFILE}",

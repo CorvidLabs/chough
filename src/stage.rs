@@ -1819,10 +1819,17 @@ pub(super) fn assess(
             // REQ-cli-038 (FLOW-15): native verification alone is not test evidence.
             // #76: name how to select and run the cases, and record a failure as a bug.
             // The change links no requirements, so the gate has nothing to name and
-            // the advice stands as it was.
+            // the advice stands as it was. A session with no native change recorded has
+            // no change to affect, so the advice names the work (live dogfood,
+            // 2026-12-17).
+            let subject = if session.native_change.is_none() {
+                "work"
+            } else {
+                "change"
+            };
             Action {
                 action: format!(
-                    "Continue test: {next}Select the cases this change affects with `chough cases select --requirement <id>` (or --criterion, --path), run each with `chough cases run <case-id> --environment <env>`, and record a failed run with `chough bug add`.{lane_hint}"
+                    "Continue test: {next}Select the cases this {subject} affects with `chough cases select --requirement <id>` (or --criterion, --path), run each with `chough cases run <case-id> --environment <env>`, and record a failed run with `chough bug add`.{lane_hint}"
                 ),
                 reason: "Recorded test evidence is needed before accept: run the affected cases or record a manual result with `chough evidence add`; native verification is not product proof.".into(),
                 command: Some("chough cases run <case-id> --environment <env>".into()),

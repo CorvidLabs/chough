@@ -82,9 +82,13 @@ pub(super) fn run(root: &Path, command: JournalCommand) -> Result<()> {
             // REQ-cli-040 (#272): a post and the feed rebuilt from every post are one
             // save, so a concurrent `journal add` rebuilds from the latest posts. The
             // lock is taken even with no `.chough/` yet: `journal add` writes in such a
-            // project too, where `sessions::lock_project` would take none.
-            crate::checkpoint::lock_checkpoint(root)?;
+            // project too, where `sessions::lock_project` would take none. A busy
+            // refusal names the journal folder, not a session checkpoint (#352 s3).
             let dir = crate::library::enabled_dir(root)?;
+            crate::checkpoint::lock_checkpoint_writing(
+                root,
+                &format!("{}/journal/", dir_of(&dir)),
+            )?;
             ensure!(
                 body.len() <= BODY_LIMIT,
                 "the body is {} bytes; a journal post holds at most {BODY_LIMIT}, so say less and link the record that holds the rest",

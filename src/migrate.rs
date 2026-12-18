@@ -485,9 +485,10 @@ pub(super) fn run(root: &Path, args: MigrateArgs) -> Result<()> {
     // REQ-records-009 (#378): an apply holds the writer lock from before it reads the
     // records it plans from until it has finished, so of two applies of one digest the
     // second finds nothing left to migrate. The Git-ignored lock file is not a write of
-    // the migration.
+    // the migration. A busy refusal names the records folder the apply rewrites, not a
+    // session checkpoint (#352 s3 class).
     if args.apply.is_some() {
-        crate::checkpoint::lock_checkpoint(root)?;
+        crate::checkpoint::lock_checkpoint_writing(root, ".chough/")?;
     }
     let (plan, digest) = plan_with_a_free_receipt(root)?;
     match args.apply {

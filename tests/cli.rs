@@ -3847,6 +3847,105 @@ fn checkpoint_help_names_the_eleven_list_valued_flags() {
     }
 }
 
+/// `chough consent grant --help` documents its key and source like every other documented
+/// argument; both printed no description before.
+#[test]
+fn consent_grant_help_documents_its_key_and_source() {
+    let fixture = Fixture::new();
+    let output = fixture.run(&["consent", "grant", "--help"]);
+    assert!(
+        output.status.success(),
+        "stderr: {}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    let stdout = String::from_utf8_lossy(&output.stdout);
+    assert!(
+        stdout.contains("The consent to grant"),
+        "consent grant --help does not describe <KEY>:\n{stdout}"
+    );
+    assert!(
+        stdout.contains("this consent comes from"),
+        "consent grant --help does not describe --source:\n{stdout}"
+    );
+}
+
+/// `chough pref unset --help` documents its --source like `pref set` does.
+#[test]
+fn pref_unset_help_documents_its_source() {
+    let fixture = Fixture::new();
+    let output = fixture.run(&["pref", "unset", "--help"]);
+    assert!(
+        output.status.success(),
+        "stderr: {}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    let stdout = String::from_utf8_lossy(&output.stdout);
+    assert!(
+        stdout.contains("this removal comes from"),
+        "pref unset --help does not describe --source:\n{stdout}"
+    );
+}
+
+/// The help sweep documented every blank input line: `consent revoke`, `bug search`,
+/// `bug show`, `bug report`, `bug merge` and `cases select` name their arguments.
+#[test]
+fn help_documents_every_swept_input() {
+    let fixture = Fixture::new();
+    let cases: Vec<(&[&str], &str)> = vec![
+        (&["consent", "revoke", "--help"], "The consent to withdraw"),
+        (&["bug", "search", "--help"], "listed first"),
+        (
+            &["bug", "show", "--help"],
+            "The bug's name or any of its aliases",
+        ),
+        (
+            &["bug", "report", "--help"],
+            "The bug's name or any of its aliases",
+        ),
+        (&["bug", "merge", "--help"], "The merge base (%O)"),
+        (
+            &["cases", "select", "--help"],
+            "A criterion family ID the case cites",
+        ),
+        (
+            &["checkpoint", "--help"],
+            "The next action `chough next` shows",
+        ),
+        (
+            &["checkpoint", "--help"],
+            "The native change this session drives",
+        ),
+        (
+            &["context", "--help"],
+            "Print the context as JSON instead of Markdown",
+        ),
+        (&["init", "--help"], "A module the first session covers"),
+        (
+            &["next", "--help"],
+            "observations recorded in this environment",
+        ),
+        (
+            &["status", "--help"],
+            "observations recorded in this environment",
+        ),
+        (&["timing", "--help"], "Print the report as JSON instead"),
+    ];
+    for (args, expected) in cases {
+        let output = fixture.run(args);
+        assert!(
+            output.status.success(),
+            "stderr: {}",
+            String::from_utf8_lossy(&output.stderr)
+        );
+        let stdout = String::from_utf8_lossy(&output.stdout);
+        assert!(
+            stdout.contains(expected),
+            "{:?} does not document {expected:?}:\n{stdout}",
+            args
+        );
+    }
+}
+
 /// The state `skill status` gives `file` in its first host, or in the host named `host`.
 fn skill_state(report: &Value, host: Option<&str>, file: &str) -> Value {
     report["hosts"]

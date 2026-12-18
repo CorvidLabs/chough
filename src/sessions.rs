@@ -525,6 +525,15 @@ pub(super) fn lock_project(root: &Path) -> Result<()> {
     Ok(())
 }
 
+/// `lock_project`, but a busy refusal names `target` (#352 s3) for writers whose
+/// record is not the session checkpoint.
+pub(super) fn lock_project_writing(root: &Path, target: &str) -> Result<()> {
+    if local_path(root, ".chough")?.is_dir() {
+        checkpoint::lock_checkpoint_writing(root, target)?;
+    }
+    Ok(())
+}
+
 /// `.chough/README.md`, the records tree's reading guide (REQ-records-002), written
 /// create-only by `chough init`; an existing one is kept. A fresh project has no folder
 /// kept from Chough 0.5.x, so this guide names none (t38n's round-4 F11); `chough
@@ -765,7 +774,9 @@ fn create_with_previous(
         modules.iter().all(|module| valid_module_name(module)),
         "invalid module name: use a module ID SpecSync accepts, such as cli or chat.service"
     );
-    lock_project(root)?;
+    // A busy refusal names the folder this creates, not another session's checkpoint
+    // (#352 s3 class).
+    lock_project_writing(root, ".chough/sessions/")?;
     let previous = active(root).ok();
     for id in open_ids(root)?.iter().chain(archived_ids(root)?.iter()) {
         let file = if local_path(root, &archive_file(id))?.is_file() {
@@ -858,7 +869,9 @@ pub(super) fn run(root: &Path, command: SessionCommand) -> Result<()> {
             print_json(&report)
         }
         SessionCommand::Use { key } => {
-            lock_project(root)?;
+            // `use` writes the active-session pointer, not a session's checkpoint
+            // (#352 s3 class).
+            lock_project_writing(root, ".chough/local/")?;
             ensure!(
                 enabled(root)?,
                 "no sessions; run `chough session new <key>`"

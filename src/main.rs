@@ -94,6 +94,7 @@ enum Commands {
         session: Option<String>,
         #[arg(long, default_value = "")]
         intent_scope: String,
+        /// A module the first session covers; repeat the flag for each one.
         #[arg(long = "module")]
         modules: Vec<String>,
         /// Agent host whose project skill directory receives the bundle (repeatable).
@@ -102,12 +103,14 @@ enum Commands {
     },
     /// Assemble bounded, deterministic session context from native sources.
     Context {
+        /// Print the context as JSON instead of Markdown.
         #[arg(long)]
         json: bool,
     },
     /// The full report, always printed as JSON: checkpoint, observations and native
     /// SpecSync status, without claiming approval.
     Status {
+        /// Show only observations recorded in this environment, for example `local`.
         #[arg(long)]
         environment: Option<String>,
         /// Accepted for compatibility; status always prints JSON.
@@ -117,6 +120,7 @@ enum Commands {
     /// The focused next action within 16384 bytes, from one native status read; text by
     /// default. `chough status` is the full view.
     Next {
+        /// Show only observations recorded in this environment, for example `local`.
         #[arg(long)]
         environment: Option<String>,
         /// Print the same fields as compact JSON (schema_version 1, view next).
@@ -572,7 +576,9 @@ fn init(
         draft.meta.aliases = vec![key.clone()];
         stage::log_start(root, &mut draft, &objective)?;
         checkpoint::render_counted(&draft)?;
-        checkpoint::lock_checkpoint(root)?;
+        // A busy refusal names the folder this creates, not another session's
+        // checkpoint (#352 s3 class).
+        checkpoint::lock_checkpoint_writing(root, ".chough/sessions/")?;
         ensure!(
             sessions::open_ids(root)?.is_empty(),
             "{OPEN_SESSION_REFUSAL}"

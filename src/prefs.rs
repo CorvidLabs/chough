@@ -76,6 +76,7 @@ pub(super) enum PrefCommand {
     /// Remove a standing preference so the default applies again.
     Unset {
         key: String,
+        /// The human statement or reference this removal comes from.
         #[arg(long)]
         source: String,
     },
@@ -87,12 +88,17 @@ pub(super) enum ConsentCommand {
     Show,
     /// Record consent for this objective only; it never becomes a standing preference.
     Grant {
+        /// The consent to grant: repeat-validation, monitoring or release.
         key: String,
+        /// The human statement or reference this consent comes from.
         #[arg(long)]
         source: String,
     },
     /// Withdraw a run consent.
-    Revoke { key: String },
+    Revoke {
+        /// The consent to withdraw: repeat-validation, monitoring or release.
+        key: String,
+    },
 }
 
 fn key_definition(key: &str) -> Result<(&'static [&'static str], &'static str)> {
@@ -217,9 +223,10 @@ pub(super) fn authorized(root: &Path, session: &Checkpoint, key: &str) -> Result
 pub(super) fn pref(root: &Path, command: PrefCommand) -> Result<()> {
     // REQ-cli-040, REQ-cli-069 (#330 review): `.chough/preferences.json` is a committed
     // record, so a write takes the writer lock before it reads, and refuses while a path
-    // under `.chough/` is unmerged, as every other writer does; `show` only reads.
+    // under `.chough/` is unmerged, as every other writer does; `show` only reads. A
+    // busy refusal names the preferences file, not a session checkpoint (#352 s3 class).
     if !matches!(command, PrefCommand::Show) {
-        crate::sessions::lock_project(root)?;
+        crate::sessions::lock_project_writing(root, ".chough/preferences.json")?;
     }
     let mut preferences = read_preferences(root)?;
     match command {

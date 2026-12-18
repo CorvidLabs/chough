@@ -432,6 +432,16 @@ fn chough_owned_bootstrap_files_are_not_outside_the_declared_paths() {
         ".chough/bugs/2026-12-14-a-bug.md",
         ".specsync/change.lock",
         ".specsync/workflow-v2-baseline.json",
+        // SpecSync 6.4.x's init and change adopt baseline (live dogfood, 2026-12-17):
+        // its own writes, never a first change's product surface.
+        ".specsync/config.toml",
+        ".specsync/sdd.json",
+        ".specsync/version",
+        ".specsync/bootstrap.json",
+        ".specsync/adoption-report.json",
+        ".specsync/.gitignore",
+        ".specsync/archive/changes/old/summary.md",
+        ".specsync/lifecycle/add-a-note.json",
         "hi/AGENTS.md",
         "hi/intent.md",
         "INTENT.md",
