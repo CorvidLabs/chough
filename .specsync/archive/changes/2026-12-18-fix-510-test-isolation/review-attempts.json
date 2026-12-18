@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "reviews": [
+    {
+      "schema_version": 2,
+      "change_id": "fix-510-test-isolation",
+      "reviewer": "antigravity-agent",
+      "provenance": {
+        "schema_version": 1,
+        "provider": "github_actions_check",
+        "required_check": "SpecSync scoped review"
+      },
+      "verdict": "pass",
+      "implementation_commit": "9b2aca218c5aa5d4259886bb79f49f8985cb4aab",
+      "contract_digest": "da2cbcbe0c104c779ffeb85b44883503b45ac33d30a7ff39e706f6ad1a500e3c",
+      "execution_digest": "8095e2856e8ef69cfa6f0704051768dc2ce296e890ab46e5194e0286a7570d07",
+      "workspace_digest": "6f1ec3d895e787d97b6a2f9b8329621781e05f1217bcd03008db3dd2c8616a9a",
+      "timestamp": 1797563767
+    }
+  ]
+}

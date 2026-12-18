@@ -7,11 +7,11 @@
   "title": "Fix-510-test-isolation",
   "description": "fix-510-test-isolation",
   "kind": "feature",
-  "state": "verifying",
+  "state": "archived",
   "canonical_applied": true,
   "base_commit": "ec22503441e242bb6118c567fb3f561e8aff0ce0",
   "created_at": 1797563425,
-  "updated_at": 1797563763,
+  "updated_at": 1797563889,
   "affected_specs": [],
   "affected_paths": [
     "tests/change.rs",

@@ -1,6 +1,6 @@
 ---
 id: fix-510-test-isolation
-state: verifying
+state: archived
 type: feature
 base_commit: ec22503441e242bb6118c567fb3f561e8aff0ce0
 ---
