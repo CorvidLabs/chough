@@ -61,33 +61,39 @@ pub(crate) fn lag(session: &Checkpoint, native_state: &str) -> Option<Lag> {
     })
 }
 
-/// The gate as a command may show it: itself when clean, otherwise `<gate>`
-/// (REQ-records-006).
+/// Longest gate a command in the note spells out; a longer one is `<gate>`.
+const TYPED_LIMIT: usize = 200;
+
+/// The gate as a command may show it: itself when clean and short, otherwise `<gate>`
+/// (REQ-records-006), whose text `chough gate list` gives.
 fn typed(gate: &str) -> String {
-    match crate::leaks::unshowable(gate) {
-        None => gate.to_string(),
-        Some(_) => "<gate>".to_string(),
+    if gate.len() <= TYPED_LIMIT && crate::leaks::unshowable(gate).is_none() {
+        gate.to_string()
+    } else {
+        "<gate>".to_string()
     }
 }
 
 impl Lag {
-    /// One paragraph naming the lag, the advance and each gate that refuses it.
+    /// One paragraph naming the lag, the advance and how to get past the gates that
+    /// refuse it. Gates appear only inside commands, so the text stays bounded.
     pub(crate) fn note(&self, change: &str) -> String {
         let mut note = format!(
             "native change {change} is {}, but the session is still at {}: run `chough stage advance --to {}`.",
             self.native_state, self.stage, self.advance_to
         );
-        for (gate, holds) in self.gates.iter().take(GATES_NAMED) {
-            let gate = typed(gate);
-            note.push_str(&format!(
-                " The gate \"{gate}\" holds {holds}, so that advance is refused until it is closed with the human's decision (`chough checkpoint --close-gate \"{gate}\"`) or moved to the stage its decision belongs to (`chough checkpoint --move-gate \"{gate}\" --holds <stage>`; it stays open)."
-            ));
-        }
-        let rest = self.gates.len().saturating_sub(GATES_NAMED);
-        if rest > 0 {
-            note.push_str(&format!(
-                " {rest} more gates hold it; `chough gate list` names them."
-            ));
+        match self.gates.as_slice() {
+            [] => {}
+            [(gate, holds)] => {
+                let gate = typed(gate);
+                note.push_str(&format!(
+                    " An open gate holds {holds}, so that advance is refused until it is closed with the human's decision (`chough checkpoint --close-gate \"{gate}\"`) or moved to the stage its decision belongs to (`chough checkpoint --move-gate \"{gate}\" --holds <stage>`; it stays open)."
+                ));
+            }
+            gates => note.push_str(&format!(
+                " {} open gates hold stages that advance leaves, so it is refused until each is closed with the human's decision (`chough checkpoint --close-gate \"<gate>\"`) or moved to the stage its decision belongs to (`chough checkpoint --move-gate \"<gate>\" --holds <stage>`; it stays open); `chough gate list` names them.",
+                gates.len()
+            )),
         }
         note
     }
@@ -97,7 +103,14 @@ impl Lag {
             "native_state": self.native_state,
             "stage": self.stage,
             "advance_to": self.advance_to,
-            "gates": self.gates.iter().map(|(gate, holds)| json!({"gate": crate::cut(gate), "holds": holds})).collect::<Vec<_>>(),
+            // Bounded as the note is: at most GATES_NAMED, with the total.
+            "gates": self
+                .gates
+                .iter()
+                .take(GATES_NAMED)
+                .map(|(gate, holds)| json!({"gate": crate::cut(gate), "holds": holds}))
+                .collect::<Vec<_>>(),
+            "gates_total": self.gates.len(),
             "note": self.note(change),
         })
     }
