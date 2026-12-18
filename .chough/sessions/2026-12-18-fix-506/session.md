@@ -5,7 +5,7 @@ aliases: [fix-506]
 objective: "Keep a gate opened while the session lags at intent from trapping it: warn on native/stage drift and let a gate move to another stage without withdrawing it (#506)"
 intent_scope: ""
 modules: []
-stage: accept
+stage: done
 stage_status: active
 iteration: 1
 callers: []
@@ -29,13 +29,9 @@ observations:
   - 2026-12-18-tc-cli-stage-lag-after-check
 bugs: []
 blockers: []
-waiting_on_human:
-  - gate: Implementation review of fix-506 by Kyn
-    holds: accept
-    drives: review
-    opened: 2026-12-18T02:20:27Z
+waiting_on_human: []
 run_consents: []
-next: Continue accept
+next: Continue done
 ---
 # Keep a gate opened while the session lags at intent from trapping it: warn on native/stage drift and let a gate move to another stage without withdrawing it (#506)
 
@@ -54,6 +50,7 @@ Keep a gate opened while the session lags at intent from trapping it: warn on na
 - Kyntrin decided "Scope approval of fix-506 by Kyn": "No meio da nossa correção leif falou que o chough 0.6.7 tá live. Scope approved." (Claude project chat, 2026-12-18T02:04Z, replying to the scope summary of fix-506 (stage lag warning, --drives/--holds refusal, --move-gate with a gate-moved Timeline kind); relayed by the project coordinator); recorded by claude-code; a relayed claim, not authenticated; ran specsync change approve fix-506 as Kyntrin
 - Kyntrin decided "Send-back of fix-506 to draft to declare tests/spec_split.rs, specs/cli/cli.spec.md and src/skill.rs": "Lets do it." (Claude project thread for #506, 2026-12-18T02:28Z, answering the proposal to send fix-506 back to draft, add the three paths and re-approve); recorded by claude-code; a relayed claim, not authenticated
 - Kyntrin decided "Scope re-approval of fix-506 by Kyn after the send-back": "Approving the new scope." (Claude project thread for #506, 2026-12-18T02:31Z, replying to the re-approval summary after the send-back (three paths added)); recorded by claude-code; a relayed claim, not authenticated; ran specsync change approve fix-506 as Kyntrin
+- Kyntrin decided "Implementation review of fix-506 by Kyn": "Approved again." (Claude project thread for #506, 2026-12-18T03:21Z, confirming his implementation review (first given 03:18Z as 'Approved the implementation.') on PR 513 after the review fixes in its latest commit; relayed by claude-code); recorded by claude-code; a relayed claim, not authenticated; ran specsync change review fix-506 as Kyntrin with verdict pass
 
 ## What was verified
 
@@ -185,4 +182,22 @@ Keep a gate opened while the session lags at intent from trapping it: warn on na
     - list: ba0f8e6917c1
     - native: specsync change approve fix-506
     - actor: Kyntrin
+  - by: claude-code
+- 2026-12-18T03:22:54Z · gate-closed · accept → accept · Implementation review of fix-506 by Kyn ^t-2004f1
+  - native_change: fix-506
+  - revision: d4d88460c376d839001451e6b9816e4ab72ac68e
+  - relayed_by:
+    - decided_by: Kyn
+    - words: Approved again.
+    - where: Claude project thread for #506, 2026-12-18T03:21Z, confirming his implementation review (first given 03:18Z as 'Approved the implementation.') on PR 513 after the review fixes in its latest commit; relayed by claude-code
+    - recorded_by: claude-code
+    - summary_digest: 8480611f61bbe50e9e39ceeacfd9dbb423e19182823638887b18cf623efea497
+    - list: 3b35e992e70a
+    - native: specsync change review fix-506
+    - actor: Kyntrin
+  - by: claude-code
+- 2026-12-18T03:22:55Z · advance · accept → done · native:archived ^t-193f56
+  - native_change: fix-506
+  - gate: native:archived
+  - revision: d4d88460c376d839001451e6b9816e4ab72ac68e
   - by: claude-code
