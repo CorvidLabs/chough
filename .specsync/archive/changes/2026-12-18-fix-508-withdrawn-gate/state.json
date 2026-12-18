@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "workflow_version": 2,
+  "workflow_origin_version": 2,
+  "id": "fix-508-withdrawn-gate",
+  "slug": "fix-508-withdrawn-gate",
+  "title": "Fix-508-withdrawn-gate",
+  "description": "fix-508-withdrawn-gate",
+  "kind": "bug_fix",
+  "state": "archived",
+  "canonical_applied": true,
+  "base_commit": "ec22503441e242bb6118c567fb3f561e8aff0ce0",
+  "created_at": 1797563395,
+  "updated_at": 1797564118,
+  "affected_specs": [
+    "cli",
+    "records"
+  ],
+  "affected_paths": [
+    "src/checkpoint.rs",
+    "src/session_md.rs",
+    "tests/checkpoint.rs",
+    "tests/cli.rs",
+    "changelog.d/2026-12-18-fix-508-withdrawn-gate.md"
+  ],
+  "no_spec_change": true,
+  "no_spec_change_rationale": "Bug fix aligning --clear-awaiting-human gate-closed Timeline entries with existing withdrawn gate closure semantics (#508)",
+  "acceptance_criteria": [
+    "chough checkpoint --clear-awaiting-human marks every gate-closed Timeline entry with (withdrawn) and a withdrawn field and records no relayed_by; timing and round-trip parsing continue to pair withdrawn gates cleanly"
+  ],
+  "selected_artifacts": [
+    "context",
+    "testing",
+    "tasks"
+  ],
+  "dependencies": [],
+  "answers": {
+    "architecture_risk": "no",
+    "constraints": "none",
+    "public_contract": "no"
+  }
+}

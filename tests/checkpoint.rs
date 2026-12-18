@@ -338,6 +338,74 @@ fn flags_stay_booleans_and_either_form_still_reads() {
     }
 }
 
+/// #508: `chough checkpoint --clear-awaiting-human` withdraws open gates without a human
+/// decision, so each `gate-closed` Timeline entry carries ` (withdrawn)` on its line and
+/// a `  - withdrawn: ...` field, and records no `relayed_by`.
+#[test]
+fn clear_awaiting_human_marks_gate_closed_entries_withdrawn() {
+    let fixture = Fixture::new();
+    fixture.configure_human();
+    fixture.init();
+    let file = fixture.session_file();
+    fixture.ok(&[
+        "checkpoint",
+        "--awaiting-human",
+        "Approve scope of alpha",
+        "--awaiting-human",
+        "Confirm rollout window",
+    ]);
+    fixture.ok(&["checkpoint", "--clear-awaiting-human"]);
+
+    let text = fixture.read(&file);
+    let closed_lines: Vec<String> = common::timeline(&text)
+        .into_iter()
+        .filter(|line| line.contains(" · gate-closed · "))
+        .collect();
+    assert_eq!(closed_lines.len(), 2, "{text}");
+    for (line, gate) in closed_lines
+        .iter()
+        .zip(["Approve scope of alpha", "Confirm rollout window"])
+    {
+        assert!(
+            line.contains(&format!("{gate} (withdrawn)")),
+            "gate-closed line is not marked withdrawn: {line}\n{text}"
+        );
+    }
+    assert_eq!(
+        text.matches("  - withdrawn: cleared with --clear-awaiting-human")
+            .count(),
+        2,
+        "expected withdrawn field on both gate-closed entries:\n{text}"
+    );
+    assert!(
+        !text.contains("relayed_by"),
+        "withdrawn gates must not record relayed_by:\n{text}"
+    );
+
+    let history = fixture.ok(&["history", "show"]);
+    let closed_records: Vec<&serde_json::Value> = history["entries"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter(|entry| entry["kind"] == "gate-closed")
+        .collect();
+    assert_eq!(closed_records.len(), 2, "{history:#}");
+    for (record, gate) in closed_records
+        .iter()
+        .zip(["Approve scope of alpha", "Confirm rollout window"])
+    {
+        assert_eq!(record["reason"], gate, "{record:#}");
+        assert_eq!(
+            record["withdrawn"], "cleared with --clear-awaiting-human",
+            "{record:#}"
+        );
+        assert!(
+            record["relayed_by"].is_null(),
+            "withdrawn gate must not record relayed_by: {record:#}"
+        );
+    }
+}
+
 /// Regression for issue 506, TC-cli-gate-move-rehomes-an-open-gate: a gate opened at
 /// intent holds intent and drives none, so it refuses the advance; `--move-gate` moves it
 /// to accept, where it drives review, without closing it. It stays listed, the Timeline

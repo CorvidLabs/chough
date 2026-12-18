@@ -34,7 +34,7 @@ stage_path=$(printf '%s\n' "$timeline" | awk -F ' · ' '
 
 gates=$(printf '%s\n' "$timeline" | awk -F ' · ' '
     /^- / { kind = $2; title = $4; sub(/ \^t-[0-9a-f]+$/, "", title); holds = ""; drives = "" }
-    /^- / && kind == "gate-closed" { closed[title] = 1 }
+    /^- / && kind == "gate-closed" { sub(/ \(withdrawn\)$/, "", title); closed[title] = 1 }
     /^  - holds: / && kind == "gate-opened" { holds = substr($0, 12) }
     /^  - drives: / && kind == "gate-opened" { opened[title] = holds ":" substr($0, 13) }
     END { for (t in opened) print opened[t] ":" (closed[t] ? "closed" : "open") }' |

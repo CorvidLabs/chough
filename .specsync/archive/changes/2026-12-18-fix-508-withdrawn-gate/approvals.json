@@ -1,0 +1,51 @@
+{
+  "approvals": [
+    {
+      "gate": "definition",
+      "actor": "antigravity-agent",
+      "timestamp": 1797563669,
+      "digest": "8447baf8d778c28ce3d629d800ea2ec71c388a2df5c970d430ed685034ea383e",
+      "note": null,
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "fix-508-withdrawn-gate",
+        "title": "Fix-508-withdrawn-gate",
+        "description": "fix-508-withdrawn-gate",
+        "kind": "bug_fix",
+        "affected_specs": [
+          "cli",
+          "records"
+        ],
+        "affected_paths": [
+          "changelog.d/2026-12-18-fix-508-withdrawn-gate.md",
+          "src/checkpoint.rs",
+          "src/session_md.rs",
+          "tests/checkpoint.rs",
+          "tests/cli.rs"
+        ],
+        "no_spec_change": true,
+        "no_spec_change_rationale": "Bug fix aligning --clear-awaiting-human gate-closed Timeline entries with existing withdrawn gate closure semantics (#508)",
+        "acceptance_criteria": [
+          "chough checkpoint --clear-awaiting-human marks every gate-closed Timeline entry with (withdrawn) and a withdrawn field and records no relayed_by; timing and round-trip parsing continue to pair withdrawn gates cleanly"
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "no",
+          "constraints": "none",
+          "public_contract": "no"
+        }
+      },
+      "approved_delta_digests": {},
+      "approved_delta_bases": {}
+    },
+    {
+      "gate": "finalization",
+      "actor": "specsync:finalization",
+      "timestamp": 1797564115,
+      "digest": "1381567cc8bf1fe1f78fb8ecec5b33963e4c5921e4ddda4fb91fc540119cd21f",
+      "note": "Same-PR finalization closing digest"
+    }
+  ],
+  "reopenings": []
+}

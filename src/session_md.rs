@@ -393,6 +393,12 @@ pub(super) fn timeline(record: &Record) -> Result<Vec<Entry>> {
         entries.push(entry);
     }
     for entry in &mut entries {
+        if entry.transition.withdrawn.is_some()
+            && let Some(reason) = entry.transition.reason.as_deref()
+            && let Some(stripped) = reason.strip_suffix(WITHDRAWN)
+        {
+            entry.transition.reason = (!stripped.is_empty()).then(|| stripped.to_string());
+        }
         // An entry whose text is its gate has no separate reason.
         if entry.transition.reason.as_deref() == entry.transition.gate.as_deref() {
             entry.transition.reason = None;
@@ -480,6 +486,12 @@ pub(super) fn timeline_for_timing(record: &Record) -> Vec<serde_json::Value> {
                 for (field, parts) in &fields {
                     let (key, value) = split_field(field).context("a field is `key: value`")?;
                     apply_field(&mut entry, key, value, parts)?;
+                }
+                if entry.transition.withdrawn.is_some()
+                    && let Some(reason) = entry.transition.reason.as_deref()
+                    && let Some(stripped) = reason.strip_suffix(WITHDRAWN)
+                {
+                    entry.transition.reason = (!stripped.is_empty()).then(|| stripped.to_string());
                 }
                 if entry.transition.reason.as_deref() == entry.transition.gate.as_deref() {
                     entry.transition.reason = None;
