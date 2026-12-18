@@ -68,6 +68,84 @@
         "where": "Claude project chat, 2026-12-18T02:04Z, replying to the scope summary of fix-506 (stage lag warning, --drives/--holds refusal, --move-gate with a gate-moved Timeline kind); relayed by the project coordinator",
         "recorded_by": "claude-code"
       }
+    },
+    {
+      "gate": "definition",
+      "actor": "Kyntrin",
+      "timestamp": 1797561089,
+      "digest": "da5b9b7f69e31c6e98eff2a2ffbf291afae76d808f86f83cc3ee59657d93aae5",
+      "note": "Approved by Kyntrin at the Chough gate \"Scope re-approval of fix-506 by Kyn after the send-back\": \"Approving the new scope.\" (Claude project thread for #506, 2026-12-18T02:31Z, replying to the re-approval summary after the send-back (three paths added)). Relayed and recorded by claude-code at 2026-12-18T02:31:28Z through chough gate record ba0f8e6917c1; a relayed claim, not authenticated.",
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "fix-506",
+        "title": "Fix 506",
+        "description": "fix 506",
+        "kind": "bug_fix",
+        "affected_specs": [
+          "cli",
+          "history",
+          "reporting"
+        ],
+        "affected_paths": [
+          ".agents/skills/chough-workflow/references/accept.md",
+          ".agents/skills/chough-workflow/references/checkpoint.md",
+          ".chough/cases/cli.gate-move.cases.toml",
+          "changelog.d/2026-12-18-fix-506.md",
+          "docs/architecture.md",
+          "docs/cli.md",
+          "skills/chough-workflow/references/accept.md",
+          "skills/chough-workflow/references/checkpoint.md",
+          "specs/cli/cli.spec.md",
+          "specs/cli/history/fix-506.md",
+          "specs/cli/requirements.md",
+          "specs/history/history/fix-506.md",
+          "specs/history/requirements.md",
+          "specs/reporting/history/fix-506.md",
+          "specs/reporting/requirements.md",
+          "src/change.rs",
+          "src/checkpoint.rs",
+          "src/drift.rs",
+          "src/history.rs",
+          "src/main.rs",
+          "src/skill.rs",
+          "src/stage.rs",
+          "src/timing.rs",
+          "tests/change.rs",
+          "tests/checkpoint.rs",
+          "tests/cli.rs",
+          "tests/gates.rs",
+          "tests/history.rs",
+          "tests/spec_split.rs"
+        ],
+        "no_spec_change": false,
+        "no_spec_change_rationale": null,
+        "acceptance_criteria": [
+          "A session whose native change is approved, implementing or verifying while its stage lags behind is told so by chough change approve, chough change check and chough next, naming the stage advance or the gate to move; checkpoint --awaiting-human with --drives approve or review refuses without --holds when the current stage is not plan or accept respectively; checkpoint --move-gate re-homes an open gate to another stage and native step without closing it, logged as a gate-moved Timeline entry; the issue's repro gets out with --move-gate and stage advance and no withdrawal"
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "yes",
+          "constraints": "REQ-cli-030: no flag or reason bypasses an open gate, so moving a gate keeps it open and never records a human decision; REQ-history-002: the Timeline is append-only; #237: a gate that holds a later stage never refuses an earlier move",
+          "public_contract": "yes"
+        }
+      },
+      "approved_delta_digests": {
+        "cli": "e3b9fda64a4c0609ff8d7a46f19faba157b02baf1203ff1e9a2168f99ac9ed71",
+        "history": "d02b8962f95f47a371cd5786698007e4b2a2215b8c2b551e2c3cc8264b06a9a9",
+        "reporting": "2283a8f92c84ffa6415dc47cbf8e680684049f6b51226c99fc4ae455f42556e8"
+      },
+      "approved_delta_bases": {
+        "cli: REQUIREMENT REQ-cli-030": "a98548eeea5f893271adfb9ae6a5688b8b9e12d60887dd09c3f88ca26ef7829b",
+        "history: REQUIREMENT REQ-history-002": "a8e9a8631d71744e4f20cedfa8b1a564f22b866d9d22e224f6c995e5495ada8e",
+        "reporting: REQUIREMENT REQ-reporting-001": "906977717837fbde6e78c08e856ab2426ce04826217b96f10ecfebd37052b58d"
+      },
+      "relayed_by": {
+        "decided_by": "Kyntrin",
+        "words": "Approving the new scope.",
+        "where": "Claude project thread for #506, 2026-12-18T02:31Z, replying to the re-approval summary after the send-back (three paths added)",
+        "recorded_by": "claude-code"
+      }
     }
   ],
   "reopenings": [],

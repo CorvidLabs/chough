@@ -34,10 +34,6 @@ waiting_on_human:
     holds: accept
     drives: review
     opened: 2026-12-18T02:20:27Z
-  - gate: Scope re-approval of fix-506 by Kyn after the send-back
-    holds: accept
-    drives: approve
-    opened: 2026-12-18T02:30:08Z
 run_consents: []
 next: Continue accept
 ---
@@ -57,6 +53,7 @@ Keep a gate opened while the session lags at intent from trapping it: warn on na
 - Scope of #506: fixes 1 (warn on native/stage drift), 2 narrow (refuse --drives approve/review whose default holds is not plan/accept without explicit --holds) and 3 (checkpoint --move-gate); fix 4 (gate-withdrawn Timeline kind) goes to its own issue
 - Kyntrin decided "Scope approval of fix-506 by Kyn": "No meio da nossa correção leif falou que o chough 0.6.7 tá live. Scope approved." (Claude project chat, 2026-12-18T02:04Z, replying to the scope summary of fix-506 (stage lag warning, --drives/--holds refusal, --move-gate with a gate-moved Timeline kind); relayed by the project coordinator); recorded by claude-code; a relayed claim, not authenticated; ran specsync change approve fix-506 as Kyntrin
 - Kyntrin decided "Send-back of fix-506 to draft to declare tests/spec_split.rs, specs/cli/cli.spec.md and src/skill.rs": "Lets do it." (Claude project thread for #506, 2026-12-18T02:28Z, answering the proposal to send fix-506 back to draft, add the three paths and re-approve); recorded by claude-code; a relayed claim, not authenticated
+- Kyntrin decided "Scope re-approval of fix-506 by Kyn after the send-back": "Approving the new scope." (Claude project thread for #506, 2026-12-18T02:31Z, replying to the re-approval summary after the send-back (three paths added)); recorded by claude-code; a relayed claim, not authenticated; ran specsync change approve fix-506 as Kyntrin
 
 ## What was verified
 
@@ -164,4 +161,28 @@ Keep a gate opened while the session lags at intent from trapping it: warn on na
   - revision: f98da264b4698dd9e21fe3ac8b72d3ebcf7d93fe
   - holds: accept
   - drives: approve
+  - by: claude-code
+- 2026-12-18T02:31:28Z · direct-native-write · accept → accept · fix-506's lifecycle records changed outside Chough: state.json changed, approvals.json changed; state verifying → draft ^t-8e2af8
+  - native_change: fix-506
+  - revision: 9a1f2dcd99bcfdf51a88e95854c56d77ec2fa119
+  - direct_write:
+    - change: fix-506
+    - files:
+      - state.json: changed
+      - approvals.json: changed
+    - before_state: verifying
+    - after_state: draft
+  - by: claude-code
+- 2026-12-18T02:31:28Z · gate-closed · accept → accept · Scope re-approval of fix-506 by Kyn after the send-back ^t-173f87
+  - native_change: fix-506
+  - revision: 9a1f2dcd99bcfdf51a88e95854c56d77ec2fa119
+  - relayed_by:
+    - decided_by: Kyn
+    - words: Approving the new scope.
+    - where: Claude project thread for #506, 2026-12-18T02:31Z, replying to the re-approval summary after the send-back (three paths added)
+    - recorded_by: claude-code
+    - summary_digest: 20e11546e43c2f1765862f6fab10446548ff0e0477dbe01f228aacb75ed50bbc
+    - list: ba0f8e6917c1
+    - native: specsync change approve fix-506
+    - actor: Kyntrin
   - by: claude-code
