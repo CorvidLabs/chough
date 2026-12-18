@@ -5,7 +5,7 @@ aliases: [ci-check-process-gate]
 objective: Implement reusable CI process gate chough ci check (Refs CorvidLabs/jackdaw#368)
 intent_scope: FLOW
 modules: [cli]
-stage: accept
+stage: done
 stage_status: active
 iteration: 1
 callers: []
@@ -79,4 +79,22 @@ Implement reusable CI process gate chough ci check (Refs CorvidLabs/jackdaw#368)
   - native_change: ci-check-process-gate
   - gate: native:approved
   - revision: d7d2e5d6ff2c0d478f37af44da8b793696ef3e52
+  - by: unknown agent (hc t1x6)
+- 2026-12-18T14:27:44Z · direct-native-write · accept → accept · ci-check-process-gate's lifecycle records changed outside Chough: state.json removed, approvals.json removed, verification.json removed, verification-attempts.json removed; state verifying → none ^t-eee8c1
+  - native_change: ci-check-process-gate
+  - revision: b21e08ca222551935e55e80bd9363a8872838e6c
+  - direct_write:
+    - change: ci-check-process-gate
+    - files:
+      - state.json: removed
+      - approvals.json: removed
+      - verification.json: removed
+      - verification-attempts.json: removed
+    - before_state: verifying
+    - after_state: none
+  - by: unknown agent (hc t1x6)
+- 2026-12-18T14:27:44Z · advance · accept → done · SpecSync change ci-check-process-gate verified, reviewed, and archived ^t-96c055
+  - native_change: ci-check-process-gate
+  - gate: native:archived
+  - revision: b21e08ca222551935e55e80bd9363a8872838e6c
   - by: unknown agent (hc t1x6)
