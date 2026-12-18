@@ -1,0 +1,43 @@
+{
+  "approvals": [
+    {
+      "gate": "definition",
+      "actor": "antigravity-agent",
+      "timestamp": 1797603143,
+      "digest": "b3814d18422bb6f8b8b447286004a037b838be8e6a91177172f2079067679f8a",
+      "note": null,
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "feat-branch-aware-next",
+        "title": "Feat-branch-aware-next",
+        "description": "feat-branch-aware-next",
+        "kind": "feature",
+        "affected_specs": [
+          "cli",
+          "history"
+        ],
+        "affected_paths": [
+          "changelog.d/2026-12-18-feat-branch-aware-next.md",
+          "src/main.rs",
+          "src/sessions.rs",
+          "tests/sessions.rs"
+        ],
+        "no_spec_change": true,
+        "no_spec_change_rationale": "Extend active session resolution in REQ-cli-037 to pick up the unique open session touched on the current feature branch when no pointer is set, preserving all existing refusal semantics (Refs CorvidLabs/jackdaw#368)",
+        "acceptance_criteria": [
+          "When --session is omitted and .chough/local/active-session is absent with multiple open sessions, chough resolves the unique open unfinished session touched on the current non-default git branch (merge-base..HEAD plus working tree), while refusing identically when 0 or >1 open sessions match or when on the default branch"
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "no",
+          "constraints": "none",
+          "public_contract": "no"
+        }
+      },
+      "approved_delta_digests": {},
+      "approved_delta_bases": {}
+    }
+  ],
+  "reopenings": []
+}
