@@ -5,7 +5,7 @@ aliases: [release-prep-0-6-7]
 objective: "Prepare Chough 0.6.7 release: bump version, assemble 12 changelog fragments, and rebuild knowledge index"
 intent_scope: ""
 modules: []
-stage: accept
+stage: done
 stage_status: active
 iteration: 1
 callers: []
@@ -75,4 +75,23 @@ Prepare Chough 0.6.7 release: bump version, assemble 12 changelog fragments, and
   - native_change: release-prep-0-6-7
   - gate: native:approved
   - revision: 2ed4273711887c60c7763e5b79db3e332d0116d1
+  - by: unknown agent (hc t1x6)
+- 2026-12-18T01:43:24Z · direct-native-write · accept → accept · release-prep-0-6-7's lifecycle records changed outside Chough: state.json changed, review.json added, review-attempts.json added, verification.json added, verification-attempts.json added; state approved → verifying ^t-7d3584
+  - native_change: release-prep-0-6-7
+  - revision: 592fd2000913e440a88c4526acebe4d9815044e0
+  - direct_write:
+    - change: release-prep-0-6-7
+    - files:
+      - state.json: changed
+      - review.json: added
+      - review-attempts.json: added
+      - verification.json: added
+      - verification-attempts.json: added
+    - before_state: approved
+    - after_state: verifying
+  - by: unknown agent (hc t1x6)
+- 2026-12-18T01:43:24Z · advance · accept → done · native:archived ^t-9e33a1
+  - native_change: release-prep-0-6-7
+  - gate: native:archived
+  - revision: 592fd2000913e440a88c4526acebe4d9815044e0
   - by: unknown agent (hc t1x6)
