@@ -5,7 +5,7 @@ aliases: [fix-512]
 objective: Teach the workflow skill --move-gate, explicit --holds and the Stage lag line (#512)
 intent_scope: ""
 modules: []
-stage: accept
+stage: done
 stage_status: active
 iteration: 1
 callers: []
@@ -79,4 +79,22 @@ Teach the workflow skill --move-gate, explicit --holds and the Stage lag line (#
   - native_change: fix-512
   - gate: native:approved
   - revision: d7d2e5d6ff2c0d478f37af44da8b793696ef3e52
+  - by: unknown agent (hc t1x6)
+- 2026-12-18T14:28:04Z · direct-native-write · accept → accept · fix-512's lifecycle records changed outside Chough: state.json removed, approvals.json removed, verification.json removed, verification-attempts.json removed; state verifying → none ^t-340935
+  - native_change: fix-512
+  - revision: 51c3de58edac030a570f2342511c18999984d996
+  - direct_write:
+    - change: fix-512
+    - files:
+      - state.json: removed
+      - approvals.json: removed
+      - verification.json: removed
+      - verification-attempts.json: removed
+    - before_state: verifying
+    - after_state: none
+  - by: unknown agent (hc t1x6)
+- 2026-12-18T14:28:04Z · advance · accept → done · native:archived ^t-7abfed
+  - native_change: fix-512
+  - gate: native:archived
+  - revision: 51c3de58edac030a570f2342511c18999984d996
   - by: unknown agent (hc t1x6)
