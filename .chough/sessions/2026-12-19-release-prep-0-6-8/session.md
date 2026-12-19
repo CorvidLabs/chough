@@ -5,7 +5,7 @@ aliases: [release-prep-0-6-8]
 objective: "Prepare Chough 0.6.8 release: bump Cargo.toml/Cargo.lock to 0.6.8, assemble the 7 merged changelog.d fragments plus the docs-PR bullet into CHANGELOG.md, rebuild the knowledge index, verify, and ship the release per the dispatch's Leif approval"
 intent_scope: ""
 modules: []
-stage: accept
+stage: done
 stage_status: active
 iteration: 1
 callers: []
@@ -78,4 +78,20 @@ Prepare Chough 0.6.8 release: bump Cargo.toml/Cargo.lock to 0.6.8, assemble the 
   - native_change: release-prep-0-6-8
   - gate: native:approved
   - revision: 5b9123c93f56df6f33bf7bb63770c87621fcac29
+  - by: unknown agent (hc t260)
+- 2026-12-19T01:13:45Z · direct-native-write · accept → accept · release-prep-0-6-8's lifecycle records changed outside Chough: review.json added, review-attempts.json added; state stays verifying ^t-0e69b8
+  - native_change: release-prep-0-6-8
+  - revision: ae7d90977bc677560abf37b16559985127547bab
+  - direct_write:
+    - change: release-prep-0-6-8
+    - files:
+      - review.json: added
+      - review-attempts.json: added
+    - before_state: verifying
+    - after_state: verifying
+  - by: unknown agent (hc t260)
+- 2026-12-19T01:13:45Z · advance · accept → done · native:archived ^t-b22bdb
+  - native_change: release-prep-0-6-8
+  - gate: native:archived
+  - revision: ae7d90977bc677560abf37b16559985127547bab
   - by: unknown agent (hc t260)
