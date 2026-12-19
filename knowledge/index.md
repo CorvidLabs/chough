@@ -24,16 +24,16 @@ changes. Changes archived before the journal began are in [.specsync/archive/cha
 
 Newest posts:
 
+- [Prepare Chough 0.6.8 release](journal/2026-12-19-prepare-chough-0-6-8-release.md) (2026-12-19, shipped)
+- [Teach the workflow skill --move-gate](journal/2026-12-18-teach-the-workflow-skill-move-gate.md) (2026-12-18, shipped)
+- [Implement reusable CI process gate chough ci check](journal/2026-12-18-implement-reusable-ci-process-gate-chough-ci-check.md) (2026-12-18, shipped)
+- [Add branch-aware session pickup in chough next and session resolution](journal/2026-12-18-add-branch-aware-session-pickup-in-chough-next-and-session.md) (2026-12-18, shipped)
+- [Mark gates cleared by --clear-awaiting-human as withdrawn in…](journal/2026-12-18-mark-gates-cleared-by-clear-awaiting-human-as-withdrawn-in.md) (2026-12-18, shipped)
+- [Keep a gate opened while the session lags at intent from trapping it](journal/2026-12-18-keep-a-gate-opened-while-the-session-lags-at-intent-from.md) (2026-12-18, shipped)
+- [Rewrite specsync change answer in change ready fixes](journal/2026-12-18-rewrite-specsync-change-answer-in-change-ready-fixes.md) (2026-12-18, shipped)
+- [Isolate XDG_CONFIG_HOME in change/timing test harnesses and use…](journal/2026-12-18-isolate-xdg-config-home-in-change-timing-test-harnesses-and.md) (2026-12-18, shipped)
 - [Prepare Chough 0.6.7 release](journal/2026-12-18-prepare-chough-0-6-7-release.md) (2026-12-18, shipped)
 - [Name actual write targets on busy refusals](journal/2026-12-18-name-actual-write-targets-on-busy-refusals.md) (2026-12-18, shipped)
-- [Live dogfood UX polish for journal, skill status, and done archive](journal/2026-12-17-live-dogfood-ux-polish-for-journal-skill-status-and-done.md) (2026-12-17, shipped)
-- [Harden v0.6.6 skill upgrade digests](journal/2026-12-17-harden-v0-6-6-skill-upgrade-digests.md) (2026-12-17, shipped)
-- [Validate required-lane pref and surface runnable lane command](journal/2026-12-17-validate-required-lane-pref-and-surface-runnable-lane-command.md) (2026-12-17, shipped)
-- [Give session finish full journal/doctor --fix parity and surface…](journal/2026-12-17-give-session-finish-full-journal-doctor-fix-parity-and-surface.md) (2026-12-17, shipped)
-- [Fall back to session slug when generating journal post titles for…](journal/2026-12-17-fall-back-to-session-slug-when-generating-journal-post-titles.md) (2026-12-17, shipped)
-- [Report empty journal posts](journal/2026-12-17-report-empty-journal-posts.md) (2026-12-17, shipped)
-- [Skip uninspectable symlinked host skill folders and count only…](journal/2026-12-17-skip-uninspectable-symlinked-host-skill-folders-and-count-only.md) (2026-12-17, shipped)
-- [Add chough session finish to archive stranded sessions and withdraw…](journal/2026-12-17-add-chough-session-finish-to-archive-stranded-sessions-and.md) (2026-12-17, shipped)
 
 ## Where things live
 
@@ -90,9 +90,9 @@ Lessons that span projects:
 
 Lesson bundles of the newest 3 archived changes:
 
-- [release-prep-0-6-7](../.specsync/archive/changes/2026-12-18-release-prep-0-6-7/lesson-bundle.md), Release-prep-0-6-7
-- [fix-w4-busy-ready-help](../.specsync/archive/changes/2026-12-18-fix-w4-busy-ready-help/lesson-bundle.md), Fix-w4-busy-ready-help
-- [fix-claude-live-ux](../.specsync/archive/changes/2026-12-17-fix-claude-live-ux/lesson-bundle.md), Fix-claude-live-ux
+- [release-prep-0-6-8](../.specsync/archive/changes/2026-12-19-release-prep-0-6-8/lesson-bundle.md), Release-prep-0-6-8
+- [fix-512](../.specsync/archive/changes/2026-12-18-fix-512/lesson-bundle.md), Fix 512
+- [ci-check-process-gate](../.specsync/archive/changes/2026-12-18-ci-check-process-gate/lesson-bundle.md), Ci check process gate
 
 ## Snapshots and briefs
 
