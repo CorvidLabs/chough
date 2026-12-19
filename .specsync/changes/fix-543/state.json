@@ -10,7 +10,7 @@
   "state": "draft",
   "base_commit": "26da0a7811c37e471dc0c35dbab2a8f0984d2af6",
   "created_at": 1797709126,
-  "updated_at": 1797709244,
+  "updated_at": 1797710017,
   "affected_specs": [
     "cli"
   ],
@@ -19,7 +19,8 @@
     "src/change/",
     "tests/",
     ".chough/cases/",
-    "specs/cli/cli.spec.md"
+    "specs/cli/cli.spec.md",
+    "CHANGELOG.md"
   ],
   "no_spec_change": false,
   "no_spec_change_rationale": null,
