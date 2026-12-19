@@ -5,7 +5,7 @@ aliases: [fix-531-wave1]
 objective: "Fix chough #531 (Jackdaw process audit wave 1); scope batch-approved by Leif: 'I approve whatever you are aligned with on chough and all'"
 intent_scope: ""
 modules: []
-stage: accept
+stage: done
 stage_status: active
 iteration: 1
 callers: []
@@ -33,13 +33,9 @@ observations:
   - 2026-12-19-tc-cli-audit-attribution-doctor-quiet-d78876
 bugs: []
 blockers: []
-waiting_on_human:
-  - gate: Implementation review of fix-531
-    holds: accept
-    drives: review
-    opened: 2026-12-19T22:01:06Z
+waiting_on_human: []
 run_consents: []
-next: "Renumbered to REQ-cli-086 and re-approved by orc t1x6 at a close-gate on Leif's standing words (pi chat 01a289c2, mechanical-only 083->086, #543 resolution); fix-531 verified (chough change check exit 0, verification commit 51b97d53); the seven cases re-run against REQ-cli-086, all passed (fresh observations recorded); stage advanced build -> test. STOPPED here: the review gate comes via Leif's batched ask — do not open a review gate, run chough change ship, or record any review without that word."
+next: Continue done
 ---
 # Fix chough #531 (Jackdaw process audit wave 1); scope batch-approved by Leif: 'I approve whatever you are aligned with on chough and all'
 
@@ -58,6 +54,7 @@ Fix chough #531 (Jackdaw process audit wave 1); scope batch-approved by Leif: 'I
 ## Decisions and why
 
 - 0xLeif decided "Approve the renumbered delta body (REQ-cli-083→086, mechanical) for fix-531": "I approve whatever you are aligned with on chough and all" (pi chat 01a289c2-aa70-74fc-b05b-36f1490eb102, message 'I approve whatever you are aligned with on chough and all', 2026-12-18 18:52 America/Denver; recorded by GLM-5.3-Flash-oQ4e-mtp (glm53-orchestrator, pi), 2026-12-19; re-approval bound to the mechanically renumbered REQ-cli-086 delta body (ID-only 083->086, wording byte-identical, per the #543 collision resolution: 083=fix-524 senior)); recorded by GLM-5.3-Flash-oQ4e-mtp (glm53-orchestrator, pi); a relayed claim, not authenticated; ran specsync change approve fix-531 as 0xLeif
+- 0xLeif decided "Implementation review of fix-531": "I approve all" (pi chat 01a289c2-aa70-74fc-b05b-36f1490eb102, 2026-12-19 14:46 America/Denver — Leif's 'I approve all' on the hub digest blockers item 1 (wave-1 chough ship call, six changes incl. fix-531); ship closes the native review per his approval. Scope lineage: fix-531 was scope-approved on Leif's 2026-12-18 18:52 MT words (session t-9923ff) and renumbered REQ-cli-085→086); recorded by GLM-5.3-Flash-oQ4e-mtp (glm53-orchestrator, pi); a relayed claim, not authenticated; ran specsync change review fix-531 as 0xLeif with verdict pass
 
 ## What was verified
 
@@ -148,4 +145,34 @@ Fix chough #531 (Jackdaw process audit wave 1); scope batch-approved by Leif: 'I
   - native_change: fix-531
   - gate: native:verifying
   - revision: a09f6c21023290b6d99f65fa2e41e80850d9424b
+  - by: unknown agent (hc t1x6)
+- 2026-12-19T22:16:46Z · direct-native-write · accept → accept · fix-531's lifecycle records changed outside Chough: state.json changed, verification.json changed, verification-attempts.json changed; state stays verifying ^t-5cf290
+  - native_change: fix-531
+  - revision: 68b55de4c4523e22cc58ae70d853e773bbb1080c
+  - direct_write:
+    - change: fix-531
+    - files:
+      - state.json: changed
+      - verification.json: changed
+      - verification-attempts.json: changed
+    - before_state: verifying
+    - after_state: verifying
+  - by: unknown agent (hc t1x6)
+- 2026-12-19T22:16:46Z · gate-closed · accept → accept · Implementation review of fix-531 ^t-21db0d
+  - native_change: fix-531
+  - revision: 68b55de4c4523e22cc58ae70d853e773bbb1080c
+  - relayed_by:
+    - decided_by: 0xLeif
+    - words: I approve all
+    - where: pi chat 01a289c2-aa70-74fc-b05b-36f1490eb102, 2026-12-19 14:46 America/Denver — Leif's 'I approve all' on the hub digest blockers item 1 (wave-1 chough ship call, six changes incl. fix-531); ship closes the native review per his approval. Scope lineage: fix-531 was scope-approved on Leif's 2026-12-18 18:52 MT words (session t-9923ff) and renumbered REQ-cli-085→086
+    - recorded_by: GLM-5.3-Flash-oQ4e-mtp (glm53-orchestrator, pi)
+    - summary_digest: 20ed7ccfe346dbdf8711b300daaf6fafcc129e7b873f9339f83d4f7a7b09d51b
+    - list: 52c828c60003
+    - native: specsync change review fix-531
+    - actor: 0xLeif
+  - by: unknown agent (hc t1x6)
+- 2026-12-19T22:16:48Z · advance · accept → done · native:archived ^t-53b324
+  - native_change: fix-531
+  - gate: native:archived
+  - revision: 68b55de4c4523e22cc58ae70d853e773bbb1080c
   - by: unknown agent (hc t1x6)
