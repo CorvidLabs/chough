@@ -25,7 +25,7 @@ expected = [
 
 [case.bind]
 adapter = "command"
-argv = ["bash", "-c", "set -euo pipefail\nt=\"$(mktemp -d)\"\ntrap \"rm -rf $t\" EXIT\ngit -C \"$t\" init -q -b main\ngit -C \"$t\" -c user.name=Test -c user.email=test@example.com commit -q --allow-empty -m base\nif out=\"$(tools/chough-label-prs.sh 7 \"$t\" 2>/dev/null)\"; then rc=0; else rc=$?; fi\nprintf \"%s\\n\" \"$out\"\nprintf \"exit=%s\\n\" \"$rc\"\n[[ \"$rc\" == 0 ]]\n[[ \"$out\" == *\"stage=none (no Chough session in this PR)\"* ]]"]
+argv = ["bash", "-c", "set -euo pipefail\nt=\"$(mktemp -d)\"\ntrap \"rm -rf $t\" EXIT\ngit -C \"$t\" init -q -b main\ngit -C \"$t\" -c user.name=fixture -c user.email=none commit -q --allow-empty -m base\nif out=\"$(tools/chough-label-prs.sh 7 \"$t\" 2>/dev/null)\"; then rc=0; else rc=$?; fi\nprintf \"%s\\n\" \"$out\"\nprintf \"exit=%s\\n\" \"$rc\"\n[[ \"$rc\" == 0 ]]\n[[ \"$out\" == *\"stage=none (no Chough session in this PR)\"* ]]"]
 expect_output = ["labeled PR #7: stage=none (no Chough session in this PR)", "exit=0"]
 timeout_seconds = 120
 
