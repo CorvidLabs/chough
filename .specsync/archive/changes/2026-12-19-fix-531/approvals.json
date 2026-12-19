@@ -97,6 +97,13 @@
         "where": "pi chat 01a289c2-aa70-74fc-b05b-36f1490eb102, message 'I approve whatever you are aligned with on chough and all', 2026-12-18 18:52 America/Denver; recorded by GLM-5.3-Flash-oQ4e-mtp (glm53-orchestrator, pi), 2026-12-19; re-approval bound to the mechanically renumbered REQ-cli-086 delta body (ID-only 083->086, wording byte-identical, per the #543 collision resolution: 083=fix-524 senior)",
         "recorded_by": "GLM-5.3-Flash-oQ4e-mtp (glm53-orchestrator, pi)"
       }
+    },
+    {
+      "gate": "finalization",
+      "actor": "specsync:finalization",
+      "timestamp": 1797718509,
+      "digest": "e88649b38576a5e25610f077afe06fc94e9cd6a9e6bf8438f8ecb167e80f7216",
+      "note": "Same-PR finalization closing digest"
     }
   ],
   "reopenings": []

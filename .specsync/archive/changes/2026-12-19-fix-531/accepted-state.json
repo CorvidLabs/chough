@@ -7,11 +7,11 @@
   "title": "Fix 531",
   "description": "fix 531",
   "kind": "bug_fix",
-  "state": "verifying",
+  "state": "accepted",
   "canonical_applied": true,
   "base_commit": "26da0a7811c37e471dc0c35dbab2a8f0984d2af6",
   "created_at": 1797694856,
-  "updated_at": 1797706462,
+  "updated_at": 1797718509,
   "affected_specs": [
     "cli"
   ],

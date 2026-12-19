@@ -5,7 +5,7 @@ aliases: [fix-531-wave1]
 objective: "Fix chough #531 (Jackdaw process audit wave 1); scope batch-approved by Leif: 'I approve whatever you are aligned with on chough and all'"
 intent_scope: ""
 modules: []
-stage: test
+stage: accept
 stage_status: active
 iteration: 1
 callers: []
@@ -131,4 +131,21 @@ Fix chough #531 (Jackdaw process audit wave 1); scope batch-approved by Leif: 'I
   - revision: bb4e576cb56b4932e69ee9fb99d6f37934439901
   - holds: accept
   - drives: review
+  - by: unknown agent (hc t1x6)
+- 2026-12-19T22:14:29Z · direct-native-write · test → test · fix-531's lifecycle records changed outside Chough: state.json changed, verification.json changed, verification-attempts.json changed; state stays verifying ^t-f994f9
+  - native_change: fix-531
+  - revision: a09f6c21023290b6d99f65fa2e41e80850d9424b
+  - direct_write:
+    - change: fix-531
+    - files:
+      - state.json: changed
+      - verification.json: changed
+      - verification-attempts.json: changed
+    - before_state: verifying
+    - after_state: verifying
+  - by: unknown agent (hc t1x6)
+- 2026-12-19T22:14:29Z · advance · test → accept · native:verifying ^t-fc73ce
+  - native_change: fix-531
+  - gate: native:verifying
+  - revision: a09f6c21023290b6d99f65fa2e41e80850d9424b
   - by: unknown agent (hc t1x6)

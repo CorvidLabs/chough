@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "reviews": [
+    {
+      "schema_version": 2,
+      "change_id": "fix-531",
+      "reviewer": "0xLeif",
+      "provenance": {
+        "schema_version": 1,
+        "provider": "github_actions_check",
+        "required_check": "SpecSync scoped review"
+      },
+      "verdict": "pass",
+      "implementation_commit": "a09f6c21023290b6d99f65fa2e41e80850d9424b",
+      "contract_digest": "43d28ce91a26cf549b99ed5489d2f6d2a48f431e2c8ce8b63adcd19a3a3c8972",
+      "execution_digest": "5ece4eb892d240a17827d1d3bd640e5c07da9c4a3f79b50c1de5800c84986661",
+      "workspace_digest": "ab1d9c796bc3c7cfcfae7a206c92b2a2e24f8638e3fcaf08d99955b962c6c21c",
+      "timestamp": 1797718491,
+      "relayed_by": {
+        "decided_by": "0xLeif",
+        "words": "I approve all",
+        "where": "pi chat 01a289c2-aa70-74fc-b05b-36f1490eb102, 2026-12-19 14:46 America/Denver — Leif's 'I approve all' on the hub digest blockers item 1 (wave-1 chough ship call, six changes incl. fix-531); ship closes the native review per his approval. Scope lineage: fix-531 was scope-approved on Leif's 2026-12-18 18:52 MT words (session t-9923ff) and renumbered REQ-cli-085→086",
+        "recorded_by": "GLM-5.3-Flash-oQ4e-mtp (glm53-orchestrator, pi)"
+      }
+    }
+  ]
+}
