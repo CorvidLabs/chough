@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "reviews": [
+    {
+      "schema_version": 2,
+      "change_id": "fix-528",
+      "reviewer": "0xLeif",
+      "provenance": {
+        "schema_version": 1,
+        "provider": "github_actions_check",
+        "required_check": "SpecSync scoped review"
+      },
+      "verdict": "pass",
+      "implementation_commit": "3463f44d3452fda8cfd8a0b0c4199673ec1bc028",
+      "contract_digest": "d92829eb25fd960c4cee91cdb2bdf21921b8c7ba9b1c933366df68cb9fc4354a",
+      "execution_digest": "6f0aa1e170dbc55a0400fb6d98dd00fec3d349acf74ec87ecc2b515f3ecd6610",
+      "workspace_digest": "6be8ec23e82ec9fb7dfa8a6b82ceaf62306dff2f6b40f089ab956766c24d97d9",
+      "timestamp": 1797717516,
+      "relayed_by": {
+        "decided_by": "0xLeif",
+        "words": "I approve all",
+        "where": "pi chat 01a289c2-aa70-74fc-b05b-36f1490eb102, 2026-12-19 14:46 America/Denver — Leif's 'I approve all' answering the hub digest blockers item 1 (wave-1 chough ship call); review gate for fix-528 closed through ship per his approval",
+        "recorded_by": "GLM-5.3-Flash-oQ4e-mtp (glm53-orchestrator, pi)"
+      }
+    }
+  ]
+}

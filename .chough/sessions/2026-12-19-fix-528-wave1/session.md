@@ -28,7 +28,11 @@ observations:
   - 2026-12-19-tc-cli-refused-check-keeps-the-agents-work-5b9e5d
 bugs: []
 blockers: []
-waiting_on_human: []
+waiting_on_human:
+  - gate: Implementation review of fix-528
+    holds: accept
+    drives: review
+    opened: 2026-12-19T21:57:51Z
 run_consents: []
 next: Stop before review/ship; the coordinator decides the next gate now that t270's only real bug is fixed.
 ---
@@ -154,3 +158,9 @@ Fix chough #528 (Jackdaw process audit wave 1); scope batch-approved by Leif: 'I
   - gate: native:verifying
   - revision: 2d8f647798968ba06fe449a4ad7dce9481ffdfe3
   - by: unknown agent (hc t26h)
+- 2026-12-19T21:57:51Z · gate-opened · accept → accept · Implementation review of fix-528 ^t-ed2713
+  - native_change: fix-528
+  - revision: 3463f44d3452fda8cfd8a0b0c4199673ec1bc028
+  - holds: accept
+  - drives: review
+  - by: unknown agent (hc t1x6)

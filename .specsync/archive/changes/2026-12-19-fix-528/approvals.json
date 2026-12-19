@@ -131,6 +131,13 @@
         "where": "pi chat 01a289c2-aa70-74fc-b05b-36f1490eb102, 2026-12-18 18:52 America/Denver; recorded by GLM-5.3-Flash-oQ4e-mtp (glm53-orchestrator, pi); re-approval bound to the mechanically renumbered REQ-cli-084 delta body (ID-only 083->084, wording byte-identical, diff-verified)",
         "recorded_by": "GLM-5.3-Flash-oQ4e-mtp (glm53-orchestrator, pi)"
       }
+    },
+    {
+      "gate": "finalization",
+      "actor": "specsync:finalization",
+      "timestamp": 1797717535,
+      "digest": "e8ffb1797d8b3a81cafcd246a91afda14b0166e3ce5bb0ddae6180327b224f9e",
+      "note": "Same-PR finalization closing digest"
     }
   ],
   "reopenings": []
