@@ -99,6 +99,13 @@
         "where": "pi chat 01a289c2-aa70-74fc-b05b-36f1490eb102, message 'I approve whatever you are aligned with on chough and all', 2026-12-18 18:52 America/Denver; recorded by GLM-5.3-Flash-oQ4e-mtp (glm53-orchestrator, pi), 2026-12-19; re-approval bound to the newline-only delta drift in fix-530-and-532 (trailing newline added to deltas/cli.md per reviewer finding + AGENTS.md house rule; no content change, diff-verified)",
         "recorded_by": "GLM-5.3-Flash-oQ4e-mtp (glm53-orchestrator, pi)"
       }
+    },
+    {
+      "gate": "finalization",
+      "actor": "specsync:finalization",
+      "timestamp": 1797718303,
+      "digest": "bb6083d0e6cf51f833efea4ba98c1477fc33c83c50f1f3a5354a7720863f1a66",
+      "note": "Same-PR finalization closing digest"
     }
   ],
   "reopenings": []
