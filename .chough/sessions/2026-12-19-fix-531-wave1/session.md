@@ -33,7 +33,11 @@ observations:
   - 2026-12-19-tc-cli-audit-attribution-doctor-quiet-d78876
 bugs: []
 blockers: []
-waiting_on_human: []
+waiting_on_human:
+  - gate: Implementation review of fix-531
+    holds: accept
+    drives: review
+    opened: 2026-12-19T22:01:06Z
 run_consents: []
 next: "Renumbered to REQ-cli-086 and re-approved by orc t1x6 at a close-gate on Leif's standing words (pi chat 01a289c2, mechanical-only 083->086, #543 resolution); fix-531 verified (chough change check exit 0, verification commit 51b97d53); the seven cases re-run against REQ-cli-086, all passed (fresh observations recorded); stage advanced build -> test. STOPPED here: the review gate comes via Leif's batched ask — do not open a review gate, run chough change ship, or record any review without that word."
 ---
@@ -122,3 +126,9 @@ Fix chough #531 (Jackdaw process audit wave 1); scope batch-approved by Leif: 'I
   - gate: native:verifying
   - revision: 51b97d5369aa0c11a01aeb08b043fb3614ecc19e
   - by: unknown agent (hc t26m)
+- 2026-12-19T22:01:06Z · gate-opened · test → test · Implementation review of fix-531 ^t-7fd692
+  - native_change: fix-531
+  - revision: bb4e576cb56b4932e69ee9fb99d6f37934439901
+  - holds: accept
+  - drives: review
+  - by: unknown agent (hc t1x6)
