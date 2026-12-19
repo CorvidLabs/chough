@@ -1,6 +1,6 @@
 ---
 id: release-prep-0-6-8
-state: verifying
+state: archived
 type: documentation
 base_commit: 9f166141ccb5afbfe79a7a7dad66a8f3d55715ee
 ---
