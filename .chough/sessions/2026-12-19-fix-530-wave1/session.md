@@ -5,7 +5,7 @@ aliases: [fix-530-wave1]
 objective: "Fix chough #530 (Jackdaw process audit wave 1); scope batch-approved by Leif: 'I approve whatever you are aligned with on chough and all'"
 intent_scope: ""
 modules: []
-stage: build
+stage: test
 stage_status: active
 iteration: 1
 callers: []
@@ -34,7 +34,7 @@ bugs: []
 blockers: []
 waiting_on_human: []
 run_consents: []
-next: Continue build
+next: Continue test
 ---
 # Fix chough #530 (Jackdaw process audit wave 1); scope batch-approved by Leif: 'I approve whatever you are aligned with on chough and all'
 
@@ -47,6 +47,7 @@ Fix chough #530 (Jackdaw process audit wave 1); scope batch-approved by Leif: 'I
 ## Decisions and why
 
 - 0xLeif decided "Approve the scope of fix-530-wave1 (chough #530)": "I approve whatever you are aligned with on chough and all" (pi chat 01a289c2-aa70-74fc-b05b-36f1490eb102, message 'I approve whatever you are aligned with on chough and all', 2026-12-18 18:52 America/Denver); recorded by GLM-5.3-Flash-oQ4e-mtp (glm53-orchestrator, pi); a relayed claim, not authenticated; ran specsync change approve fix-530-and-532 as 0xLeif
+- 0xLeif decided "Approve the newline-only delta re-binding for fix-530-and-532": "I approve whatever you are aligned with on chough and all" (pi chat 01a289c2-aa70-74fc-b05b-36f1490eb102, message 'I approve whatever you are aligned with on chough and all', 2026-12-18 18:52 America/Denver; recorded by GLM-5.3-Flash-oQ4e-mtp (glm53-orchestrator, pi), 2026-12-19; re-approval bound to the newline-only delta drift in fix-530-and-532 (trailing newline added to deltas/cli.md per reviewer finding + AGENTS.md house rule; no content change, diff-verified)); recorded by GLM-5.3-Flash-oQ4e-mtp (glm53-orchestrator, pi); a relayed claim, not authenticated; ran specsync change approve fix-530-and-532 as 0xLeif
 
 ## What was verified
 
@@ -92,3 +93,25 @@ Fix chough #530 (Jackdaw process audit wave 1); scope batch-approved by Leif: 'I
   - gate: native:approved
   - revision: ee7c27d4f43128ae7bdec6ec0fc4cc16b30dac12
   - by: unknown agent (hc t26k)
+- 2026-12-19T18:49:57Z · gate-opened · build → build · Approve the newline-only delta re-binding for fix-530-and-532 ^t-7fd333
+  - native_change: fix-530-and-532
+  - revision: c0f5a7792df5110fc25489d6e05e9610f948151e
+  - holds: plan
+  - drives: approve
+  - by: unknown agent (hc t1x6)
+- 2026-12-19T18:49:58Z · gate-closed · build → build · Approve the newline-only delta re-binding for fix-530-and-532 ^t-02addd
+  - native_change: fix-530-and-532
+  - revision: c0f5a7792df5110fc25489d6e05e9610f948151e
+  - relayed_by:
+    - decided_by: 0xLeif
+    - words: I approve whatever you are aligned with on chough and all
+    - where: pi chat 01a289c2-aa70-74fc-b05b-36f1490eb102, message 'I approve whatever you are aligned with on chough and all', 2026-12-18 18:52 America/Denver; recorded by GLM-5.3-Flash-oQ4e-mtp (glm53-orchestrator, pi), 2026-12-19; re-approval bound to the newline-only delta drift in fix-530-and-532 (trailing newline added to deltas/cli.md per reviewer finding + AGENTS.md house rule; no content change, diff-verified)
+    - recorded_by: GLM-5.3-Flash-oQ4e-mtp (glm53-orchestrator, pi)
+    - native: specsync change approve fix-530-and-532
+    - actor: 0xLeif
+  - by: unknown agent (hc t1x6)
+- 2026-12-19T18:50:05Z · advance · build → test · native:approved ^t-812b3a
+  - native_change: fix-530-and-532
+  - gate: native:approved
+  - revision: c0f5a7792df5110fc25489d6e05e9610f948151e
+  - by: unknown agent (hc t1x6)
