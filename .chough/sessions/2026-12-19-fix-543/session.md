@@ -19,9 +19,13 @@ files: []
 observations: []
 bugs: []
 blockers: []
-waiting_on_human: []
+waiting_on_human:
+  - gate: "Approve the scope of fix-543: REQ-cli-087 (ready/new compare delta REQ ids against open changes + tracked max, refuse on collision naming the conflicting change) and REQ-cli-088 (idempotent checkpoint --close-gate on already-closed gates with an already-closed-by line, no record rewrite)"
+    holds: plan
+    drives: approve
+    opened: 2026-12-19T19:54:40Z
 run_consents: []
-next: Read scoped intent and native status, then choose the next action within the authorized scope.
+next: Waiting for scope approval of fix-543
 ---
 # Fix 543: requirement-ID registry across open changes + idempotent checkpoint --close-gate
 
@@ -47,4 +51,10 @@ Fix 543: requirement-ID registry across open changes + idempotent checkpoint --c
   - by: unknown agent (hc t27g)
 - 2026-12-19T19:38:41Z · skip · design → plan · no visual change: CLI record-safety behavior only ^t-05b23f
   - revision: 26da0a7811c37e471dc0c35dbab2a8f0984d2af6
+  - by: unknown agent (hc t27g)
+- 2026-12-19T19:54:40Z · gate-opened · plan → plan · Approve the scope of fix-543: REQ-cli-087 (ready/new compare delta REQ ids against open changes + tracked max, refuse on collision naming the conflicting change) and REQ-cli-088 (idempotent checkpoint --close-gate on already-closed gates with an already-closed-by line, no record rewrite) ^t-97ff0f
+  - native_change: fix-543
+  - revision: 0578fd03b091c1e26f8fac675aa1911931636374
+  - holds: plan
+  - drives: approve
   - by: unknown agent (hc t27g)

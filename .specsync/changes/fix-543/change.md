@@ -17,7 +17,7 @@ fix 543
 
 ## Acceptance Criteria
 
-- chough change ready (or change new) compares a delta's new REQ-cli ids against every other open change's claimed REQ ids and main's max, and refuses or warns naming the conflicting change on collision; checkpoint --close-gate on an already-closed gate exits 0 with an explicit already-closed-by message naming actor and time, so orchestrator batch callers can retry safely
+- chough change ready (or change new) refuses — never silently warns — when a delta's new REQ-cli id is claimed by another open change or is not strictly greater than the tracked family maximum, naming the conflicting change and the colliding id; checkpoint --close-gate on an already-closed gate exits 0 with an explicit already-closed-by message naming the original actor and time, saving nothing; REQ-cli-050 is modified so refused:gate-not-open applies only when no open or already-closed gate has the text
 
 ## No-spec Rationale
 

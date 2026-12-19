@@ -18,6 +18,14 @@ artifact: testing
 - `specsync check --spec cli --spec history --spec records --spec reporting`
 - `chough cases check`
 
+## Case-to-requirement binding
+
+TC-cli-close-gate-idempotent links REQ-cli-050 (canonical, governs
+checkpoint --close-gate; this change modifies it). TC-cli-req-id-registry-collision
+links REQ-cli-067 while fix-543 is draft; after scope approval, once native
+state reaches implementing/verifying, it re-binds to REQ-cli-087 (cases check
+resolves native-change-added ids from approved state onward).
+
 ## Scenarios
 
 1. Two open changes claiming the same new REQ id: ready on the second refuses

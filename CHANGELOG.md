@@ -6,9 +6,6 @@ All notable changes to Chough are recorded here. The format follows
 
 ## [Unreleased]
 
-- `chough change ready` (and `chough change new` before materializing) now checks a delta's new requirement IDs against every other open change's claimed IDs and the tracked family maximum, refusing a collision or a non-increasing allocation with the conflicting change named (REQ-cli-087, #543) — the 2026-12-19 three-way REQ-cli-083 collision can no longer pass ready.
-- `chough checkpoint --close-gate` on an already-closed gate is now idempotent: it exits 0 with `already closed by <actor> at <time>` instead of an error or a silent skip, never rewriting the existing decision record (REQ-cli-088, #543).
-
 ## [0.6.8] - 2026-12-19
 
 - Added three first-run docs, each command and refusal verified against chough 0.6.7 and specsync 6.4.3 in a first-run dogfood: `docs/first-change.md` (the end-to-end walkthrough from `git init` to `chough doctor --fix`, with the order-matters callouts for scaffolding the spec before the change and for check → review → ship with no commits between), `docs/delta-cheatsheet.md` (the copy-paste delta skeleton and the shape rules), and `docs/troubleshooting-first-run.md` (the refusal → cause → fix table, plus the pre-push-hook and no-abandon gotchas); listed them under Try it in the README.

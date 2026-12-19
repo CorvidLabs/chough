@@ -10,22 +10,24 @@
   "state": "draft",
   "base_commit": "26da0a7811c37e471dc0c35dbab2a8f0984d2af6",
   "created_at": 1797709126,
-  "updated_at": 1797710017,
+  "updated_at": 1797712005,
   "affected_specs": [
     "cli"
   ],
   "affected_paths": [
-    "src/cli/",
-    "src/change/",
+    "src/ready.rs",
+    "src/change.rs",
+    "src/checkpoint.rs",
     "tests/",
     ".chough/cases/",
+    "specs/cli/requirements.md",
     "specs/cli/cli.spec.md",
-    "CHANGELOG.md"
+    "changelog.d/"
   ],
   "no_spec_change": false,
   "no_spec_change_rationale": null,
   "acceptance_criteria": [
-    "chough change ready (or change new) compares a delta's new REQ-cli ids against every other open change's claimed REQ ids and main's max, and refuses or warns naming the conflicting change on collision; checkpoint --close-gate on an already-closed gate exits 0 with an explicit already-closed-by message naming actor and time, so orchestrator batch callers can retry safely"
+    "chough change ready (or change new) refuses — never silently warns — when a delta's new REQ-cli id is claimed by another open change or is not strictly greater than the tracked family maximum, naming the conflicting change and the colliding id; checkpoint --close-gate on an already-closed gate exits 0 with an explicit already-closed-by message naming the original actor and time, saving nothing; REQ-cli-050 is modified so refused:gate-not-open applies only when no open or already-closed gate has the text"
   ],
   "selected_artifacts": [
     "context",
