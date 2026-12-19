@@ -80,11 +80,25 @@ jobs:
                 rm -rf "$tmp"
                 continue
               fi
-              ./tools/chough-label-prs.sh "$pr" "$tmp" < /dev/null \
-                || echo "::warning::labeling PR #$pr failed; continuing"
+              if ! out="$(./tools/chough-label-prs.sh "$pr" "$tmp" < /dev/null)"; then
+                echo "::warning::labeling PR #$pr failed; continuing"
+              else
+                printf '%s\n' "$out"
+                case "$out" in
+                  *"stage=none (no Chough session in this PR)"*)
+                    echo "::warning::PR #$pr introduced no Chough session — the lifecycle process was skipped or the session files are missing"
+                    ;;
+                esac
+              fi
               git worktree remove --force "$tmp" 2>/dev/null || true
               rm -rf "$tmp"
             done
           else
-            ./tools/chough-label-prs.sh "${{ github.event.pull_request.number }}"
+            out="$(./tools/chough-label-prs.sh "${{ github.event.pull_request.number }}")"
+            printf '%s\n' "$out"
+            case "$out" in
+              *"stage=none (no Chough session in this PR)"*)
+                echo "::warning::PR #${{ github.event.pull_request.number }} introduced no Chough session — the lifecycle process was skipped or the session files are missing"
+                ;;
+            esac
           fi
