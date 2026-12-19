@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
-  "workflow_version": 2,
+  "workflow_version": 3,
   "workflow_origin_version": 2,
   "id": "fix-526",
   "slug": "fix-526",
   "title": "Fix 526",
   "description": "fix 526",
   "kind": "bug_fix",
-  "state": "draft",
+  "state": "approved",
   "base_commit": "26da0a7811c37e471dc0c35dbab2a8f0984d2af6",
   "created_at": 1797697498,
-  "updated_at": 1797698343,
+  "updated_at": 1797699330,
   "affected_specs": [
     "cli"
   ],

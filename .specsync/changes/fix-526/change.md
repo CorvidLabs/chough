@@ -1,6 +1,6 @@
 ---
 id: fix-526
-state: draft
+state: approved
 type: bug_fix
 base_commit: 26da0a7811c37e471dc0c35dbab2a8f0984d2af6
 ---

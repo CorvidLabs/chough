@@ -2787,7 +2787,7 @@ fn change_check_runs_specsync_when_only_the_change_s_own_files_are_uncommitted()
     );
     fs::write(
         fixture.root().join("specs/cli/requirements.md"),
-        "### REQ-cli-001\nPreserve files.\n\n### REQ-cli-083\nRefuse.\n",
+        "### REQ-cli-001\nPreserve files.\n\n### REQ-cli-085\nRefuse.\n",
     )
     .unwrap();
 
