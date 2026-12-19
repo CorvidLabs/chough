@@ -7,10 +7,11 @@
   "title": "Release-prep-0-6-8",
   "description": "release-prep-0-6-8",
   "kind": "documentation",
-  "state": "approved",
+  "state": "verifying",
+  "canonical_applied": true,
   "base_commit": "9f166141ccb5afbfe79a7a7dad66a8f3d55715ee",
   "created_at": 1797638946,
-  "updated_at": 1797640564,
+  "updated_at": 1797642600,
   "affected_specs": [],
   "affected_paths": [
     "Cargo.toml",
