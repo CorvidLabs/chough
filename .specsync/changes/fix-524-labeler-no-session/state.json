@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
-  "workflow_version": 2,
+  "workflow_version": 3,
   "workflow_origin_version": 2,
   "id": "fix-524-labeler-no-session",
   "slug": "fix-524-labeler-no-session",
   "title": "Fix-524-labeler-no-session",
   "description": "fix-524-labeler-no-session",
   "kind": "bug_fix",
-  "state": "draft",
+  "state": "approved",
   "base_commit": "9f166141ccb5afbfe79a7a7dad66a8f3d55715ee",
   "created_at": 1797639294,
-  "updated_at": 1797639735,
+  "updated_at": 1797643547,
   "affected_specs": [
     "cli"
   ],

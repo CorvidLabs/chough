@@ -134,5 +134,6 @@ if [[ -n "$stage" ]]; then
 elif [[ -n "$reason" ]]; then
   echo "labeled PR #$PR: stage=none ($reason)"
 else
-  echo "labeled PR #$PR: stage=none"
+  reason="no Chough session in this PR"
+  echo "labeled PR #$PR: stage=none ($reason)"
 fi

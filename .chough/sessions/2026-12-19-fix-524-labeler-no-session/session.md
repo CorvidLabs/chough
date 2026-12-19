@@ -5,7 +5,7 @@ aliases: [fix-524-labeler-no-session]
 objective: "Fix #524: labeler must distinguish a PR with no Chough session from a session with no stage, and the workflow must warn"
 intent_scope: ""
 modules: []
-stage: intent
+stage: build
 stage_status: active
 iteration: 1
 callers: []
@@ -19,11 +19,7 @@ files: []
 observations: []
 bugs: []
 blockers: []
-waiting_on_human:
-  - gate: Approve the scope of fix-524-labeler-no-session
-    holds: plan
-    drives: approve
-    opened: 2026-12-19T00:22:55Z
+waiting_on_human: []
 run_consents: []
 next: Read scoped intent and native status, then choose the next action within the authorized scope.
 ---
@@ -36,6 +32,8 @@ Fix #524: labeler must distinguish a PR with no Chough session from a session wi
 ## Where it stands
 
 ## Decisions and why
+
+- 0xLeif decided "Approve the scope of fix-524-labeler-no-session": "ok i approve all" (pi chat 01a289c2-aa70-74fc-b05b-36f1490eb102, message 'ok i approve all', 2026-12-18 18:23 America/Denver); recorded by GLM-5.3-Flash-oQ4e-mtp (glm53-orchestrator, pi); a relayed claim, not authenticated; ran specsync change approve fix-524-labeler-no-session as 0xLeif
 
 ## What was verified
 
@@ -51,4 +49,28 @@ Fix #524: labeler must distinguish a PR with no Chough session from a session wi
   - revision: 9f166141ccb5afbfe79a7a7dad66a8f3d55715ee
   - holds: plan
   - drives: approve
+  - by: unknown agent (hc t261)
+- 2026-12-19T01:25:46Z · gate-closed · intent → intent · Approve the scope of fix-524-labeler-no-session ^t-ccd85d
+  - native_change: fix-524-labeler-no-session
+  - revision: a83f5d8591208437f986a3ec38fef174ccd6f728
+  - relayed_by:
+    - decided_by: 0xLeif
+    - words: ok i approve all
+    - where: pi chat 01a289c2-aa70-74fc-b05b-36f1490eb102, message 'ok i approve all', 2026-12-18 18:23 America/Denver
+    - recorded_by: GLM-5.3-Flash-oQ4e-mtp (glm53-orchestrator, pi)
+    - native: specsync change approve fix-524-labeler-no-session
+    - actor: 0xLeif
+  - by: unknown agent (hc t1x6)
+- 2026-12-19T01:30:39Z · advance · intent → design ·  ^t-78e830
+  - native_change: fix-524-labeler-no-session
+  - revision: a83f5d8591208437f986a3ec38fef174ccd6f728
+  - by: unknown agent (hc t261)
+- 2026-12-19T01:30:39Z · advance · design → plan ·  ^t-45e112
+  - native_change: fix-524-labeler-no-session
+  - revision: a83f5d8591208437f986a3ec38fef174ccd6f728
+  - by: unknown agent (hc t261)
+- 2026-12-19T01:31:31Z · advance · plan → build · native:approved ^t-456b11
+  - native_change: fix-524-labeler-no-session
+  - gate: native:approved
+  - revision: a83f5d8591208437f986a3ec38fef174ccd6f728
   - by: unknown agent (hc t261)
