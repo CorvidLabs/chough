@@ -5,7 +5,7 @@ aliases: [release-prep-0-6-8]
 objective: "Prepare Chough 0.6.8 release: bump Cargo.toml/Cargo.lock to 0.6.8, assemble the 7 merged changelog.d fragments plus the docs-PR bullet into CHANGELOG.md, rebuild the knowledge index, verify, and ship the release per the dispatch's Leif approval"
 intent_scope: ""
 modules: []
-stage: build
+stage: test
 stage_status: active
 iteration: 1
 callers: []
@@ -16,7 +16,7 @@ requirements: []
 cases: []
 design: []
 files: []
-observations: []
+observations: [2026-12-19-0-6-8-release-prep-verified]
 bugs: []
 blockers: []
 waiting_on_human: []
@@ -37,6 +37,8 @@ Prepare Chough 0.6.8 release: bump Cargo.toml/Cargo.lock to 0.6.8, assemble the 
 - pi-t260 (agent): rejected opening a scope-approval gate and waiting, because the dispatch carries Leif's approval for this scope and plan.md says not to ask again just to run a tool
 
 ## What was verified
+
+- [0.6.8 release prep verified: cargo build exit 0; fledge run fmt (cargo fmt --check) exit 0; fledge run lint (cargo clippy --all-targets -- -D warnings) exit 0; cargo test --locked exit 0, 59 suites, 1152 passed, 0 failed, including tests/changelog 19 passed (the_package_version_has_a_dated_section_and_a_release_link failed before CHANGELOG assembly and passes after) and tests/docs 23 passed; cargo package --list --locked exit 0, 66 files, only src/, skills/chough-workflow/, Cargo files, README, LICENSE and the cargo-generated VCS info; cargo publish --dry-run --locked exit 0.](evidence/2026-12-19-0-6-8-release-prep-verified.md)
 
 ## Open threads
 
@@ -66,4 +68,9 @@ Prepare Chough 0.6.8 release: bump Cargo.toml/Cargo.lock to 0.6.8, assemble the 
   - native_change: release-prep-0-6-8
   - gate: native:approved
   - revision: 9f166141ccb5afbfe79a7a7dad66a8f3d55715ee
+  - by: unknown agent (hc t260)
+- 2026-12-19T01:08:21Z · advance · build → test · native:approved ^t-a418ad
+  - native_change: release-prep-0-6-8
+  - gate: native:approved
+  - revision: 2539ea5dd19def31a1bb0b436b5a34691c25f029
   - by: unknown agent (hc t260)
