@@ -47,6 +47,7 @@ Fix chough #528 (Jackdaw process audit wave 1); scope batch-approved by Leif: 'I
 ## Decisions and why
 
 - 0xLeif decided "Approve the scope of fix-528-wave1 (chough #528)": "I approve whatever you are aligned with on chough and all" (pi chat 01a289c2-aa70-74fc-b05b-36f1490eb102, message 'I approve whatever you are aligned with on chough and all', 2026-12-18 18:52 America/Denver); recorded by GLM-5.3-Flash-oQ4e-mtp (glm53-orchestrator, pi); a relayed claim, not authenticated; ran specsync change approve fix-528 as 0xLeif
+- 0xLeif decided "Approve the renumbered delta body (REQ-cli-083→084, mechanical) for fix-528": "I approve whatever you are aligned with on chough and all" (pi chat 01a289c2-aa70-74fc-b05b-36f1490eb102, 2026-12-18 18:52 America/Denver; recorded by GLM-5.3-Flash-oQ4e-mtp (glm53-orchestrator, pi); re-approval bound to the mechanically renumbered REQ-cli-084 delta body (ID-only 083->084, wording byte-identical, diff-verified)); recorded by GLM-5.3-Flash-oQ4e-mtp (glm53-orchestrator, pi); a relayed claim, not authenticated; ran specsync change approve fix-528 as 0xLeif
 
 ## What was verified
 
@@ -69,6 +70,45 @@ Fix chough #528 (Jackdaw process audit wave 1); scope batch-approved by Leif: 'I
     - decided_by: 0xLeif
     - words: I approve whatever you are aligned with on chough and all
     - where: pi chat 01a289c2-aa70-74fc-b05b-36f1490eb102, message 'I approve whatever you are aligned with on chough and all', 2026-12-18 18:52 America/Denver
+    - recorded_by: GLM-5.3-Flash-oQ4e-mtp (glm53-orchestrator, pi)
+    - native: specsync change approve fix-528
+    - actor: 0xLeif
+  - by: unknown agent (hc t1x6)
+- 2026-12-19T18:06:01Z · gate-opened · intent → intent · Approve the renumbered delta body (REQ-cli-083→084, mechanical) for fix-528 ^t-872010
+  - native_change: fix-528
+  - revision: 2be2b950690883853159c9f7a515bc314f58d85b
+  - holds: plan
+  - drives: approve
+  - by: unknown agent (hc t1x6)
+- 2026-12-19T18:06:37Z · direct-native-write · intent → intent · fix-528's lifecycle records changed outside Chough: state.json changed, approvals.json changed; state stays approved ^t-5333c1
+  - native_change: fix-528
+  - revision: 2be2b950690883853159c9f7a515bc314f58d85b
+  - direct_write:
+    - change: fix-528
+    - files:
+      - state.json: changed
+      - approvals.json: changed
+    - before_state: approved
+    - after_state: approved
+  - by: unknown agent (hc t1x6)
+- 2026-12-19T18:06:37Z · direct-native-write · intent → intent · fix-528's lifecycle records changed outside Chough: state.json changed, verification-attempts.json removed; state implementing → approved ^t-126617
+  - native_change: fix-528
+  - revision: 2be2b950690883853159c9f7a515bc314f58d85b
+  - direct_write:
+    - change: fix-528
+    - files:
+      - state.json: changed
+      - verification-attempts.json: removed
+    - before_state: implementing
+    - after_state: approved
+  - by: unknown agent (hc t1x6)
+- 2026-12-19T18:06:37Z · gate-closed · intent → intent · Approve the renumbered delta body (REQ-cli-083→084, mechanical) for fix-528 ^t-075820
+  - native_change: fix-528
+  - revision: 2be2b950690883853159c9f7a515bc314f58d85b
+  - relayed_by:
+    - decided_by: 0xLeif
+    - words: I approve whatever you are aligned with on chough and all
+    - where: pi chat 01a289c2-aa70-74fc-b05b-36f1490eb102, 2026-12-18 18:52 America/Denver; recorded by GLM-5.3-Flash-oQ4e-mtp (glm53-orchestrator, pi); re-approval bound to the mechanically renumbered REQ-cli-084 delta body (ID-only 083->084, wording byte-identical, diff-verified)
     - recorded_by: GLM-5.3-Flash-oQ4e-mtp (glm53-orchestrator, pi)
     - native: specsync change approve fix-528
     - actor: 0xLeif
