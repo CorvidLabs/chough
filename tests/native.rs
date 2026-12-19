@@ -767,7 +767,9 @@ git add -A; git commit -qm "edit a case definition"
 
 /// REQ-records-014: when SpecSync refuses the list because an open change's affected
 /// paths overlap it, Chough passes the refusal through and names the change, in `chough
-/// next` and in `chough change check`.
+/// next` and in `chough change check`. The harness commits its sdd.json edit first:
+/// since #526 the check refuses uncommitted changes outside the change's own files
+/// before SpecSync runs, so the pass-through it tests needs a tree it may commit.
 #[cfg(unix)]
 #[test]
 fn a_refused_exclusion_list_names_the_overlapping_change() {
@@ -781,6 +783,8 @@ fn a_refused_exclusion_list_names_the_overlapping_change() {
 specsync change new "Bug records" --spec shipping --path .chough/bugs/ --json >/dev/null
 sed 's#"verification_commands": \[\]#"verification_ignored_paths": [".chough/archive/", ".chough/bugs/", ".chough/sessions/"],\n  "verification_commands": []#' .specsync/sdd.json >sdd.tmp
 mv sdd.tmp .specsync/sdd.json
+git add .specsync/sdd.json
+git commit -qm "exclusion list"
 "$CHOUGH" checkpoint --native-change bug-records >/dev/null
 "##,
         &[],

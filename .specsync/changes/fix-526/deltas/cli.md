@@ -1,0 +1,11 @@
+## Added
+
+### REQUIREMENT REQ-cli-083
+
+`chough change check <id>` refuses unrelated uncommitted files before SpecSync runs. The materialize commit of `specsync change check <id> --commit` carries the tree's tracked edits, so before SpecSync runs, `chough change check <id>`, with or without `--no-commit`, SHALL refuse with exit 1 as `refused:unrelated-uncommitted` when the working tree holds uncommitted changes outside the change's own files: its declared `affected_paths`, Chough's records under `.chough/`, the change's own SpecSync workspace under `.specsync/changes/<id>/`, and the specs the change materializes under `specs/<module>/`, counting a spec folder that spells `-` as `_` as REQ-cli-005 says. Untracked files count as uncommitted. The refusal SHALL name the uncommitted files, bounded with the total stated, and SHALL give the command that keeps them out, `git stash push`, with `-u` when an untracked file is among them, or committing them first, and the check run again; nothing SHALL be written or committed on that refusal, and no direct-write baseline SHALL be recorded. A change record Chough cannot read, or a tree Git cannot read, SHALL be left to SpecSync's own check to report. (#526)
+
+#### Acceptance Criteria
+
+- With an undeclared tracked file dirtied and an undeclared untracked file present, `chough change check <id>` and `chough change check <id> --no-commit` each refuse with exit 1, naming both files, the stash command and the check to run again; SpecSync does not run, no direct-write baseline exists, and the tree is byte-identical.
+- With only the change's declared paths, `.chough/` records, its own SpecSync workspace and materialized specs uncommitted, the check runs SpecSync exactly as before, passing its output and exit code through unchanged.
+- The status parser reads plain, untracked and rename entries of a `git status --porcelain=v1 -z --untracked-files=all` listing, and the allowed set covers declared paths as files and folders, Chough's records, the change's workspace and materialized specs in either spelling, while another change's workspace, unrelated files and near-name prefixes stay refused.

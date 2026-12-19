@@ -2710,3 +2710,92 @@ fn change_check_names_the_lag_and_the_gate_to_move() {
     );
     assert!(!String::from_utf8_lossy(&output.stdout).contains("Stage lag"));
 }
+
+/// #526: `chough change check` runs the materialize commit, which carries every tracked
+/// edit in the tree, so it must refuse before SpecSync runs when unrelated uncommitted
+/// files sit in the working tree: name them, give the command, and write or commit
+/// nothing. The issue reproduces a dirtied README.md; an untracked file counts too.
+#[test]
+fn change_check_refuses_unrelated_uncommitted_files_before_specsync_runs() {
+    let fixture = fixture();
+    fixture.write(
+        ".specsync/changes/fix-526/state.json",
+        "{\"affected_paths\":[\"src/input.txt\"],\"affected_specs\":[\"cli\"]}\n",
+    );
+    fixture.write("README.md", "readme\n");
+    fixture.commit("the change's source");
+    // An unrelated tracked edit and an unrelated untracked file, neither declared.
+    fs::write(fixture.root().join("README.md"), "readme\ndirty\n").unwrap();
+    fixture.write("scratch.txt", "scratch\n");
+
+    for args in [
+        vec!["change", "check", "fix-526"],
+        vec!["change", "check", "fix-526", "--no-commit"],
+    ] {
+        let output = run_env(&fixture, &args, &[]);
+        let stderr = String::from_utf8_lossy(&output.stderr).into_owned();
+        assert_eq!(output.status.code(), Some(1), "{args:?}: {stderr}");
+        assert!(stderr.contains("refused:unrelated-uncommitted"), "{stderr}");
+        assert!(stderr.contains("README.md"), "{stderr}");
+        assert!(stderr.contains("scratch.txt"), "{stderr}");
+        assert!(stderr.contains("git stash push -u -- <files>"), "{stderr}");
+        assert!(stderr.contains("chough change check fix-526"), "{stderr}");
+        // SpecSync never ran: no stub artifact and no direct-write baseline, and the
+        // tree is exactly as the agent left it.
+        assert!(!fixture.exists(".stub-argv"), "{args:?} ran SpecSync");
+        assert!(
+            !fixture.exists(".chough/local/native-writes/fix-526.json"),
+            "{args:?} wrote a baseline on the refusal"
+        );
+    }
+    assert_eq!(
+        fs::read_to_string(fixture.root().join("README.md")).unwrap(),
+        "readme\ndirty\n"
+    );
+    assert!(fixture.exists("scratch.txt"));
+}
+
+/// #526: the refusal never blocks the change's own work: when only the change's declared
+/// paths, Chough's records, its own SpecSync workspace and the specs it materializes are
+/// uncommitted, the check runs SpecSync exactly as before.
+#[test]
+fn change_check_runs_specsync_when_only_the_change_s_own_files_are_uncommitted() {
+    let fixture = fixture();
+    let state =
+        "{\"affected_paths\":[\"src/input.txt\",\"tests/\"],\"affected_specs\":[\"cli\"]}\n";
+    fixture.write(".specsync/changes/fix-526/state.json", state);
+    fixture.write(
+        "specs/cli/requirements.md",
+        "### REQ-cli-001\nPreserve files.\n",
+    );
+    fixture.commit("the change's source");
+    // Only the change's own files: a declared edit, a declared new test, the change's
+    // workspace, Chough's records and the materialized spec text.
+    fs::write(
+        fixture.root().join("src/input.txt"),
+        "first version\nedited\n",
+    )
+    .unwrap();
+    fixture.write("tests/new_test.rs", "#[test]\nfn t() {}\n");
+    fixture.write(
+        ".specsync/changes/fix-526/state.json",
+        "{\"affected_paths\":[\"src/input.txt\",\"tests/\"],\"affected_specs\":[\"cli\"],\"state\":\"implementing\"}\n",
+    );
+    fixture.write(
+        ".chough/sessions/2026-12-19-fix-526/session.md",
+        "# session\n",
+    );
+    fs::write(
+        fixture.root().join("specs/cli/requirements.md"),
+        "### REQ-cli-001\nPreserve files.\n\n### REQ-cli-083\nRefuse.\n",
+    )
+    .unwrap();
+
+    let output = run_env(&fixture, &["change", "check", "fix-526"], &[]);
+    assert!(
+        output.status.success(),
+        "{}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    assert_eq!(argv(&fixture), ["change", "check", "fix-526", "--commit"]);
+}
