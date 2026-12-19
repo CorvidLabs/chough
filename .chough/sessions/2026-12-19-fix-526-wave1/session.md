@@ -25,7 +25,11 @@ observations:
   - 2026-12-19-tc-cli-unrelated-uncommitted-matcher
 bugs: []
 blockers: []
-waiting_on_human: []
+waiting_on_human:
+  - gate: Implementation review of fix-526
+    holds: accept
+    drives: review
+    opened: 2026-12-19T21:51:35Z
 run_consents: []
 next: Read scoped intent and native status, then choose the next action within the authorized scope.
 ---
@@ -116,3 +120,9 @@ Fix chough #526 (Jackdaw process audit wave 1); scope batch-approved by Leif: 'I
   - gate: native:verifying
   - revision: 6cc65eeaa6e86327d136980a74775dbc424b002d
   - by: unknown agent (hc t26g)
+- 2026-12-19T21:51:35Z · gate-opened · accept → accept · Implementation review of fix-526 ^t-862852
+  - native_change: fix-526
+  - revision: a7173927fdd23da426c5244aecf7cc3f742b4239
+  - holds: accept
+  - drives: review
+  - by: unknown agent (hc t1x6)

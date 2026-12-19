@@ -134,6 +134,13 @@
         "where": "pi chat 01a289c2-aa70-74fc-b05b-36f1490eb102, 2026-12-18 18:52 America/Denver; re-approval after mechanical requirement-ID renumber REQ-cli-083 -> REQ-cli-085 directed by the coordinator to resolve a cross-branch ID collision (083 belongs to fix-524); requirement semantic content unchanged from the originally approved delta",
         "recorded_by": "GLM-5.3-Flash-oQ4e-mtp (glm53-orchestrator, pi)"
       }
+    },
+    {
+      "gate": "finalization",
+      "actor": "specsync:finalization",
+      "timestamp": 1797717150,
+      "digest": "908483c80377ea8a515eacc56875463a8fb78e8b83eadeeb5bb00a38e6397934",
+      "note": "Same-PR finalization closing digest"
     }
   ],
   "reopenings": []
