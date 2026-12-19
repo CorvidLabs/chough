@@ -13,10 +13,23 @@ native_change: fix-530-and-532
 pr: ""
 criteria: [DRIVE-21, DISC-1]
 requirements: [REQ-cli-078]
-cases: []
+cases:
+  - TC-cli-hints-and-advisory-annotates-wrapped-steps
+  - TC-cli-hints-and-advisory-refused-step-annotated
+  - TC-cli-hints-and-advisory-ship-status-unannotated
+  - TC-cli-hints-and-advisory-ready-rewrites
+  - TC-cli-hints-and-advisory-fork-advisory-once
+  - TC-cli-hints-and-advisory-first-plan-to-build
 design: []
 files: []
-observations: []
+observations:
+  - 2026-12-19-tc-cli-hints-and-advisory-annotates-wrapped-steps
+  - 2026-12-19-tc-cli-hints-and-advisory-refused-step-annotated
+  - 2026-12-19-tc-cli-hints-and-advisory-ship-status-unannotated
+  - 2026-12-19-tc-cli-hints-and-advisory-ready-rewrites
+  - 2026-12-19-tc-cli-hints-and-advisory-fork-advisory-once
+  - 2026-12-19-tc-cli-hints-and-advisory-first-plan-to-build
+  - 2026-12-19-tc-cli-hints-and-advisory-fork-advisory-once-c72a6c
 bugs: []
 blockers: []
 waiting_on_human: []
@@ -36,6 +49,14 @@ Fix chough #530 (Jackdaw process audit wave 1); scope batch-approved by Leif: 'I
 - 0xLeif decided "Approve the scope of fix-530-wave1 (chough #530)": "I approve whatever you are aligned with on chough and all" (pi chat 01a289c2-aa70-74fc-b05b-36f1490eb102, message 'I approve whatever you are aligned with on chough and all', 2026-12-18 18:52 America/Denver); recorded by GLM-5.3-Flash-oQ4e-mtp (glm53-orchestrator, pi); a relayed claim, not authenticated; ran specsync change approve fix-530-and-532 as 0xLeif
 
 ## What was verified
+
+- [Ran cargo test --locked --test change -- --exact a_passed_through_hint_naming_check_ship_and_new_is_annotated_on_stderr for TC-cli-hints-and-advisory-annotates-wrapped-steps: passed (exit 0).](evidence/2026-12-19-tc-cli-hints-and-advisory-annotates-wrapped-steps.md)
+- [Ran cargo test --locked --test change -- --exact a_refused_check_annotates_the_rerun_hint_on_stderr for TC-cli-hints-and-advisory-refused-step-annotated: passed (exit 0).](evidence/2026-12-19-tc-cli-hints-and-advisory-refused-step-annotated.md)
+- [Ran cargo test --locked --test change -- --exact a_hint_naming_only_the_unwrapped_ship_status_step_is_annotated_with_nothing for TC-cli-hints-and-advisory-ship-status-unannotated: passed (exit 0).](evidence/2026-12-19-tc-cli-hints-and-advisory-ship-status-unannotated.md)
+- [Ran cargo test --locked --test ready -- --exact ready_rewrites_check_new_and_ship_and_leaves_ship_status_alone for TC-cli-hints-and-advisory-ready-rewrites: passed (exit 0).](evidence/2026-12-19-tc-cli-hints-and-advisory-ready-rewrites.md)
+- [Ran cargo test --locked --test stages -- --exact the_fork_advisory_prints_once_per_session for TC-cli-hints-and-advisory-fork-advisory-once: passed (exit 0).](evidence/2026-12-19-tc-cli-hints-and-advisory-fork-advisory-once.md)
+- [Ran cargo test --locked --test stages -- --exact plan_to_build_advance_prints_the_worker_report_command_shape for TC-cli-hints-and-advisory-first-plan-to-build: passed (exit 0).](evidence/2026-12-19-tc-cli-hints-and-advisory-first-plan-to-build.md)
+- [Ran cargo test --locked --test stages -- --exact the_fork_advisory_prints_once_per_session for TC-cli-hints-and-advisory-fork-advisory-once: passed (exit 0).](evidence/2026-12-19-tc-cli-hints-and-advisory-fork-advisory-once-c72a6c.md)
 
 ## Open threads
 

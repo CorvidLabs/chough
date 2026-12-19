@@ -2998,9 +2998,12 @@ fn forward_step(
 /// command shape from the workflow skill's Fork section, so a manager agent can
 /// dispatch without reading the skill. Once per session: a later re-advance into
 /// build — after the session went back to plan — prints nothing, because the manager
-/// already has the shape and the line competes with the move's own report. Advisory
-/// only: no gate reads or refuses on it, and stdout is never touched (the CLI-2
-/// pattern of change.rs's teach_next).
+/// already has the shape and the line competes with the move's own report. Known
+/// limitation: the once-per-session check counts only `advance` and `skip` entries
+/// into build, so a session that entered build through resume, return or reset, went
+/// back to plan, and advances again sees the advisory once more. Advisory only: no
+/// gate reads or refuses on it, and stdout is never touched (the CLI-2 pattern of
+/// change.rs's teach_next).
 fn teach_worker_report(session: &Checkpoint) {
     let entered_build_before = timeline_entries(session).iter().any(|entry| {
         (entry.transition.kind == "advance" || entry.transition.kind == "skip")

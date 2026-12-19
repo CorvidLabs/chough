@@ -505,6 +505,9 @@ fn teach_wrapped(stdout: &[u8], stderr: &[u8]) {
 /// Whether `text` names the native step `specsync change <step>` at a word boundary.
 /// `ship` never counts the separate unwrapped `ship-status` step (#530): Chough has
 /// no `change ship-status` wrapper, so naming it must not draw a `ship` annotation.
+/// The boundary test admits a hyphen, so a hypothetical future hyphenated step (say
+/// `check-foo`) would draw its prefix step's annotation; no such step exists today
+/// (#530 reviewer note).
 fn names_native_step(text: &str, step: &str) -> bool {
     let needle = format!("specsync change {step}");
     let mut from = 0;
