@@ -1,4 +1,4 @@
-//! Audit-finding attribution (REQ-cli-083, #531): when another change is open on
+//! Audit-finding attribution (REQ-cli-086, #531): when another change is open on
 //! the base beside the session's, the audit step the verify lane runs, `chough
 //! next` and `chough doctor` say whose finding each one is. A finding of another
 //! change carries its id and a `not yours` marker with the wait-or-ask advice

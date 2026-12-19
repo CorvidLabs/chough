@@ -9,7 +9,7 @@ fmt = "cargo fmt --check"
 check = "cargo check --all-targets"
 intent = "hi check --json"
 spec = "specsync check --strict --require-coverage 100 --force"
-# The verify lane's audit step runs the chough wrapper (REQ-cli-083, #531): it
+# The verify lane's audit step runs the chough wrapper (REQ-cli-086, #531): it
 # keeps SpecSync's own output and exit code and labels each finding with the
 # open change it belongs to, a `not yours` marker for other changes.
 audit = "cargo run --quiet --locked -- change audit"

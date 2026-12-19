@@ -1529,7 +1529,7 @@ fn next(root: &Path, environment: Option<&str>, as_json: bool) -> Result<String>
         .collect();
 
     let empty = vec![];
-    // REQ-cli-083 (#531): the audit read happens only when another change is
+    // REQ-cli-086 (#531): the audit read happens only when another change is
     // open on the base; a failure to run it degrades to no attribution, never
     // a failed next.
     let audit_attribution = change::audit_report(root, change.as_deref()).ok().flatten();
@@ -1567,7 +1567,7 @@ fn next(root: &Path, environment: Option<&str>, as_json: bool) -> Result<String>
         },
         "direct_writes": direct_writes::view(root, change.as_deref()),
         "native": native,
-        // REQ-cli-083 (#531): audit-finding attribution when another change is
+        // REQ-cli-086 (#531): audit-finding attribution when another change is
         // open on the base; null otherwise, with no extra native read.
         "audit_attribution": audit_attribution.map(|report| json!({
             "session_change": report.session_change,
@@ -1792,7 +1792,7 @@ fn next_text(view: &Value) -> String {
     if view["stage_lag"]["note"].is_string() {
         lines.push(format!("Stage lag: {}", text(&view["stage_lag"]["note"])));
     }
-    // REQ-cli-083 (#531): whose audit finding each one is, when another change
+    // REQ-cli-086 (#531): whose audit finding each one is, when another change
     // is open on the base; no lines otherwise.
     if let Some(entries) = view["audit_attribution"]["lines"].as_array() {
         for entry in entries {

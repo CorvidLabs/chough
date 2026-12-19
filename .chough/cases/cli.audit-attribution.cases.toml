@@ -1,7 +1,7 @@
 profile = "chough-testing/1"
 module = "cli"
 
-# REQ-cli-083 (#531): audit findings say whose change they belong to when another
+# REQ-cli-086 (#531): audit findings say whose change they belong to when another
 # change is open on the base. DRIVE-20: the wrapper passes SpecSync's audit output,
 # refusals and exit code through unchanged and only appends the attribution block.
 
@@ -12,7 +12,7 @@ status = "active"
 track = "functional"
 method = "automated"
 criteria = ["DRIVE-20", "DRIVE-17", "CLI-4"]
-requirements = ["REQ-cli-083"]
+requirements = ["REQ-cli-086"]
 paths = ["src/change.rs", "tests/audit.rs"]
 environments = ["local-macos-arm64", "ci-linux"]
 artifacts = ["test-log"]
@@ -30,7 +30,7 @@ status = "active"
 track = "functional"
 method = "automated"
 criteria = ["DRIVE-20"]
-requirements = ["REQ-cli-083"]
+requirements = ["REQ-cli-086"]
 paths = ["src/change.rs", "tests/audit.rs"]
 environments = ["local-macos-arm64", "ci-linux"]
 artifacts = ["test-log"]
@@ -48,7 +48,7 @@ status = "active"
 track = "functional"
 method = "automated"
 criteria = ["DRIVE-20", "DRIVE-17"]
-requirements = ["REQ-cli-083"]
+requirements = ["REQ-cli-086"]
 paths = ["src/change.rs", "tests/audit.rs"]
 environments = ["local-macos-arm64", "ci-linux"]
 artifacts = ["test-log"]
@@ -66,7 +66,7 @@ status = "active"
 track = "functional"
 method = "automated"
 criteria = ["DRIVE-17", "CLI-4"]
-requirements = ["REQ-cli-083"]
+requirements = ["REQ-cli-086"]
 paths = ["src/main.rs", "src/change.rs", "tests/audit.rs"]
 environments = ["local-macos-arm64", "ci-linux"]
 artifacts = ["test-log"]
@@ -84,7 +84,7 @@ status = "active"
 track = "functional"
 method = "automated"
 criteria = ["DRIVE-17"]
-requirements = ["REQ-cli-083"]
+requirements = ["REQ-cli-086"]
 paths = ["src/main.rs", "tests/audit.rs"]
 environments = ["local-macos-arm64", "ci-linux"]
 artifacts = ["test-log"]
@@ -102,7 +102,7 @@ status = "active"
 track = "functional"
 method = "automated"
 criteria = ["DRIVE-17", "CLI-4"]
-requirements = ["REQ-cli-083"]
+requirements = ["REQ-cli-086"]
 paths = ["src/doctor.rs", "src/change.rs", "tests/audit.rs"]
 environments = ["local-macos-arm64", "ci-linux"]
 artifacts = ["test-log"]
@@ -120,7 +120,7 @@ status = "active"
 track = "functional"
 method = "automated"
 criteria = ["DRIVE-17"]
-requirements = ["REQ-cli-083"]
+requirements = ["REQ-cli-086"]
 paths = ["src/doctor.rs", "tests/audit.rs"]
 environments = ["local-macos-arm64", "ci-linux"]
 artifacts = ["test-log"]

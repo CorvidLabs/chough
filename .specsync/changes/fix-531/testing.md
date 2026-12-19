@@ -11,7 +11,7 @@ stubbed `specsync` for the command surfaces and fixture text for the parser, so
 no real SpecSync run is needed; the real two-change tree reproduces the issue
 live before the fix and shows the attributed output after it.
 
-Cases (`.chough/cases/cli.audit-attribution.cases.toml`) accept REQ-cli-083:
+Cases (`.chough/cases/cli.audit-attribution.cases.toml`) accept REQ-cli-086:
 
 - another change's finding is labeled with its id and `not yours` with the
   wait-or-ask advice, and the wrapper still exits with SpecSync's code;

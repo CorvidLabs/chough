@@ -1929,7 +1929,7 @@ fn relayed_approval_findings(root: &Path) -> Vec<Finding> {
     vec![finding]
 }
 
-/// REQ-cli-083 (#531): advisory finding for audit findings that belong to
+/// REQ-cli-086 (#531): advisory finding for audit findings that belong to
 /// another open change on the base: each with its owner, the `not yours` marker
 /// and the wait-or-ask advice, so a reviewer waits for or asks that change's
 /// owner instead of editing it from this session. It never makes doctor exit 1,

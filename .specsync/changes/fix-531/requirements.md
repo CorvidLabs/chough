@@ -5,10 +5,10 @@ artifact: requirements
 
 # Requirements
 
-Adds REQ-cli-083 (Audit attribution) to the `cli` module, via the semantic delta
+Adds REQ-cli-086 (Audit attribution) to the `cli` module, via the semantic delta
 `deltas/cli.md`. No existing requirement changes text.
 
-REQ-cli-083 covers:
+REQ-cli-086 covers:
 
 - `chough change audit` wrapping `specsync change audit` with SpecSync's own
   output and exit code kept unchanged, plus an attribution block;

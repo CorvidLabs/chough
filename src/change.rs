@@ -68,7 +68,7 @@ pub(super) enum ChangeCommand {
     Status { id: Option<String> },
     /// Run `specsync change audit`, keep SpecSync's own output and exit code, and
     /// append the attribution block naming the open change each finding belongs to
-    /// (REQ-cli-083, #531).
+    /// (REQ-cli-086, #531).
     Audit,
     /// List everything still missing before approval, and name each fix (REQ-cli-067).
     Ready { id: String },
@@ -2004,7 +2004,7 @@ fn signal(_: &std::process::ExitStatus) -> Option<i32> {
 }
 
 // ---------------------------------------------------------------------------
-// Audit-finding attribution (REQ-cli-083, #531)
+// Audit-finding attribution (REQ-cli-086, #531)
 // ---------------------------------------------------------------------------
 
 /// An open SpecSync change, read from its local workspace file — no native read.
@@ -2051,7 +2051,7 @@ pub(super) fn open_changes(root: &Path) -> Vec<OpenChange> {
     changes
 }
 
-/// Whose an audit finding is (REQ-cli-083).
+/// Whose an audit finding is (REQ-cli-086).
 #[derive(Debug, Clone, PartialEq)]
 pub(super) enum Owner {
     /// The session's native change.
@@ -2164,7 +2164,7 @@ fn wrapper_command(line: &str) -> Option<String> {
 /// The attribution block: each finding with the open change it belongs to, a
 /// `not yours` marker for a finding of a change other than the session's, and
 /// the next command. Empty when no other change is open or the audit is clean
-/// (REQ-cli-083).
+/// (REQ-cli-086).
 pub(super) fn attribution_lines(
     session_change: Option<&str>,
     others: &[String],
@@ -2239,7 +2239,7 @@ fn run_audit_native(root: &Path) -> Result<(Vec<u8>, Vec<u8>, i32)> {
     Ok((output.stdout, output.stderr, code))
 }
 
-/// #531 (REQ-cli-083): the attribution report for the tree, or None when no
+/// #531 (REQ-cli-086): the attribution report for the tree, or None when no
 /// change other than the session's native change is open — then no extra native
 /// read happens (DRIVE-2, DRIVE-15). The audit runs once and its findings are
 /// classified by [`attribute_lines`].
@@ -2290,7 +2290,7 @@ fn active_native_change(root: &Path) -> Option<String> {
         .and_then(|value| value["native_change"].as_str().map(str::to_string))
 }
 
-/// #531 (REQ-cli-083): `chough change audit`. Runs SpecSync's audit, passes its
+/// #531 (REQ-cli-086): `chough change audit`. Runs SpecSync's audit, passes its
 /// stdout, stderr and exit code through unchanged (DRIVE-20), and appends the
 /// attribution block when another change is open on the base and the audit has
 /// findings. Read-only: no baseline, no record, no gate.
@@ -2840,6 +2840,7 @@ mod tests {
             "a --no-commit run is named the same way"
         );
     // REQ-cli-083 (#531): the attribution parser over SpecSync's real audit text.
+    // REQ-cli-086 (#531): the attribution parser over SpecSync's real audit text.
 
     #[test]
     fn attribute_lines_classifies_the_issue_531_findings() {
