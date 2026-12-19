@@ -19,13 +19,9 @@ files: []
 observations: []
 bugs: []
 blockers: []
-waiting_on_human:
-  - gate: "Approve the scope of fix-543: REQ-cli-087 (ready/new compare delta REQ ids against open changes + tracked max, refuse on collision naming the conflicting change) and REQ-cli-088 (idempotent checkpoint --close-gate on already-closed gates with an already-closed-by line, no record rewrite)"
-    holds: plan
-    drives: approve
-    opened: 2026-12-19T19:54:40Z
+waiting_on_human: []
 run_consents: []
-next: Waiting for scope approval of fix-543
+next: "Gate \"Approve the scope of fix-543: REQ-cli-087 (ready/new compare delta REQ ids against open changes + tracked max, refuse on collision naming the conflicting change) and REQ-cli-088 (idempotent checkpoint --close-gate on already-closed gates with an already-closed-by line, no record rewrite)\" closed (approved); run `chough stage advance` to move on."
 ---
 # Fix 543: requirement-ID registry across open changes + idempotent checkpoint --close-gate
 
@@ -36,6 +32,8 @@ Fix 543: requirement-ID registry across open changes + idempotent checkpoint --c
 ## Where it stands
 
 ## Decisions and why
+
+- 0xLeif decided "Approve the scope of fix-543: REQ-cli-087 (ready/new compare delta REQ ids against open changes + tracked max, refuse on collision naming the conflicting change) and REQ-cli-088 (idempotent checkpoint --close-gate on already-closed gates with an already-closed-by line, no record rewrite)": "I approve and yes let's try those" (pi chat 01a289c2-aa70-74fc-b05b-36f1490eb102, 2026-12-19 12:29 America/Denver — Leif approved the wave-2 batch plan (t27g orch-tools report read into chat: batch 1 = chough #543, spec-sync #1190/#1193, hi #28 rider); this gate's scope matches the plan item verbatim (REQ-ID registry + idempotent close-gate); REQ allocations 087/088 verified senior-wins vs open branches' 083-086); recorded by GLM-5.3-Flash-oQ4e-mtp (glm53-orchestrator, pi); a relayed claim, not authenticated; ran specsync change approve fix-543 as 0xLeif
 
 ## What was verified
 
@@ -93,3 +91,16 @@ fixed while fix-543 is still draft (no approval bound, so no re-approval cost):
 Also applied from the checker's notes: acceptance_criteria reworded to the
 stricter refuse-never-warn behavior, gate text matches the delta, empty
 "## Removed: None." section dropped from the delta.
+- 2026-12-19T20:32:43Z · gate-closed · plan → plan · Approve the scope of fix-543: REQ-cli-087 (ready/new compare delta REQ ids against open changes + tracked max, refuse on collision naming the conflicting change) and REQ-cli-088 (idempotent checkpoint --close-gate on already-closed gates with an already-closed-by line, no record rewrite) ^t-363f21
+  - native_change: fix-543
+  - revision: e2b17a3ffa66fed3a2b23d5ea0b04b0d461ab236
+  - relayed_by:
+    - decided_by: 0xLeif
+    - words: I approve and yes let's try those
+    - where: pi chat 01a289c2-aa70-74fc-b05b-36f1490eb102, 2026-12-19 12:29 America/Denver — Leif approved the wave-2 batch plan (t27g orch-tools report read into chat: batch 1 = chough #543, spec-sync #1190/#1193, hi #28 rider); this gate's scope matches the plan item verbatim (REQ-ID registry + idempotent close-gate); REQ allocations 087/088 verified senior-wins vs open branches' 083-086
+    - recorded_by: GLM-5.3-Flash-oQ4e-mtp (glm53-orchestrator, pi)
+    - summary_digest: bc182353504f073b1ea13af9fe4251fb731e5fd3c48943d5f45fc16996eb56b0
+    - list: b786709024a0
+    - native: specsync change approve fix-543
+    - actor: 0xLeif
+  - by: unknown agent (hc t1x6)

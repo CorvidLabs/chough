@@ -1,4 +1,56 @@
 {
-  "approvals": [],
+  "approvals": [
+    {
+      "gate": "definition",
+      "actor": "0xLeif",
+      "timestamp": 1797712365,
+      "digest": "e0f6ffd42fbef0fae06467a12a8cb82f6bc644ab0b1ab712709bf2603d7615b3",
+      "note": "Approved by 0xLeif at the Chough gate \"Approve the scope of fix-543: REQ-cli-087 (ready/new compare delta REQ ids against open changes + tracked max, refuse on collision naming the conflicting change) and REQ-cli-088 (idempotent checkpoint --close-gate on already-closed gates with an already-closed-by line, no record rewrite)\": \"I approve and yes let's try those\" (pi chat 01a289c2-aa70-74fc-b05b-36f1490eb102, 2026-12-19 12:29 America/Denver — Leif approved the wave-2 batch plan (t27g orch-tools report read into chat: batch 1 = chough #543, spec-sync #1190/#1193, hi #28 rider); this gate's scope matches the plan item verbatim (REQ-ID registry + idempotent close-gate); REQ allocations 087/088 verified senior-wins vs open branches' 083-086). Relayed and recorded by GLM-5.3-Flash-oQ4e-mtp (glm53-orchestrator, pi) at 2026-12-19T20:32:43Z through chough gate record b786709024a0; a relayed claim, not authenticated.",
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "fix-543",
+        "title": "Fix 543",
+        "description": "fix 543",
+        "kind": "feature",
+        "affected_specs": [
+          "cli"
+        ],
+        "affected_paths": [
+          ".chough/cases/",
+          "changelog.d/",
+          "specs/cli/cli.spec.md",
+          "specs/cli/requirements.md",
+          "src/change.rs",
+          "src/checkpoint.rs",
+          "src/ready.rs",
+          "tests/"
+        ],
+        "no_spec_change": false,
+        "no_spec_change_rationale": null,
+        "acceptance_criteria": [
+          "chough change ready (or change new) refuses — never silently warns — when a delta's new REQ-cli id is claimed by another open change or is not strictly greater than the tracked family maximum, naming the conflicting change and the colliding id; checkpoint --close-gate on an already-closed gate exits 0 with an explicit already-closed-by message naming the original actor and time, saving nothing; REQ-cli-050 is modified so refused:gate-not-open applies only when no open or already-closed gate has the text"
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "no",
+          "constraints": "requirement-id comparison covers open changes under .specsync/changes/ and main's max REQ-cli number; close-gate idempotency never re-records a decision and names the prior close (actor + time); no new approval semantics — the fabricated-approval guard is untouched",
+          "public_contract": "no"
+        }
+      },
+      "approved_delta_digests": {
+        "cli": "bcb4dc95bea79e3551fdcf7a8ebde0f5704edd380088b6674276cfd32c0e2933"
+      },
+      "approved_delta_bases": {
+        "cli: REQUIREMENT REQ-cli-050": "402a350241dfd5976498dbf147d23ac4eaa3367c194b0ab6c7e72ab9df5fb6bf"
+      },
+      "relayed_by": {
+        "decided_by": "0xLeif",
+        "words": "I approve and yes let's try those",
+        "where": "pi chat 01a289c2-aa70-74fc-b05b-36f1490eb102, 2026-12-19 12:29 America/Denver — Leif approved the wave-2 batch plan (t27g orch-tools report read into chat: batch 1 = chough #543, spec-sync #1190/#1193, hi #28 rider); this gate's scope matches the plan item verbatim (REQ-ID registry + idempotent close-gate); REQ allocations 087/088 verified senior-wins vs open branches' 083-086",
+        "recorded_by": "GLM-5.3-Flash-oQ4e-mtp (glm53-orchestrator, pi)"
+      }
+    }
+  ],
   "reopenings": []
 }
