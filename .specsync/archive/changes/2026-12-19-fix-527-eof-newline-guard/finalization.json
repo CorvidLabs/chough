@@ -1,0 +1,12 @@
+{
+  "schema_version": 2,
+  "change_id": "fix-527-eof-newline-guard",
+  "implementation_commit": "fb468cbd868499e9b601e6a691cdbd2d16499d42",
+  "implementation_tree": "9acbdbeae2f367648f452b7bed1e54f99c86fde4",
+  "contract_digest": "848a560ef991c76f8030a9248330f20a71f5939e9e08579740f731217271aae1",
+  "workspace_digest": "8d7e8aec4f6e1d265ae91d1dd1ee2300d28cb9846a8e32cbd1a02c75defdb276",
+  "closing_digest": "6b8277a73b4e6826b075fb30c604ed456631532c41eb3538f3796999698c701f",
+  "review_digest": "d9378bb04a024dae016ae8e959a239be47ff61cc414b58781f120216b9b948f7",
+  "finalization_digest": "e0d1805a530221c269638dd8c460fb9c86d25d9d293e4a000ceb43d5031cc3be",
+  "timestamp": 1797718666
+}

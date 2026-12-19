@@ -1,6 +1,6 @@
 ---
 id: fix-527-eof-newline-guard
-state: verifying
+state: archived
 type: bug_fix
 base_commit: 49def17d00f250ec05b0593488eadaa4915d475f
 ---

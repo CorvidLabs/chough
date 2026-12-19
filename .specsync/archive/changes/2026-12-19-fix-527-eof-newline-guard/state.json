@@ -7,11 +7,11 @@
   "title": "Fix 527 eof newline guard",
   "description": "fix 527 eof newline guard",
   "kind": "bug_fix",
-  "state": "verifying",
+  "state": "archived",
   "canonical_applied": true,
   "base_commit": "49def17d00f250ec05b0593488eadaa4915d475f",
   "created_at": 1797703693,
-  "updated_at": 1797704441,
+  "updated_at": 1797718670,
   "affected_specs": [],
   "affected_paths": [
     "tests/native.rs",
