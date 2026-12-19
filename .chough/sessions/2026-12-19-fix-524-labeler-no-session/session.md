@@ -16,7 +16,10 @@ requirements: []
 cases: []
 design: []
 files: []
-observations: []
+observations:
+  - 2026-12-19-tc-cli-no-session-pr-reports-reason
+  - 2026-12-19-tc-cli-labeler-existing-stage-behavior-unchanged
+  - 2026-12-19-tc-cli-labeler-installed-copies-stay-identical
 bugs: []
 blockers: []
 waiting_on_human: []
@@ -36,6 +39,10 @@ Fix #524: labeler must distinguish a PR with no Chough session from a session wi
 - 0xLeif decided "Approve the scope of fix-524-labeler-no-session": "ok i approve all" (pi chat 01a289c2-aa70-74fc-b05b-36f1490eb102, message 'ok i approve all', 2026-12-18 18:23 America/Denver); recorded by GLM-5.3-Flash-oQ4e-mtp (glm53-orchestrator, pi); a relayed claim, not authenticated; ran specsync change approve fix-524-labeler-no-session as 0xLeif
 
 ## What was verified
+
+- [Ran bash -c set -euo pipefail\nt="$(mktemp -d)"\ntrap "rm -rf $t" EXIT\ngit -C "$t" init -q -b main\ngit -C "$t" -c user.name=fixture -c user.email=none commit -q --allow-empty -m base\nif out="$(tools/chough-label-prs.sh 7 "$t" 2>/dev/null)"; then rc=0; else rc=$?; fi\nprintf "%s\n" "$out"\nprintf "exit=%s\n" "$rc"\n\[\[ "$rc" == 0 \]\]\n\[\[ "$out" == *"stage=none (no Chough session in this PR)"* \]\] for TC-cli-no-session-pr-reports-reason: passed (exit 0).](evidence/2026-12-19-tc-cli-no-session-pr-reports-reason.md)
+- [Ran cargo test --locked --test github_labels -- --exact the_script_labels_one_main_stage_and_refuses_anything_else for TC-cli-labeler-existing-stage-behavior-unchanged: passed (exit 0, tests run 1).](evidence/2026-12-19-tc-cli-labeler-existing-stage-behavior-unchanged.md)
+- [Ran cargo test --locked --test github_labels -- --exact the_template_follows_the_main_stages_and_chough_runs_that_copy for TC-cli-labeler-installed-copies-stay-identical: passed (exit 0, tests run 1).](evidence/2026-12-19-tc-cli-labeler-installed-copies-stay-identical.md)
 
 ## Open threads
 
