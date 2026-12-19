@@ -25,3 +25,20 @@ Constraints: `chough next` promises one native status read and a fast answer
 change is actually open. `chough doctor` findings are advisory when they only
 report (relayed_approvals precedent). The repo's local-agent rules forbid
 hand-editing `specs/*/requirements.md`; SpecSync materializes the delta.
+
+Lesson (chough #543, 2026-12-19): this change first materialized
+REQ-cli-083, but 083–085 had already been claimed independently by three
+concurrent changes on other branches (fix-524, fix-528, fix-526; main's max
+was 082) — requirement-ID allocation has no cross-branch registry, so the
+collision only surfaced when the branches met. Resolution: senior-wins —
+083 stayed with fix-524 and this change renumbered mechanically to the next
+free id, REQ-cli-086, across the delta heading, the materialized spec heading,
+the cases TOML links, docs, and code comments; because SpecSync binds an
+approval to the delta bodies, the renumber changed the delta after approval and
+`chough change check` refused (`semantic delta for cli changed after approval`)
+until orc t1x6 re-approved at a close-gate on Leif's standing words. The old
+session completed entry was withdrawn the append-only way (`chough checkpoint
+--remove-completed` marks it `(withdrawn)`; nothing is edited or removed), and
+generated verification and case-evidence records keep the old id as the history
+of the runs under it. Before materializing a new requirement id, check it
+against every open change's claimed ids and main's max, not just this tree.

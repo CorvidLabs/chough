@@ -5,7 +5,7 @@ aliases: [fix-531-wave1]
 objective: "Fix chough #531 (Jackdaw process audit wave 1); scope batch-approved by Leif: 'I approve whatever you are aligned with on chough and all'"
 intent_scope: ""
 modules: []
-stage: build
+stage: test
 stage_status: active
 iteration: 1
 callers: []
@@ -24,11 +24,18 @@ observations:
   - 2026-12-19-tc-cli-audit-attribution-next-read-bound
   - 2026-12-19-tc-cli-audit-attribution-doctor
   - 2026-12-19-tc-cli-audit-attribution-doctor-quiet
+  - 2026-12-19-tc-cli-audit-attribution-labels-other-findings-8aa46d
+  - 2026-12-19-tc-cli-audit-attribution-clean-audit-06feaf
+  - 2026-12-19-tc-cli-audit-attribution-no-other-change-d8ffa1
+  - 2026-12-19-tc-cli-audit-attribution-next-aa0e62
+  - 2026-12-19-tc-cli-audit-attribution-next-read-bound-93004c
+  - 2026-12-19-tc-cli-audit-attribution-doctor-a524e6
+  - 2026-12-19-tc-cli-audit-attribution-doctor-quiet-d78876
 bugs: []
 blockers: []
 waiting_on_human: []
 run_consents: []
-next: "Renumbered REQ-cli-083 -> REQ-cli-086 (chough #543) and committed. The delta body changed after approval, so SpecSync refuses check until re-approval. Awaiting orc t1x6's re-approval close-gate in this checkout; then re-run chough change check fix-531, re-run the seven cases, and finish. Do NOT run specsync change approve or hand-edit approvals.json."
+next: "Renumbered to REQ-cli-086 and re-approved by orc t1x6 at a close-gate on Leif's standing words (pi chat 01a289c2, mechanical-only 083->086, #543 resolution); fix-531 verified (chough change check exit 0, verification commit 51b97d53); the seven cases re-run against REQ-cli-086, all passed (fresh observations recorded); stage advanced build -> test. STOPPED here: the review gate comes via Leif's batched ask — do not open a review gate, run chough change ship, or record any review without that word."
 ---
 # Fix chough #531 (Jackdaw process audit wave 1); scope batch-approved by Leif: 'I approve whatever you are aligned with on chough and all'
 
@@ -57,6 +64,13 @@ Fix chough #531 (Jackdaw process audit wave 1); scope batch-approved by Leif: 'I
 - [Ran cargo test --locked --test audit -- --exact next_reads_the_audit_only_when_another_change_is_open for TC-cli-audit-attribution-next-read-bound: passed (exit 0, tests run 1).](evidence/2026-12-19-tc-cli-audit-attribution-next-read-bound.md)
 - [Ran cargo test --locked --test audit -- --exact doctor_reports_other_change_findings_as_an_advisory_finding for TC-cli-audit-attribution-doctor: passed (exit 0, tests run 1).](evidence/2026-12-19-tc-cli-audit-attribution-doctor.md)
 - [Ran cargo test --locked --test audit -- --exact doctor_reports_no_audit_finding_when_no_other_change_is_open for TC-cli-audit-attribution-doctor-quiet: passed (exit 0, tests run 1).](evidence/2026-12-19-tc-cli-audit-attribution-doctor-quiet.md)
+- [Ran cargo test --locked --test audit -- --exact change_audit_labels_each_finding_with_its_owning_change for TC-cli-audit-attribution-labels-other-findings: passed (exit 0, tests run 1).](evidence/2026-12-19-tc-cli-audit-attribution-labels-other-findings-8aa46d.md)
+- [Ran cargo test --locked --test audit -- --exact change_audit_adds_no_attribution_for_a_clean_audit for TC-cli-audit-attribution-clean-audit: passed (exit 0, tests run 1).](evidence/2026-12-19-tc-cli-audit-attribution-clean-audit-06feaf.md)
+- [Ran cargo test --locked --test audit -- --exact change_audit_adds_no_attribution_when_no_other_change_is_open for TC-cli-audit-attribution-no-other-change: passed (exit 0, tests run 1).](evidence/2026-12-19-tc-cli-audit-attribution-no-other-change-d8ffa1.md)
+- [Ran cargo test --locked --test audit -- --exact next_attributes_findings_of_other_open_changes for TC-cli-audit-attribution-next: passed (exit 0, tests run 1).](evidence/2026-12-19-tc-cli-audit-attribution-next-aa0e62.md)
+- [Ran cargo test --locked --test audit -- --exact next_reads_the_audit_only_when_another_change_is_open for TC-cli-audit-attribution-next-read-bound: passed (exit 0, tests run 1).](evidence/2026-12-19-tc-cli-audit-attribution-next-read-bound-93004c.md)
+- [Ran cargo test --locked --test audit -- --exact doctor_reports_other_change_findings_as_an_advisory_finding for TC-cli-audit-attribution-doctor: passed (exit 0, tests run 1).](evidence/2026-12-19-tc-cli-audit-attribution-doctor-a524e6.md)
+- [Ran cargo test --locked --test audit -- --exact doctor_reports_no_audit_finding_when_no_other_change_is_open for TC-cli-audit-attribution-doctor-quiet: passed (exit 0, tests run 1).](evidence/2026-12-19-tc-cli-audit-attribution-doctor-quiet-d78876.md)
 
 ## Open threads
 
@@ -103,3 +117,8 @@ Fix chough #531 (Jackdaw process audit wave 1); scope batch-approved by Leif: 'I
     - native: specsync change approve fix-531
     - actor: 0xLeif
   - by: unknown agent (hc t1x6)
+- 2026-12-19T19:04:51Z · advance · build → test · native:verifying ^t-6d428c
+  - native_change: fix-531
+  - gate: native:verifying
+  - revision: 51b97d5369aa0c11a01aeb08b043fb3614ecc19e
+  - by: unknown agent (hc t26m)
