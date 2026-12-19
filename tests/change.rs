@@ -3093,5 +3093,125 @@ fn a_refused_check_outside_git_passes_through() {
         !stderr.contains("restored the tree"),
         "no restore is claimed outside Git"
     );
+}
 
+/// #528 review: a dirty symlink is restored as the link the agent left - its
+/// target back - never as a plain file written through it. The stand-in plays
+/// the tool that follows the link: it replaces the link with a regular file
+/// before staging everything and refusing the commit.
+#[test]
+fn a_refused_check_restores_a_dirty_symlink_as_a_symlink() {
+    let fixture = refused_check_fixture();
+    fixture.write("links/target.txt", "target content\n");
+    std::os::unix::fs::symlink("target.txt", fixture.root().join("links/link.txt")).unwrap();
+    fixture.git(&["add", "links"]);
+    fixture.commit("the symlink");
+    // The agent re-points the link at a new target and keeps that target.
+    std::fs::remove_file(fixture.root().join("links/link.txt")).unwrap();
+    std::os::unix::fs::symlink("elsewhere.txt", fixture.root().join("links/link.txt")).unwrap();
+    fixture.write("links/elsewhere.txt", "elsewhere content\n");
+    // The stand-in follows the link - a regular file where the agent left a
+    // link - then writes the materialized text, stages and fails the commit.
+    fixture.write(
+        "bin/specsync",
+        "#!/bin/sh\nrm links/link.txt\nprintf 'clobbered through the link\\n' >links/link.txt\nprintf 'materialized requirement text\\n\\n' >>specs/cli/requirements.md\ngit add -A\nif ! git -c user.name=Test -c user.email=test@example.invalid -c commit.gpgsign=false commit -m 'materialize demo-1'; then\n  printf 'error: commit failed\\n' >&2\n  exit 1\nfi\nexit 0\n",
+    );
+    fixture.executable("bin/specsync");
+    let dirty_before = porcelain(&fixture);
+    assert!(dirty_before.contains(" M links/link.txt"));
+    assert!(dirty_before.contains("?? links/elsewhere.txt"));
+
+    let output = run_env(&fixture, &["change", "check", "demo-1"], &[]);
+
+    assert_eq!(output.status.code(), Some(1));
+    let target = std::fs::read_link(fixture.root().join("links/link.txt"))
+        .expect("the path is a symlink again, not a plain file");
+    assert_eq!(
+        target,
+        std::path::Path::new("elsewhere.txt"),
+        "the agent's link points back at the target it left"
+    );
+    assert_eq!(
+        fixture.read("links/elsewhere.txt"),
+        "elsewhere content\n",
+        "the link's target is untouched"
+    );
+    assert_eq!(
+        fixture.read("links/target.txt"),
+        "target content\n",
+        "the old target is untouched"
+    );
+    assert_eq!(
+        porcelain(&fixture),
+        dirty_before,
+        "the same dirt as before: the link still points where the agent left it"
+    );
+}
+
+/// #528 review: inside a repository whose state cannot be read - a corrupt
+/// index makes `git status` fail - the refusal is never silent: the note says
+/// the check passed through unprotected and why.
+#[test]
+fn a_refused_check_when_the_repository_state_cannot_be_read_says_it_is_unprotected() {
+    let fixture = refused_check_fixture();
+    // A corrupt index: `git status` fails, while the repository is still
+    // inside Git, so the capture cannot proceed and nothing is restored.
+    std::fs::write(
+        fixture.root().join(".git/index"),
+        b"garbage-garbage-garbage",
+    )
+    .unwrap();
+
+    let output = run_env(&fixture, &["change", "check", "demo-1"], &[]);
+
+    assert_eq!(output.status.code(), Some(1));
+    let stderr = String::from_utf8_lossy(&output.stderr);
+    assert!(
+        stderr.contains("passes through unprotected"),
+        "the refusal is never silent: {stderr}"
+    );
+    assert!(
+        stderr.contains("git status"),
+        "the note names the cause: {stderr}"
+    );
+    assert!(
+        stderr.contains("chough change check demo-1"),
+        "the note names the command to run again: {stderr}"
+    );
+}
+
+/// #528 review: inside a repository whose status output is not valid UTF-8 -
+/// one non-UTF-8 dirty filename - the capture cannot proceed, and the refusal
+/// is never silent: the note says the check passed through unprotected and
+/// why. macOS rejects non-UTF-8 filenames at open(), so this runs on Linux.
+#[cfg(target_os = "linux")]
+#[test]
+fn a_refused_check_in_a_repository_with_a_non_utf8_path_says_it_is_unprotected() {
+    use std::os::unix::ffi::OsStrExt;
+    let fixture = refused_check_fixture();
+    // One dirty file whose name is not valid UTF-8.
+    std::fs::write(
+        fixture
+            .root()
+            .join(std::ffi::OsStr::from_bytes(b"\xff\xfe-not-utf8.txt")),
+        "dirty\n",
+    )
+    .unwrap();
+
+    let output = run_env(&fixture, &["change", "check", "demo-1"], &[]);
+
+    assert_eq!(output.status.code(), Some(1));
+    let stderr = String::from_utf8_lossy(&output.stderr);
+    assert!(
+        stderr.contains("passes through unprotected"),
+        "the refusal is never silent: {stderr}"
+    );
+    assert!(
+        stderr.contains("not valid UTF-8"),
+        "the note names the cause: {stderr}"
+    );
+    assert!(
+        stderr.contains("chough change check demo-1"),
+        "the note names the command to run again: {stderr}"
+    );
 }
