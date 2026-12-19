@@ -7,10 +7,11 @@
   "title": "Fix 528",
   "description": "fix 528",
   "kind": "feature",
-  "state": "approved",
+  "state": "verifying",
+  "canonical_applied": true,
   "base_commit": "26da0a7811c37e471dc0c35dbab2a8f0984d2af6",
   "created_at": 1797697133,
-  "updated_at": 1797698490,
+  "updated_at": 1797698803,
   "affected_specs": [
     "cli"
   ],
