@@ -1,1 +1,0 @@
-- `chough checkpoint --clear-awaiting-human` now marks each `gate-closed` Timeline entry as withdrawn (` (withdrawn)` with `  - withdrawn: cleared with --clear-awaiting-human`), matching `session close`, `session finish`, and `doctor --fix --reason` so cleared gates never read as human decisions (#508).

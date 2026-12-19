@@ -6,6 +6,22 @@ All notable changes to Chough are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.6.8] - 2026-12-19
+
+- Docs: a first-run walkthrough, a delta cheatsheet and troubleshooting guidance, so a new agent reaches a first recorded change without prior context (docs/first-run-walkthrough).
+- Taught the workflow skill's `references/checkpoint.md` (and its installed copy under `.agents/skills/`) to pass explicit `--holds` on scope/review gates (`refused:gate-holds-unstated`), move a gate opened at the wrong stage with `chough checkpoint --move-gate` instead of withdrawing it, and read `Stage lag:` in `chough next`; recorded the v0.6.7 `references/checkpoint.md` digest in `KNOWN_PREVIOUS` so pristine installs update cleanly (#512).
+- Isolate `XDG_CONFIG_HOME` to a fixture-local directory in `tests/change.rs` and `tests/timing.rs` test helpers so tests never read the host machine's `~/.config/chough/identity.toml` (#510).
+- Replace `--actor Kyn` with `SYNTHETIC-unconfigured` in `approve_resolves_the_actor_like_a_gate_close_does` so machines with configured human identities do not fail the suite (#510).
+- `chough change ready` now rewrites all leading and embedded `specsync change answer` and `specsync change approve` commands in approval dry-run findings and `Fix:` lines to `chough change answer` and `chough change approve` (#509).
+- `chough change answer <id> affected_paths <value>` now prints a stderr note when replacing previously declared `affected_paths` and warns on stderr when none of the supplied paths exist on disk and none were previously declared (#509).
+- `chough change ready` now emits pre-approval companion-path advisories when `skills/chough-workflow/` is declared without existing skill-release companions, when a declared `src/*.rs` file is absent from all `specs/*/*.spec.md` `files:` lists, or when a delta modifies a requirement ID referenced in `tests/spec_split.rs` without declaring `tests/spec_split.rs` (#511).
+- `chough checkpoint --clear-awaiting-human` now marks each `gate-closed` Timeline entry as withdrawn (` (withdrawn)` with `  - withdrawn: cleared with --clear-awaiting-human`), matching `session close`, `session finish`, and `doctor --fix --reason` so cleared gates never read as human decisions (#508).
+- Added `chough checkpoint --move-gate "<gate>" --holds <stage> [--drives …]`, which moves an open gate to another stage and native step without closing it and logs a `gate-moved` Timeline entry, so a gate opened while the session lagged at intent no longer has to be withdrawn (#506). Sessions holding a `gate-moved` entry need this release or later to be read.
+- `chough checkpoint --awaiting-human` now refuses `--drives approve` away from plan, or `--drives review` away from accept, without an explicit `--holds` (`refused:gate-holds-unstated`) (#506).
+- `chough next` shows `Stage lag:` (`stage_lag` in JSON), and `chough change approve` and `chough change check` print it on standard error, when the native change is approved, implementing or verifying while the session's stage is behind it, naming the stage advance and any gate to move first (#506).
+- `chough next` and active session resolution now automatically pick up the unique open unfinished session touched on the current non-default git branch (`merge-base..HEAD` plus uncommitted working-tree paths under `.chough/sessions/`) when `--session`/`CHOUGH_SESSION` and `.chough/local/active-session` are unset, while preserving the existing refusal when 0 or >1 open sessions match or on the default branch (Refs CorvidLabs/jackdaw#368).
+- Add `chough ci check` reusable CI process gate verifying Chough session, SpecSync change, and existing HI criterion ID coverage on code/config diffs, with docs-only pass, explicit `--waived-by`/`--waiver-reason` waivers, `.chough/policy.toml` support, and `--json` output (Refs CorvidLabs/jackdaw#368).
+
 ## [0.6.7] - 2026-12-18
 
 - Added `chough session finish [key]` to archive a stranded open session whose native change was already archived with terminal evidence before the session reached `done`, recording the stages it never walked as a decision in the archived story (#460).
@@ -1704,6 +1720,7 @@ Release steps are in [docs/releasing.md](docs/releasing.md).
 
 See [Known limitations](README.md#known-limitations) in the README.
 
+[0.6.8]: https://github.com/CorvidLabs/chough/releases/tag/v0.6.8
 [0.6.7]: https://github.com/CorvidLabs/chough/releases/tag/v0.6.7
 [0.6.6]: https://github.com/CorvidLabs/chough/releases/tag/v0.6.6
 [0.6.5]: https://github.com/CorvidLabs/chough/releases/tag/v0.6.5
