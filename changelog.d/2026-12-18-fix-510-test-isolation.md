@@ -1,2 +1,0 @@
-- Isolate `XDG_CONFIG_HOME` to a fixture-local directory in `tests/change.rs` and `tests/timing.rs` test helpers so tests never read the host machine's `~/.config/chough/identity.toml` (#510).
-- Replace `--actor Kyn` with `SYNTHETIC-unconfigured` in `approve_resolves_the_actor_like_a_gate_close_does` so machines with configured human identities do not fail the suite (#510).

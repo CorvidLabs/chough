@@ -1,0 +1,41 @@
+{
+  "approvals": [
+    {
+      "gate": "definition",
+      "actor": "pi-t260",
+      "timestamp": 1797640564,
+      "digest": "bfb5b30fcf4b6c1e1c8e6ec192abbaacc74f46dd0e419aa4e70c0de39dfa52a8",
+      "note": "Approved under the relayed approval 'Leif approved' in the hc dispatch (t1x6 to pi t260, 2026-12-18, PREP RELEASE chough 0.6.8); covered scope: 0.6.8 version bump in Cargo.toml and Cargo.lock, assembling the changelog.d fragments plus the docs-PR Docs bullet into CHANGELOG.md, rebuilding the knowledge index, fmt/clippy/test/package/publish-dry-run verification, commit, push, release PR, and the dispatch-approved post-merge squash-merge, v0.6.8 tag on origin/main, tag push and GitHub release; limits: no cargo publish, no roadmap row, no approval or gate record in a human's name, docs PR merges before the release merge. Recorded by pi (Qwen4 35B A3B oQ6e-mtp, hc t260).",
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "release-prep-0-6-8",
+        "title": "Release-prep-0-6-8",
+        "description": "release-prep-0-6-8",
+        "kind": "documentation",
+        "affected_specs": [],
+        "affected_paths": [
+          "CHANGELOG.md",
+          "Cargo.lock",
+          "Cargo.toml",
+          "changelog.d",
+          "knowledge/index.md",
+          "knowledge/journal/feed.xml"
+        ],
+        "no_spec_change": true,
+        "no_spec_change_rationale": "A patch release preparation changes no canonical spec text: it bumps Cargo.toml and Cargo.lock to 0.6.8, assembles the 7 already-merged changelog.d fragments plus a Docs bullet for the docs/first-run-walkthrough PR into CHANGELOG.md dated 2026-12-19, and rebuilds the generated knowledge index and journal feed.",
+        "acceptance_criteria": [
+          "Cargo.toml and Cargo.lock say 0.6.8; CHANGELOG.md has ## [0.6.8] - 2026-12-19 with every changelog.d fragment plus a Docs bullet for the docs/first-run-walkthrough PR assembled and a [0.6.8] tag link at bottom; changelog.d/ is empty; cargo build, cargo fmt --check, cargo clippy --locked --all-targets -- -D warnings, cargo test --locked, cargo package --list --locked, cargo publish --dry-run --locked, and fledge run release-check all pass; the change itself tags and publishes nothing (the post-merge tag and GitHub release are separate dispatch-approved steps)."
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "no",
+          "public_contract": "no"
+        }
+      },
+      "approved_delta_digests": {},
+      "approved_delta_bases": {}
+    }
+  ],
+  "reopenings": []
+}

@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "workflow_version": 2,
+  "workflow_origin_version": 2,
+  "id": "release-prep-0-6-8",
+  "slug": "release-prep-0-6-8",
+  "title": "Release-prep-0-6-8",
+  "description": "release-prep-0-6-8",
+  "kind": "documentation",
+  "state": "approved",
+  "base_commit": "9f166141ccb5afbfe79a7a7dad66a8f3d55715ee",
+  "created_at": 1797638946,
+  "updated_at": 1797640564,
+  "affected_specs": [],
+  "affected_paths": [
+    "Cargo.toml",
+    "Cargo.lock",
+    "CHANGELOG.md",
+    "changelog.d",
+    "knowledge/index.md",
+    "knowledge/journal/feed.xml"
+  ],
+  "no_spec_change": true,
+  "no_spec_change_rationale": "A patch release preparation changes no canonical spec text: it bumps Cargo.toml and Cargo.lock to 0.6.8, assembles the 7 already-merged changelog.d fragments plus a Docs bullet for the docs/first-run-walkthrough PR into CHANGELOG.md dated 2026-12-19, and rebuilds the generated knowledge index and journal feed.",
+  "acceptance_criteria": [
+    "Cargo.toml and Cargo.lock say 0.6.8; CHANGELOG.md has ## [0.6.8] - 2026-12-19 with every changelog.d fragment plus a Docs bullet for the docs/first-run-walkthrough PR assembled and a [0.6.8] tag link at bottom; changelog.d/ is empty; cargo build, cargo fmt --check, cargo clippy --locked --all-targets -- -D warnings, cargo test --locked, cargo package --list --locked, cargo publish --dry-run --locked, and fledge run release-check all pass; the change itself tags and publishes nothing (the post-merge tag and GitHub release are separate dispatch-approved steps)."
+  ],
+  "selected_artifacts": [
+    "context",
+    "docs",
+    "design",
+    "tasks"
+  ],
+  "dependencies": [],
+  "answers": {
+    "architecture_risk": "no",
+    "public_contract": "no"
+  }
+}
