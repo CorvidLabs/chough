@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "workflow_version": 2,
+  "workflow_origin_version": 2,
+  "id": "fix-528",
+  "slug": "fix-528",
+  "title": "Fix 528",
+  "description": "fix 528",
+  "kind": "feature",
+  "state": "draft",
+  "base_commit": "26da0a7811c37e471dc0c35dbab2a8f0984d2af6",
+  "created_at": 1797697133,
+  "updated_at": 1797697708,
+  "affected_specs": [
+    "cli"
+  ],
+  "affected_paths": [
+    "src/change.rs",
+    "tests/change.rs",
+    "changelog.d/2026-12-19-fix-528.md"
+  ],
+  "no_spec_change": false,
+  "no_spec_change_rationale": null,
+  "acceptance_criteria": [
+    "A refused chough change check (its materialize commit rejected by a pre-commit hook) leaves git status --porcelain empty and the change's state.json at its pre-check bytes (draft, canonical_applied false); the half-written materialized spec, history fragment and records are unstaged and reverted or removed; the agent's own uncommitted edit and untracked files survive byte for byte with the index as before; a check that commits, a check that wrote nothing and a check outside Git pass through exactly as before; the failed run keeps SpecSync's output and exit code and adds one stderr line naming the reverted paths and the chough change check command to run again. Pinned by five integration tests in tests/change.rs and one unit test in src/change.rs; cargo test --locked, fledge run fmt and fledge run lint exit 0."
+  ],
+  "selected_artifacts": [
+    "context",
+    "requirements",
+    "plan",
+    "tasks",
+    "testing",
+    "docs"
+  ],
+  "dependencies": [],
+  "answers": {
+    "architecture_risk": "no",
+    "constraints": "REQ-cli-057: chough change check passes SpecSync's stdout, stderr and exit code through unchanged, so the restore note is one stderr line after them, the shape REQ-cli-081's Stage lag line already set; FLOW-14: nothing partial is recorded, extended here from a stopped run to a refused one; DRIVE-20: agents move a change through Chough only, so a refused check must stay retryable through chough change check",
+    "public_contract": "yes"
+  }
+}

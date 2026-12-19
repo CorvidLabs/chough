@@ -2871,3 +2871,227 @@ fn change_check_runs_specsync_when_only_the_change_s_own_files_are_uncommitted()
     );
     assert_eq!(argv(&fixture), ["change", "check", "fix-526", "--commit"]);
 }
+
+/// A `specsync change check` stand-in that reproduces #528: it writes the
+/// materialized requirement text - ending in the blank line at EOF the
+/// repository's pre-commit hook refuses - the history fragment and the
+/// change's records, stages them all, and tries the materialize commit. The
+/// hook refuses it, so the stand-in reports SpecSync's error and exits 1 with
+/// the half-written state left staged: exactly what Chough must undo.
+const REFUSED_CHECK_STUB: &str = r#"#!/bin/sh
+id="$3"
+printf 'materialized requirement text\n\n' >>specs/cli/requirements.md
+mkdir -p specs/cli/history
+printf '# %s history\n' "$id" >specs/cli/history/"$id".md
+printf '{"state":"verifying","canonical_applied":true}\n' >.specsync/changes/"$id"/state.json
+printf '{"verified":true}\n' >.specsync/changes/"$id"/verification.json
+printf '[{"attempt":1,"result":"refused"}]\n' >.specsync/changes/"$id"/verification-attempts.json
+git add -A
+if ! git -c user.name=Test -c user.email=test@example.invalid -c commit.gpgsign=false commit -m "chore(lifecycle): materialize $id"; then
+  printf 'error: git commit -m chore(lifecycle): materialize %s failed\n' "$id" >&2
+  exit 1
+fi
+exit 0
+"#;
+
+/// A fixture at #528's reproduce point: a Git repository with a change at
+/// draft, its requirement text committed, and a pre-commit hook that refuses
+/// the materialize commit's blank line at EOF.
+fn refused_check_fixture() -> Fixture {
+    let fixture = Fixture::new();
+    fixture.write("bin/specsync", REFUSED_CHECK_STUB);
+    fixture.executable("bin/specsync");
+
+    fixture.write(
+        ".specsync/changes/demo-1/state.json",
+        "{\"state\":\"draft\",\"canonical_applied\":false}\n",
+    );
+    fixture.write(".specsync/changes/demo-1/change.md", "# Demo 1\n");
+    fixture.commit("baseline");
+    // The hook goes in after the init: writing under `.git/` first would make
+    // the fixture skip `git init`.
+    fixture.write(
+        ".git/hooks/pre-commit",
+        "#!/bin/sh\nexec git diff --cached --check\n",
+    );
+    fixture.executable(".git/hooks/pre-commit");
+    fixture
+}
+
+/// `git <args>` in the fixture, returning its standard output.
+fn git_stdout(fixture: &Fixture, args: &[&str]) -> String {
+    let output = std::process::Command::new("git")
+        .current_dir(fixture.root())
+        .args(args)
+        .output()
+        .unwrap();
+    assert!(
+        output.status.success(),
+        "git {args:?}: {}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    String::from_utf8(output.stdout).unwrap()
+}
+
+/// The fixture's `git status --porcelain` output: the tree and the index.
+fn porcelain(fixture: &Fixture) -> String {
+    git_stdout(fixture, &["status", "--porcelain", "-uall"])
+}
+
+/// #528: a check whose materialize commit is refused leaves the tree and the
+/// index exactly as they were - the half-written spec, history fragment and
+/// records unstaged and reverted, and the change's state.json back to its
+/// pre-check bytes - so the change stays retryable, and the note names the
+/// cause's source and the command to run again.
+#[test]
+fn a_refused_materialize_commit_restores_the_tree_and_the_index() {
+    let fixture = refused_check_fixture();
+    let state_before = fixture.read(".specsync/changes/demo-1/state.json");
+    let requirements_before = fixture.read("specs/cli/requirements.md");
+    assert!(!state_before.contains("verifying"));
+
+    let output = run_env(&fixture, &["change", "check", "demo-1"], &[]);
+
+    assert_eq!(output.status.code(), Some(1), "the refusal passes through");
+    let stderr = String::from_utf8_lossy(&output.stderr);
+    assert!(
+        stderr.contains("new blank line at EOF"),
+        "SpecSync's cause passes through: {stderr}"
+    );
+    assert!(
+        stderr.contains("restored the tree and the index"),
+        "the note says what Chough did: {stderr}"
+    );
+    assert!(
+        stderr.contains("chough change check demo-1"),
+        "the note names the command to run again: {stderr}"
+    );
+    assert_eq!(
+        porcelain(&fixture),
+        "",
+        "the tree and the index are exactly as before"
+    );
+    assert_eq!(
+        fixture.read(".specsync/changes/demo-1/state.json"),
+        state_before,
+        "state.json is back to its pre-check bytes"
+    );
+    assert_eq!(
+        fixture.read("specs/cli/requirements.md"),
+        requirements_before,
+        "the materialized requirement text is reverted"
+    );
+    assert!(
+        !fixture.exists("specs/cli/history/demo-1.md"),
+        "the history fragment is gone"
+    );
+    assert!(
+        !fixture.exists(".specsync/changes/demo-1/verification.json"),
+        "the verification record is gone"
+    );
+    assert!(
+        !fixture.exists(".specsync/changes/demo-1/verification-attempts.json"),
+        "the attempt log is gone"
+    );
+}
+
+/// #528: the restore puts the agent's own uncommitted work back exactly - its
+/// dirty bytes, not HEAD's - and leaves the index as it was, with the edit
+/// unstaged and the scratch file untracked.
+#[test]
+fn a_refused_check_keeps_the_agents_own_uncommitted_work() {
+    let fixture = refused_check_fixture();
+    fixture.write(
+        "specs/cli/requirements.md",
+        "### REQ-cli-001\nPreserve files.\nThe agent's own line.\n",
+    );
+    fixture.write("notes/scratch.txt", "draft notes\n");
+    let dirty_before = porcelain(&fixture);
+    assert!(dirty_before.contains(" M specs/cli/requirements.md"));
+    assert!(dirty_before.contains("?? notes/scratch.txt"));
+    let requirements_before = fixture.read("specs/cli/requirements.md");
+
+    let output = run_env(&fixture, &["change", "check", "demo-1"], &[]);
+
+    assert_eq!(output.status.code(), Some(1));
+    assert_eq!(
+        porcelain(&fixture),
+        dirty_before,
+        "the same dirt, unstaged and untracked as before"
+    );
+    assert_eq!(
+        fixture.read("specs/cli/requirements.md"),
+        requirements_before,
+        "the agent's bytes, not HEAD's and not the stub's"
+    );
+    assert_eq!(fixture.read("notes/scratch.txt"), "draft notes\n");
+}
+
+/// #528: a check that commits successfully is left alone: the materialize
+/// commit stands, the tree is clean, and no restore note is printed.
+#[test]
+fn a_committed_check_is_left_alone() {
+    let fixture = refused_check_fixture();
+    // Without the refusing hook, the same stub commits successfully.
+    std::fs::remove_file(fixture.root().join(".git/hooks/pre-commit")).unwrap();
+
+    let output = run_env(&fixture, &["change", "check", "demo-1"], &[]);
+
+    assert_eq!(output.status.code(), Some(0));
+    assert_eq!(porcelain(&fixture), "", "the materialize commit stands");
+    assert!(
+        git_stdout(&fixture, &["log", "--oneline", "--grep=materialize demo-1"])
+            .contains("materialize demo-1")
+    );
+    assert!(
+        fixture
+            .read(".specsync/changes/demo-1/state.json")
+            .contains("verifying")
+    );
+    assert!(
+        !String::from_utf8_lossy(&output.stderr).contains("restored the tree"),
+        "a success prints no restore note"
+    );
+}
+
+/// #528: a check that fails before SpecSync writes anything passes through
+/// exactly as it always did, with no restore note and nothing touched.
+#[test]
+fn a_failed_check_that_wrote_nothing_passes_through_untouched() {
+    let fixture = Fixture::new();
+    fixture.write(
+        "bin/specsync",
+        "#!/bin/sh\necho 'Error: change demo-1 not found' >&2\nexit 1\n",
+    );
+    fixture.executable("bin/specsync");
+    fixture.commit("baseline");
+
+    let output = run_env(&fixture, &["change", "check", "demo-1"], &[]);
+
+    assert_eq!(output.status.code(), Some(1));
+    assert_eq!(output.stderr, b"Error: change demo-1 not found\n");
+    assert_eq!(porcelain(&fixture), "");
+}
+
+/// #528 outside Git: with no repository there is nothing to restore, and the
+/// refusal passes through as it always did.
+#[test]
+fn a_refused_check_outside_git_passes_through() {
+    let fixture = Fixture::new();
+    fixture.write("bin/specsync", REFUSED_CHECK_STUB);
+    fixture.executable("bin/specsync");
+
+    let output = run_env(&fixture, &["change", "check", "demo-1"], &[]);
+
+    assert_eq!(output.status.code(), Some(1));
+    let stderr = String::from_utf8_lossy(&output.stderr);
+    assert!(
+        stderr.contains("materialize demo-1 failed"),
+        "the refusal passes through: {stderr}"
+    );
+    assert!(
+        !stderr.contains("restored the tree"),
+        "no restore is claimed outside Git"
+    );
+
+}

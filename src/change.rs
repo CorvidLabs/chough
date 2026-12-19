@@ -14,9 +14,10 @@
 use crate::records::{self, Limits};
 use anyhow::{Result, bail};
 use clap::Subcommand;
+use std::collections::BTreeMap;
 use std::ffi::OsStr;
 use std::io::{self, Write};
-use std::path::Path;
+use std::path::{Path, PathBuf};
 use std::process::Command;
 use std::time::Duration;
 
@@ -313,6 +314,12 @@ fn write(root: &Path, step: &str, arguments: &[String]) -> Result<i32> {
     let before = named_change(step, arguments)
         .and_then(|change| crate::direct_writes::before_step(root, change));
     let affected_paths_before = affected_paths_context(root, step, arguments);
+    // #528: a refused check must leave the tree and the index as they were, so
+    // the pre-check state is captured before SpecSync runs and put back when
+    // the check fails after SpecSync started writing.
+    let snapshot = (step == "check")
+        .then(|| CheckSnapshot::capture(root))
+        .flatten();
     let mut command = Command::new(SPECSYNC);
     command.args(arguments).current_dir(root);
     let output =
@@ -357,12 +364,277 @@ fn write(root: &Path, step: &str, arguments: &[String]) -> Result<i32> {
         {
             say_lag(root, change);
         }
+    } else if let Some(snapshot) = snapshot {
+        // #528: the check failed after SpecSync started writing, so the
+        // half-written materialization goes back to its pre-check state and
+        // the change stays retryable; the note names the cause's source and
+        // the command to run again.
+        if let Some(restore) = snapshot.restore() {
+            let note = restore_note(arguments, &restore);
+            let mut err = crate::records::Quiet(io::stderr().lock());
+            let _ = writeln!(err, "{note}");
+            let _ = err.flush();
+        }
+        // #530: a refused step's stderr carries the re-run hint ("... then re-run
+        // specsync change check <id>"); annotate it too, on every exit.
+        teach_wrapped(&output.stdout, &output.stderr);
     } else {
         // #530: a refused step's stderr carries the re-run hint ("... then re-run
         // specsync change check <id>"); annotate it too, on every exit.
         teach_wrapped(&output.stdout, &output.stderr);
     }
     Ok(code)
+}
+
+/// #528: the tree and index state before a `check`, captured so a refused
+/// check can be undone exactly. SpecSync's check writes the materialized
+/// requirement text, its history fragment and the change's records, stages
+/// them and commits; when that commit is refused - a pre-commit hook, for
+/// example - the half-written state would otherwise stay staged with the
+/// change at verifying, and every rerun fails the same way. Chough restores
+/// what it captured instead: the index's own bytes, every dirty path's
+/// pre-step bytes, and the worktree of paths that were clean before.
+struct CheckSnapshot {
+    /// The repository top level; porcelain paths resolve against it.
+    top: PathBuf,
+    /// Porcelain state of every dirty path before the step: path -> "XY" code.
+    dirty: BTreeMap<String, String>,
+    /// Worktree bytes of each dirty path that existed; a deletion has none.
+    bytes: BTreeMap<String, Vec<u8>>,
+    /// The index file's bytes, when it existed before the step.
+    index: Option<Vec<u8>>,
+    /// The Git directory holding the index.
+    git_dir: PathBuf,
+}
+
+/// What a refused check's restore did: the paths put back and, when the
+/// restore could not finish, why.
+struct Restore {
+    reverted: Vec<String>,
+    warning: Option<String>,
+}
+
+impl CheckSnapshot {
+    /// Capture the state before a check. None when Git cannot read the
+    /// repository, so a refusal outside Git passes through as it always did.
+    fn capture(root: &Path) -> Option<CheckSnapshot> {
+        let git_dir = PathBuf::from(git_text(root, &["rev-parse", "--absolute-git-dir"])?);
+        let top = PathBuf::from(git_text(root, &["rev-parse", "--show-toplevel"])?);
+        let dirty = status_map(&top)?;
+        let mut bytes = BTreeMap::new();
+        for path in dirty.keys() {
+            if let Ok(content) = std::fs::read(top.join(path)) {
+                bytes.insert(path.clone(), content);
+            }
+        }
+        let index = std::fs::read(git_dir.join("index")).ok();
+        Some(CheckSnapshot {
+            top,
+            dirty,
+            bytes,
+            index,
+            git_dir,
+        })
+    }
+
+    /// Put the index and the worktree back. None when the tree already
+    /// matches the snapshot; otherwise the reverted paths and any warning
+    /// from a restore that could not finish.
+    fn restore(&self) -> Option<Restore> {
+        let after = status_map(&self.top)?;
+        let mut reverted: Vec<String> = Vec::new();
+        let mut warning: Option<String> = None;
+
+        // The index goes back to its exact pre-step bytes first, so every
+        // worktree restore below reads the pre-step index.
+        let index_path = self.git_dir.join("index");
+        match &self.index {
+            Some(bytes) => {
+                if let Err(error) = std::fs::write(&index_path, bytes) {
+                    warning = Some(format!("the index could not be restored ({error})"));
+                }
+            }
+            // A repository that had no index keeps none: the one SpecSync
+            // staged into goes away with its staged files.
+            None if index_path.exists() => {
+                if let Err(error) = std::fs::remove_file(&index_path) {
+                    warning = Some(format!(
+                        "the index SpecSync created could not be removed ({error})"
+                    ));
+                }
+            }
+            None => {}
+        }
+
+        // After the restore, the index lists exactly the pre-step entries: a
+        // path it holds was tracked before the step.
+        let tracked: std::collections::HashSet<String> = git_text(&self.top, &["ls-files", "-z"])
+            .map(|text| {
+                text.split('\0')
+                    .filter(|path| !path.is_empty())
+                    .map(String::from)
+                    .collect()
+            })
+            .unwrap_or_default();
+
+        let mut paths: Vec<&String> = after.keys().chain(self.dirty.keys()).collect();
+        paths.sort();
+        paths.dedup();
+        let mut from_head: Vec<String> = Vec::new();
+        for path in paths {
+            let file = self.top.join(path);
+            match self.dirty.get(path) {
+                // Dirty before the step: its captured bytes are the truth.
+                Some(_) => match self.bytes.get(path) {
+                    Some(bytes) => {
+                        if std::fs::read(&file).ok().as_deref() != Some(bytes.as_slice()) {
+                            match write_restored(&file, bytes) {
+                                Ok(()) => reverted.push(path.to_string()),
+                                Err(error) => {
+                                    warning =
+                                        Some(format!("{path} could not be restored ({error})"))
+                                }
+                            }
+                        }
+                    }
+                    // Deleted before the step: it stays deleted.
+                    None => {
+                        if file.symlink_metadata().is_ok() {
+                            match std::fs::remove_file(&file) {
+                                Ok(()) => reverted.push(path.to_string()),
+                                Err(error) => {
+                                    warning = Some(format!("{path} could not be removed ({error})"))
+                                }
+                            }
+                        }
+                    }
+                },
+                // Clean or absent before: tracked means clean and in HEAD, so
+                // HEAD's bytes are the pre-step worktree; a path HEAD does not
+                // hold is one SpecSync created and goes away again.
+                None => {
+                    if tracked.contains(path) {
+                        from_head.push(path.clone());
+                    } else if file.symlink_metadata().is_ok() {
+                        match std::fs::remove_file(&file) {
+                            Ok(()) => reverted.push(path.clone()),
+                            Err(error) => {
+                                warning = Some(format!("{path} could not be removed ({error})"))
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        // One restore per batch of paths; the pathspecs resolve from the top.
+        for batch in from_head.chunks(64) {
+            let output = Command::new("git")
+                .args(["restore", "--source=HEAD", "--worktree", "--"])
+                .args(batch.iter().map(String::as_str))
+                .current_dir(&self.top)
+                .output();
+            match output {
+                Ok(result) if result.status.success() => {
+                    reverted.extend(batch.iter().cloned());
+                }
+                _ => {
+                    warning = Some(format!(
+                        "{} file(s) could not be restored from HEAD",
+                        batch.len()
+                    ))
+                }
+            }
+        }
+        if reverted.is_empty() && warning.is_none() {
+            return None;
+        }
+        Some(Restore { reverted, warning })
+    }
+}
+
+/// #528: the stderr note a refused check's restore prints, naming what went
+/// back, that SpecSync's error above holds the cause, and the command to run
+/// again.
+fn restore_note(arguments: &[String], restore: &Restore) -> String {
+    let id = arguments.get(2).map(String::as_str).unwrap_or("<id>");
+    let mut command = format!("chough change check {id}");
+    if !arguments.iter().any(|argument| argument == "--commit") {
+        command.push_str(" --no-commit");
+    }
+    match &restore.warning {
+        Some(warning) => format!(
+            "chough: the check was refused and Chough could not finish restoring the tree: {warning}; run `git status` to see what remains, fix the cause in SpecSync's error above, then run `{command}` again."
+        ),
+        None => {
+            let shown: Vec<&str> = restore
+                .reverted
+                .iter()
+                .map(String::as_str)
+                .take(8)
+                .collect();
+            let mut detail = format!(
+                "{} path(s) reverted: {}",
+                restore.reverted.len(),
+                shown.join(", ")
+            );
+            if restore.reverted.len() > shown.len() {
+                detail.push_str(&format!(
+                    " and {} more",
+                    restore.reverted.len() - shown.len()
+                ));
+            }
+            format!(
+                "chough: the check was refused after SpecSync had started writing, so Chough restored the tree and the index to their pre-check state ({detail}). SpecSync's error above names the cause; the change is back to its pre-check state and the check can run again: {command}."
+            )
+        }
+    }
+}
+
+/// Run a Git read at `dir`, returning its standard output as text, or None
+/// when Git could not run, failed, or replied in non-UTF-8 bytes.
+fn git_text(dir: &Path, arguments: &[&str]) -> Option<String> {
+    let output = Command::new("git")
+        .args(arguments)
+        .current_dir(dir)
+        .output()
+        .ok()?;
+    if !output.status.success() {
+        return None;
+    }
+    String::from_utf8(output.stdout)
+        .ok()
+        .map(|text| text.trim_end().to_string())
+}
+
+/// `git status --porcelain=v1 -z -uall --no-renames` as path -> "XY" state
+/// codes. Porcelain paths resolve against the repository top level. None when
+/// Git could not run or failed.
+fn status_map(dir: &Path) -> Option<BTreeMap<String, String>> {
+    let output = Command::new("git")
+        .args(["status", "--porcelain=v1", "-z", "-uall", "--no-renames"])
+        .current_dir(dir)
+        .output()
+        .ok()?;
+    if !output.status.success() {
+        return None;
+    }
+    let text = String::from_utf8(output.stdout).ok()?;
+    let mut map = BTreeMap::new();
+    for entry in text.split('\0') {
+        // Each entry is "XY <path>"; --no-renames keeps one path per entry.
+        if entry.len() > 3 && entry.as_bytes()[2] == b' ' {
+            map.insert(entry[3..].to_string(), entry[..2].to_string());
+        }
+    }
+    Some(map)
+}
+
+/// Write restored bytes back, creating the folder a created file needs.
+fn write_restored(path: &Path, bytes: &[u8]) -> std::io::Result<()> {
+    if let Some(parent) = path.parent() {
+        std::fs::create_dir_all(parent)?;
+    }
+    std::fs::write(path, bytes)
 }
 
 /// #509: pre-write state for `chough change answer <id> affected_paths <value>`.
@@ -1917,5 +2189,38 @@ mod tests {
         assert!(!allowed("tests-extra/x.rs"));
         assert!(!allowed("specs/records/requirements.md"));
         assert!(!allowed(".choughold/x"));
+
+    /// #528: the restore note names what went back, points at SpecSync's
+    /// error for the cause, and mirrors the command the agent ran.
+    #[test]
+    fn a_restore_note_names_the_cause_source_and_the_command_to_run_again() {
+        let with_commit = ["change", "check", "demo-1", "--commit"].map(String::from);
+        let restore = Restore {
+            reverted: vec![
+                ".specsync/changes/demo-1/state.json".to_string(),
+                "specs/cli/requirements.md".to_string(),
+            ],
+            warning: None,
+        };
+        let note = restore_note(&with_commit, &restore);
+        assert!(note.contains("restored the tree and the index"), "{note}");
+        assert!(note.contains("2 path(s) reverted"), "{note}");
+        assert!(
+            note.contains("chough change check demo-1."),
+            "the default check command is named: {note}"
+        );
+        let no_commit = ["change", "check", "demo-1"].map(String::from);
+        assert!(
+            restore_note(&no_commit, &restore).contains("chough change check demo-1 --no-commit."),
+            "a --no-commit run is named the same way"
+        );
+        let warned = Restore {
+            reverted: vec![],
+            warning: Some("the index could not be restored".to_string()),
+        };
+        let note = restore_note(&with_commit, &warned);
+        assert!(note.contains("could not finish restoring"), "{note}");
+        assert!(note.contains("git status"), "{note}");
     }
+}
 }
