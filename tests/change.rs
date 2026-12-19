@@ -301,6 +301,179 @@ fn change_new_and_answer_print_one_stderr_next_line_on_success() {
     );
 }
 
+/// #529: `chough change new` records the change it created as the active session's
+/// native change, folding in `chough checkpoint --native-change <id>`, so the scope
+/// gate's close cannot fail `refused:no-native-change` after the human answered.
+/// Red before the fix: the session records no native change and the Next: line still
+/// names the manual record.
+#[test]
+fn change_new_records_the_created_change_as_the_sessions_native_change() {
+    let fixture = fixture();
+    configured_human(&fixture);
+    fixture.init();
+    fs::write(
+        fixture.root().join(".stub-out"),
+        b"{\"change\":{\"id\":\"free-shipping\"}}\n",
+    )
+    .unwrap();
+    let output = run_env(
+        &fixture,
+        &["change", "new", "Free shipping", "--spec", "shipping"],
+        &[],
+    );
+    assert!(
+        output.status.success(),
+        "{}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    // stdout stays SpecSync's bytes.
+    assert_eq!(output.stdout, b"{\"change\":{\"id\":\"free-shipping\"}}\n");
+    let session = fixture.checkpoint();
+    assert_eq!(
+        session["native_change"], "free-shipping",
+        "the session records the created change: {session}"
+    );
+    let stderr = String::from_utf8_lossy(&output.stderr);
+    assert!(
+        stderr.contains("Recorded this change as the session's native change"),
+        "the Next: line says the session records the change: {stderr}"
+    );
+}
+
+/// #529's real path: after `chough change new` recorded the change, the scope gate
+/// that drives approval closes with the configured human's relay. Before the fix this
+/// close refused `refused:no-native-change` — after the human had already answered.
+#[test]
+fn the_scope_gate_closes_after_change_new_without_a_native_change_refusal() {
+    let fixture = fixture();
+    configured_human(&fixture);
+    fixture.init();
+    fs::write(
+        fixture.root().join(".stub-out"),
+        b"{\"change\":{\"id\":\"free-shipping\"}}\n",
+    )
+    .unwrap();
+    let output = run_env(
+        &fixture,
+        &["change", "new", "Free shipping", "--spec", "shipping"],
+        &[],
+    );
+    assert!(
+        output.status.success(),
+        "{}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    let output = run_env(
+        &fixture,
+        &[
+            "checkpoint",
+            "--awaiting-human",
+            "Approve the scope of free-shipping",
+            "--drives",
+            "approve",
+            "--holds",
+            "plan",
+        ],
+        &[],
+    );
+    assert!(
+        output.status.success(),
+        "{}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    let output = run_env(
+        &fixture,
+        &[
+            "checkpoint",
+            "--close-gate",
+            "Approve the scope of free-shipping",
+            "--decided-by",
+            "SYNTHETIC-human",
+            "--words",
+            "Yes, approved.",
+            "--where",
+            "pi chat SYNTHETIC-session, message 2",
+            "--recorded-by",
+            "probe t9",
+        ],
+        &[],
+    );
+    let stderr = String::from_utf8_lossy(&output.stderr);
+    assert!(
+        output.status.success() && !stderr.contains("refused:no-native-change"),
+        "the gate closes without a native-change refusal: {stderr}"
+    );
+    let session = fixture.checkpoint();
+    assert_eq!(session["native_change"], "free-shipping");
+    let gates = session["awaiting_human"]
+        .as_array()
+        .cloned()
+        .unwrap_or_default();
+    assert!(gates.is_empty(), "the scope gate is closed: {gates:?}");
+}
+
+/// #529: a session that already records a different native change is never silently
+/// rebound: `chough change new` leaves it unchanged, warns on stderr, and still ends
+/// with SpecSync's output and exit code.
+#[test]
+fn change_new_leaves_a_session_that_already_records_another_change() {
+    let fixture = fixture();
+    configured_human(&fixture);
+    fixture.init();
+    // Record an existing change first; the fixture has no SpecSync configuration, so
+    // the checkpoint records the id with its format check alone.
+    fixture.ok(&["checkpoint", "--native-change", "first-change"]);
+    fs::write(
+        fixture.root().join(".stub-out"),
+        b"{\"change\":{\"id\":\"second-change\"}}\n",
+    )
+    .unwrap();
+    let output = run_env(
+        &fixture,
+        &["change", "new", "Second", "--spec", "shipping"],
+        &[],
+    );
+    assert!(output.status.success());
+    assert_eq!(output.stdout, b"{\"change\":{\"id\":\"second-change\"}}\n");
+    let session = fixture.checkpoint();
+    assert_eq!(
+        session["native_change"], "first-change",
+        "the session keeps the change it already recorded: {session}"
+    );
+    let stderr = String::from_utf8_lossy(&output.stderr);
+    assert!(
+        stderr.contains("not recorded"),
+        "stderr warns the created change was not recorded: {stderr}"
+    );
+}
+
+/// #529 folds in `chough checkpoint --native-change`: recording a native change
+/// removes a recorded `no_native_change` reason (REQ-cli-007), so the session never
+/// holds both.
+#[test]
+fn change_new_recording_removes_a_recorded_no_native_change_reason() {
+    let fixture = fixture();
+    fixture.init();
+    fixture.ok(&["checkpoint", "--no-native-change", "Planning only for now"]);
+    fs::write(
+        fixture.root().join(".stub-out"),
+        b"{\"change\":{\"id\":\"free-shipping\"}}\n",
+    )
+    .unwrap();
+    let output = run_env(
+        &fixture,
+        &["change", "new", "Free shipping", "--spec", "shipping"],
+        &[],
+    );
+    assert!(output.status.success());
+    let session = fixture.checkpoint();
+    assert_eq!(session["native_change"], "free-shipping");
+    assert!(
+        session["no_native_change"].is_null(),
+        "the no-native-change reason is removed: {session}"
+    );
+}
+
 #[test]
 fn no_change_command_writes_a_tracked_file_under_dot_chough() {
     // REQ-cli-057 as modified by REQ-cli-060: no tracked file under `.chough/` changes,

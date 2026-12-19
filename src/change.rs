@@ -1,7 +1,10 @@
 //! SpecSync change steps through Chough (REQ-cli-057, DRIVE-20): `chough change new`,
 //! `answer`, `check` and `status` run the matching SpecSync step in the project root
 //! and pass its standard output, standard error and exit code through unchanged.
-//! Nothing under `.chough/` is read or written. `chough change approve` (REQ-cli-071)
+//! Nothing under `.chough/` is read or written, except that a successful
+//! `chough change new` records the change it created as the active session's native
+//! change in the session checkpoint (#529), folding in `chough checkpoint
+//! --native-change <id>`. `chough change approve` (REQ-cli-071)
 //! does the same for the change definition approval, carrying the relay of the
 //! human's decision — who decided, their words, the citation and the recording
 //! agent — in SpecSync's note. `chough change ready` (REQ-cli-067)
@@ -344,7 +347,12 @@ fn write(root: &Path, step: &str, arguments: &[String]) -> Result<i32> {
             let _ = err.flush();
         }
         if matches!(step, "new" | "answer") {
-            teach_next(step, arguments, &output.stdout);
+            // #529: a successful `chough change new` records the change it created as
+            // the active session's native change before the Next: line, so the line
+            // says what the session now holds. Nothing here changes SpecSync's bytes
+            // or exit code.
+            let recorded = step == "new" && record_created_change(root, &output.stdout);
+            teach_next(step, arguments, &output.stdout, recorded);
         } else {
             teach_wrapped(&output.stdout);
         }
@@ -423,12 +431,74 @@ fn affected_paths_notice(root: &Path, answer: &AffectedPathsAnswer) -> Option<St
     None
 }
 
+/// #529: record the change `chough change new` created as the active session's native
+/// change, folding in `chough checkpoint --native-change <id>` (REQ-cli-057): the id
+/// comes from SpecSync's own creation reply, so the status read that guards a hand-typed
+/// id is not repeated, and the recorded `no_native_change` reason is removed as
+/// recording a native change always does (REQ-cli-007). Returns whether the session now
+/// records this change, for the Next: line. Nothing here changes SpecSync's output or
+/// exit code: no open session, an id the reply does not report or that is not a valid
+/// change ID, a session that already drives another change, and a save the record
+/// refuses each leave the checkpoint as it was and say so on standard error.
+fn record_created_change(root: &Path, stdout: &[u8]) -> bool {
+    let Some(id) = serde_json::from_slice::<serde_json::Value>(stdout)
+        .ok()
+        .and_then(|value| {
+            value
+                .pointer("/change/id")
+                .and_then(|id| id.as_str())
+                .map(String::from)
+        })
+    else {
+        // The reply reports no change id: the command behaves as before, and the Next:
+        // line names the manual record.
+        return false;
+    };
+    if !records::valid_change_id(&id) {
+        eprintln!(
+            "chough: warning: SpecSync's reply reports a change id that is not a valid change ID ({}), so the session is unchanged; record the change with `chough checkpoint --native-change <id>` when it holds a valid id.",
+            crate::leaks::shown("change id", &id)
+        );
+        return false;
+    }
+    let mut session = match crate::checkpoint::read_checkpoint(root) {
+        Ok(session) => session,
+        // No open session, or a record that cannot be read: nothing to record on. The
+        // Next: line still names the manual record.
+        Err(_) => return false,
+    };
+    match session.native_change.as_deref() {
+        // The session already records this change: a rerun changes nothing.
+        Some(held) if held == id => return true,
+        // The session drives another change: never rebind it silently.
+        Some(held) => {
+            eprintln!(
+                "chough: warning: the session records native change {held}; the created change {id} was not recorded, and the session is unchanged. When this change is the one the session drives, record it with `chough checkpoint --native-change {id}`."
+            );
+            return false;
+        }
+        None => {}
+    }
+    session.native_change = Some(id.clone());
+    // A session with a native change no longer says it needs none (REQ-cli-007).
+    session.no_native_change = None;
+    if let Err(error) = crate::checkpoint::save_checkpoint(root, &mut session) {
+        eprintln!(
+            "chough: warning: the created change {id} was not recorded as the session's native change ({error:#}); run `chough checkpoint --native-change {id}` to record it."
+        );
+        return false;
+    }
+    true
+}
+
 /// CLI-2 (REQ-cli-076): the one stderr Next: line after a successful
 /// `chough change new` or `chough change answer`. It names the chough-native next steps
 /// and the human-decision wrapper, and an authorized self-driven run's own actor; a
 /// failure names nothing, and stdout is never touched. A change id SpecSync did not
-/// report is named by the placeholder.
-fn teach_next(step: &str, arguments: &[String], stdout: &[u8]) {
+/// report is named by the placeholder. After #529 a successful `chough change new`
+/// records the change as the session's native change, and its line says so in place of
+/// the manual record step.
+fn teach_next(step: &str, arguments: &[String], stdout: &[u8], recorded: bool) {
     let id = if step == "new" {
         serde_json::from_slice::<serde_json::Value>(stdout)
             .ok()
@@ -443,9 +513,15 @@ fn teach_next(step: &str, arguments: &[String], stdout: &[u8]) {
         named_change(step, arguments).unwrap_or("<id>").to_string()
     };
     let steps = if step == "new" {
-        format!(
-            "Record this change with `chough checkpoint --native-change {id}`, answer questions with `chough change answer {id} <question> \"<answer>\"`, then run `chough change ready {id}`."
-        )
+        if recorded {
+            format!(
+                "Recorded this change as the session's native change. Answer questions with `chough change answer {id} <question> \"<answer>\"`, then run `chough change ready {id}`."
+            )
+        } else {
+            format!(
+                "Record this change with `chough checkpoint --native-change {id}`, answer questions with `chough change answer {id} <question> \"<answer>\"`, then run `chough change ready {id}`."
+            )
+        }
     } else {
         format!(
             "Answer remaining questions with `chough change answer {id} <question> \"<answer>\"` or run `chough change ready {id}`."
