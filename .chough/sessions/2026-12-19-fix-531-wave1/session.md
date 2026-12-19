@@ -46,6 +46,8 @@ Fix chough #531 (Jackdaw process audit wave 1); scope batch-approved by Leif: 'I
 
 ## Decisions and why
 
+- 0xLeif decided "Approve the renumbered delta body (REQ-cli-083→086, mechanical) for fix-531": "I approve whatever you are aligned with on chough and all" (pi chat 01a289c2-aa70-74fc-b05b-36f1490eb102, message 'I approve whatever you are aligned with on chough and all', 2026-12-18 18:52 America/Denver; recorded by GLM-5.3-Flash-oQ4e-mtp (glm53-orchestrator, pi), 2026-12-19; re-approval bound to the mechanically renumbered REQ-cli-086 delta body (ID-only 083->086, wording byte-identical, per the #543 collision resolution: 083=fix-524 senior)); recorded by GLM-5.3-Flash-oQ4e-mtp (glm53-orchestrator, pi); a relayed claim, not authenticated; ran specsync change approve fix-531 as 0xLeif
+
 ## What was verified
 
 - [Ran cargo test --locked --test audit -- --exact change_audit_labels_each_finding_with_its_owning_change for TC-cli-audit-attribution-labels-other-findings: passed (exit 0, tests run 1).](evidence/2026-12-19-tc-cli-audit-attribution-labels-other-findings.md)
@@ -84,3 +86,20 @@ Fix chough #531 (Jackdaw process audit wave 1); scope batch-approved by Leif: 'I
   - gate: native:approved
   - revision: 26da0a7811c37e471dc0c35dbab2a8f0984d2af6
   - by: unknown agent (hc t26m)
+- 2026-12-19T18:54:04Z · gate-opened · build → build · Approve the renumbered delta body (REQ-cli-083→086, mechanical) for fix-531 ^t-71fad0
+  - native_change: fix-531
+  - revision: 0a9ce02b5587a00980cefc59c3c0db724025f44b
+  - holds: plan
+  - drives: approve
+  - by: unknown agent (hc t1x6)
+- 2026-12-19T18:54:04Z · gate-closed · build → build · Approve the renumbered delta body (REQ-cli-083→086, mechanical) for fix-531 ^t-9923ff
+  - native_change: fix-531
+  - revision: 0a9ce02b5587a00980cefc59c3c0db724025f44b
+  - relayed_by:
+    - decided_by: 0xLeif
+    - words: I approve whatever you are aligned with on chough and all
+    - where: pi chat 01a289c2-aa70-74fc-b05b-36f1490eb102, message 'I approve whatever you are aligned with on chough and all', 2026-12-18 18:52 America/Denver; recorded by GLM-5.3-Flash-oQ4e-mtp (glm53-orchestrator, pi), 2026-12-19; re-approval bound to the mechanically renumbered REQ-cli-086 delta body (ID-only 083->086, wording byte-identical, per the #543 collision resolution: 083=fix-524 senior)
+    - recorded_by: GLM-5.3-Flash-oQ4e-mtp (glm53-orchestrator, pi)
+    - native: specsync change approve fix-531
+    - actor: 0xLeif
+  - by: unknown agent (hc t1x6)
