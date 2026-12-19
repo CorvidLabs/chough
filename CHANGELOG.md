@@ -8,7 +8,7 @@ All notable changes to Chough are recorded here. The format follows
 
 ## [0.6.8] - 2026-12-19
 
-- Docs: a first-run walkthrough, a delta cheatsheet and troubleshooting guidance, so a new agent reaches a first recorded change without prior context (docs/first-run-walkthrough).
+- Added three first-run docs, each command and refusal verified against chough 0.6.7 and specsync 6.4.3 in a first-run dogfood: `docs/first-change.md` (the end-to-end walkthrough from `git init` to `chough doctor --fix`, with the order-matters callouts for scaffolding the spec before the change and for check → review → ship with no commits between), `docs/delta-cheatsheet.md` (the copy-paste delta skeleton and the shape rules), and `docs/troubleshooting-first-run.md` (the refusal → cause → fix table, plus the pre-push-hook and no-abandon gotchas); listed them under Try it in the README.
 - Taught the workflow skill's `references/checkpoint.md` (and its installed copy under `.agents/skills/`) to pass explicit `--holds` on scope/review gates (`refused:gate-holds-unstated`), move a gate opened at the wrong stage with `chough checkpoint --move-gate` instead of withdrawing it, and read `Stage lag:` in `chough next`; recorded the v0.6.7 `references/checkpoint.md` digest in `KNOWN_PREVIOUS` so pristine installs update cleanly (#512).
 - Isolate `XDG_CONFIG_HOME` to a fixture-local directory in `tests/change.rs` and `tests/timing.rs` test helpers so tests never read the host machine's `~/.config/chough/identity.toml` (#510).
 - Replace `--actor Kyn` with `SYNTHETIC-unconfigured` in `approve_resolves_the_actor_like_a_gate_close_does` so machines with configured human identities do not fail the suite (#510).
