@@ -5,7 +5,7 @@ aliases: [fix-524-labeler-no-session]
 objective: "Fix #524: labeler must distinguish a PR with no Chough session from a session with no stage, and the workflow must warn"
 intent_scope: ""
 modules: []
-stage: build
+stage: test
 stage_status: active
 iteration: 1
 callers: []
@@ -80,4 +80,9 @@ Fix #524: labeler must distinguish a PR with no Chough session from a session wi
   - native_change: fix-524-labeler-no-session
   - gate: native:approved
   - revision: a83f5d8591208437f986a3ec38fef174ccd6f728
+  - by: unknown agent (hc t261)
+- 2026-12-19T02:25:30Z · advance · build → test · native:verifying ^t-fabcea
+  - native_change: fix-524-labeler-no-session
+  - gate: native:verifying
+  - revision: bc3d60ca9573e5af8ee63a4c9d8a146554c03b6b
   - by: unknown agent (hc t261)
