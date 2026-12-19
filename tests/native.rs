@@ -794,3 +794,143 @@ mv sdd.tmp .specsync/sdd.json
         + &String::from_utf8_lossy(&check.stdout);
     assert!(!check.status.success() && said.contains(refusal), "{said}");
 }
+
+// #527 (spec-sync #1181/#1188): the `specs/<module>/requirements.md` that
+// `specsync change check` materializes from an approved `## ADDED` delta used to end
+// in a blank line (`\n\n`), so `chough change check` committed a file that fails
+// `git diff --check` with "new blank line at EOF". The root cause was SpecSync's
+// writer and is fixed in SpecSync 6.4.4. This guard pins the EOF contract against
+// the SpecSync under test: at 6.4.4 and above the materialized file must end in
+// exactly one newline; below 6.4.4 the trailing blank line is that version's known
+// behavior (expected-behavior-per-pin), which the test names and stays green on, so
+// a local run does not fail on the pin. The CI pin `.github/workflows/ci.yml` names
+// — the one `tools/linux/pins.sh` reads and `tools/toolchain.sh` compares against —
+// must be raised to 6.4.4 or above in the release that carries the fix; once it is,
+// this test enforces the single-newline contract on CI.
+
+/// The version of the `specsync` on PATH, the binary that writes the materialized
+/// file: the first token of `specsync --version` that starts with a digit.
+#[cfg(unix)]
+fn specsync_version_under_test() -> String {
+    let output = std::process::Command::new("specsync")
+        .arg("--version")
+        .output()
+        .unwrap();
+    String::from_utf8_lossy(&output.stdout)
+        .lines()
+        .next()
+        .unwrap_or_default()
+        .split_whitespace()
+        .find(|token| token.starts_with(|c: char| c.is_ascii_digit()))
+        .unwrap_or("0")
+        .to_string()
+}
+
+/// Whether `version` is at least `major.minor.patch`, comparing the leading numeric
+/// components of each dot-separated part and ignoring any suffix, so `6.4.4-rc.1`
+/// reads as 6.4.4; a missing component counts as 0.
+#[cfg(unix)]
+fn specsync_at_least(version: &str, major: u32, minor: u32, patch: u32) -> bool {
+    let parts: Vec<u32> = version
+        .split('.')
+        .map(|part| {
+            part.chars()
+                .take_while(|c| c.is_ascii_digit())
+                .collect::<String>()
+                .parse()
+                .unwrap_or(0)
+        })
+        .take(3)
+        .collect();
+    let at = |index: usize| parts.get(index).copied().unwrap_or(0);
+    (at(0), at(1), at(2)) >= (major, minor, patch)
+}
+
+/// The SpecSync version `.github/workflows/ci.yml` pins, read from the `# v...`
+/// comment beside its `uses: CorvidLabs/spec-sync@...` line — the pin
+/// `tools/linux/pins.sh` reads and `tools/toolchain.sh` compares against.
+#[cfg(unix)]
+fn ci_specsync_pin() -> Option<String> {
+    let text =
+        fs::read_to_string(Path::new(env!("CARGO_MANIFEST_DIR")).join(".github/workflows/ci.yml"))
+            .ok()?;
+    text.lines()
+        .filter(|line| line.contains("uses: CorvidLabs/spec-sync@"))
+        .filter_map(|line| line.split_once("# v").map(|(_, version)| version))
+        .map(|version| {
+            version
+                .trim()
+                .chars()
+                .take_while(|c| c.is_ascii_digit() || *c == '.')
+                .collect::<String>()
+        })
+        .find(|version| !version.is_empty())
+}
+
+/// The last bytes of `text`, for a failure that names the EOF shape.
+#[cfg(unix)]
+fn tail_bytes(text: &str) -> Vec<u8> {
+    text.as_bytes()
+        .iter()
+        .rev()
+        .take(4)
+        .copied()
+        .rev()
+        .collect()
+}
+
+/// #527, TC-cli-materialized-requirements-eof-newline-contract: on the shipping
+/// sample under real SpecSync, the `specs/shipping/requirements.md` that
+/// `change check` materializes from the approved ADDED delta ends in exactly one
+/// newline at SpecSync 6.4.4 and above, and in the known per-pin blank line below
+/// it. REQ-cli-057: `chough change check` is the check the workflow's accept step
+/// runs first to materialize requirement text.
+#[cfg(unix)]
+#[test]
+fn the_eof_newline_contract_holds_for_the_specsync_under_test() {
+    if !real_specsync() {
+        return;
+    }
+    let version = specsync_version_under_test();
+    let fixture = implemented(false);
+    // The real path: the check that materializes the approved delta's requirement
+    // text, the same command `chough change check <id> --no-commit` runs.
+    sh_ok(
+        &fixture,
+        "specsync change check free-shipping-at-the-threshold >/dev/null",
+        &[],
+    );
+    let text = fs::read_to_string(fixture.root().join("specs/shipping/requirements.md"))
+        .expect("the check materialized specs/shipping/requirements.md");
+    assert!(
+        text.contains("REQ-shipping-002"),
+        "the materialized file lacks the added requirement:\n{text}"
+    );
+    if specsync_at_least(&version, 6, 4, 4) {
+        assert!(
+            text.ends_with('\n') && !text.ends_with("\n\n"),
+            "specs/shipping/requirements.md does not end with exactly one newline (#527, \
+             fixed in SpecSync 6.4.4 by spec-sync #1181/#1188); the last bytes are {:?}",
+            tail_bytes(&text)
+        );
+    } else {
+        // expected-behavior-per-pin: below 6.4.4 the writer leaves the trailing
+        // blank line, so the run stays green on the known behavior and the pin bump
+        // is named for the release that carries the fix.
+        assert!(
+            text.ends_with("\n\n"),
+            "expected-behavior-per-pin: SpecSync {version} below 6.4.4 materializes the \
+             trailing blank line (#527), but the file ends differently; the last bytes are \
+             {:?}. If the fix landed earlier than the gate says, raise the gate to the \
+             version that carries it",
+            tail_bytes(&text)
+        );
+        eprintln!(
+            "expected-behavior-per-pin: SpecSync {version} below 6.4.4 materializes the \
+             trailing blank line (#527, spec-sync #1181/#1188); the CI pin is {}. Raise the \
+             pin to 6.4.4 or above in the release that carries the fix, and this test then \
+             enforces the single-newline contract",
+            ci_specsync_pin().unwrap_or_else(|| "not found".into())
+        );
+    }
+}
