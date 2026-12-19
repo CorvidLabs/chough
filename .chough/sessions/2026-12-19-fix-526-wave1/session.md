@@ -40,6 +40,7 @@ Fix chough #526 (Jackdaw process audit wave 1); scope batch-approved by Leif: 'I
 ## Decisions and why
 
 - 0xLeif decided "Approve the scope of fix-526-wave1 (chough #526)": "I approve whatever you are aligned with on chough and all" (pi chat 01a289c2-aa70-74fc-b05b-36f1490eb102, message 'I approve whatever you are aligned with on chough and all', 2026-12-18 18:52 America/Denver); recorded by GLM-5.3-Flash-oQ4e-mtp (glm53-orchestrator, pi); a relayed claim, not authenticated; ran specsync change approve fix-526 as 0xLeif
+- Observation, not a human decision (filed per t1x6 on 2026-12-19; tracked against chough #539): the session's evidence file evidence/2026-12-19-083132-fix-526-implementation.md vanished from disk while untracked — git holds no record of it being added or deleted, and nothing references it; the substantive evidence survives in .specsync/changes/fix-526/verification.json with verification-attempts.json and the three committed case observations under evidence/; it was not recreated or backfilled.
 
 ## What was verified
 
