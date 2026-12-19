@@ -5,7 +5,7 @@ aliases: [fix-530-wave1]
 objective: "Fix chough #530 (Jackdaw process audit wave 1); scope batch-approved by Leif: 'I approve whatever you are aligned with on chough and all'"
 intent_scope: ""
 modules: []
-stage: accept
+stage: done
 stage_status: active
 iteration: 1
 callers: []
@@ -32,13 +32,9 @@ observations:
   - 2026-12-19-tc-cli-hints-and-advisory-fork-advisory-once-c72a6c
 bugs: []
 blockers: []
-waiting_on_human:
-  - gate: Implementation review of fix-530
-    holds: accept
-    drives: review
-    opened: 2026-12-19T22:01:02Z
+waiting_on_human: []
 run_consents: []
-next: Continue accept
+next: Continue done
 ---
 # Fix chough #530 (Jackdaw process audit wave 1); scope batch-approved by Leif: 'I approve whatever you are aligned with on chough and all'
 
@@ -53,6 +49,7 @@ Fix chough #530 (Jackdaw process audit wave 1); scope batch-approved by Leif: 'I
 - 0xLeif decided "Approve the scope of fix-530-wave1 (chough #530)": "I approve whatever you are aligned with on chough and all" (pi chat 01a289c2-aa70-74fc-b05b-36f1490eb102, message 'I approve whatever you are aligned with on chough and all', 2026-12-18 18:52 America/Denver); recorded by GLM-5.3-Flash-oQ4e-mtp (glm53-orchestrator, pi); a relayed claim, not authenticated; ran specsync change approve fix-530-and-532 as 0xLeif
 - 0xLeif decided "Approve the newline-only delta re-binding for fix-530-and-532": "I approve whatever you are aligned with on chough and all" (pi chat 01a289c2-aa70-74fc-b05b-36f1490eb102, message 'I approve whatever you are aligned with on chough and all', 2026-12-18 18:52 America/Denver; recorded by GLM-5.3-Flash-oQ4e-mtp (glm53-orchestrator, pi), 2026-12-19; re-approval bound to the newline-only delta drift in fix-530-and-532 (trailing newline added to deltas/cli.md per reviewer finding + AGENTS.md house rule; no content change, diff-verified)); recorded by GLM-5.3-Flash-oQ4e-mtp (glm53-orchestrator, pi); a relayed claim, not authenticated; ran specsync change approve fix-530-and-532 as 0xLeif
 - 0xLeif decided "Implementation review of fix-530-and-532": "I approve all" (pi chat 01a289c2-aa70-74fc-b05b-36f1490eb102, 2026-12-19 14:46 America/Denver — Leif's 'I approve all' on the hub digest blockers item 1 (wave-1 chough ship call); duplicate review gate (coordinator re-open error) closed on his approval); recorded by GLM-5.3-Flash-oQ4e-mtp (glm53-orchestrator, pi); a relayed claim, not authenticated; ran specsync change review fix-530-and-532 as 0xLeif with verdict pass
+- 0xLeif decided "Implementation review of fix-530": "I approve all" (pi chat 01a289c2-aa70-74fc-b05b-36f1490eb102, 2026-12-19 14:46 America/Denver — Leif's 'I approve all' on the hub digest blockers item 1 (wave-1 chough ship call); ship closes the native review per his approval); recorded by GLM-5.3-Flash-oQ4e-mtp (glm53-orchestrator, pi); a relayed claim, not authenticated; the scoped review of fix-530-and-532 was already current, so no review ran
 
 ## What was verified
 
@@ -159,4 +156,20 @@ Fix chough #530 (Jackdaw process audit wave 1); scope batch-approved by Leif: 'I
     - recorded_by: GLM-5.3-Flash-oQ4e-mtp (glm53-orchestrator, pi)
     - native: specsync change review fix-530-and-532
     - actor: 0xLeif
+  - by: unknown agent (hc t1x6)
+- 2026-12-19T22:13:18Z · gate-closed · accept → accept · Implementation review of fix-530 ^t-358962
+  - native_change: fix-530-and-532
+  - revision: 029e2c7cf69bdda96160a1218785df913566acfb
+  - relayed_by:
+    - decided_by: 0xLeif
+    - words: I approve all
+    - where: pi chat 01a289c2-aa70-74fc-b05b-36f1490eb102, 2026-12-19 14:46 America/Denver — Leif's 'I approve all' on the hub digest blockers item 1 (wave-1 chough ship call); ship closes the native review per his approval
+    - recorded_by: GLM-5.3-Flash-oQ4e-mtp (glm53-orchestrator, pi)
+    - summary_digest: 6dce703934c3524e3b0e4c8e6709550ecc69122c798d4e4389ceb8fee264a213
+    - list: 61030ac16ad8
+  - by: unknown agent (hc t1x6)
+- 2026-12-19T22:13:20Z · advance · accept → done · native:archived ^t-8ae85d
+  - native_change: fix-530-and-532
+  - gate: native:archived
+  - revision: 029e2c7cf69bdda96160a1218785df913566acfb
   - by: unknown agent (hc t1x6)
