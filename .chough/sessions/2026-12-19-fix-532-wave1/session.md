@@ -13,10 +13,10 @@ native_change: fix-527-eof-newline-guard
 pr: ""
 criteria: [DRIVE-20, FLOW-7]
 requirements: []
-cases: []
+cases: [TC-cli-materialized-requirements-eof-newline-contract]
 design: []
 files: []
-observations: []
+observations: [2026-12-19-tc-cli-materialized-requirements-eof-newline-contract]
 bugs: []
 blockers: []
 waiting_on_human: []
@@ -39,6 +39,8 @@ Fix chough #532 (Jackdaw process audit wave 1); scope batch-approved by Leif: 'I
 - 0xLeif decided "Approve the definition of fix-527-eof-newline-guard (no-spec-change regression guard)": "I approve whatever you are aligned with on chough and all" (pi chat 01a289c2-aa70-74fc-b05b-36f1490eb102, message 'I approve whatever you are aligned with on chough and all', 2026-12-18 18:52 America/Denver; recorded by GLM-5.3-Flash-oQ4e-mtp (glm53-orchestrator, pi), 2026-12-19; covers the #527 wave-1 batch (test-only EOF-newline regression guard; no-spec-change route chosen after the 6.4.3 limitation t26n verified)); recorded by GLM-5.3-Flash-oQ4e-mtp (glm53-orchestrator, pi); a relayed claim, not authenticated; ran specsync change approve fix-527-eof-newline-guard as 0xLeif
 
 ## What was verified
+
+- [Ran cargo test --locked --test native -- --exact the_eof_newline_contract_holds_for_the_specsync_under_test for TC-cli-materialized-requirements-eof-newline-contract: passed (exit 0, tests run 1).](evidence/2026-12-19-tc-cli-materialized-requirements-eof-newline-contract.md)
 
 ## Open threads
 
