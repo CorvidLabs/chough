@@ -5,7 +5,7 @@ aliases: [fix-532-wave1]
 objective: "Fix chough #532 (Jackdaw process audit wave 1); scope batch-approved by Leif: 'I approve whatever you are aligned with on chough and all'"
 intent_scope: ""
 modules: []
-stage: accept
+stage: done
 stage_status: active
 iteration: 1
 callers: []
@@ -19,13 +19,9 @@ files: []
 observations: [2026-12-19-tc-cli-materialized-requirements-eof-newline-contract]
 bugs: []
 blockers: []
-waiting_on_human:
-  - gate: Implementation review of fix-532
-    holds: accept
-    drives: review
-    opened: 2026-12-19T22:01:17Z
+waiting_on_human: []
 run_consents: []
-next: Read scoped intent and native status, then choose the next action within the authorized scope.
+next: Continue done
 ---
 # Fix chough #532 (Jackdaw process audit wave 1); scope batch-approved by Leif: 'I approve whatever you are aligned with on chough and all'
 
@@ -41,6 +37,7 @@ Fix chough #532 (Jackdaw process audit wave 1); scope batch-approved by Leif: 'I
 
 - 0xLeif decided "Approve the scope of fix-532-wave1 (chough #532)": "I approve whatever you are aligned with on chough and all" (pi chat 01a289c2-aa70-74fc-b05b-36f1490eb102, message 'I approve whatever you are aligned with on chough and all', 2026-12-18 18:52 America/Denver); recorded by GLM-5.3-Flash-oQ4e-mtp (glm53-orchestrator, pi); a relayed claim, not authenticated; no native approval ran (--no-native)
 - 0xLeif decided "Approve the definition of fix-527-eof-newline-guard (no-spec-change regression guard)": "I approve whatever you are aligned with on chough and all" (pi chat 01a289c2-aa70-74fc-b05b-36f1490eb102, message 'I approve whatever you are aligned with on chough and all', 2026-12-18 18:52 America/Denver; recorded by GLM-5.3-Flash-oQ4e-mtp (glm53-orchestrator, pi), 2026-12-19; covers the #527 wave-1 batch (test-only EOF-newline regression guard; no-spec-change route chosen after the 6.4.3 limitation t26n verified)); recorded by GLM-5.3-Flash-oQ4e-mtp (glm53-orchestrator, pi); a relayed claim, not authenticated; ran specsync change approve fix-527-eof-newline-guard as 0xLeif
+- 0xLeif decided "Implementation review of fix-532": "I approve all" (pi chat 01a289c2-aa70-74fc-b05b-36f1490eb102, 2026-12-19 14:46 America/Denver — Leif's 'I approve all' on the hub digest blockers item 1 (wave-1 chough ship call, six changes incl. the fix-532/#527 EOF-newline work); ship closes the native review per his approval); recorded by GLM-5.3-Flash-oQ4e-mtp (glm53-orchestrator, pi); a relayed claim, not authenticated; ran specsync change review fix-527-eof-newline-guard as 0xLeif with verdict pass
 
 ## What was verified
 
@@ -111,4 +108,34 @@ Fix chough #532 (Jackdaw process audit wave 1); scope batch-approved by Leif: 'I
   - revision: 05bbae75abc8af9ba54e99828111f914da07faa3
   - holds: accept
   - drives: review
+  - by: unknown agent (hc t1x6)
+- 2026-12-19T22:19:19Z · direct-native-write · accept → accept · fix-527-eof-newline-guard's lifecycle records changed outside Chough: state.json changed, verification.json changed, verification-attempts.json changed; state stays verifying ^t-285c1b
+  - native_change: fix-527-eof-newline-guard
+  - revision: 9d2c8c7991d825349a9e42f7fd6d62837b46d15e
+  - direct_write:
+    - change: fix-527-eof-newline-guard
+    - files:
+      - state.json: changed
+      - verification.json: changed
+      - verification-attempts.json: changed
+    - before_state: verifying
+    - after_state: verifying
+  - by: unknown agent (hc t1x6)
+- 2026-12-19T22:19:19Z · gate-closed · accept → accept · Implementation review of fix-532 ^t-18c16c
+  - native_change: fix-527-eof-newline-guard
+  - revision: 9d2c8c7991d825349a9e42f7fd6d62837b46d15e
+  - relayed_by:
+    - decided_by: 0xLeif
+    - words: I approve all
+    - where: pi chat 01a289c2-aa70-74fc-b05b-36f1490eb102, 2026-12-19 14:46 America/Denver — Leif's 'I approve all' on the hub digest blockers item 1 (wave-1 chough ship call, six changes incl. the fix-532/#527 EOF-newline work); ship closes the native review per his approval
+    - recorded_by: GLM-5.3-Flash-oQ4e-mtp (glm53-orchestrator, pi)
+    - summary_digest: 0a3b8e55899cfc5202ad0cb3179549979eeb4c2b0ece02563c07f871a2db3bf9
+    - list: 986ce83d36fe
+    - native: specsync change review fix-527-eof-newline-guard
+    - actor: 0xLeif
+  - by: unknown agent (hc t1x6)
+- 2026-12-19T22:19:21Z · advance · accept → done · native:archived ^t-5849bc
+  - native_change: fix-527-eof-newline-guard
+  - gate: native:archived
+  - revision: 9d2c8c7991d825349a9e42f7fd6d62837b46d15e
   - by: unknown agent (hc t1x6)
