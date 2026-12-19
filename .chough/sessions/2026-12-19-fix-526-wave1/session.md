@@ -5,7 +5,7 @@ aliases: [fix-526-wave1]
 objective: "Fix chough #526 (Jackdaw process audit wave 1); scope batch-approved by Leif: 'I approve whatever you are aligned with on chough and all'"
 intent_scope: ""
 modules: []
-stage: intent
+stage: accept
 stage_status: active
 iteration: 1
 callers: []
@@ -13,10 +13,16 @@ native_change: fix-526
 pr: ""
 criteria: []
 requirements: []
-cases: []
+cases:
+  - TC-cli-unrelated-uncommitted-refusal
+  - TC-cli-unrelated-uncommitted-own-files
+  - TC-cli-unrelated-uncommitted-matcher
 design: []
 files: []
-observations: []
+observations:
+  - 2026-12-19-tc-cli-unrelated-uncommitted-refusal
+  - 2026-12-19-tc-cli-unrelated-uncommitted-own-files
+  - 2026-12-19-tc-cli-unrelated-uncommitted-matcher
 bugs: []
 blockers: []
 waiting_on_human: []
@@ -36,6 +42,10 @@ Fix chough #526 (Jackdaw process audit wave 1); scope batch-approved by Leif: 'I
 - 0xLeif decided "Approve the scope of fix-526-wave1 (chough #526)": "I approve whatever you are aligned with on chough and all" (pi chat 01a289c2-aa70-74fc-b05b-36f1490eb102, message 'I approve whatever you are aligned with on chough and all', 2026-12-18 18:52 America/Denver); recorded by GLM-5.3-Flash-oQ4e-mtp (glm53-orchestrator, pi); a relayed claim, not authenticated; ran specsync change approve fix-526 as 0xLeif
 
 ## What was verified
+
+- [Ran cargo test --locked --test change -- --exact change_check_refuses_unrelated_uncommitted_files_before_specsync_runs for TC-cli-unrelated-uncommitted-refusal: passed (exit 0).](evidence/2026-12-19-tc-cli-unrelated-uncommitted-refusal.md)
+- [Ran cargo test --locked --test change -- --exact change_check_runs_specsync_when_only_the_change_s_own_files_are_uncommitted for TC-cli-unrelated-uncommitted-own-files: passed (exit 0).](evidence/2026-12-19-tc-cli-unrelated-uncommitted-own-files.md)
+- [Ran cargo test --locked --bin chough -- uncommitted for TC-cli-unrelated-uncommitted-matcher: passed (exit 0).](evidence/2026-12-19-tc-cli-unrelated-uncommitted-matcher.md)
 
 ## Open threads
 
@@ -60,3 +70,48 @@ Fix chough #526 (Jackdaw process audit wave 1); scope batch-approved by Leif: 'I
     - native: specsync change approve fix-526
     - actor: 0xLeif
   - by: unknown agent (hc t1x6)
+- 2026-12-19T17:53:28Z · direct-native-write · intent → intent · fix-526's lifecycle records changed outside Chough: state.json changed, approvals.json changed; state stays approved ^t-65e15f
+  - native_change: fix-526
+  - revision: 6cc65eeaa6e86327d136980a74775dbc424b002d
+  - direct_write:
+    - change: fix-526
+    - files:
+      - state.json: changed
+      - approvals.json: changed
+    - before_state: approved
+    - after_state: approved
+  - by: unknown agent (hc t26g)
+- 2026-12-19T17:53:28Z · direct-native-write · intent → intent · fix-526's lifecycle records changed outside Chough: state.json changed, approvals.json changed; state stays approved ^t-02230f
+  - native_change: fix-526
+  - revision: 6cc65eeaa6e86327d136980a74775dbc424b002d
+  - direct_write:
+    - change: fix-526
+    - files:
+      - state.json: changed
+      - approvals.json: changed
+    - before_state: approved
+    - after_state: approved
+  - by: unknown agent (hc t26g)
+- 2026-12-19T17:53:28Z · advance · intent → design ·  ^t-8325a4
+  - native_change: fix-526
+  - revision: 6cc65eeaa6e86327d136980a74775dbc424b002d
+  - by: unknown agent (hc t26g)
+- 2026-12-19T17:53:28Z · advance · design → plan ·  ^t-3cc484
+  - native_change: fix-526
+  - revision: 6cc65eeaa6e86327d136980a74775dbc424b002d
+  - by: unknown agent (hc t26g)
+- 2026-12-19T17:53:28Z · advance · plan → build · native:verifying ^t-14050a
+  - native_change: fix-526
+  - gate: native:verifying
+  - revision: 6cc65eeaa6e86327d136980a74775dbc424b002d
+  - by: unknown agent (hc t26g)
+- 2026-12-19T17:53:28Z · advance · build → test · native:verifying ^t-778c0e
+  - native_change: fix-526
+  - gate: native:verifying
+  - revision: 6cc65eeaa6e86327d136980a74775dbc424b002d
+  - by: unknown agent (hc t26g)
+- 2026-12-19T17:53:28Z · advance · test → accept · native:verifying ^t-b9b3b7
+  - native_change: fix-526
+  - gate: native:verifying
+  - revision: 6cc65eeaa6e86327d136980a74775dbc424b002d
+  - by: unknown agent (hc t26g)
