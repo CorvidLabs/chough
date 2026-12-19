@@ -29,7 +29,7 @@ bugs: []
 blockers: []
 waiting_on_human: []
 run_consents: []
-next: Fold in t270's (qwen4) review findings when they land, same round; then stop before review/ship.
+next: Stop before review/ship; the coordinator decides the next gate now that t270's only real bug is fixed.
 ---
 # Fix chough #528 (Jackdaw process audit wave 1); scope batch-approved by Leif: 'I approve whatever you are aligned with on chough and all'
 
@@ -52,6 +52,7 @@ Fix chough #528 (Jackdaw process audit wave 1); scope batch-approved by Leif: 'I
 - Coordinator t1x6 diff-verified the ID-only renumber, closed the approve-driving gate on Leif's standing words (recorded by him), and chough change check fix-528 exited 0: 'Verified, committed, and consistent' (commits 75543afc, 2d8f6477, pushed); verification records regenerated with REQ-cli-084.
 - chough stage advance --to accept: exit 0, intent -> accept on one native read (gate native:verifying).
 - Added .chough/cases/cli.refused-check-restores-tree.cases.toml covering REQ-cli-084's three acceptance criteria plus the note wording; chough cases check exit 0 (valid: true); chough cases run --environment local exited 0 for all four cases (TC-cli-refused-check-restores-tree, TC-cli-refused-check-keeps-the-agents-work, TC-cli-check-passthrough, TC-cli-restore-note-wording).
+- t270 low-4 fixed (commit 02a0e5b1, pushed): capture() now records Saved::Skipped('could not be read before the step (...)') when a regular dirty file cannot be read, so a transient read failure no longer turns into destroying the agent's file as a 'deletion' on a refused check; red-first test a_refused_check_leaves_an_unreadable_file_alone (chmod 000, root-skipping) failed before the fix and passes after. cargo test --locked exit 0 (59 groups ok), fledge run fmt exit 0, fledge run lint exit 0.
 
 ## Decisions and why
 
