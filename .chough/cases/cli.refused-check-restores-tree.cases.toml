@@ -26,7 +26,7 @@ timeout_seconds = 600
 
 [[case]]
 id = "TC-cli-refused-check-keeps-the-agents-work"
-title = "the agent's own uncommitted work survives a refused check, a dirty symlink included"
+title = "the agent's own uncommitted work survives a refused check, a dirty symlink and an unreadable file included"
 status = "active"
 track = "functional"
 method = "automated"
@@ -38,15 +38,17 @@ artifacts = ["test-log"]
 expected = [
     "tests/change.rs::a_refused_check_keeps_the_agents_own_uncommitted_work passes",
     "tests/change.rs::a_refused_check_restores_a_dirty_symlink_as_a_symlink passes",
+    "tests/change.rs::a_refused_check_leaves_an_unreadable_file_alone passes",
 ]
 
 [case.bind]
 adapter = "command"
-argv = ["cargo", "test", "--locked", "--test", "change", "--", "--exact", "a_refused_check_keeps_the_agents_own_uncommitted_work", "a_refused_check_restores_a_dirty_symlink_as_a_symlink"]
+argv = ["cargo", "test", "--locked", "--test", "change", "--", "--exact", "a_refused_check_keeps_the_agents_own_uncommitted_work", "a_refused_check_restores_a_dirty_symlink_as_a_symlink", "a_refused_check_leaves_an_unreadable_file_alone"]
 expect_output = [
     "test a_refused_check_keeps_the_agents_own_uncommitted_work ... ok",
     "test a_refused_check_restores_a_dirty_symlink_as_a_symlink ... ok",
-    "test result: ok. 2 passed",
+    "test a_refused_check_leaves_an_unreadable_file_alone ... ok",
+    "test result: ok. 3 passed",
 ]
 timeout_seconds = 600
 

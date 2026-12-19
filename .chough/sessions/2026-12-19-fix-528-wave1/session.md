@@ -25,6 +25,7 @@ observations:
   - 2026-12-19-tc-cli-refused-check-keeps-the-agents-work
   - 2026-12-19-tc-cli-check-passthrough
   - 2026-12-19-tc-cli-restore-note-wording
+  - 2026-12-19-tc-cli-refused-check-keeps-the-agents-work-5b9e5d
 bugs: []
 blockers: []
 waiting_on_human: []
@@ -53,6 +54,7 @@ Fix chough #528 (Jackdaw process audit wave 1); scope batch-approved by Leif: 'I
 - chough stage advance --to accept: exit 0, intent -> accept on one native read (gate native:verifying).
 - Added .chough/cases/cli.refused-check-restores-tree.cases.toml covering REQ-cli-084's three acceptance criteria plus the note wording; chough cases check exit 0 (valid: true); chough cases run --environment local exited 0 for all four cases (TC-cli-refused-check-restores-tree, TC-cli-refused-check-keeps-the-agents-work, TC-cli-check-passthrough, TC-cli-restore-note-wording).
 - t270 low-4 fixed (commit 02a0e5b1, pushed): capture() now records Saved::Skipped('could not be read before the step (...)') when a regular dirty file cannot be read, so a transient read failure no longer turns into destroying the agent's file as a 'deletion' on a refused check; red-first test a_refused_check_leaves_an_unreadable_file_alone (chmod 000, root-skipping) failed before the fix and passes after. cargo test --locked exit 0 (59 groups ok), fledge run fmt exit 0, fledge run lint exit 0.
+- Coordinator CALL: YES - bound a_refused_check_leaves_an_unreadable_file_alone into TC-cli-refused-check-keeps-the-agents-work (one more --exact filter, expect_output 2->3, title and expected updated); chough cases check exit 0 (valid: true), chough cases run --environment local TC-cli-refused-check-keeps-the-agents-work exit 0 (outcome passed, 3 tests). #528 fully done pending the review gate.
 
 ## Decisions and why
 
@@ -65,6 +67,7 @@ Fix chough #528 (Jackdaw process audit wave 1); scope batch-approved by Leif: 'I
 - [Ran cargo test --locked --test change -- --exact a_refused_check_keeps_the_agents_own_uncommitted_work a_refused_check_restores_a_dirty_symlink_as_a_symlink for TC-cli-refused-check-keeps-the-agents-work: passed (exit 0).](evidence/2026-12-19-tc-cli-refused-check-keeps-the-agents-work.md)
 - [Ran cargo test --locked --test change -- --exact a_committed_check_is_left_alone a_failed_check_that_wrote_nothing_passes_through_untouched a_refused_check_outside_git_passes_through a_refused_check_when_the_repository_state_cannot_be_read_says_it_is_unprotected for TC-cli-check-passthrough: passed (exit 0).](evidence/2026-12-19-tc-cli-check-passthrough.md)
 - [Ran cargo test --locked --bin chough -- --exact change::tests::a_restore_note_names_the_cause_source_and_the_command_to_run_again change::tests::an_unprotected_note_says_why_the_refusal_could_not_be_restored for TC-cli-restore-note-wording: passed (exit 0).](evidence/2026-12-19-tc-cli-restore-note-wording.md)
+- [Ran cargo test --locked --test change -- --exact a_refused_check_keeps_the_agents_own_uncommitted_work a_refused_check_restores_a_dirty_symlink_as_a_symlink a_refused_check_leaves_an_unreadable_file_alone for TC-cli-refused-check-keeps-the-agents-work: passed (exit 0).](evidence/2026-12-19-tc-cli-refused-check-keeps-the-agents-work-5b9e5d.md)
 
 ## Open threads
 
