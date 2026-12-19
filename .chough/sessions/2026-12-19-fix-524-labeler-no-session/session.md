@@ -36,7 +36,7 @@ Fix #524: labeler must distinguish a PR with no Chough session from a session wi
 
 ## Decisions and why
 
-- 0xLeif decided "Approve the scope of fix-524-labeler-no-session": "ok i approve all" (pi chat 01a289c2-aa70-74fc-b05b-36f1490eb102, message 'ok i approve all', 2026-12-18 18:23 America/Denver); recorded by GLM-5.3-Flash-oQ4e-mtp (glm53-orchestrator, pi); a relayed claim, not authenticated; ran specsync change approve fix-524-labeler-no-session as 0xLeif
+- Scope approval recorded at the session gate by the coordinator on Leif's verbatim pi-chat words: 0xLeif decided "Approve the scope of fix-524-labeler-no-session": "ok i approve all", citation: pi chat 01a289c2-aa70-74fc-b05b-36f1490eb102, message 'ok i approve all', 2026-12-18 18:23 America/Denver; recorded by GLM-5.3-Flash-oQ4e-mtp (glm53-orchestrator, pi) at 2026-12-19T01:25:46Z through chough checkpoint --close-gate, whose passthrough drives the native approval as the relayed actor; no direct specsync change approve was run by hand; a relayed claim, not authenticated
 
 ## What was verified
 
