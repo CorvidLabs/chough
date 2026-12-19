@@ -19,7 +19,11 @@ files: []
 observations: [2026-12-19-tc-cli-materialized-requirements-eof-newline-contract]
 bugs: []
 blockers: []
-waiting_on_human: []
+waiting_on_human:
+  - gate: Implementation review of fix-532
+    holds: accept
+    drives: review
+    opened: 2026-12-19T22:01:17Z
 run_consents: []
 next: Read scoped intent and native status, then choose the next action within the authorized scope.
 ---
@@ -101,4 +105,10 @@ Fix chough #532 (Jackdaw process audit wave 1); scope batch-approved by Leif: 'I
   - native_change: fix-527-eof-newline-guard
   - gate: native:verifying
   - revision: dcd5e29d2f0059b613228af06b09fc6fcc5998eb
+  - by: unknown agent (hc t1x6)
+- 2026-12-19T22:01:17Z · gate-opened · accept → accept · Implementation review of fix-532 ^t-26289f
+  - native_change: fix-527-eof-newline-guard
+  - revision: 05bbae75abc8af9ba54e99828111f914da07faa3
+  - holds: accept
+  - drives: review
   - by: unknown agent (hc t1x6)
