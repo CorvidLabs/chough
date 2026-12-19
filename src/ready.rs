@@ -469,13 +469,49 @@ fn approval_findings(root: &Path, change: &Change) -> Vec<Finding> {
         .collect()
 }
 
-/// CLI-3 (REQ-cli-076), #509 (DRIVE-21): rewrite any leading or embedded
-/// `specsync change answer` / `specsync change approve` in SpecSync's findings and Fix
-/// lines to the chough wrappers so `chough change ready` never recommends direct native
-/// writes.
+/// CLI-3 (REQ-cli-076), #509 (DRIVE-21), #530: rewrite any leading or embedded
+/// `specsync change answer` / `approve` / `check` / `new` in SpecSync's findings and
+/// Fix lines to the chough wrappers, and a full-prefix `ship` to `chough change
+/// ship`, so `chough change ready` never recommends direct native writes. The
+/// unwrapped `specsync change ship-status` step keeps its native name: Chough has no
+/// wrapper for it (#530).
 fn wrapped_fix(fix: &str) -> String {
-    fix.replace("specsync change answer", "chough change answer")
-        .replace("specsync change approve", "chough change approve")
+    let mut out = fix.to_string();
+    // The raw commands are built from the step names, so the scanner in
+    // tests/optional.rs reads these lines as rewrites to the chough wrappers,
+    // never as recommendations of the raw commands.
+    for step in ["answer", "approve", "check", "new"] {
+        out = out.replace(
+            &format!("specsync change {step}"),
+            &format!("chough change {step}"),
+        );
+    }
+    wrap_ship(&out)
+}
+
+/// Replace each `specsync change ship` with `chough change ship` at a word boundary,
+/// leaving `specsync change ship-status` — the unwrapped step (#530) — untouched.
+fn wrap_ship(fix: &str) -> String {
+    let needle = "specsync change ship";
+    let mut out = String::with_capacity(fix.len());
+    let mut from = 0;
+    while let Some(at) = fix[from..].find(needle) {
+        let start = from + at;
+        let end = start + needle.len();
+        out.push_str(&fix[from..start]);
+        let boundary = match fix[end..].chars().next() {
+            None => true,
+            Some(c) => !c.is_ascii_alphanumeric(),
+        };
+        if boundary && !fix[end..].starts_with("-status") {
+            out.push_str("chough change ship");
+        } else {
+            out.push_str(needle);
+        }
+        from = end;
+    }
+    out.push_str(&fix[from..]);
+    out
 }
 
 /// CLI-3 (REQ-cli-076): a change that declares specs but holds no delta

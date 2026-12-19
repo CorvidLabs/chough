@@ -2986,19 +2986,29 @@ fn forward_step(
         }
     }
     if from == "plan" && to == "build" {
-        // REQ-cli-078 (DISC-1): the advisory worker-report shape, on the success path
-        // only; a refused move prints nothing here.
-        teach_worker_report();
+        // REQ-cli-078 (DISC-1), #532: the advisory worker-report shape, on the
+        // success path only; a refused move prints nothing here.
+        teach_worker_report(session);
     }
     Ok(Some(gate.label))
 }
 
-/// REQ-cli-078 (DISC-1): the one advisory stderr line after a plan -> build advance of
-/// a change-carrying session, naming the exact worker-report command shape from the
-/// workflow skill's Fork section, so a manager agent can dispatch without reading the
-/// skill. Advisory only: no gate reads or refuses on it, and stdout is never touched
-/// (the CLI-2 pattern of change.rs's teach_next).
-fn teach_worker_report() {
+/// REQ-cli-078 (DISC-1), #532: the one advisory stderr line after the first
+/// successful plan -> build advance of a session, naming the exact worker-report
+/// command shape from the workflow skill's Fork section, so a manager agent can
+/// dispatch without reading the skill. Once per session: a later re-advance into
+/// build — after the session went back to plan — prints nothing, because the manager
+/// already has the shape and the line competes with the move's own report. Advisory
+/// only: no gate reads or refuses on it, and stdout is never touched (the CLI-2
+/// pattern of change.rs's teach_next).
+fn teach_worker_report(session: &Checkpoint) {
+    let entered_build_before = timeline_entries(session).iter().any(|entry| {
+        (entry.transition.kind == "advance" || entry.transition.kind == "skip")
+            && entry.transition.to == "build"
+    });
+    if entered_build_before {
+        return;
+    }
     let mut err = crate::records::Quiet(std::io::stderr().lock());
     let _ = writeln!(
         err,

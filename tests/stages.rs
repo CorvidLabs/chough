@@ -4195,6 +4195,45 @@ fn the_fork_advisory_gates_nothing_and_a_refusal_stays_a_refusal() {
     assert_eq!(stage(&fixture), "plan");
 }
 
+/// REQ-cli-078 (#532): the worker-report advisory prints once per session — on the
+/// first successful plan -> build, and not on a later re-advance after the session
+/// went back to plan. The manager already has the shape, and repeating the line
+/// buries the move's own report.
+#[cfg(unix)]
+#[test]
+fn the_fork_advisory_prints_once_per_session() {
+    let fixture = fork_disc_at_plan("fork-once");
+    let first = fixture.run(&["stage", "advance"]);
+    assert!(
+        first.status.success(),
+        "advance failed: {}",
+        String::from_utf8_lossy(&first.stderr)
+    );
+    let first_stderr = String::from_utf8_lossy(&first.stderr).to_string();
+    assert!(first_stderr.contains(WORKER_REPORT_SHAPE), "{first_stderr}");
+    assert_eq!(stage(&fixture), "build");
+
+    fixture.ok(&[
+        "stage",
+        "back",
+        "--to",
+        "plan",
+        "--reason",
+        "Re-plan for a second pass",
+        "--json",
+    ]);
+    assert_eq!(stage(&fixture), "plan");
+    let second = fixture.run(&["stage", "advance"]);
+    assert!(
+        second.status.success(),
+        "re-advance failed: {}",
+        String::from_utf8_lossy(&second.stderr)
+    );
+    let second_stderr = String::from_utf8_lossy(&second.stderr).to_string();
+    assert!(!second_stderr.contains("inbox add"), "{second_stderr}");
+    assert_eq!(stage(&fixture), "build");
+}
+
 /// REQ-cli-078 (DISC-1): ungated / `--no-native-change` sessions at plan also surface
 /// the fork seam question in `chough next` and the worker-report `inbox add` command on
 /// `plan -> build`, purely advisory.

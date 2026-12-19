@@ -1,4 +1,55 @@
 {
-  "approvals": [],
+  "approvals": [
+    {
+      "gate": "definition",
+      "actor": "0xLeif",
+      "timestamp": 1797697339,
+      "digest": "1a167bf640a489c86a73579bc231b2eb6c876ecc65ceafd241e5faf754d9b88f",
+      "note": "Approved by 0xLeif at the Chough gate \"Approve the scope of fix-530-wave1 (chough #530)\": \"I approve whatever you are aligned with on chough and all\" (pi chat 01a289c2-aa70-74fc-b05b-36f1490eb102, message 'I approve whatever you are aligned with on chough and all', 2026-12-18 18:52 America/Denver). Relayed and recorded by GLM-5.3-Flash-oQ4e-mtp (glm53-orchestrator, pi) at 2026-12-19T16:22:17Z through chough checkpoint --close-gate; a relayed claim, not authenticated.",
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "fix-530-and-532",
+        "title": "Fix 530 and 532",
+        "description": "fix 530 and 532",
+        "kind": "bug_fix",
+        "affected_specs": [
+          "cli"
+        ],
+        "affected_paths": [
+          "changelog.d/2026-12-19-fix-530-and-532.md",
+          "src/change.rs",
+          "src/ready.rs",
+          "src/stage.rs",
+          "tests/change.rs",
+          "tests/ready.rs",
+          "tests/stages.rs"
+        ],
+        "no_spec_change": false,
+        "no_spec_change_rationale": null,
+        "acceptance_criteria": [
+          "Passed-through native hints that name wrapped specsync steps (check, ship, new) are annotated on stderr with the chough commands, including on a refused check; the fork advisory prints only on the first successful plan->build of a session; ship-status is never mislabeled as ship; stdout stays SpecSync's bytes."
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "no",
+          "constraints": "none",
+          "public_contract": "no"
+        }
+      },
+      "approved_delta_digests": {
+        "cli": "2d60daa03f802d7fa2928d47641387a138cfae53812a18f9b734e6889e32bd20"
+      },
+      "approved_delta_bases": {
+        "cli: REQUIREMENT REQ-cli-078": "a52f1f4d9fe9b367727eea3c9eb57224ced4789ced90c63dcbfd89ad04923238"
+      },
+      "relayed_by": {
+        "decided_by": "0xLeif",
+        "words": "I approve whatever you are aligned with on chough and all",
+        "where": "pi chat 01a289c2-aa70-74fc-b05b-36f1490eb102, message 'I approve whatever you are aligned with on chough and all', 2026-12-18 18:52 America/Denver",
+        "recorded_by": "GLM-5.3-Flash-oQ4e-mtp (glm53-orchestrator, pi)"
+      }
+    }
+  ],
   "reopenings": []
 }
