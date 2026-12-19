@@ -3215,3 +3215,42 @@ fn a_refused_check_in_a_repository_with_a_non_utf8_path_says_it_is_unprotected()
         "the note names the command to run again: {stderr}"
     );
 }
+
+/// #528 t270 low-4: a dirty file that could not be read at capture time - no
+/// read permission, a transient I/O error - is left alone by the restore
+/// instead of being destroyed as "deleted before the step". Skipped when the
+/// test runs as root, for whom mode 000 still reads.
+#[test]
+fn a_refused_check_leaves_an_unreadable_file_alone() {
+    use std::os::unix::fs::PermissionsExt;
+    let fixture = refused_check_fixture();
+    fixture.write("notes/unreadable.txt", "the agent's file\n");
+    let file = fixture.root().join("notes/unreadable.txt");
+    std::fs::set_permissions(&file, std::fs::Permissions::from_mode(0o000)).unwrap();
+    if std::fs::read(&file).is_ok() {
+        // Root reads through mode 000; the case cannot be staged here.
+        std::fs::set_permissions(&file, std::fs::Permissions::from_mode(0o644)).unwrap();
+        return;
+    }
+    let dirty_before = porcelain(&fixture);
+    assert!(dirty_before.contains("?? notes/unreadable.txt"));
+
+    let output = run_env(&fixture, &["change", "check", "demo-1"], &[]);
+
+    assert_eq!(output.status.code(), Some(1));
+    assert!(
+        file.symlink_metadata().is_ok(),
+        "the unreadable file survives the refused check"
+    );
+    std::fs::set_permissions(&file, std::fs::Permissions::from_mode(0o644)).unwrap();
+    assert_eq!(
+        fixture.read("notes/unreadable.txt"),
+        "the agent's file\n",
+        "its bytes are untouched"
+    );
+    assert_eq!(
+        porcelain(&fixture),
+        dirty_before,
+        "the same dirt as before: the file is still untracked"
+    );
+}

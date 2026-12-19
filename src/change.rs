@@ -653,8 +653,13 @@ fn snapshot(root: &Path) -> Result<CheckSnapshot, String> {
         } else {
             match std::fs::read(&file) {
                 Ok(content) => Saved::File(content),
-                // Unreadable before the step: left alone, as before.
-                Err(_) => continue,
+                // Unreadable before the step - permissions, a transient I/O
+                // error: record the miss so the restore leaves the file
+                // alone instead of reading the missing capture as a
+                // deletion and removing the agent's file.
+                Err(error) => {
+                    Saved::Skipped(format!("could not be read before the step ({error})"))
+                }
             }
         };
         saved.insert(path.clone(), entry);
