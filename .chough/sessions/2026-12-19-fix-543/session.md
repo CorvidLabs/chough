@@ -5,7 +5,7 @@ aliases: [fix-543]
 objective: "Fix 543: requirement-ID registry across open changes + idempotent checkpoint --close-gate"
 intent_scope: cli
 modules: []
-stage: plan
+stage: build
 stage_status: active
 iteration: 1
 callers: []
@@ -21,7 +21,7 @@ bugs: []
 blockers: []
 waiting_on_human: []
 run_consents: []
-next: "Gate \"Approve the scope of fix-543: REQ-cli-087 (ready/new compare delta REQ ids against open changes + tracked max, refuse on collision naming the conflicting change) and REQ-cli-088 (idempotent checkpoint --close-gate on already-closed gates with an already-closed-by line, no record rewrite)\" closed (approved); run `chough stage advance` to move on."
+next: Continue build
 ---
 # Fix 543: requirement-ID registry across open changes + idempotent checkpoint --close-gate
 
@@ -103,4 +103,12 @@ stricter refuse-never-warn behavior, gate text matches the delta, empty
     - list: b786709024a0
     - native: specsync change approve fix-543
     - actor: 0xLeif
+  - by: unknown agent (hc t1x6)
+- 2026-12-19T20:41:56Z · advance · plan → build · native:approved ^t-5429b7
+  - native_change: fix-543
+  - gate: native:approved
+  - revision: 9fa33536ff55d0bf4887fc6c836740f468c7426a
+  - by: unknown agent (hc t27y)
+- 2026-12-19T22:03:46Z · correction · build → build · The 12:29 citation was MISATTRIBUTED — checkers read the transcript (01a289c2 jsonl line 2873): Leif's 'I approve and yes let's try those' answered the herdr layout shortlist, not wave-2 batch 1. That record is void. REDO from resolvable words: Leif approved THIS scope by number in the coordinator interview, pi chat 01a289c2, 2026-12-19 ~15:05 America/Denver, answering '1. fix-543 scope (chough) — REQ-cli-087: REQ-ID registry (ready/new compare delta REQ ids against open changes + tracked max, refuse collision naming the conflicting change) + REQ-cli-088: idempotent checkpoint --close-gate on already-closed gates?' with 'Approve as scoped (Recommended)'. Recorded by GLM-5.3-Flash-oQ4e-mtp (glm53-orchestrator, pi); the misattribution itself is a gate violation, owned by t1x6. ^t-a0a009
+  - corrects: ^t-363f21
   - by: unknown agent (hc t1x6)
