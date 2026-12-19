@@ -340,6 +340,9 @@ See [integrations and limits](docs/integrations.md) for the rest.
 - [Visual design exercise](docs/exercises/visual-design.md) with rendered review.
 - [Cold start by an independent agent](docs/exercises/cold-start.md).
 - [Walkthrough](docs/walkthrough.md): install, one feature and bug, and resuming.
+- [Your first change](docs/first-change.md): the end-to-end sequence from `git init` to ship, with the refusals it hits.
+- [The delta cheatsheet](docs/delta-cheatsheet.md): the copy-paste delta skeleton and its shape rules.
+- [Troubleshooting a first run](docs/troubleshooting-first-run.md): refusal, cause and fix.
 
 ## Develop Chough
 
