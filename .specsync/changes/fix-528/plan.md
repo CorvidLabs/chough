@@ -46,7 +46,7 @@ finish says so and names `git status`.
 3. `cargo fmt`, `fledge run fmt`, `fledge run lint`, `cargo test --locked`.
 4. Run the full lifecycle honestly on this branch: `chough change new "fix 528"`,
    answers, artifacts, this delta, `chough change ready`, approval, and
-   `chough change check fix-528 --commit` materializing REQ-cli-083.
+   `chough change check fix-528 --commit` materializing REQ-cli-084.
 5. Changelog fragment `changelog.d/2026-12-19-fix-528.md`; commit source,
    tests, the fragment and `.chough/` records on `fix/528-refused-check-restores-tree`.
 
