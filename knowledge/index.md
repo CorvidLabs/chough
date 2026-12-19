@@ -25,6 +25,7 @@ changes. Changes archived before the journal began are in [.specsync/archive/cha
 Newest posts:
 
 - [Prepare Chough 0.6.8 release](journal/2026-12-19-prepare-chough-0-6-8-release.md) (2026-12-19, shipped)
+- [First-run documentation](journal/2026-12-19-first-run-documentation.md) (2026-12-19, shipped)
 - [Teach the workflow skill --move-gate](journal/2026-12-18-teach-the-workflow-skill-move-gate.md) (2026-12-18, shipped)
 - [Implement reusable CI process gate chough ci check](journal/2026-12-18-implement-reusable-ci-process-gate-chough-ci-check.md) (2026-12-18, shipped)
 - [Add branch-aware session pickup in chough next and session resolution](journal/2026-12-18-add-branch-aware-session-pickup-in-chough-next-and-session.md) (2026-12-18, shipped)
@@ -33,7 +34,6 @@ Newest posts:
 - [Rewrite specsync change answer in change ready fixes](journal/2026-12-18-rewrite-specsync-change-answer-in-change-ready-fixes.md) (2026-12-18, shipped)
 - [Isolate XDG_CONFIG_HOME in change/timing test harnesses and use…](journal/2026-12-18-isolate-xdg-config-home-in-change-timing-test-harnesses-and.md) (2026-12-18, shipped)
 - [Prepare Chough 0.6.7 release](journal/2026-12-18-prepare-chough-0-6-7-release.md) (2026-12-18, shipped)
-- [Name actual write targets on busy refusals](journal/2026-12-18-name-actual-write-targets-on-busy-refusals.md) (2026-12-18, shipped)
 
 ## Where things live
 

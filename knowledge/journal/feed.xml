@@ -13,6 +13,13 @@
 <category term="shipped"/>
 </entry>
   <entry>
+<title>First-run documentation</title>
+<id>urn:chough:journal:2026-12-19-first-run-documentation</id>
+<updated>2026-12-19T00:33:31Z</updated>
+<link href="2026-12-19-first-run-documentation.md"/>
+<category term="shipped"/>
+</entry>
+  <entry>
 <title>Teach the workflow skill --move-gate</title>
 <id>urn:chough:journal:2026-12-18-teach-the-workflow-skill-move-gate</id>
 <updated>2026-12-18T14:28:04Z</updated>
@@ -136,13 +143,6 @@
 <id>urn:chough:journal:2026-12-17-describe-the-current-objective-before-beginning-work</id>
 <updated>2026-12-17T19:15:17Z</updated>
 <link href="2026-12-17-describe-the-current-objective-before-beginning-work.md"/>
-<category term="shipped"/>
-</entry>
-  <entry>
-<title>Resolve case requirement owners against specs/ folders</title>
-<id>urn:chough:journal:2026-12-17-resolve-case-requirement-owners-against-specs-folders</id>
-<updated>2026-12-17T19:14:13Z</updated>
-<link href="2026-12-17-resolve-case-requirement-owners-against-specs-folders.md"/>
 <category term="shipped"/>
 </entry>
 </feed>
