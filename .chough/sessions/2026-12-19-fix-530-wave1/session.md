@@ -32,7 +32,11 @@ observations:
   - 2026-12-19-tc-cli-hints-and-advisory-fork-advisory-once-c72a6c
 bugs: []
 blockers: []
-waiting_on_human: []
+waiting_on_human:
+  - gate: Implementation review of fix-530
+    holds: accept
+    drives: review
+    opened: 2026-12-19T22:01:02Z
 run_consents: []
 next: Continue test
 ---
@@ -114,4 +118,10 @@ Fix chough #530 (Jackdaw process audit wave 1); scope batch-approved by Leif: 'I
   - native_change: fix-530-and-532
   - gate: native:approved
   - revision: c0f5a7792df5110fc25489d6e05e9610f948151e
+  - by: unknown agent (hc t1x6)
+- 2026-12-19T22:01:02Z · gate-opened · test → test · Implementation review of fix-530 ^t-a9befb
+  - native_change: fix-530-and-532
+  - revision: 1f80e22b601358d114d41307783ecf6d062f1d3b
+  - holds: accept
+  - drives: review
   - by: unknown agent (hc t1x6)
