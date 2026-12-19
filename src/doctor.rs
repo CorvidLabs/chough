@@ -67,6 +67,7 @@ enum Kind {
     EphemeralTmpPath,
     EmptyJournalPost,
     StaleTemp,
+    AuditAttribution,
 }
 
 impl Kind {
@@ -98,6 +99,7 @@ impl Kind {
             Self::EphemeralTmpPath => "ephemeral_tmp_path",
             Self::EmptyJournalPost => "empty_journal_post",
             Self::StaleTemp => "stale_temp",
+            Self::AuditAttribution => "audit_attribution",
         }
     }
 }
@@ -1728,6 +1730,7 @@ fn findings(root: &Path, args: &DoctorArgs) -> Result<Vec<Finding>> {
         found.extend(timeline_findings(root));
         found.extend(alias_findings(root));
         found.extend(relayed_approval_findings(root));
+        found.extend(audit_attribution_findings(root)?);
         found.extend(placeholder_objective_findings(root));
         found.extend(ephemeral_tmp_path_findings(root));
     }
@@ -1924,6 +1927,52 @@ fn relayed_approval_findings(root: &Path) -> Vec<Finding> {
     }
     finding.detail = Some(detail);
     vec![finding]
+}
+
+/// REQ-cli-083 (#531): advisory finding for audit findings that belong to
+/// another open change on the base: each with its owner, the `not yours` marker
+/// and the wait-or-ask advice, so a reviewer waits for or asks that change's
+/// owner instead of editing it from this session. It never makes doctor exit 1,
+/// and makes no native read when no other change is open.
+fn audit_attribution_findings(root: &Path) -> Result<Vec<Finding>> {
+    let session_change = crate::checkpoint::read_session(root)
+        .ok()
+        .and_then(|session| session.to_value().ok())
+        .and_then(|value| value["native_change"].as_str().map(str::to_string));
+    let Ok(Some(report)) = crate::change::audit_report(root, session_change.as_deref()) else {
+        return Ok(vec![]);
+    };
+    if report.findings.is_empty() {
+        return Ok(vec![]);
+    }
+    let mut finding = Finding::new(
+        Kind::AuditAttribution,
+        ".specsync/changes",
+        "none: wait for or ask the owner of each named change; the finding changes no record, as the other advisory findings do".to_string(),
+        false,
+    );
+    finding.advisory = true;
+    // The lines are bounded so doctor stays compact on a long audit; `count`
+    // stays the exact total and `omitted` says how many the list leaves out.
+    const LINE_LIMIT: usize = 20;
+    let count = report.lines.len();
+    let lines: Vec<_> = report
+        .lines
+        .iter()
+        .take(LINE_LIMIT)
+        .map(|line| json!(line))
+        .collect();
+    let mut detail = json!({
+        "session_change": report.session_change,
+        "others": report.others,
+        "count": count,
+        "lines": lines,
+    });
+    if count > LINE_LIMIT {
+        detail["omitted"] = json!(count - LINE_LIMIT);
+    }
+    finding.detail = Some(detail);
+    Ok(vec![finding])
 }
 
 /// REQ-cli-079: advisory finding for each open session whose objective is still the default
@@ -2442,7 +2491,8 @@ fn apply(root: &Path, finding: &Finding, _args: &DoctorArgs, reason: Option<&str
         | Kind::RelayedApprovals
         | Kind::PlaceholderObjective
         | Kind::EphemeralTmpPath
-        | Kind::EmptyJournalPost => {
+        | Kind::EmptyJournalPost
+        | Kind::AuditAttribution => {
             bail!("{} has no fix", finding.kind.name())
         }
         Kind::Leak => {

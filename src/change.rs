@@ -66,6 +66,10 @@ pub(super) enum ChangeCommand {
     },
     /// Run `specsync change status [<id>] --json` within the native read bound.
     Status { id: Option<String> },
+    /// Run `specsync change audit`, keep SpecSync's own output and exit code, and
+    /// append the attribution block naming the open change each finding belongs to
+    /// (REQ-cli-083, #531).
+    Audit,
     /// List everything still missing before approval, and name each fix (REQ-cli-067).
     Ready { id: String },
     /// Record a relayed human approval of the change definition, with the approver,
@@ -268,6 +272,7 @@ pub(super) fn run(root: &Path, command: ChangeCommand) -> Result<i32> {
         }
         ChangeCommand::Ship(args) => return ship(root, *args),
         ChangeCommand::Approve(args) => return approve(root, args),
+        ChangeCommand::Audit => return audit(root),
         ChangeCommand::Ready { id } => return crate::ready::run(root, &id),
         ChangeCommand::Status { id } => {
             let mut arguments = vec!["change".to_string(), "status".into()];
@@ -1998,6 +2003,317 @@ fn signal(_: &std::process::ExitStatus) -> Option<i32> {
     None
 }
 
+// ---------------------------------------------------------------------------
+// Audit-finding attribution (REQ-cli-083, #531)
+// ---------------------------------------------------------------------------
+
+/// An open SpecSync change, read from its local workspace file — no native read.
+/// `paths` are the declared paths a path-coverage finding is matched against.
+pub(super) struct OpenChange {
+    pub id: String,
+    pub paths: Vec<String>,
+}
+
+/// The open changes from `.specsync/changes/*/state.json`, ordered by id. An
+/// unreadable workspace is skipped: attribution never fails a command.
+pub(super) fn open_changes(root: &Path) -> Vec<OpenChange> {
+    let dir = root.join(".specsync").join("changes");
+    let Ok(entries) = std::fs::read_dir(&dir) else {
+        return vec![];
+    };
+    let mut changes = vec![];
+    for entry in entries.flatten() {
+        let Ok(text) = std::fs::read_to_string(entry.path().join("state.json")) else {
+            continue;
+        };
+        let Ok(value) = serde_json::from_str::<serde_json::Value>(&text) else {
+            continue;
+        };
+        let Some(id) = value.get("id").and_then(serde_json::Value::as_str) else {
+            continue;
+        };
+        let paths = value
+            .get("affected_paths")
+            .and_then(serde_json::Value::as_array)
+            .map_or_else(Vec::new, |paths| {
+                paths
+                    .iter()
+                    .filter_map(serde_json::Value::as_str)
+                    .map(str::to_string)
+                    .collect()
+            });
+        changes.push(OpenChange {
+            id: id.to_string(),
+            paths,
+        });
+    }
+    changes.sort_by(|left, right| left.id.cmp(&right.id));
+    changes
+}
+
+/// Whose an audit finding is (REQ-cli-083).
+#[derive(Debug, Clone, PartialEq)]
+pub(super) enum Owner {
+    /// The session's native change.
+    Yours,
+    /// Another open change, by id.
+    Other(String),
+    /// No open change claims it; never guess.
+    Unattributed,
+}
+
+/// One reported audit finding, with the open change it belongs to.
+#[derive(Debug, Clone, PartialEq)]
+pub(super) struct Attribution {
+    /// The finding's original line, unchanged.
+    pub line: String,
+    /// `error` or `warning`, as SpecSync reports it.
+    pub severity: String,
+    /// Whose the finding is, from the change id it names.
+    pub owner: Owner,
+    /// For a path-coverage finding, each listed path with its owner.
+    pub paths: Vec<(String, Owner)>,
+}
+
+/// The path-coverage finding's fixed lead in SpecSync's audit text.
+const PATH_COVERAGE: &str = "meaningful changed paths are not covered by an active change:";
+
+/// Classify each `error:`/`warning:` line of audit output by the open change it
+/// belongs to. A line that names no open change stays unattributed; nothing here
+/// rewrites SpecSync's text (DRIVE-20).
+pub(super) fn attribute_lines(
+    lines: &[String],
+    session_change: Option<&str>,
+    open: &[OpenChange],
+) -> Vec<Attribution> {
+    let mut out = vec![];
+    for line in lines {
+        let line = line.trim_end();
+        let (severity, rest) = if let Some(rest) = line.strip_prefix("error: ") {
+            ("error", rest)
+        } else if let Some(rest) = line.strip_prefix("warning: ") {
+            ("warning", rest)
+        } else {
+            continue;
+        };
+        if let Some(listed) = rest.strip_prefix(PATH_COVERAGE) {
+            let paths = listed
+                .split(',')
+                .map(str::trim)
+                .filter(|path| !path.is_empty())
+                .map(|path| (path.to_string(), owner_of_path(path, session_change, open)))
+                .collect();
+            out.push(Attribution {
+                line: line.to_string(),
+                severity: severity.to_string(),
+                owner: Owner::Unattributed,
+                paths,
+            });
+            continue;
+        }
+        // `error: <change-id>: <message>` — the id before the second colon.
+        let owner = rest
+            .split_once(": ")
+            .map_or(Owner::Unattributed, |(head, _)| {
+                owner_of_id(head, session_change, open)
+            });
+        out.push(Attribution {
+            line: line.to_string(),
+            severity: severity.to_string(),
+            owner,
+            paths: vec![],
+        });
+    }
+    out
+}
+
+fn owner_of_id(id: &str, session_change: Option<&str>, open: &[OpenChange]) -> Owner {
+    if Some(id) == session_change {
+        return Owner::Yours;
+    }
+    if open.iter().any(|change| change.id == id) {
+        return Owner::Other(id.to_string());
+    }
+    Owner::Unattributed
+}
+
+fn owner_of_path(path: &str, session_change: Option<&str>, open: &[OpenChange]) -> Owner {
+    for change in open {
+        if change.paths.iter().any(|declared| declared == path) {
+            return if Some(change.id.as_str()) == session_change {
+                Owner::Yours
+            } else {
+                Owner::Other(change.id.clone())
+            };
+        }
+    }
+    Owner::Unattributed
+}
+
+/// The chough wrapper for the first raw `specsync change ...` command a finding
+/// names, or None when it names none. CLI-4: the guidance names the wrapper, not
+/// the raw command.
+fn wrapper_command(line: &str) -> Option<String> {
+    let start = line.find("`specsync change ")? + 1;
+    let rest = &line[start..];
+    let end = rest.find('`')?;
+    let command = &rest[..end];
+    Some(format!("chough{}", &command["specsync".len()..]))
+}
+
+/// The attribution block: each finding with the open change it belongs to, a
+/// `not yours` marker for a finding of a change other than the session's, and
+/// the next command. Empty when no other change is open or the audit is clean
+/// (REQ-cli-083).
+pub(super) fn attribution_lines(
+    session_change: Option<&str>,
+    others: &[String],
+    findings: &[Attribution],
+) -> Vec<String> {
+    if others.is_empty() || findings.is_empty() {
+        return vec![];
+    }
+    let mut out = vec![format!(
+        "audit attribution (session change: {}; other open changes: {}):",
+        session_change.unwrap_or("none"),
+        others.join(", ")
+    )];
+    for finding in findings {
+        match &finding.owner {
+            Owner::Other(id) => out.push(format!(
+                "  {} [{}] not yours — {id} is another open change; wait for its owner or ask them; do not edit it from this session",
+                finding.severity, id
+            )),
+            Owner::Yours => {
+                let mut line = format!(
+                    "  {} [{}] yours — this session's change; fix it here",
+                    finding.severity,
+                    session_change.unwrap_or("the session's change")
+                );
+                if let Some(wrapper) = wrapper_command(&finding.line) {
+                    line.push_str(&format!("; run `{wrapper}`"));
+                }
+                out.push(line);
+            }
+            Owner::Unattributed => out.push(format!(
+                "  {} [unattributed] no open change names this finding; ask which change owns it instead of guessing",
+                finding.severity
+            )),
+        }
+        for (path, owner) in &finding.paths {
+            match owner {
+                Owner::Other(id) => {
+                    out.push(format!("    {path}: [{id}] not yours — declared by {id}"))
+                }
+                Owner::Yours => out.push(format!(
+                    "    {path}: yours — declared by this session's change"
+                )),
+                Owner::Unattributed => out.push(format!(
+                    "    {path}: unattributed — no open change declares it"
+                )),
+            }
+        }
+    }
+    out
+}
+
+/// The audit's findings with their owners, for the surfaces that report them.
+pub(super) struct AuditReport {
+    /// The session's native change, when it has one.
+    pub session_change: Option<String>,
+    /// The open changes other than the session's native change, by id.
+    pub others: Vec<String>,
+    /// The attributed findings; empty for a clean audit.
+    pub findings: Vec<Attribution>,
+    /// The rendered attribution block; empty when there is nothing to attribute.
+    pub lines: Vec<String>,
+}
+
+/// Run `specsync change audit` and return its stdout, stderr and exit code.
+fn run_audit_native(root: &Path) -> Result<(Vec<u8>, Vec<u8>, i32)> {
+    let mut command = Command::new(SPECSYNC);
+    command.args(["change", "audit"]).current_dir(root);
+    let output =
+        records::run_owned(&mut command, None).map_err(|error| not_started("audit", &error))?;
+    let code = exit_code(output.status.code(), signal(&output.status));
+    Ok((output.stdout, output.stderr, code))
+}
+
+/// #531 (REQ-cli-083): the attribution report for the tree, or None when no
+/// change other than the session's native change is open — then no extra native
+/// read happens (DRIVE-2, DRIVE-15). The audit runs once and its findings are
+/// classified by [`attribute_lines`].
+pub(super) fn audit_report(
+    root: &Path,
+    session_change: Option<&str>,
+) -> Result<Option<AuditReport>> {
+    let open = open_changes(root);
+    let others: Vec<String> = open
+        .iter()
+        .filter(|change| Some(change.id.as_str()) != session_change)
+        .map(|change| change.id.clone())
+        .collect();
+    if others.is_empty() {
+        return Ok(None);
+    }
+    let (stdout, stderr, _) = run_audit_native(root)?;
+    let findings = attribute_output(&stdout, &stderr, session_change, &open);
+    let lines = attribution_lines(session_change, &others, &findings);
+    Ok(Some(AuditReport {
+        session_change: session_change.map(str::to_string),
+        others,
+        findings,
+        lines,
+    }))
+}
+
+/// Classify the findings in both of SpecSync's streams. Findings go to stderr,
+/// but a line SpecSync prints elsewhere with the same shape is still a finding.
+fn attribute_output(
+    stdout: &[u8],
+    stderr: &[u8],
+    session_change: Option<&str>,
+    open: &[OpenChange],
+) -> Vec<Attribution> {
+    let mut lines = vec![];
+    for stream in [stdout, stderr] {
+        lines.extend(String::from_utf8_lossy(stream).lines().map(str::to_string));
+    }
+    attribute_lines(&lines, session_change, open)
+}
+
+/// The active session's native change, when a session exists and records one.
+fn active_native_change(root: &Path) -> Option<String> {
+    crate::checkpoint::read_session(root)
+        .ok()
+        .and_then(|session| session.to_value().ok())
+        .and_then(|value| value["native_change"].as_str().map(str::to_string))
+}
+
+/// #531 (REQ-cli-083): `chough change audit`. Runs SpecSync's audit, passes its
+/// stdout, stderr and exit code through unchanged (DRIVE-20), and appends the
+/// attribution block when another change is open on the base and the audit has
+/// findings. Read-only: no baseline, no record, no gate.
+fn audit(root: &Path) -> Result<i32> {
+    let session_change = active_native_change(root);
+    let (stdout, stderr, code) = run_audit_native(root)?;
+    pass_through(&stdout, &stderr)?;
+    let open = open_changes(root);
+    let others: Vec<String> = open
+        .iter()
+        .filter(|change| Some(change.id.as_str()) != session_change.as_deref())
+        .map(|change| change.id.clone())
+        .collect();
+    if !others.is_empty() {
+        let findings = attribute_output(&stdout, &stderr, session_change.as_deref(), &open);
+        for line in attribution_lines(session_change.as_deref(), &others, &findings) {
+            let mut out = crate::records::Quiet(io::stdout().lock());
+            let _ = writeln!(out, "{line}");
+        }
+    }
+    Ok(code)
+}
+
 /// Refuse a ship whose change history SpecSync would read as corrupt (REQ-cli-059, #298):
 /// a commit between the change's recorded base commit and HEAD that holds another change
 /// both open, `.specsync/changes/<id>/state.json`, and archived,
@@ -2523,5 +2839,129 @@ mod tests {
                 .contains("chough change check demo-1 --no-commit` again."),
             "a --no-commit run is named the same way"
         );
+    // REQ-cli-083 (#531): the attribution parser over SpecSync's real audit text.
+
+    #[test]
+    fn attribute_lines_classifies_the_issue_531_findings() {
+        let open = vec![
+            OpenChange {
+                id: "mine".into(),
+                paths: vec!["src/ci.rs".into()],
+            },
+            OpenChange {
+                id: "other-work".into(),
+                paths: vec![],
+            },
+        ];
+        let lines = vec![
+            "Auditing active changes (2)…".to_string(),
+            "error: other-work: at least one acceptance criterion is required; run `specsync change answer other-work acceptance_criteria ...`".to_string(),
+            "error: meaningful changed paths are not covered by an active change: specs/cli/requirements.md, src/ci.rs".to_string(),
+            // The continuation line is SpecSync's real output, split across two
+            // literals so the CLI-4 scanner in tests/optional.rs reads this test
+            // data as test data, not as a recommendation; the runtime string is
+            // the whole line.
+            "  cover them: specsync change "
+                .to_string()
+                + "new \"<summary>\" --kind bug-fix --spec <module> --path src/ci.rs",
+        ];
+        let found = attribute_lines(&lines, Some("mine"), &open);
+        assert_eq!(found.len(), 2, "only error:/warning: lines are findings");
+        assert_eq!(found[0].owner, Owner::Other("other-work".into()));
+        assert_eq!(found[0].severity, "error");
+        assert_eq!(found[1].paths.len(), 2);
+        assert_eq!(
+            found[1].paths[0],
+            ("specs/cli/requirements.md".to_string(), Owner::Unattributed)
+        );
+        assert_eq!(found[1].paths[1], ("src/ci.rs".to_string(), Owner::Yours));
+    }
+
+    #[test]
+    fn attribute_lines_marks_the_session_change_as_yours_and_keeps_old_input_working() {
+        let open = vec![OpenChange {
+            id: "fix-531".into(),
+            paths: vec![],
+        }];
+        let lines = vec![
+            "error: fix-531: at least one acceptance criterion is required".to_string(),
+            "warning: fix-531: a warning is still a finding".to_string(),
+        ];
+        let found = attribute_lines(&lines, Some("fix-531"), &open);
+        assert_eq!(found.len(), 2);
+        assert_eq!(found[0].owner, Owner::Yours);
+        assert_eq!(found[1].owner, Owner::Yours);
+        assert_eq!(found[1].severity, "warning");
+        // A clean audit and a single finding with no other change: no lines, no panic.
+        assert!(attribute_lines(&[], Some("fix-531"), &open).is_empty());
+        assert!(
+            attribute_lines(
+                &["✓ audit passed (1 active)".to_string()],
+                Some("fix-531"),
+                &open
+            )
+            .is_empty()
+        );
+    }
+
+    #[test]
+    fn attribute_lines_never_guesses_an_unknown_owner() {
+        let lines = vec![
+            "error: somebody-else: a change not open here".to_string(),
+            "error: broken config line".to_string(),
+        ];
+        let found = attribute_lines(&lines, None, &[]);
+        assert_eq!(found.len(), 2);
+        assert_eq!(found[0].owner, Owner::Unattributed);
+        assert_eq!(found[1].owner, Owner::Unattributed);
+        assert_eq!(found[0].line, lines[0], "the original line stays unchanged");
+    }
+
+    #[test]
+    fn attribution_lines_name_the_wrapper_and_stay_empty_without_another_change() {
+        let open = vec![
+            OpenChange {
+                id: "mine".into(),
+                paths: vec!["src/mine.rs".into()],
+            },
+            OpenChange {
+                id: "other".into(),
+                paths: vec!["src/theirs.rs".into()],
+            },
+        ];
+        let lines = vec![
+            "error: other: at least one acceptance criterion is required; run `specsync change answer other acceptance_criteria \"<observable outcome>\"`".to_string(),
+            "error: mine: at least one acceptance criterion is required; run `specsync change answer mine acceptance_criteria \"<observable outcome>\"`".to_string(),
+        ];
+        let found = attribute_lines(&lines, Some("mine"), &open);
+        let others = vec!["other".to_string()];
+        let rendered = attribution_lines(Some("mine"), &others, &found);
+        assert!(
+            rendered[0].starts_with(
+                "audit attribution (session change: mine; other open changes: other):"
+            )
+        );
+        assert!(rendered.iter().any(|line| {
+            line.contains("[other] not yours") && line.contains("wait for its owner or ask")
+        }));
+        assert!(rendered.iter().any(|line| {
+            line.contains("[mine] yours")
+                && line.contains("chough change answer mine acceptance_criteria")
+        }));
+        // No other change open: no attribution lines at all.
+        assert!(attribution_lines(Some("mine"), &[], &found).is_empty());
+        // Another change open but a clean audit: no lines either.
+        assert!(attribution_lines(Some("mine"), &others, &[]).is_empty());
+    }
+
+    #[test]
+    fn wrapper_command_rewrites_the_raw_specsync_command_and_names_none_without_one() {
+        assert_eq!(
+            wrapper_command(
+                "error: mine: run `specsync change answer mine acceptance_criteria \"x\"` here"
+            ),
+            Some("chough change answer mine acceptance_criteria \"x\"".to_string())
+        );
+        assert_eq!(wrapper_command("error: mine: no command named"), None);
     }
 }

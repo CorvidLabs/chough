@@ -1,0 +1,27 @@
+---
+change: fix-531
+artifact: context
+---
+
+# Context
+
+gh issue #531 (Jackdaw process audit wave 1): when another branch's open SpecSync
+change is already on the base, `specsync change audit` — the verify lane's `audit`
+step — reports its problems beside the session's own, with nothing saying which
+change is whose. The suggested fix is a raw `specsync change new`, and a
+path-coverage line can name a path the session's own change declares, so the
+finding misleads as well as misdirects.
+
+Reproduced on this checkout (chough at 26da0a78, specsync 6.4.1) with a draft
+`other-work` change beside `fix-531`: audit exits 1 and prints
+`error: <id>: <message>` lines for each change on stderr, plus
+`error: meaningful changed paths are not covered by an active change: <paths>`
+with indented `cover them:` / `no spec text changes:` continuation lines that
+suggest the raw specsync command. The same strings appear in
+`--format json` under `report.errors`.
+
+Constraints: `chough next` promises one native status read and a fast answer
+(DRIVE-2, DRIVE-15), so the extra audit read must happen only when another
+change is actually open. `chough doctor` findings are advisory when they only
+report (relayed_approvals precedent). The repo's local-agent rules forbid
+hand-editing `specs/*/requirements.md`; SpecSync materializes the delta.

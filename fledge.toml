@@ -9,7 +9,10 @@ fmt = "cargo fmt --check"
 check = "cargo check --all-targets"
 intent = "hi check --json"
 spec = "specsync check --strict --require-coverage 100 --force"
-audit = "specsync change audit"
+# The verify lane's audit step runs the chough wrapper (REQ-cli-083, #531): it
+# keeps SpecSync's own output and exit code and labels each finding with the
+# open change it belongs to, a `not yours` marker for other changes.
+audit = "cargo run --quiet --locked -- change audit"
 cases = "cargo run --quiet --locked -- cases check"
 # The release check (issue #289): rebuild the knowledge index, then check it. Not in a
 # lane: it runs on the release preparation branch, before the release PR merges and before

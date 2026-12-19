@@ -119,7 +119,8 @@ enum Commands {
         #[arg(long)]
         json: bool,
     },
-    /// The focused next action within 16384 bytes, from one native status read; text by
+    /// The focused next action within 16384 bytes, from one native status read,
+    /// plus one audit read when another change is open on the base; text by
     /// default. `chough status` is the full view.
     Next {
         /// Show only observations recorded in this environment, for example `local`.
@@ -1528,6 +1529,10 @@ fn next(root: &Path, environment: Option<&str>, as_json: bool) -> Result<String>
         .collect();
 
     let empty = vec![];
+    // REQ-cli-083 (#531): the audit read happens only when another change is
+    // open on the base; a failure to run it degrades to no attribution, never
+    // a failed next.
+    let audit_attribution = change::audit_report(root, change.as_deref()).ok().flatten();
     let modules = match session {
         Session::V2(checkpoint) => &checkpoint.modules,
     };
@@ -1562,6 +1567,13 @@ fn next(root: &Path, environment: Option<&str>, as_json: bool) -> Result<String>
         },
         "direct_writes": direct_writes::view(root, change.as_deref()),
         "native": native,
+        // REQ-cli-083 (#531): audit-finding attribution when another change is
+        // open on the base; null otherwise, with no extra native read.
+        "audit_attribution": audit_attribution.map(|report| json!({
+            "session_change": report.session_change,
+            "others": report.others,
+            "lines": report.lines,
+        })),
         // REQ-cli-021 (#351): why the session needs no native change, once it said so.
         "no_native_change": checkpoint.and_then(|checkpoint| checkpoint.no_native_change.clone()),
         // REQ-cli-007 (#353): the session's pull request, when it has one.
@@ -1779,6 +1791,15 @@ fn next_text(view: &Value) -> String {
     lines.extend(native_check::lines(&view["native_check"]));
     if view["stage_lag"]["note"].is_string() {
         lines.push(format!("Stage lag: {}", text(&view["stage_lag"]["note"])));
+    }
+    // REQ-cli-083 (#531): whose audit finding each one is, when another change
+    // is open on the base; no lines otherwise.
+    if let Some(entries) = view["audit_attribution"]["lines"].as_array() {
+        for entry in entries {
+            if let Some(entry) = entry.as_str() {
+                lines.push(entry.to_string());
+            }
+        }
     }
     let action = &view["next_valid_action"];
     if let Ok(actor) = serde_json::from_value::<actor::Actor>(view["last_actor"].clone()) {

@@ -47,7 +47,9 @@ saved label, decides what each move is allowed to do. The loop is:
 `chough next` tells the agent (or you) the focused next valid action; it is
 routing guidance, not an unattended runner. `chough change new/answer/check/status`
 pass SpecSync's output, refusals and exit code through unchanged and write nothing
-under `.chough/`; `chough change approve` does the same for a relayed human
+under `.chough/`; `chough change audit` does the same for SpecSync's audit and appends,
+when another change is open on the base, an attribution block that names the open change
+each finding belongs to; `chough change approve` does the same for a relayed human
 approval of the change definition, carrying the relay's fields in SpecSync's note;
 only `chough change ship` also closes the review gate and moves
 the session to done. `chough change ready <id>` lists everything still missing
@@ -246,7 +248,7 @@ without SpecSync configured, or with SDD disabled, is not gated.
 | `session new/use/list/close/finish/shelve`, `inbox add/list/fold` | One session folder per change or objective, archived as one story when it finishes; subagents report through a create-only inbox |
 | `doctor` | Find, and with `--fix` repair, the Chough debt that stops a fresh worktree from entering Chough; no flag or `--dry-run` only reports |
 | `gate list/record` | Number the open human gates, each with a one-screen summary and its digest, and record one relayed reply for listed gates only |
-| `change new/answer/check/status/ready/approve/ship` | Run SpecSync's change new, answer, check (with `--commit`) and status steps, passing their output, refusals and exit code through unchanged; `ready` lists everything still missing before approval and names each fix, writing nothing; `approve` records a relayed human approval of the change definition with its relay fields in SpecSync's note; `ship` ships after the review, closes the review gate with its relay and moves to done |
+| `change new/answer/check/status/ready/approve/ship/audit` | Run SpecSync's change new, answer, check (with `--commit`) and status steps, passing their output, refusals and exit code through unchanged; `ready` lists everything still missing before approval and names each fix, writing nothing; `approve` records a relayed human approval of the change definition with its relay fields in SpecSync's note; `audit` runs SpecSync's audit and, when another change is open on the base, appends an attribution block saying whose change each finding belongs to; `ship` ships after the review, closes the review gate with its relay and moves to done |
 | `ci check` | Read-only CI process gate verifying that code/config diffs carry a Chough session, SpecSync change, and cited HI criterion ID, with docs-only pass, explicit waivers, and `--json` output |
 | `stage …` | Show, advance (one stage or `--to` several), skip, iterate, back, reset, pause, resume, enter and return, and backfill a move that already happened |
 | `history show` | Show the active session's Timeline, or the newest archived story's |

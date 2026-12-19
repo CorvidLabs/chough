@@ -1,0 +1,132 @@
+profile = "chough-testing/1"
+module = "cli"
+
+# REQ-cli-083 (#531): audit findings say whose change they belong to when another
+# change is open on the base. DRIVE-20: the wrapper passes SpecSync's audit output,
+# refusals and exit code through unchanged and only appends the attribution block.
+
+[[case]]
+id = "TC-cli-audit-attribution-labels-other-findings"
+title = "change audit labels each finding with the open change it belongs to, not yours for another change's"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["DRIVE-20", "DRIVE-17", "CLI-4"]
+requirements = ["REQ-cli-083"]
+paths = ["src/change.rs", "tests/audit.rs"]
+environments = ["local-macos-arm64", "ci-linux"]
+artifacts = ["test-log"]
+expected = ["tests/audit.rs::change_audit_labels_each_finding_with_its_owning_change passes"]
+
+[case.bind]
+adapter = "cargo-test"
+test_target = "audit"
+test = "change_audit_labels_each_finding_with_its_owning_change"
+
+[[case]]
+id = "TC-cli-audit-attribution-clean-audit"
+title = "a clean audit gets no attribution block and keeps SpecSync's exit code"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["DRIVE-20"]
+requirements = ["REQ-cli-083"]
+paths = ["src/change.rs", "tests/audit.rs"]
+environments = ["local-macos-arm64", "ci-linux"]
+artifacts = ["test-log"]
+expected = ["tests/audit.rs::change_audit_adds_no_attribution_for_a_clean_audit passes"]
+
+[case.bind]
+adapter = "cargo-test"
+test_target = "audit"
+test = "change_audit_adds_no_attribution_for_a_clean_audit"
+
+[[case]]
+id = "TC-cli-audit-attribution-no-other-change"
+title = "with no other change open, change audit adds no attribution lines"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["DRIVE-20", "DRIVE-17"]
+requirements = ["REQ-cli-083"]
+paths = ["src/change.rs", "tests/audit.rs"]
+environments = ["local-macos-arm64", "ci-linux"]
+artifacts = ["test-log"]
+expected = ["tests/audit.rs::change_audit_adds_no_attribution_when_no_other_change_is_open passes"]
+
+[case.bind]
+adapter = "cargo-test"
+test_target = "audit"
+test = "change_audit_adds_no_attribution_when_no_other_change_is_open"
+
+[[case]]
+id = "TC-cli-audit-attribution-next"
+title = "next reports the attribution of other open changes' findings in its JSON view"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["DRIVE-17", "CLI-4"]
+requirements = ["REQ-cli-083"]
+paths = ["src/main.rs", "src/change.rs", "tests/audit.rs"]
+environments = ["local-macos-arm64", "ci-linux"]
+artifacts = ["test-log"]
+expected = ["tests/audit.rs::next_attributes_findings_of_other_open_changes passes"]
+
+[case.bind]
+adapter = "cargo-test"
+test_target = "audit"
+test = "next_attributes_findings_of_other_open_changes"
+
+[[case]]
+id = "TC-cli-audit-attribution-next-read-bound"
+title = "next reads the audit only when another change is open on the base"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["DRIVE-17"]
+requirements = ["REQ-cli-083"]
+paths = ["src/main.rs", "tests/audit.rs"]
+environments = ["local-macos-arm64", "ci-linux"]
+artifacts = ["test-log"]
+expected = ["tests/audit.rs::next_reads_the_audit_only_when_another_change_is_open passes"]
+
+[case.bind]
+adapter = "cargo-test"
+test_target = "audit"
+test = "next_reads_the_audit_only_when_another_change_is_open"
+
+[[case]]
+id = "TC-cli-audit-attribution-doctor"
+title = "doctor reports other open changes' findings as an advisory finding"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["DRIVE-17", "CLI-4"]
+requirements = ["REQ-cli-083"]
+paths = ["src/doctor.rs", "src/change.rs", "tests/audit.rs"]
+environments = ["local-macos-arm64", "ci-linux"]
+artifacts = ["test-log"]
+expected = ["tests/audit.rs::doctor_reports_other_change_findings_as_an_advisory_finding passes"]
+
+[case.bind]
+adapter = "cargo-test"
+test_target = "audit"
+test = "doctor_reports_other_change_findings_as_an_advisory_finding"
+
+[[case]]
+id = "TC-cli-audit-attribution-doctor-quiet"
+title = "doctor adds no audit finding when no other change is open"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["DRIVE-17"]
+requirements = ["REQ-cli-083"]
+paths = ["src/doctor.rs", "tests/audit.rs"]
+environments = ["local-macos-arm64", "ci-linux"]
+artifacts = ["test-log"]
+expected = ["tests/audit.rs::doctor_reports_no_audit_finding_when_no_other_change_is_open passes"]
+
+[case.bind]
+adapter = "cargo-test"
+test_target = "audit"
+test = "doctor_reports_no_audit_finding_when_no_other_change_is_open"
