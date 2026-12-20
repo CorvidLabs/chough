@@ -3184,19 +3184,21 @@ fn a_refused_check_when_the_repository_state_cannot_be_read_says_it_is_unprotect
 /// one non-UTF-8 dirty filename - the capture cannot proceed, and the refusal
 /// is never silent: the note says the check passed through unprotected and
 /// why. macOS rejects non-UTF-8 filenames at open(), so this runs on Linux.
+/// The dirty file lives under `.chough/`: #526's unrelated-uncommitted refusal
+/// exempts Chough's records area, so at the repository root the same file
+/// would be refused as unrelated before the capture ever ran.
 #[cfg(target_os = "linux")]
 #[test]
 fn a_refused_check_in_a_repository_with_a_non_utf8_path_says_it_is_unprotected() {
     use std::os::unix::ffi::OsStrExt;
     let fixture = refused_check_fixture();
-    // One dirty file whose name is not valid UTF-8.
-    std::fs::write(
-        fixture
-            .root()
-            .join(std::ffi::OsStr::from_bytes(b"\xff\xfe-not-utf8.txt")),
-        "dirty\n",
-    )
-    .unwrap();
+    // One dirty file whose name is not valid UTF-8, under Chough's records
+    // area, which #526 exempts from its unrelated-uncommitted refusal: the
+    // check proceeds to #528's capture, which fails on the status bytes.
+    let records = fixture.root().join(".chough/tmp");
+    std::fs::create_dir_all(&records).unwrap();
+    let dirty = records.join(std::ffi::OsStr::from_bytes(b"\xff\xfe-not-utf8.txt"));
+    std::fs::write(&dirty, "dirty\n").unwrap();
 
     let output = run_env(&fixture, &["change", "check", "demo-1"], &[]);
 
@@ -3213,6 +3215,13 @@ fn a_refused_check_in_a_repository_with_a_non_utf8_path_says_it_is_unprotected()
     assert!(
         stderr.contains("chough change check demo-1"),
         "the note names the command to run again: {stderr}"
+    );
+    // The capture could not proceed, so nothing was restored: the refused
+    // check leaves the agent's dirty file untouched.
+    assert_eq!(
+        std::fs::read(&dirty).ok(),
+        Some(b"dirty\n".to_vec()),
+        "the unprotected refusal leaves the dirty file alone: {stderr}"
     );
 }
 

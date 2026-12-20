@@ -2391,6 +2391,7 @@ mod tests {
         assert!(!allowed("tests-extra/x.rs"));
         assert!(!allowed("specs/records/requirements.md"));
         assert!(!allowed(".choughold/x"));
+    }
 
     /// #528: the restore note names what went back, points at SpecSync's
     /// error for the cause, and mirrors the command the agent ran.
@@ -2447,5 +2448,4 @@ mod tests {
             "a --no-commit run is named the same way"
         );
     }
-}
 }
