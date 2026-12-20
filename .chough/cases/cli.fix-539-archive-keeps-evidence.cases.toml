@@ -1,0 +1,93 @@
+# Cases for fix-539 (chough #539) — REQ-cli-089
+profile = "chough-testing/1"
+module = "cli"
+
+[[case]]
+id = "TC-cli-archive-keeps-evidence"
+title = "archiving a session with evidence keeps every file under archive/sessions/<id>/"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["KNOW-24"]
+requirements = ["REQ-cli-089"]
+paths = ["src/sessions.rs", "src/doctor.rs", "tests/sessions.rs"]
+environments = ["local-macos-arm64", "ci-linux"]
+artifacts = ["test-log"]
+expected = ["tests/sessions.rs::an_archive_of_a_session_with_evidence_keeps_every_file_under_archive_sessions_id passes"]
+
+[case.bind]
+adapter = "cargo-test"
+test_target = "sessions"
+test = "an_archive_of_a_session_with_evidence_keeps_every_file_under_archive_sessions_id"
+
+[[case]]
+id = "TC-cli-archive-self-recording"
+title = "the archive step records itself in its own commit or pending marker"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["KNOW-24"]
+requirements = ["REQ-cli-089"]
+paths = ["src/sessions.rs", "src/doctor.rs", "tests/sessions.rs"]
+environments = ["local-macos-arm64", "ci-linux"]
+artifacts = ["test-log"]
+expected = ["tests/sessions.rs::the_archive_step_records_itself_in_its_own_commit_or_pending_marker passes"]
+
+[case.bind]
+adapter = "cargo-test"
+test_target = "sessions"
+test = "the_archive_step_records_itself_in_its_own_commit_or_pending_marker"
+
+[[case]]
+id = "TC-cli-doctor-fix-lists-moves"
+title = "doctor --fix lists every path it moves or deletes before acting"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["KNOW-24", "KNOW-30"]
+requirements = ["REQ-cli-089"]
+paths = ["src/doctor.rs", "tests/doctor.rs"]
+environments = ["local-macos-arm64", "ci-linux"]
+artifacts = ["test-log"]
+expected = ["tests/doctor.rs::doctor_fix_lists_every_path_it_moves_or_deletes_before_acting passes"]
+
+[case.bind]
+adapter = "cargo-test"
+test_target = "doctor"
+test = "doctor_fix_lists_every_path_it_moves_or_deletes_before_acting"
+
+[[case]]
+id = "TC-cli-next-pending-archive-review"
+title = "next routes a pending archive move to review before any deletion"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["KNOW-24", "KNOW-30"]
+requirements = ["REQ-cli-089"]
+paths = ["src/session_md.rs", "src/doctor.rs", "tests/next.rs"]
+environments = ["local-macos-arm64", "ci-linux"]
+artifacts = ["test-log"]
+expected = ["tests/doctor.rs::next_routes_a_pending_archive_move_to_review_before_any_deletion passes"]
+
+[case.bind]
+adapter = "cargo-test"
+test_target = "doctor"
+test = "next_routes_a_pending_archive_move_to_review_before_any_deletion"
+
+[[case]]
+id = "TC-cli-leaks-names-unreferenced"
+title = "leaks names files left unreferenced under sessions by a past archive"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["KNOW-24", "KNOW-30"]
+requirements = ["REQ-cli-089"]
+paths = ["src/doctor.rs", "tests/doctor.rs"]
+environments = ["local-macos-arm64", "ci-linux"]
+artifacts = ["test-log"]
+expected = ["tests/doctor.rs::leaks_names_files_left_unreferenced_under_sessions_by_a_past_archive passes"]
+
+[case.bind]
+adapter = "cargo-test"
+test_target = "doctor"
+test = "leaks_names_files_left_unreferenced_under_sessions_by_a_past_archive"
