@@ -1,6 +1,6 @@
 ---
 id: fix-528-ci
-state: draft
+state: verifying
 type: bug_fix
 base_commit: c8a94b3527b3c6e89dc73ee2551d723052999b51
 ---
