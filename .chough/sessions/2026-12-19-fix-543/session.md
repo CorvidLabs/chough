@@ -5,7 +5,7 @@ aliases: [fix-543]
 objective: "Fix 543: requirement-ID registry across open changes + idempotent checkpoint --close-gate"
 intent_scope: cli
 modules: []
-stage: build
+stage: accept
 stage_status: active
 iteration: 1
 callers: []
@@ -21,7 +21,7 @@ bugs: []
 blockers: []
 waiting_on_human: []
 run_consents: []
-next: Continue build
+next: Continue accept
 ---
 # Fix 543: requirement-ID registry across open changes + idempotent checkpoint --close-gate
 
@@ -124,3 +124,33 @@ changes + tracked max, refuse collision naming the conflicting change) +
 REQ-cli-088: idempotent checkpoint --close-gate on already-closed gates?" —
 Leif selected "Approve as scoped (Recommended)", his own selection in his own
 chat. Recorded here so the citation resolves exactly; nothing rewritten.
+- 2026-12-20T02:56:05Z · direct-native-write · build → build · fix-543's lifecycle records changed outside Chough: state.json changed; state stays approved ^t-da5e46
+  - native_change: fix-543
+  - revision: 7f18e3ac83c2f2a48fbd72c838f2304ff3d2face
+  - direct_write:
+    - change: fix-543
+    - files:
+      - state.json: changed
+    - before_state: approved
+    - after_state: approved
+  - by: unknown agent (hc t27g)
+- 2026-12-20T02:56:05Z · advance · build → test · native:verifying ^t-b96555
+  - native_change: fix-543
+  - gate: native:verifying
+  - revision: 7f18e3ac83c2f2a48fbd72c838f2304ff3d2face
+  - by: unknown agent (hc t27g)
+- 2026-12-20T02:56:17Z · advance · test → accept · native:verifying ^t-3f7790
+  - native_change: fix-543
+  - gate: native:verifying
+  - revision: 7f18e3ac83c2f2a48fbd72c838f2304ff3d2face
+  - by: unknown agent (hc t27g)
+
+### 2026-12-20 — precision note on the earlier precision note (append-only; check-543b finding 4a)
+
+The 2026-12-19 note above calls the expanded scope question "verbatim". The
+transcript's actual question (pi chat 01a289c2, jsonl line 3517, 21:54:26Z) is
+the shorter "1. fix-543 scope (chough) — REQ-ID registry + idempotent
+close-gate?"; the expanded text merges the question with the option
+description. The answer (line 3518, 21:55:00.039Z = 14:55:00.039 MT,
+"Approve as scoped (Recommended)") is unchanged and resolves exactly. Nothing
+rewritten; both earlier entries stand as written.
