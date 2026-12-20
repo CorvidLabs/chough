@@ -96,12 +96,12 @@ test = "a_new_project_path_and_the_delta_format_are_documented"
 
 [[case]]
 id = "TC-cli-gate-record-reports-the-approval-it-ran"
-title = "gate record on a gate that drives approval reports the native step each close ran, and the approval note names chough gate record"
+title = "gate record on a gate that drives approval reports the passthrough each close ran, and the approval note names chough gate record"
 status = "active"
 track = "functional"
 method = "automated"
 criteria = ["FLOW-19", "FLOW-20"]
-requirements = ["REQ-cli-061"]
+requirements = ["REQ-cli-061", "REQ-cli-090"]
 paths = ["src/humans.rs", "src/gates.rs", "tests/humans.rs"]
 environments = ["local-macos-arm64", "ci-linux"]
 artifacts = ["test-log"]
