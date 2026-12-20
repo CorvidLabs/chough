@@ -1,0 +1,62 @@
+# REQ-cli-085 (#526): chough change check refuses unrelated uncommitted
+# files before SpecSync runs, so the materialize commit carries only the
+# change's own files. One case per acceptance criterion of the requirement.
+profile = "chough-testing/1"
+module = "cli"
+
+[[case]]
+id = "TC-cli-unrelated-uncommitted-refusal"
+title = "change check refuses an undeclared tracked edit and untracked file before SpecSync runs"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["DRIVE-4"]
+requirements = ["REQ-cli-085"]
+paths = ["src/change.rs", "tests/change.rs"]
+environments = ["local", "local-macos-arm64", "ci-linux"]
+artifacts = ["test-log"]
+expected = ["chough change check exits 1 as refused:unrelated-uncommitted, naming the undeclared tracked file and the untracked file, giving git stash push -u and the check to run again; SpecSync does not run; no direct-write baseline is recorded; the tree is byte-identical"]
+
+[case.bind]
+adapter = "command"
+argv = ["cargo", "test", "--locked", "--test", "change", "--", "--exact", "change_check_refuses_unrelated_uncommitted_files_before_specsync_runs"]
+expect_output = ["test change_check_refuses_unrelated_uncommitted_files_before_specsync_runs ... ok", "test result: ok. 1 passed"]
+timeout_seconds = 600
+
+[[case]]
+id = "TC-cli-unrelated-uncommitted-own-files"
+title = "change check runs SpecSync unchanged when only the change's own files are uncommitted"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["DRIVE-4"]
+requirements = ["REQ-cli-085"]
+paths = ["src/change.rs", "tests/change.rs"]
+environments = ["local", "local-macos-arm64", "ci-linux"]
+artifacts = ["test-log"]
+expected = ["the check runs SpecSync exactly as before, passing its output and exit code through; the change's declared paths, .chough/ records, its own SpecSync workspace and its materialized specs do not trigger the refusal"]
+
+[case.bind]
+adapter = "command"
+argv = ["cargo", "test", "--locked", "--test", "change", "--", "--exact", "change_check_runs_specsync_when_only_the_change_s_own_files_are_uncommitted"]
+expect_output = ["test change_check_runs_specsync_when_only_the_change_s_own_files_are_uncommitted ... ok", "test result: ok. 1 passed"]
+timeout_seconds = 600
+
+[[case]]
+id = "TC-cli-unrelated-uncommitted-matcher"
+title = "the porcelain parser and the allowed set cover the change's files and refuse the rest"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["DRIVE-4"]
+requirements = ["REQ-cli-085"]
+paths = ["src/change.rs"]
+environments = ["local", "local-macos-arm64", "ci-linux"]
+artifacts = ["test-log"]
+expected = ["the status parser reads plain, untracked and rename entries of a git status --porcelain=v1 -z listing; the allowed set covers declared paths as files and folders, Chough's records, the change's workspace and materialized specs in either spelling; another change's workspace, unrelated files and near-name prefixes stay refused"]
+
+[case.bind]
+adapter = "command"
+argv = ["cargo", "test", "--locked", "--bin", "chough", "--", "uncommitted"]
+expect_output = ["test change::tests::uncommitted_files_parses_porcelain_z_entries ... ok", "test change::tests::uncommitted_allowed_covers_the_change_s_own_files ... ok", "test result: ok. 2 passed"]
+timeout_seconds = 600

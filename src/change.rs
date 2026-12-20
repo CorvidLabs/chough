@@ -252,6 +252,10 @@ pub(super) fn run(root: &Path, command: ChangeCommand) -> Result<i32> {
             false,
         ),
         ChangeCommand::Check { id, no_commit } => {
+            // #526: the materialize commit takes every tracked edit in the tree, so an
+            // unrelated uncommitted file would ride along into the change's commit.
+            // Refuse before SpecSync runs; nothing is written or committed on it.
+            refuse_unrelated_uncommitted(root, &id)?;
             let mut arguments = vec!["change".to_string(), "check".into(), id];
             if !no_commit {
                 arguments.push("--commit".into());
@@ -401,6 +405,135 @@ fn existing_affected_paths_count(root: &Path, id: &str) -> usize {
         .get("affected_paths")
         .and_then(serde_json::Value::as_array)
         .map_or(0, Vec::len)
+}
+
+/// #526: how many unrelated uncommitted files the refusal lists before it counts the
+/// rest; the command itself is never cut, only other text around it.
+const UNRELATED_LIST_LIMIT: usize = 20;
+
+/// #526: `chough change check` runs `specsync change check --commit`, whose materialize
+/// commit carries every tracked edit in the tree, so an unrelated uncommitted file
+/// would ride along into the change's commit. Before SpecSync runs, Chough therefore
+/// refuses when the working tree holds uncommitted changes outside the change's own:
+/// its declared paths, Chough's records under `.chough/`, the change's own SpecSync
+/// workspace and the specs it materializes. It names the files and gives the command;
+/// nothing is written or committed on that refusal. A change record Chough cannot read,
+/// or a tree Git cannot read, is left to SpecSync's own check to report.
+fn refuse_unrelated_uncommitted(root: &Path, id: &str) -> Result<()> {
+    let Some((declared, specs)) = declared_change_scope(root, id) else {
+        return Ok(());
+    };
+    let output = Command::new("git")
+        .args(["status", "--porcelain=v1", "-z", "--untracked-files=all"])
+        .current_dir(root)
+        .output();
+    let Ok(output) = output else { return Ok(()) };
+    if !output.status.success() {
+        return Ok(());
+    }
+    let status = String::from_utf8_lossy(&output.stdout);
+    let unrelated: Vec<(String, bool)> = uncommitted_files(&status)
+        .into_iter()
+        .filter(|(path, _)| !uncommitted_allowed(path, id, &declared, &specs))
+        .collect();
+    if unrelated.is_empty() {
+        return Ok(());
+    }
+    let shown: Vec<String> = unrelated
+        .iter()
+        .take(UNRELATED_LIST_LIMIT)
+        .map(|(path, _)| format!("  {path}"))
+        .collect();
+    let mut message = format!(
+        "refused:unrelated-uncommitted: {} uncommitted file(s) sit outside the change's declared paths, Chough's records under .chough/, and the change's own SpecSync workspace and materialized specs, so the materialize commit would carry them; SpecSync was not run and nothing was written or committed:\n{}",
+        unrelated.len(),
+        shown.join("\n")
+    );
+    if unrelated.len() > UNRELATED_LIST_LIMIT {
+        message.push_str(&format!(
+            "\n  ... and {} more (git status --porcelain)",
+            unrelated.len() - UNRELATED_LIST_LIMIT
+        ));
+    }
+    let stash = if unrelated.iter().any(|(_, untracked)| *untracked) {
+        "git stash push -u -- <files>"
+    } else {
+        "git stash push -- <files>"
+    };
+    message.push_str(&format!(
+        "\nCommit them first, or keep them out with `{stash}`, then run `chough change check {id}` again."
+    ));
+    bail!(message)
+}
+
+/// #526: the change's declared paths and affected specs from its `state.json`, or
+/// `None` when Chough cannot read the record and SpecSync's own check must report it.
+fn declared_change_scope(root: &Path, id: &str) -> Option<(Vec<String>, Vec<String>)> {
+    if id.is_empty() || id.contains('/') || id.contains('\\') || id.contains("..") {
+        return None;
+    }
+    let path = root.join(".specsync/changes").join(id).join("state.json");
+    let text = std::fs::read_to_string(path).ok()?;
+    let value: serde_json::Value = serde_json::from_str(&text).ok()?;
+    let strings = |key: &str| {
+        value
+            .get(key)
+            .and_then(serde_json::Value::as_array)
+            .map(|items| {
+                items
+                    .iter()
+                    .filter_map(|item| item.as_str().map(String::from))
+                    .collect()
+            })
+            .unwrap_or_default()
+    };
+    Some((strings("affected_paths"), strings("affected_specs")))
+}
+
+/// #526: the (path, untracked) pairs of a `git status --porcelain=v1 -z
+/// --untracked-files=all` listing. A rename or copy carries its old path as a second
+/// NUL-terminated field, and both sides count: the commit records them both.
+fn uncommitted_files(status: &str) -> Vec<(String, bool)> {
+    let mut fields = status.split('\0').peekable();
+    let mut files = Vec::new();
+    while let Some(field) = fields.next() {
+        if field.len() < 4 {
+            continue;
+        }
+        let codes = &field[..2];
+        let path = &field[3..];
+        if path.is_empty() {
+            continue;
+        }
+        files.push((path.to_string(), codes == "??"));
+        if codes.contains('R') || codes.contains('C') {
+            if let Some(old) = fields.peek()
+                && !old.is_empty()
+            {
+                files.push((old.to_string(), false));
+            }
+            fields.next();
+        }
+    }
+    files
+}
+
+/// #526: whether an uncommitted path belongs to the change itself: one of its declared
+/// paths, Chough's own records, its own SpecSync workspace, or a spec it materializes
+/// (a spec folder may spell `-` as `_`, as #397 describes).
+fn uncommitted_allowed(path: &str, id: &str, declared: &[String], specs: &[String]) -> bool {
+    let within = |prefix: &str| {
+        let prefix = prefix.trim_end_matches('/');
+        path == prefix || path.starts_with(&format!("{prefix}/"))
+    };
+    within(".chough")
+        || within(&format!(".specsync/changes/{id}"))
+        || declared.iter().any(|declared| within(declared))
+        || specs.iter().any(|spec| {
+            within(&format!("specs/{spec}"))
+                || within(&format!("specs/{}", spec.replace('-', "_")))
+                || within(&format!("specs/{}", spec.replace('_', "-")))
+        })
 }
 
 /// #509: when `chough change answer <id> affected_paths <value>` succeeds, note on
@@ -1695,5 +1828,54 @@ mod tests {
         // Other questions produce no context.
         let other = ["change", "answer", "demo", "constraints", "none"].map(String::from);
         assert!(affected_paths_context(root, "answer", &other).is_none());
+    }
+
+    /// #526: the status parser reads plain, untracked and rename entries of a
+    /// `--porcelain=v1 -z --untracked-files=all` listing.
+    #[test]
+    fn uncommitted_files_parses_porcelain_z_entries() {
+        let status = " M README.md\0?? scratch.txt\0R  src/new.rs\0src/old.rs\0";
+        assert_eq!(
+            uncommitted_files(status),
+            vec![
+                ("README.md".to_string(), false),
+                ("scratch.txt".to_string(), true),
+                ("src/new.rs".to_string(), false),
+                ("src/old.rs".to_string(), false),
+            ]
+        );
+        // An empty tree lists nothing, and a trailing empty field is skipped.
+        assert!(uncommitted_files("").is_empty());
+        assert_eq!(
+            uncommitted_files(" M a.md\0"),
+            vec![("a.md".to_string(), false)]
+        );
+    }
+
+    /// #526: the change's own files are allowed; anything else is not.
+    #[test]
+    fn uncommitted_allowed_covers_the_change_s_own_files() {
+        let declared = vec!["src/ci.rs".to_string(), "tests/".to_string()];
+        let specs = vec!["cli".to_string(), "my-module".to_string()];
+        let allowed = |path: &str| uncommitted_allowed(path, "fix-526", &declared, &specs);
+        // Declared paths, as a file and as a whole declared folder.
+        assert!(allowed("src/ci.rs"));
+        assert!(allowed("tests/new_test.rs"));
+        // Chough's own records and the change's own SpecSync workspace.
+        assert!(allowed(".chough/sessions/2026-12-19-fix-526/session.md"));
+        assert!(allowed(".chough/cases/cli.demo.cases.toml"));
+        assert!(allowed(".specsync/changes/fix-526/state.json"));
+        assert!(allowed(".specsync/changes/fix-526/deltas/cli.md"));
+        // The specs the change materializes, with either spelling of a hyphenated module.
+        assert!(allowed("specs/cli/requirements.md"));
+        assert!(allowed("specs/cli/history/fix-526.md"));
+        assert!(allowed("specs/my_module/requirements.md"));
+        // Another change's workspace, unrelated files and near-name prefixes are not.
+        assert!(!allowed(".specsync/changes/other-change/state.json"));
+        assert!(!allowed("README.md"));
+        assert!(!allowed("src/ci.rs.bak"));
+        assert!(!allowed("tests-extra/x.rs"));
+        assert!(!allowed("specs/records/requirements.md"));
+        assert!(!allowed(".choughold/x"));
     }
 }
