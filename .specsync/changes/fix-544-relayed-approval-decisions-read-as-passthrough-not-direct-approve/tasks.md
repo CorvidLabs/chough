@@ -1,0 +1,11 @@
+---
+change: fix-544-relayed-approval-decisions-read-as-passthrough-not-direct-approve
+artifact: tasks
+---
+
+# Tasks
+
+- [ ] Find the sentence construction in src/checkpoint.rs (native step recording into Decisions and why).
+- [ ] Reword to the passthrough form; keep --json parity.
+- [ ] Red-first test in tests/checkpoint.rs bound in the cases file.
+- [ ] Green lane: cargo test --locked (checkpoint lane), fmt, chough cases check, change check --commit, ready exit 0.

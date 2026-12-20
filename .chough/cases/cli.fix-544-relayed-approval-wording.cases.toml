@@ -1,0 +1,21 @@
+# Cases for fix-544 (chough #544) — REQ-cli-090
+profile = "chough-testing/1"
+module = "cli"
+
+[[case]]
+id = "TC-cli-relayed-approval-decision-passthrough-wording"
+title = "the Decisions sentence for a gate-driven native approval reads as passthrough with the relayed-claim marker"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["DRIVE-20"]
+requirements = ["REQ-cli-090"]
+paths = ["src/checkpoint.rs", "tests/checkpoint.rs"]
+environments = ["local-macos-arm64", "ci-linux"]
+artifacts = ["test-log"]
+expected = ["tests/checkpoint.rs::a_gate_driven_native_approval_is_recorded_as_passthrough_with_the_relayed_claim_marker passes"]
+
+[case.bind]
+adapter = "cargo-test"
+test_target = "checkpoint"
+test = "a_gate_driven_native_approval_is_recorded_as_passthrough_with_the_relayed_claim_marker"
