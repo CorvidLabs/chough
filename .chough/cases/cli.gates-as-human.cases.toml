@@ -25,12 +25,12 @@ timeout_seconds = 600
 
 [[case]]
 id = "TC-cli-close-gate-drives-native-step"
-title = "Closing a gate runs the native step it drives first, once; a review needs --verdict; --no-native and a gate that drives nothing run none; a SpecSync refusal writes nothing; one gate record runs at most one step"
+title = "Closing a gate runs the native step it drives first, once, and the approval's recorded sentence names the passthrough the gate close drove; a review needs --verdict; --no-native and a gate that drives nothing run none; a SpecSync refusal writes nothing; one gate record runs at most one step"
 status = "active"
 track = "functional"
 method = "automated"
 criteria = ["FLOW-16", "FLOW-23"]
-requirements = ["REQ-cli-050", "REQ-cli-061"]
+requirements = ["REQ-cli-050", "REQ-cli-061", "REQ-cli-090"]
 paths = ["src/checkpoint.rs", "src/gates.rs", "src/humans.rs", "tests/humans.rs"]
 environments = ["local-macos-arm64", "ci-linux"]
 artifacts = ["test-log"]

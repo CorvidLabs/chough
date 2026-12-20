@@ -1,0 +1,12 @@
+{
+  "schema_version": 2,
+  "change_id": "fix-544-relayed-approval-decisions-read-as-passthrough-not-direct-approve",
+  "implementation_commit": "392d30a3ad1bdc0d3f58c7e41a5c6144014b213e",
+  "implementation_tree": "472ba55129b92487801d63e372deb18c2b2aad0c",
+  "contract_digest": "82814ad85ad85bc50fcb8256dc7e5f98144abdf60e0becca1c04c55f83abfcc2",
+  "workspace_digest": "239bf60195b4a479adee09ca2c97ae0ed5ef1feb7345f4b13e0ba58ad651eff9",
+  "closing_digest": "8668e1c22ef87793868a43920cc6ab86c734784d60ce1ad6506c8bb3cfe765c3",
+  "review_digest": "19474cc0d3b9e5e21656d2afaec0b1512bb5092804d3e6f7fb911e037bc76d4a",
+  "finalization_digest": "603c702d6883f308cd0e3424681b0343f48606695f52cac27ec69047a025f33f",
+  "timestamp": 1797787761
+}

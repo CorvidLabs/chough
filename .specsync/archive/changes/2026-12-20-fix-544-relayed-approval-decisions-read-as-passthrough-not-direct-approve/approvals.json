@@ -1,0 +1,55 @@
+{
+  "approvals": [
+    {
+      "gate": "definition",
+      "actor": "0xLeif",
+      "timestamp": 1797745108,
+      "digest": "82814ad85ad85bc50fcb8256dc7e5f98144abdf60e0becca1c04c55f83abfcc2",
+      "note": "Approved by 0xLeif at the Chough gate \"Scope approval of fix-544 (relayed approval decisions read as passthrough, not direct approve)\": \"Approve scope (Recommended)\" (pi chat 01a289c2-aa70-74fc-b05b-36f1490eb102, coordinator interview item 2 (fix-544), 2026-12-19 ~22:33 America/Denver, relayed by t1x6; Leif selected the option himself in his own chat). Relayed and recorded by GLM-5.3-Flash-oQ4e-mtp (hc t27g orchestrator; a relayed claim, not authenticated) at 2026-12-20T05:38:26Z through chough checkpoint --close-gate; a relayed claim, not authenticated.",
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "fix-544-relayed-approval-decisions-read-as-passthrough-not-direct-approve",
+        "title": "Fix-544: relayed approval decisions read as passthrough not direct approve",
+        "description": "fix-544: relayed approval decisions read as passthrough not direct approve",
+        "kind": "feature",
+        "affected_specs": [
+          "cli"
+        ],
+        "affected_paths": [
+          "src/checkpoint.rs",
+          "tests/checkpoint.rs"
+        ],
+        "no_spec_change": false,
+        "no_spec_change_rationale": null,
+        "acceptance_criteria": [
+          "The Decisions line for a relayed approval whose gate close drove the native approve describes the passthrough (native approval driven by the gate close as <actor>, relayed: human words quoted above, recorded by <recorder>) and never reads as a direct approve run by an agent in the human's name; a relayed-claim-not-authenticated marker note sits adjacent; --json output carries the same wording; prior recorded sessions are not rewritten (append-only records untouched)"
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "no",
+          "constraints": "REQ-cli-071 passthrough mechanism unchanged (DRIVE-20); only the session Decisions sentence changes; approvals.json and Timeline records keep their current shape; append-only: no rewriting of already-recorded sessions",
+          "public_contract": "yes"
+        }
+      },
+      "approved_delta_digests": {
+        "cli": "8949267af496ecbce155e73cd4ccb85e7874d1855e0620437f805ac2dac088bb"
+      },
+      "approved_delta_bases": {},
+      "relayed_by": {
+        "decided_by": "0xLeif",
+        "words": "Approve scope (Recommended)",
+        "where": "pi chat 01a289c2-aa70-74fc-b05b-36f1490eb102, coordinator interview item 2 (fix-544), 2026-12-19 ~22:33 America/Denver, relayed by t1x6; Leif selected the option himself in his own chat",
+        "recorded_by": "GLM-5.3-Flash-oQ4e-mtp (hc t27g orchestrator; a relayed claim, not authenticated)"
+      }
+    },
+    {
+      "gate": "finalization",
+      "actor": "specsync:finalization",
+      "timestamp": 1797787761,
+      "digest": "8668e1c22ef87793868a43920cc6ab86c734784d60ce1ad6506c8bb3cfe765c3",
+      "note": "Same-PR finalization closing digest"
+    }
+  ],
+  "reopenings": []
+}

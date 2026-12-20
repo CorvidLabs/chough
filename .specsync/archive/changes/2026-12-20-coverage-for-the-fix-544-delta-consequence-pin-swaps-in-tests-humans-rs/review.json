@@ -1,0 +1,22 @@
+{
+  "schema_version": 2,
+  "change_id": "coverage-for-the-fix-544-delta-consequence-pin-swaps-in-tests-humans-rs",
+  "reviewer": "leif",
+  "provenance": {
+    "schema_version": 1,
+    "provider": "github_actions_check",
+    "required_check": "SpecSync scoped review"
+  },
+  "verdict": "pass",
+  "implementation_commit": "ed8f3fe9daa6fdf66868409fd7f08af920adcfd2",
+  "contract_digest": "974cf9de18eb326c0068e6232fd2ae21b773b36f5b7267f7442fae719bfae6b3",
+  "execution_digest": "dc34152bc0c1982f5eae1b15304ab03adf34170c02388ee505045617b50e96cb",
+  "workspace_digest": "9a1178c64df1f40f4d4ce57b8ad5301d5093655db02879896831788409bb1c7f",
+  "timestamp": 1797792817,
+  "relayed_by": {
+    "decided_by": "leif",
+    "words": "WAIVE + FINISH — the pin swaps are the waived B1 delta-consequence; full lane green twice [t1x6 relay of Leif's fix-544 batch answer]",
+    "where": "pi chat 01a289c2, ~08:50 MT, relayed via t1x6 hc messages",
+    "recorded_by": "GLM-5.3-Flash-oQ4e-mtp (hc t27g orchestrator; a relayed claim, not authenticated)"
+  }
+}
