@@ -5,7 +5,7 @@ aliases: [fix-544]
 objective: "Fix chough #544: when a relayed approval's gate close drives the native approve, the session Decisions line reads 'ran specsync change approve <change> as <actor>' — phrasing that reads like a direct native write in the human's name, the exact pattern the rules forbid, which triggered a High reviewer finding and re-confirmation demand. Reword to passthrough phrasing that describes the gate-driven native step and carries the relayed-claim marker adjacency. Cites issue #544 and the fix/524 review finding."
 intent_scope: ""
 modules: []
-stage: accept
+stage: done
 stage_status: active
 iteration: 1
 callers: []
@@ -19,13 +19,9 @@ files: []
 observations: [2026-12-20-tc-cli-relayed-approval-decision-passthrough-wording]
 bugs: []
 blockers: []
-waiting_on_human:
-  - gate: "fix-544 review: passthrough approval wording (REQ-cli-090) — ship or block"
-    holds: accept
-    drives: review
-    opened: 2026-12-20T17:25:33Z
+waiting_on_human: []
 run_consents: []
-next: Read scoped intent and native status, then choose the next action within the authorized scope.
+next: Continue done
 ---
 # Fix chough #544: when a relayed approval's gate close drives the native approve, the session Decisions line reads 'ran specsync change approve <change> as <actor>' — phrasing that reads like a direct native write in the human's name, the exact pattern the rules forbid, which triggered a High reviewer finding and re-confirmation demand. Reword to passthrough phrasing that describes the gate-driven native step and carries the relayed-claim marker adjacency. Cites issue #544 and the fix/524 review finding.
 
@@ -38,6 +34,7 @@ Fix chough #544: when a relayed approval's gate close drives the native approve,
 ## Decisions and why
 
 - 0xLeif decided "Scope approval of fix-544 (relayed approval decisions read as passthrough, not direct approve)": "Approve scope (Recommended)" (pi chat 01a289c2-aa70-74fc-b05b-36f1490eb102, coordinator interview item 2 (fix-544), 2026-12-19 ~22:33 America/Denver, relayed by t1x6; Leif selected the option himself in his own chat); recorded by GLM-5.3-Flash-oQ4e-mtp (hc t27g orchestrator; a relayed claim, not authenticated); a relayed claim, not authenticated; ran specsync change approve fix-544-relayed-approval-decisions-read-as-passthrough-not-direct-approve as 0xLeif
+- 0xLeif decided "fix-544 review: passthrough approval wording (REQ-cli-090) — ship or block": "Pass + ship (Recommended)" (pi chat 01a289c2-aa70-74fc-b05b-36f1490eb102, 2026-12-20 10:31 America/Denver, t1x6 interview ('fix-544 review — relayed-approval passthrough wording (REQ-cli-090): ship or block?') relayed to session 2026-12-20-fix-544; suite verified independently by t1x6 (151+5+5 green); waived: 4x B2 materializations + 2x TC-cli-*->REQ-records-009 standing #1195 class); recorded by GLM-5.3-Flash-oQ4e-mtp (glm53-orchestrator, pi); a relayed claim, not authenticated; ran specsync change review fix-544-relayed-approval-decisions-read-as-passthrough-not-direct-approve as 0xLeif with verdict pass
 
 ## What was verified
 
@@ -95,3 +92,21 @@ Fix chough #544: when a relayed approval's gate close drives the native approve,
   - holds: accept
   - drives: review
   - by: unknown agent (hc t27g)
+- 2026-12-20T17:30:56Z · gate-closed · accept → accept · fix-544 review: passthrough approval wording (REQ-cli-090) — ship or block ^t-5b068b
+  - native_change: fix-544-relayed-approval-decisions-read-as-passthrough-not-direct-approve
+  - revision: 81d24c350496f64a89b1bf5572455ae6d28a4856
+  - relayed_by:
+    - decided_by: 0xLeif
+    - words: Pass + ship (Recommended)
+    - where: pi chat 01a289c2-aa70-74fc-b05b-36f1490eb102, 2026-12-20 10:31 America/Denver, t1x6 interview ('fix-544 review — relayed-approval passthrough wording (REQ-cli-090): ship or block?') relayed to session 2026-12-20-fix-544; suite verified independently by t1x6 (151+5+5 green); waived: 4x B2 materializations + 2x TC-cli-*->REQ-records-009 standing #1195 class
+    - recorded_by: GLM-5.3-Flash-oQ4e-mtp (glm53-orchestrator, pi)
+    - summary_digest: b93a8334d07dd6d70e72cb7831cd58fc6ea0b6a36c7f763a0fd71200ea0fb6e6
+    - list: 30878b6d9c43
+    - native: specsync change review fix-544-relayed-approval-decisions-read-as-passthrough-not-direct-approve
+    - actor: 0xLeif
+  - by: unknown agent (hc t1x6)
+- 2026-12-20T17:30:58Z · advance · accept → done · native:archived ^t-e9d3e8
+  - native_change: fix-544-relayed-approval-decisions-read-as-passthrough-not-direct-approve
+  - gate: native:archived
+  - revision: 81d24c350496f64a89b1bf5572455ae6d28a4856
+  - by: unknown agent (hc t1x6)
