@@ -112,3 +112,15 @@ stricter refuse-never-warn behavior, gate text matches the delta, empty
 - 2026-12-19T22:03:46Z · correction · build → build · The 12:29 citation was MISATTRIBUTED — checkers read the transcript (01a289c2 jsonl line 2873): Leif's 'I approve and yes let's try those' answered the herdr layout shortlist, not wave-2 batch 1. That record is void. REDO from resolvable words: Leif approved THIS scope by number in the coordinator interview, pi chat 01a289c2, 2026-12-19 ~15:05 America/Denver, answering '1. fix-543 scope (chough) — REQ-cli-087: REQ-ID registry (ready/new compare delta REQ ids against open changes + tracked max, refuse collision naming the conflicting change) + REQ-cli-088: idempotent checkpoint --close-gate on already-closed gates?' with 'Approve as scoped (Recommended)'. Recorded by GLM-5.3-Flash-oQ4e-mtp (glm53-orchestrator, pi); the misattribution itself is a gate violation, owned by t1x6. ^t-a0a009
   - corrects: ^t-363f21
   - by: unknown agent (hc t1x6)
+
+### 2026-12-19 — precision note on the approval citation (append-only; t1x6 word)
+
+The correction above anchors the approval at "~15:05 America/Denver". The
+actual anchor is **14:55:00 America/Denver** (2026-12-19T21:55:00.039Z, pi
+chat 01a289c2-aa70-74fc-b05b-36f1490eb102, jsonl line 3518). The correction
+also paraphrased the question; verbatim: "1. fix-543 scope (chough) —
+REQ-cli-087: REQ-ID registry (ready/new compare delta REQ ids against open
+changes + tracked max, refuse collision naming the conflicting change) +
+REQ-cli-088: idempotent checkpoint --close-gate on already-closed gates?" —
+Leif selected "Approve as scoped (Recommended)", his own selection in his own
+chat. Recorded here so the citation resolves exactly; nothing rewritten.
