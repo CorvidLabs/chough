@@ -1,6 +1,6 @@
 ---
 id: coverage-for-the-fix-544-delta-consequence-pin-swaps-in-tests-humans-rs
-state: verifying
+state: archived
 type: bug_fix
 base_commit: b3211428fbc33b7c4568c5d4adc08929c3db7301
 ---
