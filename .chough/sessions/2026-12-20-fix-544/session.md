@@ -19,7 +19,11 @@ files: []
 observations: [2026-12-20-tc-cli-relayed-approval-decision-passthrough-wording]
 bugs: []
 blockers: []
-waiting_on_human: []
+waiting_on_human:
+  - gate: "fix-544 review: passthrough approval wording (REQ-cli-090) — ship or block"
+    holds: accept
+    drives: review
+    opened: 2026-12-20T17:25:33Z
 run_consents: []
 next: Read scoped intent and native status, then choose the next action within the authorized scope.
 ---
@@ -84,4 +88,10 @@ Fix chough #544: when a relayed approval's gate close drives the native approve,
   - native_change: fix-544-relayed-approval-decisions-read-as-passthrough-not-direct-approve
   - gate: native:verifying
   - revision: 88b17f606c266d2c07cf53e78dd1abb5c5c7cb08
+  - by: unknown agent (hc t27g)
+- 2026-12-20T17:25:33Z · gate-opened · accept → accept · fix-544 review: passthrough approval wording (REQ-cli-090) — ship or block ^t-450910
+  - native_change: fix-544-relayed-approval-decisions-read-as-passthrough-not-direct-approve
+  - revision: 1c6bef995c41051cd664b76cbaf5f5f3f552dc2f
+  - holds: accept
+  - drives: review
   - by: unknown agent (hc t27g)
