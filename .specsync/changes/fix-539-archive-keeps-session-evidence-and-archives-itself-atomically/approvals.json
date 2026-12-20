@@ -1,4 +1,58 @@
 {
-  "approvals": [],
+  "approvals": [
+    {
+      "gate": "definition",
+      "actor": "0xLeif",
+      "timestamp": 1797745020,
+      "digest": "8ac889992a60f960dcaf16d2877feabba6d9c5f7398992b4b7076eb33b23105b",
+      "note": "Approved by 0xLeif at the Chough gate \"Scope approval of fix-539 (chough #539: archive keeps session evidence and archives itself atomically)\": \"Approve scope (Recommended)\" (pi chat 01a289c2-aa70-74fc-b05b-36f1490eb102, coordinator interview item 1 (fix-539), 2026-12-19 ~22:33 America/Denver, relayed by t1x6; Leif selected the option himself in his own chat). Relayed and recorded by GLM-5.3-Flash-oQ4e-mtp (hc t27g orchestrator; a relayed claim, not authenticated) at 2026-12-20T05:36:58Z through chough checkpoint --close-gate; a relayed claim, not authenticated.",
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "fix-539-archive-keeps-session-evidence-and-archives-itself-atomically",
+        "title": "Fix-539: archive keeps session evidence and archives itself atomically",
+        "description": "fix-539: archive keeps session evidence and archives itself atomically",
+        "kind": "feature",
+        "affected_specs": [
+          "cli",
+          "history",
+          "records"
+        ],
+        "affected_paths": [
+          "src/doctor.rs",
+          "src/leaks.rs",
+          "src/main.rs",
+          "src/session_md.rs",
+          "src/sessions.rs",
+          "tests/doctor.rs",
+          "tests/next.rs",
+          "tests/sessions.rs"
+        ],
+        "no_spec_change": false,
+        "no_spec_change_rationale": null,
+        "acceptance_criteria": [
+          "Archiving a session whose directory holds files beyond session.md carries them into the archive (archive/sessions/<id>/...) or refuses naming them, never silently deletes; doctor --fix prints every path it moves or deletes before doing it; an archive move is committed by chough itself in its own commit (or pending-marker) so no third-party auto-commit can capture it as a partial deletion; chough next routes to 'review the pending archive move' before any deletion happens; chough doctor --leaks flags an archived session that left unreferenced files behind"
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "no",
+          "constraints": "The archive stays a plain directory of markdown; the flat .md form remains for session.md-only sessions (KNOW-30 pins the story path; our change adds the directory form beside it). REQ-history-016 and REQ-records-016 texts untouched except where this delta adds. No new formats, no vault copies (KNOW-31/KNOW-33: links, never copies).",
+          "public_contract": "yes"
+        }
+      },
+      "approved_delta_digests": {
+        "cli": "415e618dfbdfe65c525ae49bd4b3bc9d973475a91760c5428308076d6cd9399c",
+        "history": "dbeaf7f9de36f4729dbdbe874114e4e3843ec6cc476774a2d100b32d23985796",
+        "records": "064bdb4e42a578ea7063a9c408ce4a64d0f54eedf841beeb99be0b98b42d095b"
+      },
+      "approved_delta_bases": {},
+      "relayed_by": {
+        "decided_by": "0xLeif",
+        "words": "Approve scope (Recommended)",
+        "where": "pi chat 01a289c2-aa70-74fc-b05b-36f1490eb102, coordinator interview item 1 (fix-539), 2026-12-19 ~22:33 America/Denver, relayed by t1x6; Leif selected the option himself in his own chat",
+        "recorded_by": "GLM-5.3-Flash-oQ4e-mtp (hc t27g orchestrator; a relayed claim, not authenticated)"
+      }
+    }
+  ],
   "reopenings": []
 }
