@@ -56,6 +56,24 @@
       "commands": [],
       "requirement_ids": [],
       "refusal": "tasks.md contains incomplete tasks: finish the 1 open task in `.specsync/changes/fix-544-relayed-approval-decisions-read-as-passthrough-not-direct-approve/tasks.md` (line 11: \"Green lane: cargo test --locked (checkpoint lane), fmt, chough cases check, chan...\") and mark it `[x]`, then re-run `specsync change check fix-544-relayed-approval-decisions-read-as-passthrough-not-direct-approve --commit`"
+    },
+    {
+      "timestamp": 1797787449,
+      "commit": "b987d530c97b52516b166d78d172daf90624f7ff",
+      "contract_digest": "82814ad85ad85bc50fcb8256dc7e5f98144abdf60e0becca1c04c55f83abfcc2",
+      "execution_digest": "b1a2abc95a4a0d56d1a0c6a0235a1e0ce17f3ae11f152511a8425b3e9d8b860a",
+      "workspace_digest": "239bf60195b4a479adee09ca2c97ae0ed5ef1feb7345f4b13e0ba58ad651eff9",
+      "passed": true,
+      "commands": [
+        {
+          "command": "specsync check --spec cli",
+          "success": true,
+          "exit_code": 0
+        }
+      ],
+      "requirement_ids": [
+        "REQ-cli-090"
+      ]
     }
   ]
 }
