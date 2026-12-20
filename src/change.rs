@@ -2839,7 +2839,8 @@ mod tests {
                 .contains("chough change check demo-1 --no-commit` again."),
             "a --no-commit run is named the same way"
         );
-    // REQ-cli-083 (#531): the attribution parser over SpecSync's real audit text.
+    }
+
     // REQ-cli-086 (#531): the attribution parser over SpecSync's real audit text.
 
     #[test]
