@@ -1,6 +1,6 @@
 ---
 id: fix-524-labeler-no-session
-state: verifying
+state: archived
 type: bug_fix
 base_commit: 9f166141ccb5afbfe79a7a7dad66a8f3d55715ee
 ---

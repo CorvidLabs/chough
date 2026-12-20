@@ -1,0 +1,16 @@
+{
+  "schema_version": 2,
+  "change_id": "fix-524-labeler-no-session",
+  "reviewer": "0xLeif",
+  "provenance": {
+    "schema_version": 1,
+    "provider": "github_actions_check",
+    "required_check": "SpecSync scoped review"
+  },
+  "verdict": "pass",
+  "implementation_commit": "98992a5d2d20f00a047e4a9a989a5b1599e290cf",
+  "contract_digest": "72166aceef03fa2d0b3b369f8fae1d60dd072373e1b4a7a973854acdbf7b3bbe",
+  "execution_digest": "f20beac9b4b0f016cbb161dcaeced976f7693ab6d3f29ec2c62ef336ff159d35",
+  "workspace_digest": "b767638a8aaa720ca3dea151c965f017bd07fa96efeea770f2753a7cdeef8c2f",
+  "timestamp": 1797724984
+}

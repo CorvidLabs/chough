@@ -1,0 +1,12 @@
+{
+  "schema_version": 2,
+  "change_id": "fix-524-labeler-no-session",
+  "implementation_commit": "98992a5d2d20f00a047e4a9a989a5b1599e290cf",
+  "implementation_tree": "ef0b13722610ff06f88f6b81c140ba0a1b0b5a5f",
+  "contract_digest": "72166aceef03fa2d0b3b369f8fae1d60dd072373e1b4a7a973854acdbf7b3bbe",
+  "workspace_digest": "b767638a8aaa720ca3dea151c965f017bd07fa96efeea770f2753a7cdeef8c2f",
+  "closing_digest": "45972d1adf4749d31d08195045cccc502ba034111df70810457bf77e85221cc8",
+  "review_digest": "17a42f5d194a3463926a1d087d1b51217d70a657e7061017fc608ee05e6e0fd5",
+  "finalization_digest": "a9e416fae4c484cb96328c323f5602346eb0f1cd101308d0828fc4d936b0d81d",
+  "timestamp": 1797725015
+}
