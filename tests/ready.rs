@@ -1368,3 +1368,75 @@ fn ready_warns_when_delta_modifies_requirement_in_spec_split_test() {
     );
     assert_report(&fixture, &[]);
 }
+
+/// REQ-cli-087 (fix-543), TC-cli-req-id-registry-collision AC1: a delta whose new
+/// requirement id another open change's delta also claims is refused, exit non-zero,
+/// naming the conflicting change and the colliding id. The registry is read-only: the
+/// refusal saves nothing.
+#[test]
+fn a_req_id_claimed_by_another_open_change_is_refused_with_the_conflict_named() {
+    let fixture = project(OLD_REQ, &["src/"]);
+    let base = head(&fixture);
+    fixture.write(
+        ".specsync/changes/other/state.json",
+        &format!(
+            "{{\"state\":\"draft\",\"base_commit\":\"{base}\",\"affected_specs\":[],\"affected_paths\":[],\"no_spec_change\":true,\"selected_artifacts\":[]}}\n"
+        ),
+    );
+    fixture.write(
+        ".specsync/changes/other/deltas/cli.md",
+        "## ADDED\n\n### REQUIREMENT REQ-cli-067\n\nThe other change's claim.\n",
+    );
+    fixture.commit("another change claims the same id");
+    let refused = fixture.fails(&["change", "ready", ID]);
+    assert!(refused.contains("REQ-cli-067"), "{refused}");
+    assert!(refused.contains("other"), "{refused}");
+    assert!(refused.contains("already claimed"), "{refused}");
+    assert!(refused.contains("refused:req-id-registry"), "{refused}");
+}
+
+/// REQ-cli-087 (fix-543), TC-cli-req-id-registry-collision AC2: a delta proposing an
+/// id at or below the tracked family maximum (read from the canonical specs and the
+/// history fragments) is refused with the maximum named.
+#[test]
+fn a_req_id_at_or_below_the_tracked_maximum_is_refused() {
+    let fixture = project("### REQ-cli-090\n\nTracked already.\n", &["src/"]);
+    let refused = fixture.fails(&["change", "ready", ID]);
+    assert!(refused.contains("REQ-cli-067"), "{refused}");
+    assert!(
+        refused.contains("not above the tracked maximum"),
+        "{refused}"
+    );
+    assert!(refused.contains("REQ-cli-090"), "{refused}");
+    assert!(refused.contains("refused:req-id-registry"), "{refused}");
+}
+
+/// REQ-cli-087 (fix-543), TC-cli-req-id-registry-collision AC3: a delta whose new ids
+/// are unique among open changes and above the tracked maximum passes ready unchanged.
+#[test]
+fn unique_above_maximum_ids_pass() {
+    let fixture = project(OLD_REQ, &["src/"]);
+    let base = head(&fixture);
+    fixture.write(
+        ".specsync/changes/other/state.json",
+        &format!(
+            "{{\"state\":\"draft\",\"base_commit\":\"{base}\",\"affected_specs\":[],\"affected_paths\":[],\"no_spec_change\":true,\"selected_artifacts\":[]}}\n"
+        ),
+    );
+    fixture.write(
+        ".specsync/changes/other/deltas/cli.md",
+        "## ADDED\n\n### REQUIREMENT REQ-cli-070\n\nThe other change's own id.\n",
+    );
+    fixture.commit("another change holds a different id");
+    // demo's REQ-cli-067 is unique among the open changes and above the tracked
+    // maximum, so the registry adds nothing to the report.
+    let output = fixture.run(&["change", "ready", ID]);
+    assert!(
+        output.status.success(),
+        "{}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    let stdout = String::from_utf8(output.stdout).unwrap();
+    assert!(stdout.contains("Nothing is missing."), "{stdout}");
+    assert!(!stdout.contains("req-id"), "{stdout}");
+}
