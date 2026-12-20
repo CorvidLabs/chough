@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "attempts": [
+    {
+      "timestamp": 1797726997,
+      "commit": "313496520fd5eaf9fa51aea835a15806778b6b62",
+      "contract_digest": "",
+      "workspace_digest": "",
+      "passed": false,
+      "commands": [],
+      "requirement_ids": [],
+      "refusal": "tasks.md contains incomplete tasks: finish the 7 open tasks in `.specsync/changes/fix-543/tasks.md` (line 8: \"Requirement-ID scanner: parse a change's deltas for new REQ-<family>-NNN; collec...\"; line 9: \"'change ready': refuse on collision / non-increasing allocation, naming the conf...\"; line 10: \"'change new': run the same check before materializing.\"; line 11: \"'checkpoint --close-gate': idempotent already-closed path, exit 0, 'already clos...\"; line 12: \"Red-first tests covering AC1–AC5.\"; and 2 more) and mark each one `[x]`, then re-run `specsync change check fix-543`"
+    },
+    {
+      "timestamp": 1797727358,
+      "commit": "7fae8db102e73307ee5d8bc7dbfd16ef13f7ab42",
+      "contract_digest": "e0f6ffd42fbef0fae06467a12a8cb82f6bc644ab0b1ab712709bf2603d7615b3",
+      "execution_digest": "34bb0bf36e01c2816843f5a43f25ae19787307a803aacbb909b4ff44757bf350",
+      "workspace_digest": "d94a8dda821977c4ddf95a2fd3af05ff587f7f59254f296b666b7c8224e1a035",
+      "passed": true,
+      "commands": [
+        {
+          "command": "specsync check --spec cli --spec history --spec records --spec reporting",
+          "success": true,
+          "exit_code": 0
+        }
+      ],
+      "requirement_ids": [
+        "REQ-cli-050",
+        "REQ-cli-087",
+        "REQ-cli-088"
+      ]
+    }
+  ]
+}
