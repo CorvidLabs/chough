@@ -1,6 +1,6 @@
 ---
 id: fix-543
-state: verifying
+state: archived
 type: feature
 base_commit: 26da0a7811c37e471dc0c35dbab2a8f0984d2af6
 ---

@@ -7,11 +7,11 @@
   "title": "Fix 543",
   "description": "fix 543",
   "kind": "feature",
-  "state": "verifying",
+  "state": "archived",
   "canonical_applied": true,
   "base_commit": "26da0a7811c37e471dc0c35dbab2a8f0984d2af6",
   "created_at": 1797709126,
-  "updated_at": 1797735390,
+  "updated_at": 1797735531,
   "affected_specs": [
     "cli"
   ],
