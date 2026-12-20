@@ -1,16 +1,17 @@
 {
   "schema_version": 1,
-  "workflow_version": 2,
+  "workflow_version": 3,
   "workflow_origin_version": 2,
   "id": "fix-529",
   "slug": "fix-529",
   "title": "Fix 529",
   "description": "fix 529",
   "kind": "bug_fix",
-  "state": "draft",
+  "state": "verifying",
+  "canonical_applied": true,
   "base_commit": "26da0a7811c37e471dc0c35dbab2a8f0984d2af6",
   "created_at": 1797695135,
-  "updated_at": 1797695609,
+  "updated_at": 1797725235,
   "affected_specs": [
     "cli"
   ],
