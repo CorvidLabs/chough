@@ -583,3 +583,81 @@ fn drives_without_holds_is_refused_away_from_its_stage() {
     assert!(refused.contains("refused:gate-holds-unstated"), "{refused}");
     assert_eq!(fixture.read(&file), before);
 }
+
+/// REQ-cli-088 (fix-543), TC-cli-close-gate-idempotent: a repeated `--close-gate`
+/// whose exact text matches a gate the Timeline already shows closed exits 0 with
+/// `already closed by <actor> at <time>`, saving nothing and writing no transition.
+/// A still-open gate closes as today, and a mismatched gate text still errors with
+/// `refused:gate-not-open` (the delta's modified REQ-cli-050).
+#[test]
+fn an_already_closed_gate_accepts_a_repeated_close_exit_zero_with_the_original_actor_and_time() {
+    let fixture = Fixture::new();
+    fixture.configure_human();
+    fixture.init();
+    let file = fixture.session_file();
+    fixture.ok(&["checkpoint", "--awaiting-human", "Scope approval"]);
+    fixture.ok(&close_gate_args("Scope approval"));
+    // The original close's time, as the Timeline's gate-closed entry writes it.
+    let timeline = fixture
+        .read(&file)
+        .split_once("## Timeline")
+        .unwrap()
+        .1
+        .to_string();
+    let entry = timeline
+        .lines()
+        .find(|line| line.contains("· gate-closed ·") && line.contains("Scope approval"))
+        .expect("no gate-closed Timeline entry");
+    let at = entry
+        .trim_start_matches("- ")
+        .split(" · ")
+        .next()
+        .unwrap()
+        .to_string();
+    let before = fixture.read(&file);
+    // The repeated close: exit 0, the already-closed line, and nothing saved.
+    let repeated = fixture.ok_text(&close_gate_args("Scope approval"));
+    assert!(
+        repeated.contains("already closed by SYNTHETIC-human at "),
+        "{repeated}"
+    );
+    assert!(repeated.contains(&at), "{repeated}");
+    assert_eq!(
+        fixture.read(&file),
+        before,
+        "the repeated close changed the record"
+    );
+    // AC5: a still-open gate closes as today; a mismatched text still errors.
+    fixture.ok(&["checkpoint", "--awaiting-human", "Another gate"]);
+    let open_before = fixture.read(&file);
+    fixture.ok(&close_gate_args("Another gate"));
+    assert!(
+        fixture.read(&file) != open_before,
+        "the still-open gate did not close"
+    );
+    let after_open = fixture.read(&file);
+    let refused = fixture.fails(&close_gate_args("Never opened"));
+    assert!(refused.contains("refused:gate-not-open"), "{refused}");
+    assert_eq!(
+        fixture.read(&file),
+        after_open,
+        "the refusal changed the record"
+    );
+}
+
+/// A `checkpoint --close-gate <gate>` command line with the four relay values.
+fn close_gate_args(gate: &str) -> Vec<&str> {
+    vec![
+        "checkpoint",
+        "--close-gate",
+        gate,
+        "--decided-by",
+        "SYNTHETIC-human",
+        "--words",
+        "Approve the scope",
+        "--where",
+        "pi chat test, 2026-12-19",
+        "--recorded-by",
+        "SYNTHETIC-agent",
+    ]
+}

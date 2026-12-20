@@ -289,6 +289,18 @@ pub(super) fn run(root: &Path, command: ChangeCommand) -> Result<i32> {
     }
 }
 
+/// The change ID SpecSync's `change new` JSON reports, when it reports one.
+fn new_change_id(stdout: &[u8]) -> Option<String> {
+    serde_json::from_slice::<serde_json::Value>(stdout)
+        .ok()
+        .and_then(|value| {
+            value
+                .pointer("/change/id")
+                .and_then(|id| id.as_str())
+                .map(String::from)
+        })
+}
+
 /// The change a write step names: the ID argument of `answer` and `check`.
 fn named_change<'a>(step: &str, arguments: &'a [String]) -> Option<&'a str> {
     matches!(step, "answer" | "check")
@@ -339,16 +351,21 @@ fn write(root: &Path, step: &str, arguments: &[String]) -> Result<i32> {
     if let Some(before) = before {
         let _ = crate::direct_writes::after_step(root, before);
     } else if step == "new"
-        && let Some(change) = serde_json::from_slice::<serde_json::Value>(&output.stdout)
-            .ok()
-            .and_then(|value| {
-                value
-                    .pointer("/change/id")
-                    .and_then(|id| id.as_str())
-                    .map(String::from)
-            })
+        && let Some(change) = new_change_id(&output.stdout)
     {
         let _ = crate::direct_writes::created(root, &change);
+    }
+    // REQ-cli-087 (fix-543): a change that already holds deltas when `change new`
+    // succeeds — a resumed or re-created change — is checked against the
+    // requirement-ID registry before its output passes through, so a collision is
+    // named here, before anything materializes. In the usual flow the new change
+    // holds no delta yet, and the check finds nothing to compare.
+    if step == "new"
+        && output.status.success()
+        && let Some(change) = new_change_id(&output.stdout)
+        && let Some(refusal) = crate::ready::req_id_refusal(root, &change)
+    {
+        bail!("{refusal}");
     }
     pass_through(&output.stdout, &output.stderr)?;
     let code = exit_code(output.status.code(), signal(&output.status));

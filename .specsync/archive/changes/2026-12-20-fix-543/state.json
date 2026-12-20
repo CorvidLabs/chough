@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "workflow_version": 3,
+  "workflow_origin_version": 2,
+  "id": "fix-543",
+  "slug": "fix-543",
+  "title": "Fix 543",
+  "description": "fix 543",
+  "kind": "feature",
+  "state": "archived",
+  "canonical_applied": true,
+  "base_commit": "26da0a7811c37e471dc0c35dbab2a8f0984d2af6",
+  "created_at": 1797709126,
+  "updated_at": 1797735531,
+  "affected_specs": [
+    "cli"
+  ],
+  "affected_paths": [
+    "src/ready.rs",
+    "src/change.rs",
+    "src/checkpoint.rs",
+    "tests/",
+    ".chough/cases/",
+    "specs/cli/requirements.md",
+    "specs/cli/cli.spec.md",
+    "changelog.d/"
+  ],
+  "no_spec_change": false,
+  "no_spec_change_rationale": null,
+  "acceptance_criteria": [
+    "chough change ready (or change new) refuses — never silently warns — when a delta's new REQ-cli id is claimed by another open change or is not strictly greater than the tracked family maximum, naming the conflicting change and the colliding id; checkpoint --close-gate on an already-closed gate exits 0 with an explicit already-closed-by message naming the original actor and time, saving nothing; REQ-cli-050 is modified so refused:gate-not-open applies only when no open or already-closed gate has the text"
+  ],
+  "selected_artifacts": [
+    "context",
+    "requirements",
+    "plan",
+    "tasks",
+    "testing",
+    "docs",
+    "design"
+  ],
+  "dependencies": [],
+  "answers": {
+    "architecture_risk": "no",
+    "constraints": "requirement-id comparison covers open changes under .specsync/changes/ and main's max REQ-cli number; close-gate idempotency never re-records a decision and names the prior close (actor + time); no new approval semantics — the fabricated-approval guard is untouched",
+    "public_contract": "no"
+  }
+}

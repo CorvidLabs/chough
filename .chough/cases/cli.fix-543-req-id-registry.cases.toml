@@ -1,0 +1,38 @@
+profile = "chough-testing/1"
+module = "cli"
+
+[[case]]
+id = "TC-cli-req-id-registry-collision"
+title = "A requirement id claimed by another open change, or at or below the tracked maximum, is refused with the conflict named"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["DRIVE-27", "FLOW-24"]
+requirements = ["REQ-cli-087"]
+paths = ["src/ready.rs", "tests/ready.rs", ".chough/cases/cli.fix-543-req-id-registry.cases.toml"]
+environments = ["local-macos-arm64", "local-linux-aarch64", "ci-linux"]
+artifacts = ["test-log"]
+expected = ["the ready test a_req_id_claimed_by_another_open_change_is_refused_with_the_conflict_named passes", "the ready test a_req_id_at_or_below_the_tracked_maximum_is_refused passes", "the ready test unique_above_maximum_ids_pass passes"]
+
+[case.bind]
+adapter = "cargo-test"
+test_target = "ready"
+test = "a_req_id_claimed_by_another_open_change_is_refused_with_the_conflict_named"
+
+[[case]]
+id = "TC-cli-close-gate-idempotent"
+title = "An already-closed gate accepts a repeated close-gate with an already-closed-by line and no record change"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["DRIVE-27", "FLOW-24"]
+requirements = ["REQ-cli-050"]
+paths = ["src/checkpoint.rs", "tests/checkpoint.rs", ".chough/cases/cli.fix-543-req-id-registry.cases.toml"]
+environments = ["local-macos-arm64", "local-linux-aarch64", "ci-linux"]
+artifacts = ["test-log"]
+expected = ["the checkpoint test an_already_closed_gate_accepts_a_repeated_close_exit_zero_with_the_original_actor_and_time passes"]
+
+[case.bind]
+adapter = "cargo-test"
+test_target = "checkpoint"
+test = "an_already_closed_gate_accepts_a_repeated_close_exit_zero_with_the_original_actor_and_time"

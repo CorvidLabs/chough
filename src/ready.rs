@@ -4,7 +4,7 @@
 //! It does not approve, check, or rewrite a tracked file. What the approval would
 //! refuse comes from SpecSync's own dry run of it (#406), not a copy of its rules.
 
-use anyhow::{Context, Result};
+use anyhow::{Context, Result, bail};
 use serde::Deserialize;
 use serde_json::Value;
 use sha2::{Digest, Sha256};
@@ -126,6 +126,12 @@ pub(super) fn run(root: &Path, id: &str) -> Result<i32> {
         return Ok(1);
     }
     let change = load(root, id)?;
+    // REQ-cli-087 (fix-543): the requirement-ID registry refuses a collision before
+    // the report is written, because a collision that reaches approval costs a
+    // re-approval. The check is read-only: it saves nothing either way.
+    if let Some(refusal) = req_id_refusal(root, id) {
+        bail!("{refusal}");
+    }
     let findings = collect(root, &change);
     let mut out = crate::records::Quiet(io::stdout().lock());
     writeln!(out, "chough change ready {}", change.id)?;
@@ -1922,6 +1928,270 @@ fn lcs(left: &[&str], right: &[&str]) -> Vec<Option<usize>> {
         }
     }
     map
+}
+
+/// REQ-cli-087 (fix-543): a new requirement id a change's delta proposes that
+/// collides with another open change's claim, or with the tracked family maximum.
+#[derive(Clone)]
+pub(super) enum ReqIdConflict {
+    /// Another open change's delta claims the same id; the claimant is named.
+    Claimed { id: String, by: String },
+    /// The id is at or below the tracked family maximum; the maximum is named.
+    BelowMaximum { id: String, maximum: String },
+}
+
+impl ReqIdConflict {
+    /// The refusal clause naming the colliding id and its conflict.
+    fn clause(&self) -> String {
+        match self {
+            Self::Claimed { id, by } => {
+                format!("requirement id {id} is already claimed by change {by}")
+            }
+            Self::BelowMaximum { id, maximum } => {
+                format!("requirement id {id} is not above the tracked maximum {maximum}")
+            }
+        }
+    }
+}
+
+/// REQ-cli-087 (fix-543): the cross-change requirement-ID registry. Each new
+/// `REQ-<family>-<NNN>` a change's own deltas propose under `## Added` must be
+/// (a) unclaimed by every other open change's deltas and (b) strictly above the
+/// tracked family maximum read from the canonical specs and the history fragments,
+/// with the change's own Added ids excluded from the maximum, so a materialized
+/// delta still passes. A change that proposes no new requirement ids has nothing
+/// to compare and passes untouched.
+pub(super) fn req_id_conflicts(root: &Path, id: &str) -> Vec<ReqIdConflict> {
+    let own = added_requirement_ids(root, id);
+    if own.is_empty() {
+        return Vec::new();
+    }
+    let claims = open_change_claims(root, id);
+    let families: BTreeSet<String> = own
+        .iter()
+        .filter_map(|token| req_token(token))
+        .map(|(family, _)| family)
+        .collect();
+    let mut maxima: BTreeMap<String, (u64, String)> = BTreeMap::new();
+    for file in spec_files(root) {
+        let Ok(text) = fs::read_to_string(&file) else {
+            continue;
+        };
+        for (family, number, token) in req_tokens(&text) {
+            if !families.contains(&family) || own.contains(&token) {
+                continue;
+            }
+            if maxima.get(&family).is_none_or(|(seen, _)| number > *seen) {
+                maxima.insert(family, (number, token));
+            }
+        }
+    }
+    let mut conflicts = Vec::new();
+    for token in &own {
+        let Some((family, number)) = req_token(token) else {
+            continue;
+        };
+        if let Some(by) = claims.get(token) {
+            conflicts.push(ReqIdConflict::Claimed {
+                id: token.clone(),
+                by: by.clone(),
+            });
+        } else if let Some((maximum, maximum_token)) = maxima.get(&family)
+            && number <= *maximum
+        {
+            conflicts.push(ReqIdConflict::BelowMaximum {
+                id: token.clone(),
+                maximum: maximum_token.clone(),
+            });
+        }
+    }
+    conflicts
+}
+
+/// The refusal [`req_id_conflicts`] writes: every conflict named, and the
+/// renumbering the author must do before approval rather than after.
+pub(super) fn req_id_refusal(root: &Path, id: &str) -> Option<String> {
+    let conflicts = req_id_conflicts(root, id);
+    if conflicts.is_empty() {
+        return None;
+    }
+    let clauses: Vec<String> = conflicts.iter().map(ReqIdConflict::clause).collect();
+    Some(format!(
+        "refused:req-id-registry: {}. Renumber the new requirement ids in .specsync/changes/{}/deltas/ above every open change's claims and the tracked family maximum, so the collision is fixed before approval rather than after, then run `chough change ready {id}` again.",
+        clauses.join("; "),
+        id
+    ))
+}
+
+/// The new requirement ids a change's own deltas propose under `## Added`, as
+/// `REQ-<family>-<NNN>` tokens, sorted and deduplicated. A delta file that cannot
+/// be read or parsed proposes nothing here.
+fn added_requirement_ids(root: &Path, id: &str) -> Vec<String> {
+    let mut ids = Vec::new();
+    for text in delta_texts(root.join(".specsync/changes").join(id).join("deltas")) {
+        let Ok(items) = parse_delta(&text) else {
+            continue;
+        };
+        for item in items {
+            if item.operation == Operation::Added
+                && item.target == Target::Requirement
+                && req_token(&item.key).is_some()
+            {
+                ids.push(item.key.clone());
+            }
+        }
+    }
+    ids.sort();
+    ids.dedup();
+    ids
+}
+
+/// The requirement ids every other open change's deltas claim, by id, naming the
+/// first change (in path order) that claims it. An open change is a folder under
+/// `.specsync/changes/` with a `state.json`; archived changes are history, not
+/// claims. A delta file that cannot be read or parsed claims nothing.
+fn open_change_claims(root: &Path, except: &str) -> BTreeMap<String, String> {
+    let mut claims: BTreeMap<String, String> = BTreeMap::new();
+    let Ok(entries) = fs::read_dir(root.join(".specsync/changes")) else {
+        return claims;
+    };
+    let mut changes: Vec<(String, PathBuf)> = entries
+        .flatten()
+        .map(|entry| {
+            (
+                entry.file_name().to_string_lossy().into_owned(),
+                entry.path(),
+            )
+        })
+        .filter(|(name, path)| {
+            name != except && valid_id(name) && path.is_dir() && path.join("state.json").is_file()
+        })
+        .collect();
+    changes.sort();
+    for (name, path) in changes {
+        for text in delta_texts(path.join("deltas")) {
+            let Ok(items) = parse_delta(&text) else {
+                continue;
+            };
+            for item in items {
+                if item.target == Target::Requirement && req_token(&item.key).is_some() {
+                    claims
+                        .entry(item.key.clone())
+                        .or_insert_with(|| name.clone());
+                }
+            }
+        }
+    }
+    claims
+}
+
+/// Every `.md` file under `dir`, in path order, with its text.
+fn delta_texts(dir: PathBuf) -> impl Iterator<Item = String> {
+    let mut files: Vec<PathBuf> = fs::read_dir(&dir)
+        .map(|entries| {
+            entries
+                .flatten()
+                .map(|entry| entry.path())
+                .filter(|path| path.is_file() && path.extension().is_some_and(|ext| ext == "md"))
+                .collect()
+        })
+        .unwrap_or_default();
+    files.sort();
+    files
+        .into_iter()
+        .filter_map(|path| fs::read_to_string(&path).ok())
+}
+
+/// Every markdown file under the project's specs directory, in path order: the
+/// canonical specs and the history fragments the tracked maximum reads.
+fn spec_files(root: &Path) -> Vec<PathBuf> {
+    let mut files = Vec::new();
+    let mut stack = vec![root.join(specs_dir(root))];
+    while let Some(dir) = stack.pop() {
+        let Ok(entries) = fs::read_dir(&dir) else {
+            continue;
+        };
+        let mut entries: Vec<_> = entries.flatten().collect();
+        entries.sort_by_key(|entry| entry.file_name());
+        for entry in entries {
+            let path = entry.path();
+            if path.is_dir() {
+                stack.push(path);
+            } else if path.extension().is_some_and(|ext| ext == "md") {
+                files.push(path);
+            }
+        }
+    }
+    files.sort();
+    files
+}
+
+/// A `REQ-<family>-<number>` token split into its family and allocation number;
+/// None for anything else, a dotted family included.
+fn req_token(token: &str) -> Option<(String, u64)> {
+    let rest = token.strip_prefix("REQ-")?;
+    let (family, number) = rest.rsplit_once('-')?;
+    if family.is_empty()
+        || !family
+            .chars()
+            .all(|character| character.is_ascii_alphanumeric() || character == '.')
+    {
+        return None;
+    }
+    if number.is_empty() || !number.chars().all(|character| character.is_ascii_digit()) {
+        return None;
+    }
+    Some((family.to_string(), number.parse().ok()?))
+}
+
+/// Every `REQ-<family>-<number>` token in a text, as (family, number, token), in
+/// the order they appear. A token needs a non-token character on each side, so
+/// `REQ-cli-0870` reads as one token and `XREQ-cli-1` as none; a sentence-ending
+/// dot ends a token without being part of it.
+fn req_tokens(text: &str) -> impl Iterator<Item = (String, u64, String)> + '_ {
+    let mut found = Vec::new();
+    let bytes = text.as_bytes();
+    let mut start = 0;
+    while let Some(offset) = text[start..].find("REQ-") {
+        let at = start + offset;
+        start = at + 4;
+        let preceded = at > 0
+            && (bytes[at - 1].is_ascii_alphanumeric()
+                || bytes[at - 1] == b'.'
+                || bytes[at - 1] == b'-');
+        if preceded {
+            continue;
+        }
+        let rest = &text[at + 4..];
+        let family_len = rest
+            .chars()
+            .take_while(|character| character.is_ascii_alphanumeric() || *character == '.')
+            .count();
+        let Some(after_family) = rest[family_len..].strip_prefix('-') else {
+            continue;
+        };
+        let number_len = after_family
+            .chars()
+            .take_while(|character| character.is_ascii_digit())
+            .count();
+        if number_len == 0 {
+            continue;
+        }
+        let token = format!(
+            "REQ-{}-{}",
+            &rest[..family_len],
+            &after_family[..number_len]
+        );
+        let Some((family, number)) = req_token(&token) else {
+            continue;
+        };
+        let continues = after_family[number_len..]
+            .starts_with(|character: char| character.is_ascii_alphanumeric() || character == '-');
+        if !continues {
+            found.push((family, number, token));
+        }
+    }
+    found.into_iter()
 }
 
 #[cfg(test)]
