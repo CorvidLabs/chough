@@ -5,7 +5,7 @@ aliases: [fix-544]
 objective: "Fix chough #544: when a relayed approval's gate close drives the native approve, the session Decisions line reads 'ran specsync change approve <change> as <actor>' — phrasing that reads like a direct native write in the human's name, the exact pattern the rules forbid, which triggered a High reviewer finding and re-confirmation demand. Reword to passthrough phrasing that describes the gate-driven native step and carries the relayed-claim marker adjacency. Cites issue #544 and the fix/524 review finding."
 intent_scope: ""
 modules: []
-stage: intent
+stage: accept
 stage_status: active
 iteration: 1
 callers: []
@@ -61,4 +61,27 @@ Fix chough #544: when a relayed approval's gate close drives the native approve,
     - recorded_by: GLM-5.3-Flash-oQ4e-mtp (hc t27g orchestrator; a relayed claim, not authenticated)
     - native: specsync change approve fix-544-relayed-approval-decisions-read-as-passthrough-not-direct-approve
     - actor: 0xLeif
+  - by: unknown agent (hc t27g)
+- 2026-12-20T17:24:53Z · advance · intent → design ·  ^t-1a7d22
+  - native_change: fix-544-relayed-approval-decisions-read-as-passthrough-not-direct-approve
+  - revision: 88b17f606c266d2c07cf53e78dd1abb5c5c7cb08
+  - by: unknown agent (hc t27g)
+- 2026-12-20T17:24:53Z · advance · design → plan ·  ^t-dca41d
+  - native_change: fix-544-relayed-approval-decisions-read-as-passthrough-not-direct-approve
+  - revision: 88b17f606c266d2c07cf53e78dd1abb5c5c7cb08
+  - by: unknown agent (hc t27g)
+- 2026-12-20T17:24:53Z · advance · plan → build · native:verifying ^t-f9a192
+  - native_change: fix-544-relayed-approval-decisions-read-as-passthrough-not-direct-approve
+  - gate: native:verifying
+  - revision: 88b17f606c266d2c07cf53e78dd1abb5c5c7cb08
+  - by: unknown agent (hc t27g)
+- 2026-12-20T17:24:53Z · advance · build → test · native:verifying ^t-7790d7
+  - native_change: fix-544-relayed-approval-decisions-read-as-passthrough-not-direct-approve
+  - gate: native:verifying
+  - revision: 88b17f606c266d2c07cf53e78dd1abb5c5c7cb08
+  - by: unknown agent (hc t27g)
+- 2026-12-20T17:24:54Z · advance · test → accept · native:verifying ^t-5af240
+  - native_change: fix-544-relayed-approval-decisions-read-as-passthrough-not-direct-approve
+  - gate: native:verifying
+  - revision: 88b17f606c266d2c07cf53e78dd1abb5c5c7cb08
   - by: unknown agent (hc t27g)
