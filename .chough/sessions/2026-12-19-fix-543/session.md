@@ -5,7 +5,7 @@ aliases: [fix-543]
 objective: "Fix 543: requirement-ID registry across open changes + idempotent checkpoint --close-gate"
 intent_scope: cli
 modules: []
-stage: accept
+stage: done
 stage_status: active
 iteration: 1
 callers: []
@@ -21,7 +21,7 @@ bugs: []
 blockers: []
 waiting_on_human: []
 run_consents: []
-next: Continue accept
+next: Continue done
 ---
 # Fix 543: requirement-ID registry across open changes + idempotent checkpoint --close-gate
 
@@ -154,3 +154,19 @@ close-gate?"; the expanded text merges the question with the option
 description. The answer (line 3518, 21:55:00.039Z = 14:55:00.039 MT,
 "Approve as scoped (Recommended)") is unchanged and resolves exactly. Nothing
 rewritten; both earlier entries stand as written.
+- 2026-12-20T03:00:22Z · direct-native-write · accept → accept · fix-543's lifecycle records changed outside Chough: review.json added, review-attempts.json added; state stays verifying ^t-06d055
+  - native_change: fix-543
+  - revision: 1de7454e163a84cb8ed42e1b8a8603ca521174f4
+  - direct_write:
+    - change: fix-543
+    - files:
+      - review.json: added
+      - review-attempts.json: added
+    - before_state: verifying
+    - after_state: verifying
+  - by: unknown agent (hc t1x6)
+- 2026-12-20T03:00:22Z · advance · accept → done · native:archived ^t-474391
+  - native_change: fix-543
+  - gate: native:archived
+  - revision: 1de7454e163a84cb8ed42e1b8a8603ca521174f4
+  - by: unknown agent (hc t1x6)
