@@ -1,0 +1,110 @@
+{
+  "approvals": [
+    {
+      "gate": "definition",
+      "actor": "0xLeif",
+      "timestamp": 1797696367,
+      "digest": "43d28ce91a26cf549b99ed5489d2f6d2a48f431e2c8ce8b63adcd19a3a3c8972",
+      "note": "relayed=pi chat; decided-by=0xLeif; words=I approve whatever you are aligned with on chough and all; where=Leif's batch scope approval, relayed by orc t1x6 in the fix-531-wave1 worker dispatch (hc, 2026-12-19) and quoted in the session objective at .chough/sessions/2026-12-19-fix-531-wave1/session.md; recorded-by=pi-worker; note=Relayed batch scope approval: the words cover work the worker is aligned with; this records the fix-531 definition as that aligned scope. Relayed by orc t1x6, recorded by pi-worker (chough fix-531-wave1 worker, 2026-12-19) through chough change approve. A relayed claim, not authenticated; the session's scope gate was left open for its owner to close.",
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "fix-531",
+        "title": "Fix 531",
+        "description": "fix 531",
+        "kind": "bug_fix",
+        "affected_specs": [
+          "cli"
+        ],
+        "affected_paths": [
+          "changelog.d/2026-12-19-fix-531.md",
+          "docs/cli.md",
+          "fledge.toml",
+          "specs/cli/history/fix-531.md",
+          "specs/cli/requirements.md",
+          "src/change.rs",
+          "src/doctor.rs",
+          "src/main.rs",
+          "tests/audit.rs",
+          "tests/doctor.rs",
+          "tests/next.rs"
+        ],
+        "no_spec_change": false,
+        "no_spec_change_rationale": null,
+        "acceptance_criteria": [
+          "With another change open on the base besides the session's native change, chough change audit runs specsync change audit, keeps its stdout, stderr and exit code unchanged, and appends an attribution block: each finding is labeled with the owning open change's id; a finding owned by a change other than the session's carries a 'not yours' marker and advises waiting for or asking that change's owner instead of editing it from this session; a finding owned by the session's change is marked as this session's and names the chough wrapper command that fixes it; each path of a path-coverage finding is attributed to the open change that declares it, or marked unattributed when none does. chough next and chough doctor give the same attribution for the same findings, chough doctor reporting them as an advisory finding that never fails the run. When no change other than the session's is open, or the audit reports no findings, no attribution lines are added and every command's output and exit code are as before. Tests fail without the change and pass with it: a finding for another open change is labeled not yours with its id, a finding for the session's change is marked as its own, a path-coverage finding splits per declaring change, and a single-change tree's output is unchanged."
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "no",
+          "constraints": "DRIVE-20 (chough wraps SpecSync's agent steps and keeps its own output, refusals and exit codes) constrains the audit wrapper; DRIVE-2 and DRIVE-15 (at most one native status read per command, next answers fast) constrain the extra audit read to the case where another change is open; the relayed_approvals precedent (REQ-cli-055) constrains chough doctor's finding to stay advisory and never exit 1; CLI-4 constrains the suggested fix to name the chough wrapper, not a raw specsync command.",
+          "public_contract": "yes"
+        }
+      },
+      "approved_delta_digests": {
+        "cli": "a67635435a1998bc1060ee1fb85bb0d97b2fc1f78e772d9bb0171778ceea5db3"
+      },
+      "approved_delta_bases": {}
+    },
+    {
+      "gate": "definition",
+      "actor": "0xLeif",
+      "timestamp": 1797706446,
+      "digest": "43d28ce91a26cf549b99ed5489d2f6d2a48f431e2c8ce8b63adcd19a3a3c8972",
+      "note": "Approved by 0xLeif at the Chough gate \"Approve the renumbered delta body (REQ-cli-083→086, mechanical) for fix-531\": \"I approve whatever you are aligned with on chough and all\" (pi chat 01a289c2-aa70-74fc-b05b-36f1490eb102, message 'I approve whatever you are aligned with on chough and all', 2026-12-18 18:52 America/Denver; recorded by GLM-5.3-Flash-oQ4e-mtp (glm53-orchestrator, pi), 2026-12-19; re-approval bound to the mechanically renumbered REQ-cli-086 delta body (ID-only 083->086, wording byte-identical, per the #543 collision resolution: 083=fix-524 senior)). Relayed and recorded by GLM-5.3-Flash-oQ4e-mtp (glm53-orchestrator, pi) at 2026-12-19T18:54:04Z through chough checkpoint --close-gate; a relayed claim, not authenticated.",
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "fix-531",
+        "title": "Fix 531",
+        "description": "fix 531",
+        "kind": "bug_fix",
+        "affected_specs": [
+          "cli"
+        ],
+        "affected_paths": [
+          "changelog.d/2026-12-19-fix-531.md",
+          "docs/cli.md",
+          "fledge.toml",
+          "specs/cli/history/fix-531.md",
+          "specs/cli/requirements.md",
+          "src/change.rs",
+          "src/doctor.rs",
+          "src/main.rs",
+          "tests/audit.rs",
+          "tests/doctor.rs",
+          "tests/next.rs"
+        ],
+        "no_spec_change": false,
+        "no_spec_change_rationale": null,
+        "acceptance_criteria": [
+          "With another change open on the base besides the session's native change, chough change audit runs specsync change audit, keeps its stdout, stderr and exit code unchanged, and appends an attribution block: each finding is labeled with the owning open change's id; a finding owned by a change other than the session's carries a 'not yours' marker and advises waiting for or asking that change's owner instead of editing it from this session; a finding owned by the session's change is marked as this session's and names the chough wrapper command that fixes it; each path of a path-coverage finding is attributed to the open change that declares it, or marked unattributed when none does. chough next and chough doctor give the same attribution for the same findings, chough doctor reporting them as an advisory finding that never fails the run. When no change other than the session's is open, or the audit reports no findings, no attribution lines are added and every command's output and exit code are as before. Tests fail without the change and pass with it: a finding for another open change is labeled not yours with its id, a finding for the session's change is marked as its own, a path-coverage finding splits per declaring change, and a single-change tree's output is unchanged."
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "no",
+          "constraints": "DRIVE-20 (chough wraps SpecSync's agent steps and keeps its own output, refusals and exit codes) constrains the audit wrapper; DRIVE-2 and DRIVE-15 (at most one native status read per command, next answers fast) constrain the extra audit read to the case where another change is open; the relayed_approvals precedent (REQ-cli-055) constrains chough doctor's finding to stay advisory and never exit 1; CLI-4 constrains the suggested fix to name the chough wrapper, not a raw specsync command.",
+          "public_contract": "yes"
+        }
+      },
+      "approved_delta_digests": {
+        "cli": "a057c1aa56c8d51565c1c8caac7ec0115134d05a3e81ebcd6b2e186a78a48e25"
+      },
+      "approved_delta_bases": {},
+      "relayed_by": {
+        "decided_by": "0xLeif",
+        "words": "I approve whatever you are aligned with on chough and all",
+        "where": "pi chat 01a289c2-aa70-74fc-b05b-36f1490eb102, message 'I approve whatever you are aligned with on chough and all', 2026-12-18 18:52 America/Denver; recorded by GLM-5.3-Flash-oQ4e-mtp (glm53-orchestrator, pi), 2026-12-19; re-approval bound to the mechanically renumbered REQ-cli-086 delta body (ID-only 083->086, wording byte-identical, per the #543 collision resolution: 083=fix-524 senior)",
+        "recorded_by": "GLM-5.3-Flash-oQ4e-mtp (glm53-orchestrator, pi)"
+      }
+    },
+    {
+      "gate": "finalization",
+      "actor": "specsync:finalization",
+      "timestamp": 1797718509,
+      "digest": "e88649b38576a5e25610f077afe06fc94e9cd6a9e6bf8438f8ecb167e80f7216",
+      "note": "Same-PR finalization closing digest"
+    }
+  ],
+  "reopenings": []
+}
