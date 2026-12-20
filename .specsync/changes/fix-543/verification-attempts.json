@@ -30,6 +30,26 @@
         "REQ-cli-087",
         "REQ-cli-088"
       ]
+    },
+    {
+      "timestamp": 1797727366,
+      "commit": "d38d2041ab2667bafd423306ef370e540aa4c0cb",
+      "contract_digest": "e0f6ffd42fbef0fae06467a12a8cb82f6bc644ab0b1ab712709bf2603d7615b3",
+      "execution_digest": "34bb0bf36e01c2816843f5a43f25ae19787307a803aacbb909b4ff44757bf350",
+      "workspace_digest": "21c7c4f99170a7e93941590dc5e79f478072b31f6a813682f420c18e71ace823",
+      "passed": true,
+      "commands": [
+        {
+          "command": "specsync check --spec cli --spec history --spec records --spec reporting",
+          "success": true,
+          "exit_code": 0
+        }
+      ],
+      "requirement_ids": [
+        "REQ-cli-050",
+        "REQ-cli-087",
+        "REQ-cli-088"
+      ]
     }
   ]
 }
