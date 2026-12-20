@@ -52,6 +52,55 @@
         "where": "pi chat 01a289c2-aa70-74fc-b05b-36f1490eb102, coordinator interview item 1 (fix-539), 2026-12-19 ~22:33 America/Denver, relayed by t1x6; Leif selected the option himself in his own chat",
         "recorded_by": "GLM-5.3-Flash-oQ4e-mtp (hc t27g orchestrator; a relayed claim, not authenticated)"
       }
+    },
+    {
+      "gate": "definition",
+      "actor": "0xLeif",
+      "timestamp": 1797800306,
+      "digest": "8ac889992a60f960dcaf16d2877feabba6d9c5f7398992b4b7076eb33b23105b",
+      "note": "relayed=pi chat; decided-by=leif; words=ADOPT PROPOSAL (a) — directory form carries evidence/ whole, #488 keep rules within the archived folder, held .md removed pre-move into receipts, screenshots stay beside entries; wording edit = approval refresh (mechanical, disclosed); where=pi chat 01a289c2, ~08:50 MT, answered to t1x6 (hc), relayed via t1x6 hc message; re-approval authorized by the orchestrator dispatch; recorded-by=Qwen4-35B-A3B-oQ6e-mtp (hc t2bw worker; a relayed claim, not authenticated)",
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "fix-539-archive-keeps-session-evidence-and-archives-itself-atomically",
+        "title": "Fix-539: archive keeps session evidence and archives itself atomically",
+        "description": "fix-539: archive keeps session evidence and archives itself atomically",
+        "kind": "feature",
+        "affected_specs": [
+          "cli",
+          "history",
+          "records"
+        ],
+        "affected_paths": [
+          "src/doctor.rs",
+          "src/leaks.rs",
+          "src/main.rs",
+          "src/session_md.rs",
+          "src/sessions.rs",
+          "tests/doctor.rs",
+          "tests/next.rs",
+          "tests/sessions.rs"
+        ],
+        "no_spec_change": false,
+        "no_spec_change_rationale": null,
+        "acceptance_criteria": [
+          "Archiving a session whose directory holds files beyond session.md carries them into the archive (archive/sessions/<id>/...) or refuses naming them, never silently deletes; doctor --fix prints every path it moves or deletes before doing it; an archive move is committed by chough itself in its own commit (or pending-marker) so no third-party auto-commit can capture it as a partial deletion; chough next routes to 'review the pending archive move' before any deletion happens; chough doctor --leaks flags an archived session that left unreferenced files behind"
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "no",
+          "constraints": "The archive stays a plain directory of markdown; the flat .md form remains for session.md-only sessions (KNOW-30 pins the story path; our change adds the directory form beside it). REQ-history-016 and REQ-records-016 texts untouched except where this delta adds. No new formats, no vault copies (KNOW-31/KNOW-33: links, never copies).",
+          "public_contract": "yes"
+        }
+      },
+      "approved_delta_digests": {
+        "cli": "415e618dfbdfe65c525ae49bd4b3bc9d973475a91760c5428308076d6cd9399c",
+        "history": "f711930e2c94dc4c57b2f6e4baf804dafa156599e04170493ad1932a9966bb7d",
+        "records": "064bdb4e42a578ea7063a9c408ce4a64d0f54eedf841beeb99be0b98b42d095b"
+      },
+      "approved_delta_bases": {
+        "history: REQUIREMENT REQ-history-017": "cbf4f1ecd641a512081bfb2b16b4d419022f39313f9317b876332d037c153f67"
+      }
     }
   ],
   "reopenings": []

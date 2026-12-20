@@ -4,7 +4,7 @@ spec: history
 
 # Delta: history
 
-## Added
+## Modified
 
 ### REQUIREMENT REQ-history-017
 

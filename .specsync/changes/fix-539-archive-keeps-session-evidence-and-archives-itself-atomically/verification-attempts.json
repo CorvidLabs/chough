@@ -70,6 +70,26 @@
         "REQ-history-017",
         "REQ-records-017"
       ]
+    },
+    {
+      "timestamp": 1797800378,
+      "commit": "83cd609f76124b493f563fd5cfa28cbce827a186",
+      "contract_digest": "8ac889992a60f960dcaf16d2877feabba6d9c5f7398992b4b7076eb33b23105b",
+      "execution_digest": "98fca00d6c5078b73d8bb4d46b0003151ca3a8ea6bd519da3b17008edea2f3f2",
+      "workspace_digest": "317096497a7fb822741b645548a41d9f83116df5935f06bda71d36b50835f208",
+      "passed": true,
+      "commands": [
+        {
+          "command": "specsync check --spec cli --spec history --spec records",
+          "success": true,
+          "exit_code": 0
+        }
+      ],
+      "requirement_ids": [
+        "REQ-cli-089",
+        "REQ-history-017",
+        "REQ-records-017"
+      ]
     }
   ]
 }
