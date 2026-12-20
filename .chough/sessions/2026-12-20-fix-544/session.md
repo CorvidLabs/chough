@@ -13,10 +13,10 @@ native_change: fix-544-relayed-approval-decisions-read-as-passthrough-not-direct
 pr: ""
 criteria: []
 requirements: []
-cases: []
+cases: [TC-cli-relayed-approval-decision-passthrough-wording]
 design: []
 files: []
-observations: []
+observations: [2026-12-20-tc-cli-relayed-approval-decision-passthrough-wording]
 bugs: []
 blockers: []
 waiting_on_human: []
@@ -36,6 +36,8 @@ Fix chough #544: when a relayed approval's gate close drives the native approve,
 - 0xLeif decided "Scope approval of fix-544 (relayed approval decisions read as passthrough, not direct approve)": "Approve scope (Recommended)" (pi chat 01a289c2-aa70-74fc-b05b-36f1490eb102, coordinator interview item 2 (fix-544), 2026-12-19 ~22:33 America/Denver, relayed by t1x6; Leif selected the option himself in his own chat); recorded by GLM-5.3-Flash-oQ4e-mtp (hc t27g orchestrator; a relayed claim, not authenticated); a relayed claim, not authenticated; ran specsync change approve fix-544-relayed-approval-decisions-read-as-passthrough-not-direct-approve as 0xLeif
 
 ## What was verified
+
+- [Ran cargo test --locked --test checkpoint -- --exact a_gate_driven_native_approval_is_recorded_as_passthrough_with_the_relayed_claim_marker for TC-cli-relayed-approval-decision-passthrough-wording: passed (exit 0, tests run 1).](evidence/2026-12-20-tc-cli-relayed-approval-decision-passthrough-wording.md)
 
 ## Open threads
 

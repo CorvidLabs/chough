@@ -660,4 +660,109 @@ fn close_gate_args(gate: &str) -> Vec<&str> {
         "--recorded-by",
         "SYNTHETIC-agent",
     ]
+/// REQ-cli-090 (chough #544), TC-cli-relayed-approval-decision-passthrough-wording:
+/// when a relayed approval's gate close drives the native approve, the sentence
+/// chough writes into the session's Decisions and why describes the passthrough —
+/// `native approval driven by the gate close as <actor>`, with the relayed-claim
+/// marker adjacent — and never the old `ran specsync change approve <change> as
+/// <actor>` form, which read as an agent running an approve command in the human's
+/// name. The close's `--json` report and the JSON session view carry the same
+/// sentence. A session recorded before this change keeps its recorded sentence:
+/// records are append-only and are never rewritten.
+#[test]
+fn a_gate_driven_native_approval_is_recorded_as_passthrough_with_the_relayed_claim_marker() {
+    const ID: &str = "human-change";
+    const SCOPE: &str = "Scope approval";
+    const NEW: &str = "native approval driven by the gate close as SYNTHETIC-actor (relayed: human words quoted above, recorded by SYNTHETIC-agent; a relayed claim, not authenticated)";
+    const OLD: &str = "ran specsync change approve human-change as SYNTHETIC-actor";
+
+    let fixture = Fixture::new();
+    fixture.stubs();
+    fixture.native("approved");
+    fixture.init();
+    fixture.ok(&["checkpoint", "--native-change", ID]);
+    fixture.write(
+        ".chough/local/identity.toml",
+        "[[human]]\nname = \"SYNTHETIC Person\"\naliases = [\"SYNTHETIC-human\"]\nspecsync_actor = \"SYNTHETIC-actor\"\n",
+    );
+    fixture.ok(&["checkpoint", "--awaiting-human", SCOPE, "--holds", "plan"]);
+    let file = fixture.session_file();
+
+    let closed = fixture.ok(&[
+        "checkpoint",
+        "--close-gate",
+        SCOPE,
+        "--decided-by",
+        "SYNTHETIC-human",
+        "--words",
+        "yes, go",
+        "--where",
+        "SYNTHETIC chat, 2026-11-11",
+        "--recorded-by",
+        "SYNTHETIC-agent",
+    ]);
+
+    // The decision written into the session names the passthrough, and the old form
+    // appears nowhere in the session.
+    let decisions = fixture.checkpoint()["decisions"]
+        .as_array()
+        .unwrap()
+        .clone();
+    let decision = decisions.last().unwrap().as_str().unwrap().to_string();
+    assert!(decision.ends_with(&format!("; {NEW}")), "{decision}");
+    let session = fixture.read(&file);
+    assert!(
+        !session.contains("ran specsync change approve"),
+        "the old form survived into the session: {session}"
+    );
+
+    // The close's --json report and the JSON session view carry the same sentence.
+    assert_eq!(
+        closed["relayed_decision"]["native_step"]["ran"], NEW,
+        "{closed:#}"
+    );
+    assert!(
+        decisions
+            .iter()
+            .any(|entry| entry.as_str().unwrap().ends_with(NEW)),
+        "{decisions:?}"
+    );
+
+    // A session recorded before this change keeps its recorded sentence: plant the
+    // old form where the close wrote the new one, as a pre-change record holds it.
+    let planted = session.replace(NEW, OLD);
+    assert_ne!(planted, session, "the new sentence was not in the session");
+    fixture.write(&file, &planted);
+    let before = std::fs::read(fixture.root().join(&file)).unwrap();
+    for view in [
+        vec!["checkpoint"],
+        vec!["next"],
+        vec!["context"],
+        vec!["status"],
+    ] {
+        fixture.ok_text(&view);
+    }
+    assert_eq!(
+        std::fs::read(fixture.root().join(&file)).unwrap(),
+        before,
+        "a reader rewrote the pre-change record"
+    );
+    // A later save appends its own entries and keeps the recorded decision verbatim:
+    // it never rewrites the sentence a prior build recorded.
+    fixture.ok(&[
+        "checkpoint",
+        "--awaiting-human",
+        "Second gate",
+        "--holds",
+        "design",
+    ]);
+    let after = fixture.read(&file);
+    assert!(
+        after.contains(OLD),
+        "the pre-change decision was rewritten: {after}"
+    );
+    assert!(
+        !after.contains(NEW),
+        "the pre-change record gained the new sentence: {after}"
+    );
 }

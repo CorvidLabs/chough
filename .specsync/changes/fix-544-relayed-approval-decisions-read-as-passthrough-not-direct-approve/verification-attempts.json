@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "attempts": [
+    {
+      "timestamp": 1797746531,
+      "commit": "77f677d8125cb8274ce017fcd40dd0cafe759fdd",
+      "contract_digest": "",
+      "workspace_digest": "",
+      "passed": false,
+      "commands": [],
+      "requirement_ids": [],
+      "refusal": "tasks.md contains incomplete tasks: finish the 4 open tasks in `.specsync/changes/fix-544-relayed-approval-decisions-read-as-passthrough-not-direct-approve/tasks.md` (line 8: \"Find the sentence construction in src/checkpoint.rs (native step recording into ...\"; line 9: \"Reword to the passthrough form; keep --json parity.\"; line 10: \"Red-first test in tests/checkpoint.rs bound in the cases file.\"; line 11: \"Green lane: cargo test --locked (checkpoint lane), fmt, chough cases check, chan...\") and mark each one `[x]`, then re-run `specsync change check fix-544-relayed-approval-decisions-read-as-passthrough-not-direct-approve`"
+    }
+  ]
+}

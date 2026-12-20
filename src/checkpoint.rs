@@ -1235,6 +1235,17 @@ pub(super) fn decision_text(
     text
 }
 
+/// The sentence a gate-driven native approval's decision names the step by
+/// (REQ-cli-090, #544): the passthrough the gate close drove (REQ-cli-071), with the
+/// relayed-claim marker adjacent. It never reads as an agent running
+/// `specsync change approve` as the human — the old `ran specsync change approve
+/// <change> as <actor>` form the rules forbid; the mechanism is untouched.
+fn passthrough_approval(actor: &str, recorder: &str) -> String {
+    format!(
+        "native approval driven by the gate close as {actor} (relayed: human words quoted above, recorded by {recorder}; a relayed claim, not authenticated)"
+    )
+}
+
 /// Check the four relay values for leaks, or redact them under `--redact`, before
 /// anything runs (REQ-cli-050, REQ-records-006); returns how many were redacted.
 pub(super) fn guard_relay(relay: &mut stage::RelayedBy) -> Result<usize> {
@@ -1346,7 +1357,13 @@ pub(super) fn native_step_for(
             relay: relay.into(),
         },
     };
-    let summary = step.summary(&change, &human);
+    // REQ-cli-090 (#544): the approval's sentence describes the passthrough the gate
+    // close drove, never an agent running an approve command as the human; the review's
+    // sentence keeps the step summary.
+    let summary = match &step {
+        Step::Approve { .. } => passthrough_approval(&human.specsync_actor, &relay.recorded_by),
+        Step::Review { .. } => step.summary(&change, &human),
+    };
     Ok((
         Some(NativeStep {
             change,
@@ -1375,7 +1392,15 @@ pub(super) fn run_native_step(root: &Path, native: &NativeStep) -> Result<serde_
     let _ = std::io::stderr().write_all(&ran.stdout);
     let _ = std::io::stderr().write_all(&ran.stderr);
     Ok(json!({
-        "ran": native.step.summary(&native.change, &native.human),
+        // REQ-cli-090 (#544): the report carries the same passthrough sentence the
+        // decision writes.
+        "ran": match &native.step {
+            crate::humans::Step::Approve { relay, .. } => passthrough_approval(
+                &native.human.specsync_actor,
+                &relay.recorded_by,
+            ),
+            other => other.summary(&native.change, &native.human),
+        },
         "human": native.human.name,
         "specsync_actor": native.human.specsync_actor,
         "exit_code": ran.code,
