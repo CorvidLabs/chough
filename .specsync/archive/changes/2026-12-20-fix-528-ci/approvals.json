@@ -40,6 +40,13 @@
         "where": "pi chat 01a289c2-aa70-74fc-b05b-36f1490eb102, 2026-12-19 ~21:10 America/Denver, t1x6 interview ('Chough fix-528-ci (PR #548's CI blocker) — approve the scope so it ships?') relayed to session 2026-12-20-fix-528-ci",
         "recorded_by": "GLM-5.3-Flash-oQ4e-mtp (glm53-orchestrator, pi)"
       }
+    },
+    {
+      "gate": "finalization",
+      "actor": "specsync:finalization",
+      "timestamp": 1797742162,
+      "digest": "d5f1e18b6191cb2d504486a7084f0307d0284f55fe6456800a81f76cd23a6e92",
+      "note": "Same-PR finalization closing digest"
     }
   ],
   "reopenings": []
