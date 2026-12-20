@@ -1196,6 +1196,9 @@ fn moved_paths(moved: &[(String, String)]) -> Vec<serde_json::Value> {
 /// What archiving a session wrote and left.
 struct Archived {
     story: String,
+    /// The files the archive step kept rather than removed: the entries the story does
+    /// not hold (#488) and every file HEAD does not hold (REQ-records-012), each at its
+    /// path in the session folder — the moved ones rest at their `moved` path.
     kept: Vec<String>,
     /// REQ-history-017: each path the directory-form move carried, from its session
     /// folder to the archive.
@@ -1206,13 +1209,19 @@ struct Archived {
 
 /// Archive open session `id`, whose checkpoint is `session`, with `outcome` (`done` or
 /// `closed-without-done`): write its story by create-new and read it back, then — per
-/// REQ-history-017 (chough #539 C1) — carry or flatten the session folder. A directory
-/// holding only `session.md` flattens to the story file as today, each file removed only
-/// when its exact bytes are committed at HEAD (REQ-records-012); a directory holding any
-/// other regular file moves whole to `.chough/archive/sessions/<id>/`, every record
-/// carried byte-for-byte, one line per moved path, and the step records itself in its own
-/// commit or a pending marker (chough #539 C2.1). A refusal saves nothing and names the
-/// blocking paths. Clears the pointer when it names `id`.
+/// REQ-history-017 (chough #539 C1, as reconciled) — carry or flatten the session folder.
+/// A directory holding only `session.md` flattens to the story file as today, each file
+/// removed only when its exact bytes are committed at HEAD (REQ-records-012). A directory
+/// holding any other regular file keeps the flat story and then: every evidence entry the
+/// story's receipts hold is ingested into it and, with its bytes committed at HEAD
+/// (REQ-records-012), its file removed before anything moves; the rest of the directory
+/// that HEAD holds moves whole to `.chough/archive/sessions/<id>/`, every record carried
+/// byte-for-byte at its relative path — a screenshot stays beside the entry it belongs to
+/// under the moved folder, never beside the story — one line per moved path; and the #488
+/// keep rules apply: the unheld entries and every file HEAD does not hold are kept and
+/// reported, nothing dropped. The step records itself in its own commit or a pending
+/// marker (chough #539 C2.1). A refusal saves nothing and names the blocking paths.
+/// Clears the pointer when it names `id`.
 fn archive(root: &Path, id: &str, session: &Checkpoint, outcome: &str) -> Result<Archived> {
     let story = archive_file(id);
     ensure!(
@@ -1365,10 +1374,16 @@ fn archive(root: &Path, id: &str, session: &Checkpoint, outcome: &str) -> Result
             pending: None,
         });
     }
-    // The directory form: the story is written beside the move, then the whole session
-    // directory moves into the archive — one line per moved path — and the step records
-    // itself: its own commit holding exactly the move, or a pending marker when
-    // committing is not possible (REQ-history-017, chough #539 C2.1).
+    // The directory form (the reconciled REQ-history-017): the story is written flat
+    // below; every evidence entry the story's receipts hold is ingested into it and,
+    // with its bytes committed at HEAD (REQ-records-012), its file removed before
+    // anything moves; the rest of the directory that HEAD holds moves whole to the
+    // archive — one line per moved path, a screenshot staying beside the entry it
+    // belongs to under the moved folder — and the #488 keep rules apply: the unheld
+    // entries and every file HEAD does not hold are kept and reported, nothing dropped.
+    // The step then records itself: its own commit holding exactly the move and the
+    // ingested removals, or a pending marker when committing is not possible
+    // (REQ-history-017, chough #539 C2.1).
     ensure!(
         write_new_bounded(root, &story, &text, RecordKind::Story.bound())?,
         "{story} already exists; archiving never replaces a file"
@@ -1382,21 +1397,54 @@ fn archive(root: &Path, id: &str, session: &Checkpoint, outcome: &str) -> Result
     if crate::leaks::redacting() && redacted > 0 {
         eprintln!("chough: redacted {redacted} value(s) in the archived story {story} (--redact)");
     }
+    // The story's receipts hold every readable top-level entry; what they do not hold —
+    // an entry that cannot be read, or one they no longer match — is unheld and kept
+    // (#488, REQ-history-012).
+    let unheld = unheld_files(root, id)?;
+    let evidence_prefix = format!("{folder}/evidence/");
+    let mut removed = vec![];
+    for file in &files {
+        let Some(name) = file.strip_prefix(&evidence_prefix) else {
+            continue;
+        };
+        if name.contains('/') || !name.ends_with(".md") || os_metadata(file) {
+            continue;
+        }
+        // Held: its receipt is one the story holds. Removed only with its bytes
+        // committed at HEAD (REQ-records-012); an uncommitted held entry is kept and
+        // stays in the folder, reported (#488).
+        if unheld.contains(file) || !committed_at_head(root, file) {
+            continue;
+        }
+        eprintln!("chough: deleted {file}");
+        fs::remove_file(local_path(root, file)?).with_context(|| format!("removing {file}"))?;
+        removed.push(file.clone());
+    }
     let target = format!("{ARCHIVE}/{id}");
     let mut moved: Vec<(String, String)> = vec![];
     for file in &files {
+        if removed.contains(file) {
+            continue;
+        }
+        // REQ-records-012: a file whose bytes HEAD does not hold never leaves its
+        // folder — it stays and is reported kept below; only what HEAD holds moves.
+        if !committed_at_head(root, file) {
+            continue;
+        }
         let relative = file
             .strip_prefix(&format!("{folder}/"))
             .unwrap_or(file.as_str());
         let to = format!("{target}/{relative}");
         if let Err(error) = move_into_archive(root, file, &to) {
             // The step is atomic or it saves nothing: a move that fails part-way is
-            // rolled back, story and target folder included.
+            // rolled back — the moved paths renamed home, the ingested entries
+            // restored from HEAD, the story and the target folder removed.
             for (from, to) in moved.iter().rev() {
                 if let (Ok(from), Ok(to)) = (local_path(root, from), local_path(root, to)) {
                     let _ = fs::rename(to, from);
                 }
             }
+            restore_committed(root, &removed);
             if let Ok(target) = local_path(root, &target) {
                 let _ = fs::remove_dir_all(target);
             }
@@ -1411,8 +1459,29 @@ fn archive(root: &Path, id: &str, session: &Checkpoint, outcome: &str) -> Result
         moved.push((file.clone(), to));
     }
     remove_empty_dirs(&local_path(root, &folder)?);
-    let pending = match self_record(root, id, &story, &moved) {
+    // The #488 keep rules, reported: the unheld entries and every file HEAD does not
+    // hold are kept — the moved ones at their `moved` path, the rest in place — each
+    // listed once, and nothing is dropped. A file that moved was committed at HEAD by
+    // construction, so only the unheld moved files and the files that stayed (HEAD
+    // holds nothing of them) are kept.
+    let mut kept: Vec<String> = files
+        .iter()
+        .filter(|file| {
+            !removed.contains(file)
+                && (unheld.contains(file) || !moved.iter().any(|(from, _)| from == file.as_str()))
+        })
+        .cloned()
+        .collect();
+    kept.sort();
+    kept.dedup();
+    let pending = match self_record(root, id, &story, &moved, &removed) {
         Ok(()) => None,
+        // A pending marker names a move that could not be committed, so a review sees it
+        // before any deletion. Where nothing moved and nothing was removed — the story is
+        // the only record and the folder was left in place — there is no pending move to
+        // review, so no marker is written: the story simply goes uncommitted where no
+        // repository exists to commit it (REQ-history-017; the marker names the move).
+        Err(_) if moved.is_empty() && removed.is_empty() => None,
         Err(_) => {
             let marker = pending_marker_file(id);
             write_pending_marker(root, id, &story, &moved)?;
@@ -1425,10 +1494,28 @@ fn archive(root: &Path, id: &str, session: &Checkpoint, outcome: &str) -> Result
     unpin(root);
     Ok(Archived {
         story,
-        kept: vec![],
+        kept,
         moved,
         pending,
     })
+}
+
+/// Restore the files the archive step removed from HEAD, best-effort, when a move that
+/// followed the removals fails: each was committed at HEAD, so Git holds its bytes
+/// (REQ-records-012; the step is atomic or it saves nothing).
+fn restore_committed(root: &Path, removed: &[String]) {
+    if removed.is_empty() {
+        return;
+    }
+    let mut command = std::process::Command::new("git");
+    command
+        .arg("-C")
+        .arg(root)
+        .arg("checkout")
+        .arg("HEAD")
+        .arg("--")
+        .args(removed);
+    let _ = crate::records::run_owned(&mut command, None);
 }
 
 /// Move one file of a session directory into the archive directory, creating the parent
@@ -1443,11 +1530,17 @@ fn move_into_archive(root: &Path, from: &str, to: &str) -> Result<()> {
 }
 
 /// REQ-history-017 (chough #539 C2.1): the archive step records itself — chough's own
-/// single commit staging exactly the move, the story and the moved paths, and never an
-/// unrelated dirty file. Returns `Err` when committing is not possible — no repository
-/// of this project, an index holding other changes, a Git that refuses — and the caller
-/// writes the pending marker instead.
-fn self_record(root: &Path, id: &str, story: &str, moved: &[(String, String)]) -> Result<()> {
+/// single commit staging exactly the move, the story, the moved paths and the ingested
+/// removals, and never an unrelated dirty file. Returns `Err` when committing is not
+/// possible — no repository of this project, an index holding other changes, a Git that
+/// refuses — and the caller writes the pending marker instead.
+fn self_record(
+    root: &Path,
+    id: &str,
+    story: &str,
+    moved: &[(String, String)],
+    removed: &[String],
+) -> Result<()> {
     let git = |arguments: &[&str]| {
         let mut command = std::process::Command::new("git");
         command.arg("-C").arg(root).args(arguments);
@@ -1476,6 +1569,9 @@ fn self_record(root: &Path, id: &str, story: &str, moved: &[(String, String)]) -
             paths.push(from.clone());
         }
     }
+    // The ingested removals are part of the move's record: each file's bytes live in
+    // HEAD and in the story now, and the commit stages its deletion.
+    paths.extend(removed.iter().cloned());
     let added = {
         let mut command = std::process::Command::new("git");
         command

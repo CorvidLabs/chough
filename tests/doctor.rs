@@ -2556,6 +2556,14 @@ fn doctor_fix_lists_every_path_it_moves_or_deletes_before_acting() {
     let id = fixture.active_id();
     let entry = evidence_entry(&fixture, "SYNTHETIC check the finish removes");
     fixture.commit("a session with one entry");
+    // The entry's bytes before the close ingests and removes it: a leftover a past
+    // archive left in the session folder is written back from these after the close.
+    let entry_bytes = std::fs::read(
+        fixture
+            .root()
+            .join(format!(".chough/sessions/{id}/evidence/{entry}.md")),
+    )
+    .unwrap();
     fixture.ok(&[
         "session",
         "close",
@@ -2573,13 +2581,7 @@ fn doctor_fix_lists_every_path_it_moves_or_deletes_before_acting() {
             .join(format!(".chough/sessions/{id}/evidence")),
     )
     .unwrap();
-    std::fs::copy(
-        fixture
-            .root()
-            .join(format!(".chough/archive/sessions/{id}/evidence/{entry}.md")),
-        fixture.root().join(&leftover),
-    )
-    .unwrap();
+    std::fs::write(fixture.root().join(&leftover), &entry_bytes).unwrap();
     fixture.commit("a leftover, as an earlier release left it");
 
     let output = fixture.run(&["doctor", "--fix"]);
@@ -2620,7 +2622,13 @@ fn next_routes_a_pending_archive_move_to_review_before_any_deletion() {
     fixture.init();
     fixture.commit("start");
     let id = fixture.active_id();
-    let entry = evidence_entry(&fixture, "SYNTHETIC check the move must review");
+    // A held evidence entry the close ingests and removes, plus a committed record beyond
+    // it: the held entry is ingested, so the note is the file the move carries and the
+    // pending marker must name.
+    evidence_entry(&fixture, "SYNTHETIC check the move must review");
+    let note = format!(".chough/sessions/{id}/notes.md");
+    fixture.write(&note, "SYNTHETIC a note beyond session.md\n");
+    fixture.commit("a session with a note beyond session.md");
     fixture.write("staged.txt", "SYNTHETIC staged work\n");
     fixture.git(&["add", "--", "staged.txt"]);
     fixture.ok(&[
@@ -2640,9 +2648,7 @@ fn next_routes_a_pending_archive_move_to_review_before_any_deletion() {
     // The pending move is routed to review, naming the marker and the moved paths.
     assert!(shown.contains(&marker), "{shown}");
     assert!(
-        shown.contains(&format!(
-            ".chough/archive/sessions/{id}/evidence/{entry}.md"
-        )),
+        shown.contains(&format!(".chough/archive/sessions/{id}/notes.md")),
         "{shown}"
     );
     assert!(shown.contains("Review the pending archive move"), "{shown}");
