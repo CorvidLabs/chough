@@ -28,6 +28,24 @@
       "requirement_ids": [
         "REQ-cli-090"
       ]
+    },
+    {
+      "timestamp": 1797746609,
+      "commit": "3d8563951ff109551e9948f02770b4c1a9d08ee6",
+      "contract_digest": "82814ad85ad85bc50fcb8256dc7e5f98144abdf60e0becca1c04c55f83abfcc2",
+      "execution_digest": "876bd16d91e4d019a9727ec59e52e7c8ebfbd84cd6406bae7533bf8ea2bd837f",
+      "workspace_digest": "1eeed55549b936808d1a45b7fd40f877ae131d44e6f89d55eae8cc20253cc66f",
+      "passed": true,
+      "commands": [
+        {
+          "command": "specsync check --spec cli",
+          "success": true,
+          "exit_code": 0
+        }
+      ],
+      "requirement_ids": [
+        "REQ-cli-090"
+      ]
     }
   ]
 }
