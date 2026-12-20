@@ -350,13 +350,17 @@ fn write(root: &Path, step: &str, arguments: &[String]) -> Result<i32> {
         if matches!(step, "new" | "answer") {
             teach_next(step, arguments, &output.stdout);
         } else {
-            teach_wrapped(&output.stdout);
+            teach_wrapped(&output.stdout, &output.stderr);
         }
         if step == "check"
             && let Some(change) = named_change(step, arguments)
         {
             say_lag(root, change);
         }
+    } else {
+        // #530: a refused step's stderr carries the re-run hint ("... then re-run
+        // specsync change check <id>"); annotate it too, on every exit.
+        teach_wrapped(&output.stdout, &output.stderr);
     }
     Ok(code)
 }
@@ -592,19 +596,32 @@ fn teach_next(step: &str, arguments: &[String], stdout: &[u8]) {
     let _ = err.flush();
 }
 
-/// #476 / DRIVE-21: when a native document hands off with a raw `specsync change
-/// answer` or `specsync change approve` command, Chough annotates it on stderr with the
-/// chough-native command, so an agent following the last name it reads still runs the
-/// step whose records land in Chough's gates. Stdout stays SpecSync's bytes, and a
+/// #476 / DRIVE-21: when a native document hands off with a raw `specsync change`
+/// command for a wrapped step, Chough annotates it on stderr with the chough-native
+/// command, so an agent following the last name it reads still runs the step whose
+/// records land in Chough's gates. #530 widens the net to the `check`, `ship` and
+/// `new` steps the audit found still named raw, and to refused steps, whose stderr
+/// carries the re-run hint; `ship-status` is an unwrapped step with no chough
+/// wrapper and is never labeled as `ship`. Stdout stays SpecSync's bytes, and a
 /// document naming no native handoff is annotated with nothing.
-fn teach_wrapped(stdout: &[u8]) {
-    let text = String::from_utf8_lossy(stdout);
+fn teach_wrapped(stdout: &[u8], stderr: &[u8]) {
+    let mut text = String::from_utf8_lossy(stdout).into_owned();
+    text.push_str(&String::from_utf8_lossy(stderr));
     let mut steps = Vec::new();
-    if text.contains("specsync change answer") {
+    if names_native_step(&text, "answer") {
         steps.push("answer with `chough change answer <id> <question> \"<answer>\"`");
     }
-    if text.contains("specsync change approve") {
+    if names_native_step(&text, "approve") {
         steps.push("approve with `chough change approve <id> --actor <who> --words \"<words>\" --where <citation> --recorded-by <who>`");
+    }
+    if names_native_step(&text, "check") {
+        steps.push("check with `chough change check <id>`");
+    }
+    if names_native_step(&text, "ship") {
+        steps.push("ship with `chough change ship <id> --close-gate \"<gate>\"`");
+    }
+    if names_native_step(&text, "new") {
+        steps.push("open the change with `chough change new \"<summary>\" ...`");
     }
     if steps.is_empty() {
         return;
@@ -612,10 +629,34 @@ fn teach_wrapped(stdout: &[u8]) {
     let mut err = crate::records::Quiet(io::stderr().lock());
     let _ = writeln!(
         err,
-        "Next: the output above names `specsync change` commands; {} so the decision is recorded through Chough's gates.",
+        "Next: the output above names `specsync change` commands; {} so the records land in Chough's gates.",
         steps.join(", and ")
     );
     let _ = err.flush();
+}
+
+/// Whether `text` names the native step `specsync change <step>` at a word boundary.
+/// `ship` never counts the separate unwrapped `ship-status` step (#530): Chough has
+/// no `change ship-status` wrapper, so naming it must not draw a `ship` annotation.
+/// The boundary test admits a hyphen, so a hypothetical future hyphenated step (say
+/// `check-foo`) would draw its prefix step's annotation; no such step exists today
+/// (#530 reviewer note).
+fn names_native_step(text: &str, step: &str) -> bool {
+    let needle = format!("specsync change {step}");
+    let mut from = 0;
+    while let Some(at) = text[from..].find(&needle) {
+        let end = from + at + needle.len();
+        let boundary = match text[end..].chars().next() {
+            None => true,
+            Some(c) => !c.is_ascii_alphanumeric(),
+        };
+        let unwrapped = step == "ship" && text[end..].starts_with("-status");
+        if boundary && !unwrapped {
+            return true;
+        }
+        from = end;
+    }
+    false
 }
 
 /// The status read, within the native read bound.
@@ -645,9 +686,8 @@ fn status(root: &Path, arguments: &[String], rerun: &str) -> Result<i32> {
     let stdout = with_approval_basis(&output.stdout);
     pass_through(&stdout, &output.stderr)?;
     let code = exit_code(output.exit_code, output.signal);
-    if code == 0 {
-        teach_wrapped(&stdout);
-    }
+    // #530: annotate on every exit; a refused status can carry the same raw handoffs.
+    teach_wrapped(&stdout, &output.stderr);
     Ok(code)
 }
 

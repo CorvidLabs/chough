@@ -1145,6 +1145,58 @@ fn ready_rewrites_specsync_answer_and_approve_in_ownership_and_constraints_findi
     );
 }
 
+/// #530 (DRIVE-21): `chough change ready` rewrites `specsync change check`, `new`
+/// and a full-prefix `ship` in dry-run findings and Fix lines to the chough
+/// wrappers, and leaves the unwrapped `specsync change ship-status` step alone.
+#[test]
+fn ready_rewrites_check_new_and_ship_and_leaves_ship_status_alone() {
+    let fixture = project(OLD_REQ, &["src/"]);
+    let dry_run = serde_json::json!({
+        "id": ID,
+        "dry_run": true,
+        "would_approve": false,
+        "checks": [
+            {
+                "check": "coverage",
+                "result": "refused",
+                "message": "REQ-cli-001 has no case; cover them: specsync change new \"add cases\"",
+                "fix": "cover them: specsync change new \"add cases\""
+            },
+            {
+                "check": "verification",
+                "result": "refused",
+                "message": "run `specsync change check demo --commit`, then read `specsync change ship-status demo`",
+                "fix": "specsync change check demo --commit && specsync change ship demo --close-gate Review && specsync change ship-status demo"
+            }
+        ]
+    })
+    .to_string();
+    fixture.write(&format!(".specsync/changes/{ID}/dry-run.json"), &dry_run);
+    let output = fixture.run(&["change", "ready", ID]);
+    let stdout = String::from_utf8(output.stdout).unwrap();
+    let stderr = String::from_utf8(output.stderr).unwrap();
+    assert_eq!(output.status.code(), Some(1), "{stdout}{stderr}");
+    assert!(!stdout.contains("specsync change check"), "{stdout}");
+    assert!(!stdout.contains("specsync change new"), "{stdout}");
+    assert!(!stdout.contains("specsync change ship "), "{stdout}");
+    assert!(
+        stdout.contains("chough change check demo --commit"),
+        "{stdout}"
+    );
+    assert!(stdout.contains("chough change new"), "{stdout}");
+    assert!(
+        stdout.contains("chough change ship demo --close-gate Review"),
+        "{stdout}"
+    );
+    // ship-status is the unwrapped step: it stays as SpecSync named it, never
+    // wearing a chough wrapper that does not exist.
+    assert!(
+        stdout.contains("specsync change ship-status demo"),
+        "{stdout}"
+    );
+    assert!(!stdout.contains("chough change ship-status"), "{stdout}");
+}
+
 /// #509: `chough change answer <id> affected_paths <value>` notes on stderr when
 /// replacing existing declared paths, warns when none of the supplied paths exist on
 /// disk and none were previously declared, and leaves stdout and exit code unchanged.

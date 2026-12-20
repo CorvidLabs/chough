@@ -1,0 +1,22 @@
+{
+  "schema_version": 2,
+  "change_id": "fix-530-and-532",
+  "reviewer": "0xLeif",
+  "provenance": {
+    "schema_version": 1,
+    "provider": "github_actions_check",
+    "required_check": "SpecSync scoped review"
+  },
+  "verdict": "pass",
+  "implementation_commit": "c2ce92e2737b5d41c848dbd1ecfadb3bf562cbbb",
+  "contract_digest": "1a167bf640a489c86a73579bc231b2eb6c876ecc65ceafd241e5faf754d9b88f",
+  "execution_digest": "2b51054fbb79e421dfd96e0f0b41d6169ce888046c4a84d7cfacca1daf570a73",
+  "workspace_digest": "33406acffb00502f19d86c00cb3cff0ec80da233c09e7f28b2fa66244c808b86",
+  "timestamp": 1797718280,
+  "relayed_by": {
+    "decided_by": "0xLeif",
+    "words": "I approve all",
+    "where": "pi chat 01a289c2-aa70-74fc-b05b-36f1490eb102, 2026-12-19 14:46 America/Denver — Leif's 'I approve all' on the hub digest blockers item 1 (wave-1 chough ship call); duplicate review gate (coordinator re-open error) closed on his approval",
+    "recorded_by": "GLM-5.3-Flash-oQ4e-mtp (glm53-orchestrator, pi)"
+  }
+}

@@ -225,6 +225,11 @@ fn specsync_output_and_exit_code_pass_through_byte_for_byte() {
     // This stub's stdout holds no change id, so `new` names the placeholder.
     let next_new = "Next: Record this change with `chough checkpoint --native-change <id>`, answer questions with `chough change answer <id> <question> \"<answer>\"`, then run `chough change ready <id>`. For a human scope decision use `chough checkpoint --awaiting-human \"Approve the scope of <id>\" --drives approve`; on an authorized self-driven run, record your own actor.\n";
     let next_answer = "Next: Answer remaining questions with `chough change answer free-shipping <question> \"<answer>\"` or run `chough change ready free-shipping`. For a human scope decision use `chough checkpoint --awaiting-human \"Approve the scope of free-shipping\" --drives approve`; on an authorized self-driven run, record your own actor.\n";
+    // #530 (DRIVE-21): the wrapped-step annotation runs on every exit for check and
+    // status, and on a refused new/answer; this stub's stderr names
+    // `specsync change answer`, so it fires there. approve is a chough-native flow
+    // and is never annotated.
+    let wrapped = "Next: the output above names `specsync change` commands; answer with `chough change answer <id> <question> \"<answer>\"` so the records land in Chough's gates.\n";
     for code in ["0", "1", "3"] {
         fixture.write(".stub-exit", code);
         for (chough, _) in steps() {
@@ -237,6 +242,9 @@ fn specsync_output_and_exit_code_pass_through_byte_for_byte() {
                     "answer" => expected.extend_from_slice(next_answer.as_bytes()),
                     _ => {}
                 }
+            }
+            if !(code == "0" && matches!(chough[1], "new" | "answer")) && chough[1] != "approve" {
+                expected.extend_from_slice(wrapped.as_bytes());
             }
             assert_eq!(output.stderr, expected, "{chough:?} stderr, exit {code}");
             assert_eq!(
@@ -431,6 +439,70 @@ fn a_native_handoff_naming_specsync_commands_is_annotated_on_stderr() {
         status.stderr.is_empty(),
         "{}",
         String::from_utf8_lossy(&status.stderr)
+    );
+}
+
+/// #530 / DRIVE-21: a passed-through native reply naming the wrapped `check`,
+/// `ship` and `new` steps by their full native prefix is annotated on stderr with
+/// the chough commands, and stdout stays SpecSync's bytes.
+#[test]
+fn a_passed_through_hint_naming_check_ship_and_new_is_annotated_on_stderr() {
+    let fixture = fixture();
+    let body = "{\"summary\":{\"state\":\"approved\",\"next_action\":\"run specsync change check demo-1 --commit if needed, then specsync change ship demo-1, or cover them: specsync change new \\\"add cases\\\"\"}}\n";
+    fixture.write(".stub-out", body);
+    let output = run_env(&fixture, &["change", "check", "demo-1"], &[]);
+    assert!(
+        output.status.success(),
+        "{}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    assert_eq!(output.stdout, body.as_bytes());
+    let stderr = String::from_utf8_lossy(&output.stderr);
+    assert!(stderr.contains("chough change check <id>"), "{stderr}");
+    assert!(
+        stderr.contains("chough change ship <id> --close-gate"),
+        "{stderr}"
+    );
+    assert!(stderr.contains("chough change new"), "{stderr}");
+}
+
+/// #530: a refused step keeps its exit code and SpecSync's bytes, but the re-run
+/// hint on its stderr is annotated with the chough command — the case where #476's
+/// annotation ran on success only and scanned stdout only.
+#[test]
+fn a_refused_check_annotates_the_rerun_hint_on_stderr() {
+    let fixture = fixture();
+    fixture.write(
+        ".stub-err",
+        "error: cannot check; then re-run specsync change check demo-1\n",
+    );
+    fixture.write(".stub-exit", "2\n");
+    let output = run_env(&fixture, &["change", "check", "demo-1"], &[]);
+    assert_eq!(output.status.code(), Some(2));
+    let stderr = String::from_utf8_lossy(&output.stderr);
+    assert!(
+        stderr.contains("re-run specsync change check demo-1"),
+        "{stderr}"
+    );
+    assert!(stderr.contains("chough change check <id>"), "{stderr}");
+}
+
+/// #530: `specsync change ship-status` is an unwrapped step with no chough wrapper;
+/// a reply naming only it is annotated with nothing, and the matcher never labels
+/// it as `ship`.
+#[test]
+fn a_hint_naming_only_the_unwrapped_ship_status_step_is_annotated_with_nothing() {
+    let fixture = fixture();
+    fixture.write(
+        ".stub-out",
+        "{\"summary\":{\"state\":\"approved\",\"next_action\":\"read specsync change ship-status demo-1 before shipping\"}}\n",
+    );
+    let output = run_env(&fixture, &["change", "status", "demo-1"], &[]);
+    assert!(output.status.success());
+    assert!(
+        output.stderr.is_empty(),
+        "{}",
+        String::from_utf8_lossy(&output.stderr)
     );
 }
 
