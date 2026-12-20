@@ -660,6 +660,8 @@ fn close_gate_args(gate: &str) -> Vec<&str> {
         "--recorded-by",
         "SYNTHETIC-agent",
     ]
+}
+
 /// REQ-cli-090 (chough #544), TC-cli-relayed-approval-decision-passthrough-wording:
 /// when a relayed approval's gate close drives the native approve, the sentence
 /// chough writes into the session's Decisions and why describes the passthrough —
