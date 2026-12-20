@@ -388,10 +388,6 @@ fn write(root: &Path, step: &str, arguments: &[String]) -> Result<i32> {
         // #530: a refused step's stderr carries the re-run hint ("... then re-run
         // specsync change check <id>"); annotate it too, on every exit.
         teach_wrapped(&output.stdout, &output.stderr);
-    } else {
-        // #530: a refused step's stderr carries the re-run hint ("... then re-run
-        // specsync change check <id>"); annotate it too, on every exit.
-        teach_wrapped(&output.stdout, &output.stderr);
     }
     Ok(code)
 }
