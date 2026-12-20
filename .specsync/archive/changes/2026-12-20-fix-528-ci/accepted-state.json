@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "workflow_version": 3,
+  "workflow_origin_version": 2,
+  "id": "fix-528-ci",
+  "slug": "fix-528-ci",
+  "title": "Fix-528-ci",
+  "description": "fix-528-ci",
+  "kind": "bug_fix",
+  "state": "accepted",
+  "canonical_applied": true,
+  "base_commit": "c8a94b3527b3c6e89dc73ee2551d723052999b51",
+  "created_at": 1797735849,
+  "updated_at": 1797742163,
+  "affected_specs": [
+    "cli"
+  ],
+  "affected_paths": [
+    "tests/change.rs",
+    "src/change.rs"
+  ],
+  "no_spec_change": true,
+  "no_spec_change_rationale": "Test-only fix; REQ-cli-084 behavior is unchanged. The Linux-only non-UTF-8 refused-check test moves its dirty file under .chough/, which #526's unrelated-uncommitted refusal exempts, so the check proceeds to #528's capture and the unprotected note fires; and a missing closing brace in src/change.rs's test module - introduced by 21ca5612 on this branch - silently nested two note unit tests inside another test, so TC-cli-restore-note-wording collects 0 tests and fails. No requirement text or contract changes.",
+  "acceptance_criteria": [
+    "On Linux CI, tests/change.rs::a_refused_check_in_a_repository_with_a_non_utf8_path_says_it_is_unprotected passes: with the dirty non-UTF-8 file under .chough/tmp/, which #526's unrelated-uncommitted refusal exempts, chough change check demo-1 exits 1 and its stderr carries the unprotected note - 'passes through unprotected', 'not valid UTF-8' and 'chough change check demo-1'. And TC-cli-restore-note-wording passes again: after the missing closing brace is restored, both note unit tests are collected and pass (test result: ok. 2 passed)."
+  ],
+  "selected_artifacts": [
+    "context",
+    "testing",
+    "tasks"
+  ],
+  "dependencies": [],
+  "answers": {
+    "architecture_risk": "no",
+    "constraints": "REQ-cli-084 behavior is unchanged - this fixes test setup, not product; #526's unrelated-uncommitted refusal must keep refusing unrelated files outside .chough/ (uncommitted_allowed's .chough/ exemption is existing behavior, not extended here); FLOW-14: nothing partial is recorded; DRIVE-20: agents move a change through Chough only",
+    "public_contract": "no"
+  }
+}

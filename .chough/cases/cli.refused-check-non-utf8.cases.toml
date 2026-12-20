@@ -1,0 +1,26 @@
+# REQ-cli-084 (FLOW-14, #528): the Linux-only non-UTF-8 dirty path reaches
+# #528's capture - the dirty file lives under .chough/tmp/, which #526's
+# unrelated-uncommitted refusal exempts - so the refused check says it passed
+# through unprotected and leaves the agent's dirty file untouched. Linux-only:
+# macOS rejects non-UTF-8 filenames at open().
+profile = "chough-testing/1"
+module = "cli"
+
+[[case]]
+id = "TC-cli-refused-check-non-utf8-path-unprotected"
+title = "a non-UTF-8 dirty path under .chough/ reaches the capture, and the refusal says it passed through unprotected"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["FLOW-14"]
+requirements = ["REQ-cli-084"]
+paths = ["tests/change.rs"]
+environments = ["local-linux-aarch64", "ci-linux"]
+artifacts = ["test-log"]
+expected = ["tests/change.rs::a_refused_check_in_a_repository_with_a_non_utf8_path_says_it_is_unprotected passes"]
+
+[case.bind]
+adapter = "command"
+argv = ["cargo", "test", "--locked", "--test", "change", "--", "--exact", "a_refused_check_in_a_repository_with_a_non_utf8_path_says_it_is_unprotected"]
+expect_output = ["test a_refused_check_in_a_repository_with_a_non_utf8_path_says_it_is_unprotected ... ok", "test result: ok. 1 passed"]
+timeout_seconds = 600

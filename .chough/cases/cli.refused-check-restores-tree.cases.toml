@@ -1,0 +1,109 @@
+# REQ-cli-084 (FLOW-14, #528): a refused check restores the tree and the index
+# to their pre-check state, the agent's own work survives byte for byte, and
+# the checks that wrote nothing, that succeed, or that run outside Git pass
+# through exactly as before.
+profile = "chough-testing/1"
+module = "cli"
+
+[[case]]
+id = "TC-cli-refused-check-restores-tree"
+title = "a refused materialize commit restores the tree and the index"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["FLOW-14"]
+requirements = ["REQ-cli-084"]
+paths = ["src/change.rs", "tests/change.rs"]
+environments = ["local", "local-macos-arm64", "ci-linux"]
+artifacts = ["test-log"]
+expected = ["tests/change.rs::a_refused_materialize_commit_restores_the_tree_and_the_index passes"]
+
+[case.bind]
+adapter = "command"
+argv = ["cargo", "test", "--locked", "--test", "change", "--", "--exact", "a_refused_materialize_commit_restores_the_tree_and_the_index"]
+expect_output = ["test a_refused_materialize_commit_restores_the_tree_and_the_index ... ok", "test result: ok. 1 passed"]
+timeout_seconds = 600
+
+[[case]]
+id = "TC-cli-refused-check-keeps-the-agents-work"
+title = "the agent's own uncommitted work survives a refused check, a dirty symlink and an unreadable file included"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["FLOW-14"]
+requirements = ["REQ-cli-084"]
+paths = ["src/change.rs", "tests/change.rs"]
+environments = ["local", "local-macos-arm64", "ci-linux"]
+artifacts = ["test-log"]
+expected = [
+    "tests/change.rs::a_refused_check_keeps_the_agents_own_uncommitted_work passes",
+    "tests/change.rs::a_refused_check_restores_a_dirty_symlink_as_a_symlink passes",
+    "tests/change.rs::a_refused_check_leaves_an_unreadable_file_alone passes",
+]
+
+[case.bind]
+adapter = "command"
+argv = ["cargo", "test", "--locked", "--test", "change", "--", "--exact", "a_refused_check_keeps_the_agents_own_uncommitted_work", "a_refused_check_restores_a_dirty_symlink_as_a_symlink", "a_refused_check_leaves_an_unreadable_file_alone"]
+expect_output = [
+    "test a_refused_check_keeps_the_agents_own_uncommitted_work ... ok",
+    "test a_refused_check_restores_a_dirty_symlink_as_a_symlink ... ok",
+    "test a_refused_check_leaves_an_unreadable_file_alone ... ok",
+    "test result: ok. 3 passed",
+]
+timeout_seconds = 600
+
+[[case]]
+id = "TC-cli-check-passthrough"
+title = "checks that commit, that wrote nothing, or that run outside Git pass through untouched, and an uncapturable repository says it is unprotected"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["FLOW-14"]
+requirements = ["REQ-cli-084"]
+paths = ["src/change.rs", "tests/change.rs"]
+environments = ["local", "local-macos-arm64", "ci-linux"]
+artifacts = ["test-log"]
+expected = [
+    "tests/change.rs::a_committed_check_is_left_alone passes",
+    "tests/change.rs::a_failed_check_that_wrote_nothing_passes_through_untouched passes",
+    "tests/change.rs::a_refused_check_outside_git_passes_through passes",
+    "tests/change.rs::a_refused_check_when_the_repository_state_cannot_be_read_says_it_is_unprotected passes",
+]
+
+[case.bind]
+adapter = "command"
+argv = ["cargo", "test", "--locked", "--test", "change", "--", "--exact", "a_committed_check_is_left_alone", "a_failed_check_that_wrote_nothing_passes_through_untouched", "a_refused_check_outside_git_passes_through", "a_refused_check_when_the_repository_state_cannot_be_read_says_it_is_unprotected"]
+expect_output = [
+    "test a_committed_check_is_left_alone ... ok",
+    "test a_failed_check_that_wrote_nothing_passes_through_untouched ... ok",
+    "test a_refused_check_outside_git_passes_through ... ok",
+    "test a_refused_check_when_the_repository_state_cannot_be_read_says_it_is_unprotected ... ok",
+    "test result: ok. 4 passed",
+]
+timeout_seconds = 600
+
+[[case]]
+id = "TC-cli-restore-note-wording"
+title = "the restore and unprotected notes name the cause's source and the command to run again"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["FLOW-14"]
+requirements = ["REQ-cli-084"]
+paths = ["src/change.rs"]
+environments = ["local", "local-macos-arm64", "ci-linux"]
+artifacts = ["test-log"]
+expected = [
+    "src/change.rs::change::tests::a_restore_note_names_the_cause_source_and_the_command_to_run_again passes",
+    "src/change.rs::change::tests::an_unprotected_note_says_why_the_refusal_could_not_be_restored passes",
+]
+
+[case.bind]
+adapter = "command"
+argv = ["cargo", "test", "--locked", "--bin", "chough", "--", "--exact", "change::tests::a_restore_note_names_the_cause_source_and_the_command_to_run_again", "change::tests::an_unprotected_note_says_why_the_refusal_could_not_be_restored"]
+expect_output = [
+    "test change::tests::a_restore_note_names_the_cause_source_and_the_command_to_run_again ... ok",
+    "test change::tests::an_unprotected_note_says_why_the_refusal_could_not_be_restored ... ok",
+    "test result: ok. 2 passed",
+]
+timeout_seconds = 600
