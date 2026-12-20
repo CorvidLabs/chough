@@ -1390,22 +1390,61 @@ fn archive_finish(root: &Path) -> Option<Value> {
     }))
 }
 
+/// REQ-records-017 (chough #539): the pending archive move `next` routes to review, or
+/// null when none waits. A marker whose move is committed at HEAD is completed and its
+/// marker removed on the read (REQ-history-017).
+fn pending_archive_view(root: &Path) -> Value {
+    pending_archive_value(&sessions::pending_archives(root).unwrap_or_default())
+}
+
+/// The first pending move as the views print it, with the count of the others.
+fn pending_archive_value(pending: &[sessions::PendingArchive]) -> Value {
+    let Some(first) = pending.first() else {
+        return Value::Null;
+    };
+    json!({
+        "session": first.id,
+        "marker": first.marker,
+        "story": first.story,
+        "moved": first
+            .moved
+            .iter()
+            .map(|(from, to)| json!({"from": from, "to": to}))
+            .collect::<Vec<_>>(),
+        "others": pending.len() - 1,
+        "action": first.next_action(),
+    })
+}
+
 fn no_open_session(root: &Path, as_json: bool) -> String {
     // REQ-cli-016 (#361): the skill nudge shows with no session open too.
     let scan = skill::known_outdated(root);
     let skill_outdated = scan.outdated.len();
     let host_updates = scan.host_updates();
-    let action = match archive_finish(root) {
-        Some(finish) => json!({
-            "action": finish["action"],
-            "reason": finish["reason"],
-            "command": finish["command"],
+    // REQ-records-017 (chough #539): a pending archive move is routed to review before
+    // any deletion instruction; while one waits, nothing is told to delete.
+    let pending = sessions::pending_archives(root).unwrap_or_default();
+    let action = match pending.first() {
+        Some(first) => json!({
+            "action": first.next_action(),
+            "reason": format!(
+                "The archive of session {} moved its files but could not commit the move; {} names the move and its paths, and the pending state clears only when the move completes or a human reviews it.",
+                first.id, first.marker
+            ),
+            "command": format!("cat {}", first.marker),
         }),
-        None => json!({
-            "action": "Start the next piece of work in a new session.",
-            "reason": "There is no open session, the normal state after the move into done archives one.",
-            "command": NEW_SESSION,
-        }),
+        None => match archive_finish(root) {
+            Some(finish) => json!({
+                "action": finish["action"],
+                "reason": finish["reason"],
+                "command": finish["command"],
+            }),
+            None => json!({
+                "action": "Start the next piece of work in a new session.",
+                "reason": "There is no open session, the normal state after the move into done archives one.",
+                "command": NEW_SESSION,
+            }),
+        },
     };
     if as_json {
         return format!(
@@ -1415,6 +1454,7 @@ fn no_open_session(root: &Path, as_json: bool) -> String {
                     "session": null,
                     "skill_outdated": skill_outdated,
                     "skill_update": host_updates,
+                    "pending_archive": pending_archive_value(&pending),
                     "next_valid_action": action,
                 })
                 .to_string()
@@ -1557,6 +1597,9 @@ fn next(root: &Path, environment: Option<&str>, as_json: bool) -> Result<String>
             "action": finish["action"],
             "command": finish["command"],
         })),
+        // REQ-records-017 (chough #539): a pending archive move routes to review, naming
+        // the marker and the moved paths, before any deletion.
+        "pending_archive": pending_archive_view(root),
         "native_check": native_check::view(root, change.as_deref(), summary)?,
         // REQ-cli-081 (#506): the stage behind the native change, from the status read
         // already made.
@@ -1711,8 +1754,16 @@ fn next_text(view: &Value) -> String {
             .unwrap_or_default();
         lines.extend(host_update_line(&updates));
     }
-    // REQ-cli-021 (#371): finishing an archive comes first, on one line.
-    if let Some(action) = view["unfinished_archive"]["action"].as_str() {
+    // REQ-records-017 (chough #539): reviewing a pending archive move comes before any
+    // deletion instruction, and while one waits no deletion is instructed.
+    if let Some(action) = view["pending_archive"]["action"].as_str() {
+        lines.push(format!("Review: {action}"));
+    }
+    // REQ-cli-021 (#371): finishing an archive comes first, on one line — unless a
+    // pending archive move waits, which routes to review instead (REQ-records-017).
+    if view["pending_archive"].is_null()
+        && let Some(action) = view["unfinished_archive"]["action"].as_str()
+    {
         let others = view["unfinished_archive"]["others"].as_u64().unwrap_or(0);
         // The count goes before `Run:`, so what follows `Run:` is the command alone.
         let more = if others > 0 {

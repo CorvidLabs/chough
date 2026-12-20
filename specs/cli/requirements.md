@@ -1072,4 +1072,14 @@ Relayed approval decisions read as passthrough. When a relayed human decision's 
 - Closing a gate whose native step is `specsync change approve` writes the passthrough-phrased sentence with the actor, recorder and the relayed-claim marker, and the words `ran specsync change approve` do not appear in the new sentence.
 - The `--json` session output carries the same sentence.
 - A session recorded before this change is left byte-identical.
+### REQ-cli-089
+
+The doctor surfaces keep archive integrity visible. `chough doctor --fix` SHALL print one line per path it moves or deletes before performing that move or deletion, and `chough doctor --leaks` SHALL flag every file left unreferenced under `.chough/sessions/` by a past archive (a path that belongs to no open session and is not carried by its session's archive), naming each path and the session it belonged to. `chough next` SHALL route a tree with a pending archive move to reviewing that move — naming the marker or the moved paths and the review action — before any deletion happens, and SHALL NOT instruct deletion while the move is pending. Every refusal SHALL save nothing and name the blocking paths.
+
+#### Acceptance Criteria
+
+- `chough doctor --fix` lists each moved or deleted path, one line each, before acting on it.
+- `chough doctor --leaks` names files a past archive left unreferenced under `.chough/sessions/`, with their session.
+- `chough next` on a pending archive move names the move and the review action and never instructs deletion.
+- Refusals save nothing and name the blocking paths.
 

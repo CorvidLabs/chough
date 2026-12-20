@@ -3775,3 +3775,171 @@ fn default_branch_with_two_open_sessions_still_refuses_without_a_pointer() {
         }
     }
 }
+
+/// REQ-history-017 (chough #539 C1), TC-cli-archive-keeps-evidence: archiving a session
+/// whose directory holds files beyond `session.md` moves the whole directory to
+/// `.chough/archive/sessions/<id>/` byte-for-byte — `evidence/` included — so no record
+/// is silently deleted, and the flat story is still written beside it for every reader.
+#[cfg(unix)]
+#[test]
+fn an_archive_of_a_session_with_evidence_keeps_every_file_under_archive_sessions_id() {
+    let fixture = Fixture::new();
+    fixture.stubs();
+    fixture.init();
+    fixture.commit("start");
+    let id = fixture.active_id();
+    let entry = evidence_entry(&fixture, "SYNTHETIC check the archive must carry");
+    let nested = format!(".chough/sessions/{id}/evidence/nested/note.md");
+    fixture.write(&nested, "SYNTHETIC nested evidence note\n");
+    let extra = format!(".chough/sessions/{id}/notes.md");
+    fixture.write(&extra, "SYNTHETIC a note beyond session.md\n");
+    fixture.commit("a session with evidence beyond session.md");
+    let before = snapshot(&fixture);
+
+    fixture.ok(&[
+        "session",
+        "close",
+        &id,
+        "--reason",
+        "SYNTHETIC work landed elsewhere",
+    ]);
+
+    // Every file that was under the session directory is now under the archive
+    // directory, byte for byte: the move carried it, nothing was deleted.
+    let archived = format!(".chough/archive/sessions/{id}");
+    let folder = format!(".chough/sessions/{id}/");
+    let mut carried = 0;
+    for (path, bytes) in &before {
+        let Some(relative) = path.strip_prefix(&folder) else {
+            continue;
+        };
+        let to = format!("{archived}/{relative}");
+        assert_eq!(
+            std::fs::read(fixture.root().join(&to)).ok().as_ref(),
+            Some(bytes),
+            "{path} was not carried byte-for-byte to {to}"
+        );
+        carried += 1;
+    }
+    assert!(
+        carried >= 4,
+        "only {carried} files were checked: {before:#?}"
+    );
+    // The session directory itself is gone: the move left nothing behind to delete.
+    assert!(
+        !fixture.exists(&format!(".chough/sessions/{id}")),
+        "the session folder survived the archive move"
+    );
+    // The flat story is still written, as every reader of an archived session expects.
+    let story = fixture.read(&format!(".chough/archive/sessions/{id}.md"));
+    assert!(
+        story.contains(&format!("^{entry}")),
+        "the story holds no receipt for the carried entry:\n{story}"
+    );
+}
+
+/// REQ-history-017 (chough #539 C2.1), TC-cli-archive-self-recording: the archive step
+/// records itself — chough's own single commit staging exactly the move, never an
+/// unrelated dirty file — so a later third-party auto-commit can only observe a
+/// completed, self-recorded move; where committing is not possible, a pending marker
+/// under `.chough/archive/` names the move instead.
+#[cfg(unix)]
+#[test]
+fn the_archive_step_records_itself_in_its_own_commit_or_pending_marker() {
+    // In a repository, chough makes its own commit holding exactly the move.
+    let fixture = Fixture::new();
+    fixture.stubs();
+    fixture.init();
+    fixture.commit("start");
+    let id = fixture.active_id();
+    let entry = evidence_entry(&fixture, "SYNTHETIC check the archive commits itself");
+    fixture.commit("a session with one entry");
+    let story = format!(".chough/archive/sessions/{id}.md");
+    let session_file = format!(".chough/sessions/{id}/session.md");
+    let entry_file = format!(".chough/sessions/{id}/evidence/{entry}.md");
+    fixture.ok(&[
+        "session",
+        "close",
+        &id,
+        "--reason",
+        "SYNTHETIC done elsewhere",
+    ]);
+
+    let changed = git(
+        &fixture,
+        &["show", "--name-only", "--no-renames", "--format=", "HEAD"],
+    );
+    assert!(changed.status.success());
+    let mut paths: Vec<String> = String::from_utf8_lossy(&changed.stdout)
+        .lines()
+        .filter(|line| !line.is_empty())
+        .map(str::to_string)
+        .collect();
+    paths.sort();
+    let mut expected = vec![
+        story.clone(),
+        session_file.clone(),
+        entry_file.clone(),
+        format!(".chough/archive/sessions/{id}/session.md"),
+        format!(".chough/archive/sessions/{id}/evidence/{entry}.md"),
+    ];
+    expected.sort();
+    assert_eq!(
+        paths, expected,
+        "chough's commit does not hold exactly the move"
+    );
+
+    // An unrelated auto-commit after it records no chough-record deletions.
+    fixture.write("unrelated.txt", "SYNTHETIC unrelated work\n");
+    fixture.git(&["add", "--", "unrelated.txt"]);
+    fixture.git(&["commit", "-q", "-m", "an unrelated auto-commit"]);
+    let auto = git(
+        &fixture,
+        &["show", "--name-only", "--no-renames", "--format=", "HEAD"],
+    );
+    let auto_paths: Vec<String> = String::from_utf8_lossy(&auto.stdout)
+        .lines()
+        .filter(|line| !line.is_empty())
+        .map(str::to_string)
+        .collect();
+    assert_eq!(
+        auto_paths,
+        vec!["unrelated.txt".to_string()],
+        "{auto_paths:?}"
+    );
+
+    // Where committing is not possible — no repository — the step writes a pending
+    // marker naming the move, and the move itself still happened.
+    let bare = Fixture::new();
+    bare.stubs();
+    bare.init();
+    let bare_id = bare.active_id();
+    let bare_note = format!(".chough/sessions/{bare_id}/notes.md");
+    bare.write(&bare_note, "SYNTHETIC a note beyond session.md\n");
+    bare.ok(&[
+        "session",
+        "close",
+        &bare_id,
+        "--reason",
+        "SYNTHETIC no repository",
+    ]);
+    let marker = format!(".chough/archive/pending-archive-{bare_id}");
+    assert!(
+        bare.exists(&marker),
+        "the archive step wrote no pending marker: {:?}",
+        std::fs::read_dir(bare.root().join(".chough/archive"))
+    );
+    let text = bare.read(&marker);
+    assert!(
+        text.contains(&bare_note),
+        "the marker does not name the move's old path: {text}"
+    );
+    assert!(
+        text.contains(&format!(".chough/archive/sessions/{bare_id}/notes.md")),
+        "the marker does not name the move's new path: {text}"
+    );
+    assert!(
+        bare.exists(&format!(".chough/archive/sessions/{bare_id}/notes.md")),
+        "the pending move left the note behind"
+    );
+}
