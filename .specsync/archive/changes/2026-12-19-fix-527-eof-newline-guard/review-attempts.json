@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "reviews": [
+    {
+      "schema_version": 2,
+      "change_id": "fix-527-eof-newline-guard",
+      "reviewer": "0xLeif",
+      "provenance": {
+        "schema_version": 1,
+        "provider": "github_actions_check",
+        "required_check": "SpecSync scoped review"
+      },
+      "verdict": "pass",
+      "implementation_commit": "fb468cbd868499e9b601e6a691cdbd2d16499d42",
+      "contract_digest": "848a560ef991c76f8030a9248330f20a71f5939e9e08579740f731217271aae1",
+      "execution_digest": "46e8ccce5735ea4bb64dc735fde99a46ca3b4143d9599060d6e927d7053a1cc7",
+      "workspace_digest": "8d7e8aec4f6e1d265ae91d1dd1ee2300d28cb9846a8e32cbd1a02c75defdb276",
+      "timestamp": 1797718646,
+      "relayed_by": {
+        "decided_by": "0xLeif",
+        "words": "I approve all",
+        "where": "pi chat 01a289c2-aa70-74fc-b05b-36f1490eb102, 2026-12-19 14:46 America/Denver — Leif's 'I approve all' on the hub digest blockers item 1 (wave-1 chough ship call, six changes incl. the fix-532/#527 EOF-newline work); ship closes the native review per his approval",
+        "recorded_by": "GLM-5.3-Flash-oQ4e-mtp (glm53-orchestrator, pi)"
+      }
+    }
+  ]
+}

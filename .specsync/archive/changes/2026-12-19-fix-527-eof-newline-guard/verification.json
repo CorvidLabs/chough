@@ -1,0 +1,52 @@
+{
+  "timestamp": 1797718635,
+  "commit": "fb468cbd868499e9b601e6a691cdbd2d16499d42",
+  "contract_digest": "848a560ef991c76f8030a9248330f20a71f5939e9e08579740f731217271aae1",
+  "execution_digest": "46e8ccce5735ea4bb64dc735fde99a46ca3b4143d9599060d6e927d7053a1cc7",
+  "workspace_digest": "8d7e8aec4f6e1d265ae91d1dd1ee2300d28cb9846a8e32cbd1a02c75defdb276",
+  "acceptance_input_digest": "b36cb677a0bacc5ba129951d3d3c7a3045b44bcae0034254b2f49550e3f5ccfe",
+  "acceptance_manifest": {
+    "schema_version": 1,
+    "entries": [
+      {
+        "path": ".chough/cases/cli.fix-527-eof-newline.cases.toml",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "ddd57f1d7edc6f54f693a22cf373caebc6f1a6d1927c5cb6cdb3c54b832556ea",
+        "entry_digest": "12c747a341a99f1b16517912c1d01abab4952ec38e90853b31f68068918fae9b",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "changelog.d/2026-12-19-fix-527.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "ac067157524e65ad3832f2f2767309c2f0caeaee067ec1821e4604e329ee91f3",
+        "entry_digest": "eabdd5bc197804e0b3e4c3009aa92e9238ce583fda06db9f0feb0355613e0cfa",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "tests/native.rs",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "0c6bbec3348acbe8aa97f4e35d6f0499fb46ba7a61125a9195895b1e78530657",
+        "entry_digest": "0a23b693a1655da0815e7e5f155eab5e29479fd969a5175ce0a340b181992373",
+        "owners": [
+          "@exact:test"
+        ]
+      }
+    ]
+  },
+  "passed": true,
+  "commands": [
+    {
+      "command": "specsync check --spec cli",
+      "success": true,
+      "exit_code": 0
+    }
+  ],
+  "requirement_ids": []
+}

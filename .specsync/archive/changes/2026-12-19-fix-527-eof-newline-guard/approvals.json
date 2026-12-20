@@ -1,0 +1,52 @@
+{
+  "approvals": [
+    {
+      "gate": "definition",
+      "actor": "0xLeif",
+      "timestamp": 1797704430,
+      "digest": "848a560ef991c76f8030a9248330f20a71f5939e9e08579740f731217271aae1",
+      "note": "Approved by 0xLeif at the Chough gate \"Approve the definition of fix-527-eof-newline-guard (no-spec-change regression guard)\": \"I approve whatever you are aligned with on chough and all\" (pi chat 01a289c2-aa70-74fc-b05b-36f1490eb102, message 'I approve whatever you are aligned with on chough and all', 2026-12-18 18:52 America/Denver; recorded by GLM-5.3-Flash-oQ4e-mtp (glm53-orchestrator, pi), 2026-12-19; covers the #527 wave-1 batch (test-only EOF-newline regression guard; no-spec-change route chosen after the 6.4.3 limitation t26n verified)). Relayed and recorded by GLM-5.3-Flash-oQ4e-mtp (glm53-orchestrator, pi) at 2026-12-19T18:20:29Z through chough checkpoint --close-gate; a relayed claim, not authenticated.",
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "fix-527-eof-newline-guard",
+        "title": "Fix 527 eof newline guard",
+        "description": "fix 527 eof newline guard",
+        "kind": "bug_fix",
+        "affected_specs": [],
+        "affected_paths": [
+          ".chough/cases/cli.fix-527-eof-newline.cases.toml",
+          "changelog.d/2026-12-19-fix-527.md",
+          "tests/native.rs"
+        ],
+        "no_spec_change": true,
+        "no_spec_change_rationale": "regression guard for REQ-cli-057 behavior fixed upstream in spec-sync 6.4.4; no chough contract change",
+        "acceptance_criteria": [
+          "tests/native.rs::the_eof_newline_contract_holds_for_the_specsync_under_test passes against the pinned SpecSync and pins the EOF contract of the materialized specs/<module>/requirements.md: exactly one trailing newline at SpecSync 6.4.4 and above, and the trailing blank line asserted as expected-behavior-per-pin below it (#527)"
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "no",
+          "constraints": "none",
+          "public_contract": "no"
+        }
+      },
+      "approved_delta_digests": {},
+      "approved_delta_bases": {},
+      "relayed_by": {
+        "decided_by": "0xLeif",
+        "words": "I approve whatever you are aligned with on chough and all",
+        "where": "pi chat 01a289c2-aa70-74fc-b05b-36f1490eb102, message 'I approve whatever you are aligned with on chough and all', 2026-12-18 18:52 America/Denver; recorded by GLM-5.3-Flash-oQ4e-mtp (glm53-orchestrator, pi), 2026-12-19; covers the #527 wave-1 batch (test-only EOF-newline regression guard; no-spec-change route chosen after the 6.4.3 limitation t26n verified)",
+        "recorded_by": "GLM-5.3-Flash-oQ4e-mtp (glm53-orchestrator, pi)"
+      }
+    },
+    {
+      "gate": "finalization",
+      "actor": "specsync:finalization",
+      "timestamp": 1797718666,
+      "digest": "6b8277a73b4e6826b075fb30c604ed456631532c41eb3538f3796999698c701f",
+      "note": "Same-PR finalization closing digest"
+    }
+  ],
+  "reopenings": []
+}
