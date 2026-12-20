@@ -7,11 +7,11 @@
   "title": "Fix-544: relayed approval decisions read as passthrough not direct approve",
   "description": "fix-544: relayed approval decisions read as passthrough not direct approve",
   "kind": "feature",
-  "state": "verifying",
+  "state": "archived",
   "canonical_applied": true,
   "base_commit": "5ce441e3a6c467b993f4edd043e0f9a2690ce300",
   "created_at": 1797744307,
-  "updated_at": 1797787456,
+  "updated_at": 1797787765,
   "affected_specs": [
     "cli"
   ],

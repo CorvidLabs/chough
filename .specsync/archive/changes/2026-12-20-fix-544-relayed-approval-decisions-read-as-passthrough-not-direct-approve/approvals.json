@@ -42,6 +42,13 @@
         "where": "pi chat 01a289c2-aa70-74fc-b05b-36f1490eb102, coordinator interview item 2 (fix-544), 2026-12-19 ~22:33 America/Denver, relayed by t1x6; Leif selected the option himself in his own chat",
         "recorded_by": "GLM-5.3-Flash-oQ4e-mtp (hc t27g orchestrator; a relayed claim, not authenticated)"
       }
+    },
+    {
+      "gate": "finalization",
+      "actor": "specsync:finalization",
+      "timestamp": 1797787761,
+      "digest": "8668e1c22ef87793868a43920cc6ab86c734784d60ce1ad6506c8bb3cfe765c3",
+      "note": "Same-PR finalization closing digest"
     }
   ],
   "reopenings": []
