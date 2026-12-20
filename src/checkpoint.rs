@@ -1237,9 +1237,9 @@ pub(super) fn decision_text(
 
 /// The sentence a gate-driven native approval's decision names the step by
 /// (REQ-cli-090, #544): the passthrough the gate close drove (REQ-cli-071), with the
-/// relayed-claim marker adjacent. It never reads as an agent running
-/// `specsync change approve` as the human — the old `ran specsync change approve
-/// <change> as <actor>` form the rules forbid; the mechanism is untouched.
+/// relayed-claim marker adjacent. It never reads as an agent running an approve
+/// command as the human — the form REQ-cli-090 forbids after #544; the mechanism is
+/// untouched.
 fn passthrough_approval(actor: &str, recorder: &str) -> String {
     format!(
         "native approval driven by the gate close as {actor} (relayed: human words quoted above, recorded by {recorder}; a relayed claim, not authenticated)"
