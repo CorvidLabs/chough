@@ -19,11 +19,7 @@ files: []
 observations: []
 bugs: []
 blockers: []
-waiting_on_human:
-  - gate: Scope approval of fix-544 (relayed approval decisions read as passthrough, not direct approve)
-    holds: plan
-    drives: approve
-    opened: 2026-12-20T05:34:43Z
+waiting_on_human: []
 run_consents: []
 next: Read scoped intent and native status, then choose the next action within the authorized scope.
 ---
@@ -36,6 +32,8 @@ Fix chough #544: when a relayed approval's gate close drives the native approve,
 ## Where it stands
 
 ## Decisions and why
+
+- 0xLeif decided "Scope approval of fix-544 (relayed approval decisions read as passthrough, not direct approve)": "Approve scope (Recommended)" (pi chat 01a289c2-aa70-74fc-b05b-36f1490eb102, coordinator interview item 2 (fix-544), 2026-12-19 ~22:33 America/Denver, relayed by t1x6; Leif selected the option himself in his own chat); recorded by GLM-5.3-Flash-oQ4e-mtp (hc t27g orchestrator; a relayed claim, not authenticated); a relayed claim, not authenticated; ran specsync change approve fix-544-relayed-approval-decisions-read-as-passthrough-not-direct-approve as 0xLeif
 
 ## What was verified
 
@@ -51,3 +49,14 @@ Fix chough #544: when a relayed approval's gate close drives the native approve,
   - holds: plan
   - drives: approve
   - by: unknown agent (hc t1x6)
+- 2026-12-20T05:38:26Z · gate-closed · intent → intent · Scope approval of fix-544 (relayed approval decisions read as passthrough, not direct approve) ^t-eab5e8
+  - native_change: fix-544-relayed-approval-decisions-read-as-passthrough-not-direct-approve
+  - revision: 7d4195b68b1a3de44e72300d720af0bd04bd231e
+  - relayed_by:
+    - decided_by: 0xLeif
+    - words: Approve scope (Recommended)
+    - where: pi chat 01a289c2-aa70-74fc-b05b-36f1490eb102, coordinator interview item 2 (fix-544), 2026-12-19 ~22:33 America/Denver, relayed by t1x6; Leif selected the option himself in his own chat
+    - recorded_by: GLM-5.3-Flash-oQ4e-mtp (hc t27g orchestrator; a relayed claim, not authenticated)
+    - native: specsync change approve fix-544-relayed-approval-decisions-read-as-passthrough-not-direct-approve
+    - actor: 0xLeif
+  - by: unknown agent (hc t27g)
