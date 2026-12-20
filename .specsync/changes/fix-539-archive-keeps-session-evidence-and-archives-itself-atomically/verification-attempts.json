@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "attempts": [
+    {
+      "timestamp": 1797745029,
+      "commit": "2b746f091e843d8826fe4eb51bb007b5199915b0",
+      "contract_digest": "",
+      "workspace_digest": "",
+      "passed": false,
+      "commands": [],
+      "requirement_ids": [],
+      "refusal": "tasks.md contains incomplete tasks: finish the 8 open tasks in `.specsync/changes/fix-539-archive-keeps-session-evidence-and-archives-itself-atomically/tasks.md` (line 8: \"Read .chough archive/session code paths (doctor --fix archiving, session new arc...\"; line 9: \"Implement carry-or-refuse archiving (REQ-cli-089 AC1/AC2: whole-directory move, ...\"; line 10: \"Implement self-recording archive step (own commit or pending-marker; AC3).\"; line 11: \"doctor --fix per-path listing before moving/deleting (AC4).\"; line 12: \"chough next pending-archive routing (AC5).\"; and 3 more) and mark each one `[x]`, then re-run `specsync change check fix-539-archive-keeps-session-evidence-and-archives-itself-atomically`"
+    },
+    {
+      "timestamp": 1797750218,
+      "commit": "2b746f091e843d8826fe4eb51bb007b5199915b0",
+      "contract_digest": "8ac889992a60f960dcaf16d2877feabba6d9c5f7398992b4b7076eb33b23105b",
+      "execution_digest": "c12ca2899a7b9fbd9e50d455970ef66f4e1974594162c89d6079ec0103a828ee",
+      "workspace_digest": "bea932923fe0ff10147808a15c5f0702403ab6922a1b601a2e04f0eba4f17a9c",
+      "passed": true,
+      "commands": [
+        {
+          "command": "specsync check --spec cli --spec history --spec records",
+          "success": true,
+          "exit_code": 0
+        }
+      ],
+      "requirement_ids": [
+        "REQ-cli-089",
+        "REQ-history-017",
+        "REQ-records-017"
+      ]
+    },
+    {
+      "timestamp": 1797750275,
+      "commit": "50d40e12e9d8d694b54eac6dc8d852fc537e9fe3",
+      "contract_digest": "8ac889992a60f960dcaf16d2877feabba6d9c5f7398992b4b7076eb33b23105b",
+      "execution_digest": "c12ca2899a7b9fbd9e50d455970ef66f4e1974594162c89d6079ec0103a828ee",
+      "workspace_digest": "09e6af5c7ea428509b67289ab59ec541355962f3bb7935efa0ef503a5ca6ce74",
+      "passed": true,
+      "commands": [
+        {
+          "command": "specsync check --spec cli --spec history --spec records",
+          "success": true,
+          "exit_code": 0
+        }
+      ],
+      "requirement_ids": [
+        "REQ-cli-089",
+        "REQ-history-017",
+        "REQ-records-017"
+      ]
+    }
+  ]
+}
