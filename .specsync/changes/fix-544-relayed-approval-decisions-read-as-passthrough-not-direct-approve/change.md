@@ -1,6 +1,6 @@
 ---
 id: fix-544-relayed-approval-decisions-read-as-passthrough-not-direct-approve
-state: approved
+state: verifying
 type: feature
 base_commit: 5ce441e3a6c467b993f4edd043e0f9a2690ce300
 ---

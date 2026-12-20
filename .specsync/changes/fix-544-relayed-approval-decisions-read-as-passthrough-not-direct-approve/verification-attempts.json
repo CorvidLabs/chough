@@ -10,6 +10,24 @@
       "commands": [],
       "requirement_ids": [],
       "refusal": "tasks.md contains incomplete tasks: finish the 4 open tasks in `.specsync/changes/fix-544-relayed-approval-decisions-read-as-passthrough-not-direct-approve/tasks.md` (line 8: \"Find the sentence construction in src/checkpoint.rs (native step recording into ...\"; line 9: \"Reword to the passthrough form; keep --json parity.\"; line 10: \"Red-first test in tests/checkpoint.rs bound in the cases file.\"; line 11: \"Green lane: cargo test --locked (checkpoint lane), fmt, chough cases check, chan...\") and mark each one `[x]`, then re-run `specsync change check fix-544-relayed-approval-decisions-read-as-passthrough-not-direct-approve`"
+    },
+    {
+      "timestamp": 1797746605,
+      "commit": "7935ebdcf2da79a084de46149aa16d999b1517df",
+      "contract_digest": "82814ad85ad85bc50fcb8256dc7e5f98144abdf60e0becca1c04c55f83abfcc2",
+      "execution_digest": "876bd16d91e4d019a9727ec59e52e7c8ebfbd84cd6406bae7533bf8ea2bd837f",
+      "workspace_digest": "1855b881ad4fe0bf3196d1ee709cafb71f36a28b538572b59e6c1a3e015481d6",
+      "passed": true,
+      "commands": [
+        {
+          "command": "specsync check --spec cli",
+          "success": true,
+          "exit_code": 0
+        }
+      ],
+      "requirement_ids": [
+        "REQ-cli-090"
+      ]
     }
   ]
 }
