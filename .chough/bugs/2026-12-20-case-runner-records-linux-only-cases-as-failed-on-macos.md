@@ -20,7 +20,7 @@ actor:
   - terminal: t29c
 related: []
 created: 2026-12-20T04:39:37Z
-updated: 2026-12-20T04:39:37Z
+updated: 2026-12-20T04:51:21Z
 ---
 # case-runner-records-linux-only-cases-as-failed-on-macos
 
@@ -41,3 +41,4 @@ Actual: The run was recorded as a failed case observation, and the stage machine
 ## Log
 
 - 2026-12-20T04:39:37Z · Reported (manual report); evidence: [2026-12-20-tc-cli-refused-check-non-utf8-path-unprotected](../sessions/2026-12-20-fix-528-ci/evidence/2026-12-20-tc-cli-refused-check-non-utf8-path-unprotected.md) · by unknown agent (hc t29c)
+- 2026-12-20T04:51:21Z · Evidence now in its archived session: [2026-12-20-tc-cli-refused-check-non-utf8-path-unprotected](../archive/sessions/2026-12-20-fix-528-ci.md) · by unknown agent (hc t1x6)

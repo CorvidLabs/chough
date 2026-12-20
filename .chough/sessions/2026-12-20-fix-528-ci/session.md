@@ -5,7 +5,7 @@ aliases: [fix-528-ci]
 objective: "Fix chough #528's Linux-only CI test failure on fix/528-refused-check-restores-tree: the refused-check non-UTF-8 path test's dirty file moves under .chough/ so #526's unrelated-uncommitted refusal no longer pre-empts #528's capture; test-only, no spec change"
 intent_scope: ""
 modules: []
-stage: accept
+stage: done
 stage_status: active
 iteration: 1
 callers: []
@@ -32,13 +32,9 @@ observations:
   - 2026-12-20-tc-cli-check-passthrough
 bugs: []
 blockers: []
-waiting_on_human:
-  - gate: "Implementation review of fix-528-ci (chough #528 CI test fix)"
-    holds: accept
-    drives: review
-    opened: 2026-12-20T04:40:29Z
+waiting_on_human: []
 run_consents: []
-next: Continue accept
+next: Continue done
 ---
 # Fix chough #528's Linux-only CI test failure on fix/528-refused-check-restores-tree: the refused-check non-UTF-8 path test's dirty file moves under .chough/ so #526's unrelated-uncommitted refusal no longer pre-empts #528's capture; test-only, no spec change
 
@@ -55,6 +51,7 @@ Fix chough #528's Linux-only CI test failure on fix/528-refused-check-restores-t
 
 - Dispatch t1x6 names the fix: move the test's dirty non-UTF-8 file under .chough/ so 526's refusal does not pre-empt 528's capture, adjust assertions, note contents unchanged in intent. The brace repair joins this change because TC-cli-restore-note-wording - a repo check on this branch - fails without it (observed 2026-12-20), and 21ca5612 on this branch introduced it
 - 0xLeif decided "Approve the scope of fix-528-ci (chough #528 CI test fix: non-UTF-8 test file under .chough/, brace repair, test-only)": "Approve scope (Recommended)" (pi chat 01a289c2-aa70-74fc-b05b-36f1490eb102, 2026-12-19 ~21:10 America/Denver, t1x6 interview ('Chough fix-528-ci (PR #548's CI blocker) — approve the scope so it ships?') relayed to session 2026-12-20-fix-528-ci); recorded by GLM-5.3-Flash-oQ4e-mtp (glm53-orchestrator, pi); a relayed claim, not authenticated; ran specsync change approve fix-528-ci as 0xLeif
+- 0xLeif decided "Implementation review of fix-528-ci (chough #528 CI test fix)": "Pass + ship (Recommended)" (pi chat 01a289c2-aa70-74fc-b05b-36f1490eb102, 2026-12-19 ~21:55 America/Denver, t1x6 interview ('Chough fix-528-ci (PR #548 blocker) — pass the implementation review and ship?') relayed to session 2026-12-20-fix-528-ci); recorded by GLM-5.3-Flash-oQ4e-mtp (glm53-orchestrator, pi); a relayed claim, not authenticated; ran specsync change review fix-528-ci as 0xLeif with verdict pass
 
 ## What was verified
 
@@ -120,3 +117,21 @@ Fix chough #528's Linux-only CI test failure on fix/528-refused-check-restores-t
   - holds: accept
   - drives: review
   - by: unknown agent (hc t29c)
+- 2026-12-20T04:50:56Z · gate-closed · accept → accept · Implementation review of fix-528-ci (chough #528 CI test fix) ^t-63fa64
+  - native_change: fix-528-ci
+  - revision: b0160f1981ac55f4f2603bc2a5a6af11c58c73a5
+  - relayed_by:
+    - decided_by: 0xLeif
+    - words: Pass + ship (Recommended)
+    - where: pi chat 01a289c2-aa70-74fc-b05b-36f1490eb102, 2026-12-19 ~21:55 America/Denver, t1x6 interview ('Chough fix-528-ci (PR #548 blocker) — pass the implementation review and ship?') relayed to session 2026-12-20-fix-528-ci
+    - recorded_by: GLM-5.3-Flash-oQ4e-mtp (glm53-orchestrator, pi)
+    - summary_digest: f73c6a94036330bcc1a396046ef0db018780a8e8809d6a75443af07df486eff2
+    - list: 21eab5b1eb1d
+    - native: specsync change review fix-528-ci
+    - actor: 0xLeif
+  - by: unknown agent (hc t1x6)
+- 2026-12-20T04:50:57Z · advance · accept → done · native:archived ^t-2e3a30
+  - native_change: fix-528-ci
+  - gate: native:archived
+  - revision: b0160f1981ac55f4f2603bc2a5a6af11c58c73a5
+  - by: unknown agent (hc t1x6)
