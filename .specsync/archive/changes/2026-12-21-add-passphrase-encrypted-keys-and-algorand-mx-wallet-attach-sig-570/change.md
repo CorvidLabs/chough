@@ -1,6 +1,6 @@
 ---
 id: add-passphrase-encrypted-keys-and-algorand-mx-wallet-attach-sig-570
-state: verifying
+state: archived
 type: feature
 base_commit: 1dcbb909055d994fffea4f40416f71ef7768c998
 ---

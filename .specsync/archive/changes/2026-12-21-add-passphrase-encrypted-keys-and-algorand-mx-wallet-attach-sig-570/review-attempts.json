@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "reviews": [
+    {
+      "schema_version": 2,
+      "change_id": "add-passphrase-encrypted-keys-and-algorand-mx-wallet-attach-sig-570",
+      "reviewer": "0xLeif",
+      "provenance": {
+        "schema_version": 1,
+        "provider": "github_actions_check",
+        "required_check": "SpecSync scoped review"
+      },
+      "verdict": "pass",
+      "implementation_commit": "1488a3a421d5fe79d241bbd89749a6ce1cef7f27",
+      "contract_digest": "6488a5a2cc24f457ee9efef81d23159f4eafc2de1819ca02c4bca3ba264fa4f8",
+      "execution_digest": "b04d3611ba41d4f1aeb9f90bbc03c3e8aa630dbcaf0acc136970dec34146decf",
+      "workspace_digest": "ae927b9b8715788899bfc448b9026430f33bd57068d388f2b19b60621e3fdce7",
+      "timestamp": 1797896281
+    }
+  ]
+}

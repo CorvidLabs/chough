@@ -7,11 +7,11 @@
   "title": "Add passphrase-encrypted keys and Algorand MX wallet attach-sig (#570)",
   "description": "Add passphrase-encrypted keys and Algorand MX wallet attach-sig (#570)",
   "kind": "feature",
-  "state": "verifying",
+  "state": "archived",
   "canonical_applied": true,
   "base_commit": "1dcbb909055d994fffea4f40416f71ef7768c998",
   "created_at": 1797895174,
-  "updated_at": 1797896271,
+  "updated_at": 1797896304,
   "affected_specs": [
     "cli"
   ],
