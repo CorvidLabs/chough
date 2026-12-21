@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "workflow_version": 3,
+  "workflow_origin_version": 2,
+  "id": "fix-568",
+  "slug": "fix-568",
+  "title": "Fix 568",
+  "description": "fix 568",
+  "kind": "bug_fix",
+  "state": "accepted",
+  "canonical_applied": true,
+  "base_commit": "d91fef42e4c623357397e17b1e18dc2109731a17",
+  "created_at": 1797890260,
+  "updated_at": 1797891585,
+  "affected_specs": [
+    "cli",
+    "records"
+  ],
+  "affected_paths": [
+    "src/attest.rs",
+    "src/leaks.rs",
+    "tests/attest.rs",
+    "docs/cli.md",
+    "changelog.d/2026-12-21-fix-568.md",
+    ".chough/cases/cli.attest-key-guards.cases.toml",
+    ".chough/cases/records.key-seed-leak.cases.toml"
+  ],
+  "no_spec_change": false,
+  "no_spec_change_rationale": null,
+  "acceptance_criteria": [
+    "keygen refuses an existing key path (refused:key-exists, file unchanged) and a path inside a Git worktree (refused:key-in-repository, nothing written, no directory created); a seed_hex value of 64 hex digits is refused as a private-key leak and redacted under --redact; docs warn where the key lives and that attest formats are experimental before 1.0. Two tests in tests/attest.rs, red then green."
+  ],
+  "selected_artifacts": [
+    "context",
+    "testing",
+    "tasks",
+    "design",
+    "requirements",
+    "docs"
+  ],
+  "dependencies": [],
+  "answers": {
+    "architecture_risk": "no",
+    "constraints": "LIFE-26 (no credentials in records); REQ-records-006 leak rule; Leif's 2026-12-21 decision that attest's formats stay experimental before 1.0 (#569, #570, #571 hold the PQ, key storage and gate auth design)",
+    "public_contract": "yes"
+  }
+}

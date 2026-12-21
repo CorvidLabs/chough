@@ -2527,7 +2527,9 @@ cryptographic verification using canonical 58-character Algorand addresses:
 
 - `chough attest keygen --key <path> [--label <name>]` — generates an Ed25519 keypair
   atomically at mode `0600` on Unix and prints its canonical 58-character Algorand
-  address.
+  address. It refuses a path that already exists (`refused:key-exists`), so a key is
+  never overwritten, and a path inside a Git worktree (`refused:key-in-repository`),
+  where one `git add` would commit the private key.
 - `chough attest approve --key <path> --subject <addr> --repo <repo> --quest <id> --action <act>... --path <glob>... --intent <text> [--ttl 3600] [--can-delegate true] [--max-depth 3]`
   — signs a root `corvid-cap/v1` capability from a human wallet.
 - `chough attest delegate --parent <path> --key <path> --subject <addr> --action <act>... --path <glob>... [--ttl 1800] [--can-delegate false]`
@@ -2547,5 +2549,15 @@ cryptographic verification using canonical 58-character Algorand addresses:
 - `chough/identity.toml` (or `.chough/local/identity.toml`) accepts an optional
   `pubkey = "<58-char Algorand address>"` on each `[[human]]` entry, refusing
   malformed or non-canonical keys plainly.
+
+**Keep the key file safe.** The key file holds the private seed as plain hex, readable
+by your user account and so by any agent running as you; it is not encrypted and not
+in an OS keychain. Keep it outside every repository, for example under
+`~/.config/chough/keys/`. The key is a new key that `keygen` makes, never your wallet's:
+Chough cannot import a wallet, mnemonic or seed and makes no network call. Do not fund
+its address or import its seed into a wallet that holds funds, since a plaintext file
+then guards real money. Chough refuses to write a key seed into any record it writes
+(`refused:leak`, kind `private-key`). The key and attestation formats are experimental
+and may change before Chough 1.0.
 
 See the [walkthrough](walkthrough.md) and [exercises](exercises/feature-bug-loop.md).

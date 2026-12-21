@@ -454,6 +454,7 @@ pub(crate) fn find(local: &Local, value: &str) -> Vec<Match> {
     emails(value, &mut all);
     tokens(value, &mut all);
     private_keys(value, &mut all);
+    key_seeds(value, &mut all);
     authorization(value, &mut all);
     jwts(value, &mut all);
     credentials(value, &mut all);
@@ -911,6 +912,27 @@ fn private_keys(value: &str, all: &mut Vec<Match>) {
             start,
             end,
         });
+    }
+}
+
+/// The seed of a `chough attest` key file (`corvid-key/v1`): the 64 hex digits a
+/// `"seed_hex"` key holds, which sign as the key's owner, so they never reach a record.
+fn key_seeds(value: &str, all: &mut Vec<Match>) {
+    let bytes = value.as_bytes();
+    for (start, label) in value.match_indices("seed_hex") {
+        let mut at = start + label.len();
+        // The JSON form `"seed_hex": "<hex>"`, or a bare `seed_hex = <hex>`.
+        while at < bytes.len() && matches!(bytes[at], b'"' | b'\'' | b' ' | b'\t' | b':' | b'=') {
+            at += 1;
+        }
+        let end = run(bytes, at, |byte| byte.is_ascii_hexdigit());
+        if end - at == 64 {
+            all.push(Match {
+                kind: Kind::PrivateKey,
+                start: at,
+                end,
+            });
+        }
     }
 }
 

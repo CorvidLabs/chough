@@ -1,0 +1,22 @@
+profile = "chough-testing/1"
+module = "cli"
+
+# GitHub #568: keep the attest private key out of repositories and records.
+
+[[case]]
+id = "TC-cli-attest-key-guards"
+title = "attest keygen never overwrites a key and never writes one inside a Git worktree"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["LIFE-26"]
+requirements = ["REQ-cli-091"]
+paths = ["src/attest.rs", "src/leaks.rs", "tests/attest.rs"]
+environments = ["local-macos-arm64", "ci-linux"]
+artifacts = ["test-log"]
+expected = ["tests/attest.rs::keygen_refuses_an_existing_key_and_a_path_inside_a_repository passes"]
+
+[case.bind]
+adapter = "cargo-test"
+test_target = "attest"
+test = "keygen_refuses_an_existing_key_and_a_path_inside_a_repository"
