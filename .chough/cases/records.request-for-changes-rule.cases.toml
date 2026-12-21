@@ -1,0 +1,22 @@
+profile = "chough-testing/1"
+module = "records"
+
+# GitHub #434: one rule for recording a request for changes.
+
+[[case]]
+id = "TC-records-request-for-changes-rule"
+title = "The --no-native help is for a decision that is neither an approval nor a review and names --verdict block for a request for changes at a review gate"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["FLOW-23"]
+requirements = ["REQ-records-008", "REQ-cli-050"]
+paths = ["src/checkpoint.rs", "tests/humans.rs"]
+environments = ["local-macos-arm64", "ci-linux"]
+artifacts = ["test-log"]
+expected = ["tests/humans.rs::the_no_native_help_names_verdict_block_for_a_request_for_changes_at_review passes"]
+
+[case.bind]
+adapter = "cargo-test"
+test_target = "humans"
+test = "the_no_native_help_names_verdict_block_for_a_request_for_changes_at_review"
