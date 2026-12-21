@@ -1,0 +1,12 @@
+{
+  "schema_version": 2,
+  "change_id": "ci-specsync-6-4-4-single-shard",
+  "implementation_commit": "de65879e49af4201d8b5889fbdb28bd94d7e1df2",
+  "implementation_tree": "ffa7177de73bdfb5a5d0c8e497e35bfe2a441227",
+  "contract_digest": "aab422b0c5f07259170f10b9a3b9aa35d990a7468dd18b06c184175cc25db942",
+  "workspace_digest": "561428be9825ff28c732a24f17da5467ebc6c47835ec92fa796f2b906e9afd42",
+  "closing_digest": "78e972da0eeb86963395e413e43d46a2aa57c8f78dd2ea156f90ed0ceaf6e659",
+  "review_digest": "796ed9fb7bf134add9c7680dc2f83c21f2899e7ba10e50cd0b5ec8e1407435c7",
+  "finalization_digest": "11993c63f2dad4ba27d095bcdf49e516093820f0ea7bb3104353794a588689b8",
+  "timestamp": 1797877854
+}

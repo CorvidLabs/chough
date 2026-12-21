@@ -1,0 +1,22 @@
+{
+  "schema_version": 2,
+  "change_id": "ci-specsync-6-4-4-single-shard",
+  "reviewer": "0xLeif",
+  "provenance": {
+    "schema_version": 1,
+    "provider": "github_actions_check",
+    "required_check": "SpecSync scoped review"
+  },
+  "verdict": "pass",
+  "implementation_commit": "de65879e49af4201d8b5889fbdb28bd94d7e1df2",
+  "contract_digest": "aab422b0c5f07259170f10b9a3b9aa35d990a7468dd18b06c184175cc25db942",
+  "execution_digest": "bdeb4ecd3ea376bdc5b02c0b89caa09720bbc0a95032b230b1d1ce44bd504e26",
+  "workspace_digest": "561428be9825ff28c732a24f17da5467ebc6c47835ec92fa796f2b906e9afd42",
+  "timestamp": 1797877831,
+  "relayed_by": {
+    "decided_by": "0xLeif",
+    "words": "ci issues and change requests from corv-agent",
+    "where": "Antigravity CLI session 2026-12-21",
+    "recorded_by": "antigravity-lead"
+  }
+}

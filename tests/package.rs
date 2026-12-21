@@ -2605,7 +2605,7 @@ fn versions_agree_across_readme_agents_ci_and_specsync_config() {
             "human-intent@0.8.0",
             "human-intent@9.9.9",
         ),
-        ("README.md", "SpecSync", "specsync@6.4.0", "specsync@9.9.9"),
+        ("README.md", "SpecSync", "specsync@6.4.4", "specsync@9.9.9"),
         ("README.md", "Fledge", "fledge@1.8.0", "fledge@9.9.9"),
         (
             "README.md",
@@ -2614,7 +2614,7 @@ fn versions_agree_across_readme_agents_ci_and_specsync_config() {
             "Chough needs Rust 9.9",
         ),
         ("AGENTS.md", "HI (human-intent)", "hi 0.8.0", "hi 9.9.9"),
-        ("AGENTS.md", "SpecSync", "specsync 6.4.0", "specsync 9.9.9"),
+        ("AGENTS.md", "SpecSync", "specsync 6.4.4", "specsync 9.9.9"),
         ("AGENTS.md", "Fledge", "fledge 1.8.0", "fledge 9.9.9"),
         (
             ".github/workflows/ci.yml",
@@ -2625,7 +2625,7 @@ fn versions_agree_across_readme_agents_ci_and_specsync_config() {
         (
             ".github/workflows/ci.yml",
             "SpecSync",
-            "version: '6.4.0'",
+            "version: '6.4.4'",
             "version: '9.9.9'",
         ),
         (
@@ -2655,7 +2655,7 @@ fn versions_agree_across_readme_agents_ci_and_specsync_config() {
         (
             "docs/ci.md",
             "SpecSync",
-            "SpecSync **6.4.0**",
+            "SpecSync **6.4.4**",
             "SpecSync **9.9.9**",
         ),
         ("docs/ci.md", "Fledge", "Fledge is 1.8.0", "Fledge is 9.9.9"),
@@ -2674,7 +2674,7 @@ fn versions_agree_across_readme_agents_ci_and_specsync_config() {
         (
             "docs/integrations.md",
             "SpecSync",
-            "CorvidLabs/spec-sync) 6.4.0",
+            "CorvidLabs/spec-sync) 6.4.4",
             "CorvidLabs/spec-sync) 9.9.9",
         ),
         (
@@ -2692,7 +2692,7 @@ fn versions_agree_across_readme_agents_ci_and_specsync_config() {
         (
             ".specsync/config.toml",
             "SpecSync",
-            "SpecSync 6.4.0",
+            "SpecSync 6.4.4",
             "SpecSync 9.9.9",
         ),
         (
@@ -2762,24 +2762,24 @@ fn versions_agree_across_readme_agents_ci_and_specsync_config() {
     // The shape around the pins: README's toolchain command stays one command naming
     // all three tools, decoupled CI jobs do not need archive-gate, the archive shards
     // still need archive-gate, and the MSRV job runs the suite.
-    let toolchain = "cargo install --locked human-intent@0.8.0 fledge@1.8.0 specsync@6.4.0";
+    let toolchain = "cargo install --locked human-intent@0.8.0 fledge@1.8.0 specsync@6.4.4";
     let shapes = [
         (
             0,
             toolchain,
-            "cargo install --locked human-intent@0.8.0 fledge@1.8.0\ncargo install --locked specsync@6.4.0",
+            "cargo install --locked human-intent@0.8.0 fledge@1.8.0\ncargo install --locked specsync@6.4.4",
             "README.md: Install the toolchain is not one cargo install command",
         ),
         (
             0,
             toolchain,
-            "cargo install --locked human-intent@0.8.0 fledge@1.8.0 specsync@6.4.0 && hi --version",
+            "cargo install --locked human-intent@0.8.0 fledge@1.8.0 specsync@6.4.4 && hi --version",
             "README.md: Install the toolchain is not one cargo install command",
         ),
         (
             0,
             toolchain,
-            "cargo install --locked human-intent@0.8.0 fledge@1.8.0 specsync@6.4.0 cargo-nextest@0.9.0",
+            "cargo install --locked human-intent@0.8.0 fledge@1.8.0 specsync@6.4.4 cargo-nextest@0.9.0",
             "README.md: Install the toolchain is not one cargo install command",
         ),
         (
@@ -2796,8 +2796,8 @@ fn versions_agree_across_readme_agents_ci_and_specsync_config() {
         ),
         (
             2,
-            "    name: SpecSync Archive (${{ matrix.shard }}/4)\n    needs: archive-gate",
-            "    name: SpecSync Archive (${{ matrix.shard }}/4)",
+            "    name: SpecSync Archive (${{ matrix.shard }}/1)\n    needs: archive-gate",
+            "    name: SpecSync Archive (${{ matrix.shard }}/1)",
             ".github/workflows/ci.yml archive job: does not need archive-gate",
         ),
         (
@@ -4426,26 +4426,26 @@ fn requirements_merge_through_specsync_s_driver_and_spec_files_need_none() {
 fn every_specsync_pin_names_6_4_0() {
     let read = |path: &str| fs::read_to_string(manifest_dir().join(path)).unwrap();
     for (path, pin) in [
-        ("README.md", "specsync@6.4.0"),
-        ("AGENTS.md", "specsync 6.4.0"),
-        (".specsync/config.toml", "SpecSync 6.4.0"),
+        ("README.md", "specsync@6.4.4"),
+        ("AGENTS.md", "specsync 6.4.4"),
+        (".specsync/config.toml", "SpecSync 6.4.4"),
         (
             ".github/scripts/check-specsync-archive.py",
-            "\"specsync 6.4.0\"",
+            "\"specsync 6.4.4\"",
         ),
-        ("src/change.rs", "\"cargo install --locked specsync@6.4.0\""),
-        ("src/ready.rs", "\"cargo install --locked specsync@6.4.0\""),
+        ("src/change.rs", "\"cargo install --locked specsync@6.4.4\""),
+        ("src/ready.rs", "\"cargo install --locked specsync@6.4.4\""),
     ] {
         let text = read(path);
         assert!(text.contains(pin), "{path} does not name {pin}");
-        let old = pin.replace("6.4.0", "6.3.0");
+        let old = pin.replace("6.4.4", "6.4.0");
         assert!(!text.contains(&old), "{path} still pins {old}");
     }
     let ci = read(".github/workflows/ci.yml");
     let steps = ci.matches("uses: CorvidLabs/spec-sync@").count();
     assert!(steps > 0, "no SpecSync step in CI");
-    assert_eq!(ci.matches("version: '6.4.0'").count(), steps, "{ci}");
-    assert!(!ci.contains("6.3.0"), "CI still names 6.3.0");
+    assert_eq!(ci.matches("version: '6.4.4'").count(), steps, "{ci}");
+    assert!(!ci.contains("6.4.0"), "CI still names 6.4.0");
 }
 
 /// REQ-cli-016 (#361), TC-cli-doctor-and-next-name-skill-update-for-outdated-files:

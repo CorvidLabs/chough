@@ -1,0 +1,42 @@
+{
+  "timestamp": 1797878781,
+  "commit": "8c9b0bcd6e28dc7b234ee99399468ba421a50900",
+  "contract_digest": "1de7866ca1ae644fd749f941979f042e667aa84a0edbfbffbe0cad16242742d4",
+  "execution_digest": "90053ba6ddfbc6f2ffab04114adeb0b547bde356f2b6fa9db02c94f1615fba1a",
+  "workspace_digest": "50f1aa0101f99cfa3e802af1a21421903e7f003c6d21bb6ec466b327df8f69cf",
+  "acceptance_input_digest": "42ee92e6bc01986069f0e45cc99d4e5fd6b18a65a737a87a6282f1b86f2fdc05",
+  "acceptance_manifest": {
+    "schema_version": 1,
+    "entries": [
+      {
+        "path": "tests/change.rs",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "4bcc21928b6d7f50d862e98703a7e5dc66a601f45b38cb66459937386bef19e1",
+        "entry_digest": "33ccbc9966b01b1ff4eb823981d8e549b0037efc7013bcfc6edd872a302a5b55",
+        "owners": [
+          "@exact:test"
+        ]
+      },
+      {
+        "path": "tests/ready.rs",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "afcf82693f94093a3173d999a4fd9a7954a08922063ae04799ff41a91ef552b0",
+        "entry_digest": "fa79e2461b370bcbbafbbcc765cd497a0e330a8497117e6ecadb25d383571555",
+        "owners": [
+          "@exact:test"
+        ]
+      }
+    ]
+  },
+  "passed": true,
+  "commands": [
+    {
+      "command": "specsync check --spec cli",
+      "success": true,
+      "exit_code": 0
+    }
+  ],
+  "requirement_ids": []
+}

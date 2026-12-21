@@ -31,10 +31,10 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
-      # Archive gate inputs shipped in v6.1.2 (#832); this step pins v6.4.0.
-      - uses: CorvidLabs/spec-sync@3d57fa13f298a46e52416ab0407cb57d9dc67828 # v6.4.0
+      # Archive gate inputs shipped in v6.1.2 (#832); this step pins v6.4.4.
+      - uses: CorvidLabs/spec-sync@de62d3fe6f44bc97d5b5a4f64c8e3e2adc300005 # v6.4.4
         with:
-          version: '6.4.0'
+          version: '6.4.4'
           archive-gate-only: 'true'
 
   product:
@@ -91,37 +91,36 @@ jobs:
       - uses: CorvidLabs/fledge@b648ea2a622221d4f2ffbc7ba7aa829e6cf13a51
         with:
           version: v1.8.0
-      # Lifecycle writers and CI use SpecSync 6.4.0. The Action's omitted-input default
+      # Lifecycle writers and CI use SpecSync 6.4.4. The Action's omitted-input default
       # trails it, so the binary version is passed explicitly.
-      - uses: CorvidLabs/spec-sync@3d57fa13f298a46e52416ab0407cb57d9dc67828 # v6.4.0
+      - uses: CorvidLabs/spec-sync@de62d3fe6f44bc97d5b5a4f64c8e3e2adc300005 # v6.4.4
         with:
-          version: '6.4.0'
+          version: '6.4.4'
           strict: 'true'
           require-coverage: '100'
       - run: cargo install human-intent --version 0.8.0 --locked
       - run: fledge lanes run verify
 
   archive:
-    # Authentication of every archive and the walk of every PR revision are split
-    # across four parallel jobs, each with the unchanged 10-minute limit (DRIVE-10,
-    # #105). All four must pass: an omission is found by the shard that walks it.
-    name: SpecSync Archive (${{ matrix.shard }}/4)
+    # Authentication of every archive and the walk of every PR revision run on a single
+    # shard with SpecSync 6.4.4 (7x check speedup from v6.4.3+ makes 4 shards unnecessary).
+    name: SpecSync Archive (${{ matrix.shard }}/1)
     needs: archive-gate
     runs-on: ubuntu-latest
     timeout-minutes: 10
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4]
+        shard: [1]
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           fetch-depth: 0
           persist-credentials: false
-      - uses: CorvidLabs/spec-sync@3d57fa13f298a46e52416ab0407cb57d9dc67828 # v6.4.0
+      - uses: CorvidLabs/spec-sync@de62d3fe6f44bc97d5b5a4f64c8e3e2adc300005 # v6.4.4
         with:
-          version: '6.4.0'
+          version: '6.4.4'
           strict: 'true'
           require-coverage: '100'
       # Independent of product checks and draft/path/stage classification.
@@ -131,7 +130,7 @@ jobs:
           # A scheduled run has neither a pull request base nor a previous commit, so it
           # takes its own commit as the trusted base (REQ-cli-064).
           ARCHIVE_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before || github.sha }}
-        run: python3 .github/scripts/check-specsync-archive.py --base "$ARCHIVE_BASE_SHA" --shard "${{ matrix.shard }}/4"
+        run: python3 .github/scripts/check-specsync-archive.py --base "$ARCHIVE_BASE_SHA" --shard "${{ matrix.shard }}/1"
 
   # The host-matrix harness's self-test (REQ-cli-066): the scripted stand-in host, with
   # no model and no secrets, on both supported platforms (FLOW-21). Real agent hosts
@@ -151,9 +150,9 @@ jobs:
           persist-credentials: false
       - uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable
       - uses: Swatinem/rust-cache@f13886b937689c021905a6b90929199931d60db1 # v2.8.1
-      - uses: CorvidLabs/spec-sync@3d57fa13f298a46e52416ab0407cb57d9dc67828 # v6.4.0
+      - uses: CorvidLabs/spec-sync@de62d3fe6f44bc97d5b5a4f64c8e3e2adc300005 # v6.4.4
         with:
-          version: '6.4.0'
+          version: '6.4.4'
           strict: 'true'
           require-coverage: '100'
       - run: cargo install human-intent --version 0.8.0 --locked
@@ -169,9 +168,9 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: CorvidLabs/spec-sync@3d57fa13f298a46e52416ab0407cb57d9dc67828 # v6.4.0
+      - uses: CorvidLabs/spec-sync@de62d3fe6f44bc97d5b5a4f64c8e3e2adc300005 # v6.4.4
         with:
-          version: '6.4.0'
+          version: '6.4.4'
           strict: 'true'
           require-coverage: '100'
       - run: python3 .github/scripts/test-specsync-archive.py

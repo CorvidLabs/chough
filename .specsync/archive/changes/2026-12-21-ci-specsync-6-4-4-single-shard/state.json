@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "workflow_version": 3,
+  "workflow_origin_version": 2,
+  "id": "ci-specsync-6-4-4-single-shard",
+  "slug": "ci-specsync-6-4-4-single-shard",
+  "title": "Ci-specsync-6-4-4-single-shard",
+  "description": "ci-specsync-6-4-4-single-shard",
+  "kind": "operations",
+  "state": "archived",
+  "canonical_applied": true,
+  "base_commit": "55f866ebe21045a7d3b43c8d2c860e9259ec044c",
+  "created_at": 1797877703,
+  "updated_at": 1797877858,
+  "affected_specs": [
+    "cli"
+  ],
+  "affected_paths": [
+    ".github/scripts/check-specsync-archive.py",
+    ".github/scripts/test-specsync-archive.py",
+    ".github/workflows/ci.yml",
+    ".specsync/config.toml",
+    "AGENTS.md",
+    "README.md",
+    "docs/ci.md",
+    "docs/cli.md",
+    "docs/exercises/feature-bug-loop.md",
+    "docs/integrations.md",
+    "docs/walkthrough.md",
+    "src/change.rs",
+    "src/ready.rs",
+    "tests/package.rs"
+  ],
+  "no_spec_change": true,
+  "no_spec_change_rationale": "CI workflow and tool version pin update only; no requirement text changes",
+  "acceptance_criteria": [
+    "All SpecSync pins updated to 6.4.4, SpecSync Archive collapsed to 1 shard, tests/package.rs and tests/docs.rs pass"
+  ],
+  "selected_artifacts": [
+    "context",
+    "plan",
+    "testing",
+    "design",
+    "tasks"
+  ],
+  "dependencies": [],
+  "answers": {
+    "architecture_risk": "no",
+    "constraints": "none",
+    "public_contract": "no"
+  }
+}

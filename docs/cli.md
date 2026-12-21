@@ -654,7 +654,7 @@ and `--recorded-by`, so SpecSync's approval or review records the relayed decisi
 SpecSync's 4,096-byte bound for each.
 SpecSync 6.3.0 and later record a change approved or reviewed this way at workflow
 version 3, which SpecSync 6.2.x refuses, so every checkout and CI job of the project
-needs the same SpecSync; this repository uses 6.4.0.
+needs the same SpecSync; this repository uses 6.4.4.
 
 Every check the save makes runs before the native step. When SpecSync refuses, Chough
 passes its output and exit code through, the gate stays open and nothing is written.
@@ -1374,7 +1374,7 @@ A control character is refused as `refused:control-character`, under `--redact` 
   waits until you stop Chough. Stopping Chough with SIGINT, SIGTERM or SIGHUP stops
   SpecSync and its descendants (FLOW-14).
 - When `specsync` cannot be started, the step refuses with exit 1 and runs nothing,
-  naming `cargo install --locked specsync@6.4.0` and the step to run again.
+  naming `cargo install --locked specsync@6.4.4` and the step to run again.
 - An id, kind, spec, path or question that holds a credential, a personal value or a
   control character is refused before SpecSync runs, as
   `refused:unshowable-argument`, naming the argument and what it holds but not the value,
@@ -1394,13 +1394,13 @@ It writes nothing: every tracked file stays as it was, and it does not touch
   the `fix` SpecSync gives with it, shown and never run, any placeholder left for you
   to fill; without one, `chough change ready <id>` once the message's problem is fixed.
   A SpecSync that gives no dry run names the approval as unchecked, with
-  `cargo install --locked specsync@6.4.0`.
+  `cargo install --locked specsync@6.4.4`.
 - A delta approved against canonical text that has since changed, when the approved
   body does not already carry that change: `rewrite .specsync/changes/<id>/deltas/<module>.md`
   and then `chough change ready <id>`.
 - An undocumented export in a declared file, the same export `specsync check --spec <module>`
   reports: `document <symbol> in specs/<module>/<module>.spec.md`. When `specsync` cannot
-  be started: `cargo install --locked specsync@6.4.0`, named once.
+  be started: `cargo install --locked specsync@6.4.4`, named once.
 - A case that links another module's requirement: `move <case> to .chough/cases/<owner>.<topic>.cases.toml`.
 - A changed file outside the declared paths. On a draft, including `Draft`:
   `chough change answer <id> affected_paths "<the full list>"`. After approval:

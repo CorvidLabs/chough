@@ -1,0 +1,12 @@
+{
+  "schema_version": 2,
+  "change_id": "update-specsync-6-4-4-install-hint-assertions-in-tests",
+  "implementation_commit": "8c9b0bcd6e28dc7b234ee99399468ba421a50900",
+  "implementation_tree": "4fcd2b492ac6ee0568a579e32d4d326fcb3086c2",
+  "contract_digest": "1de7866ca1ae644fd749f941979f042e667aa84a0edbfbffbe0cad16242742d4",
+  "workspace_digest": "50f1aa0101f99cfa3e802af1a21421903e7f003c6d21bb6ec466b327df8f69cf",
+  "closing_digest": "09f39c34074564033906a37962d748043019868796ad35c2c95164594a2171a2",
+  "review_digest": "22a4f3b93c7fbee9e29a622de5ce6915761d1d84e96dfcc70a6424c96f54171f",
+  "finalization_digest": "031453d2b218ae275024e49d0d78441646618a557ea4de911f14780a751e5318",
+  "timestamp": 1797878888
+}
