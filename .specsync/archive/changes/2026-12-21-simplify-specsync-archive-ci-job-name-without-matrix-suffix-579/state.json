@@ -7,11 +7,11 @@
   "title": "Simplify SpecSync Archive CI job name without matrix suffix (#579)",
   "description": "Simplify SpecSync Archive CI job name without matrix suffix (#579)",
   "kind": "operations",
-  "state": "verifying",
+  "state": "archived",
   "canonical_applied": true,
   "base_commit": "f4c56cf47edd3c883e44369e405e5f8709d49e39",
   "created_at": 1797895723,
-  "updated_at": 1797895936,
+  "updated_at": 1797895969,
   "affected_specs": [
     "cli"
   ],

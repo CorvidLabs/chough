@@ -1,0 +1,16 @@
+{
+  "schema_version": 2,
+  "change_id": "simplify-specsync-archive-ci-job-name-without-matrix-suffix-579",
+  "reviewer": "0xLeif",
+  "provenance": {
+    "schema_version": 1,
+    "provider": "github_actions_check",
+    "required_check": "SpecSync scoped review"
+  },
+  "verdict": "pass",
+  "implementation_commit": "5a944c1663bd8b50491db4240734cf58248aae06",
+  "contract_digest": "5be8ec0c4f54ce8c784b976e5909d8f77fec8b468181083413d62868aca81dc7",
+  "execution_digest": "af04182a0a24e15d8299ce296345f16317990c9463e58920df14b4a17d71ac9f",
+  "workspace_digest": "887411418f93ec80e5b25ac97b8547e00ffc1ba6849042cae8bf09fef9777287",
+  "timestamp": 1797895944
+}
