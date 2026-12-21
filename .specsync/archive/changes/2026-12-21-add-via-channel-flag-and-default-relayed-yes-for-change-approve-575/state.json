@@ -7,11 +7,11 @@
   "title": "Add --via channel flag and default relayed=yes for change approve (#575)",
   "description": "Add --via channel flag and default relayed=yes for change approve (#575)",
   "kind": "bug_fix",
-  "state": "verifying",
+  "state": "archived",
   "canonical_applied": true,
   "base_commit": "6b0ac19183ba237da1cb424a0a60a554d23094d0",
   "created_at": 1797895149,
-  "updated_at": 1797895494,
+  "updated_at": 1797895616,
   "affected_specs": [
     "cli"
   ],
