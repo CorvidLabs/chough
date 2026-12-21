@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "workflow_version": 2,
+  "workflow_origin_version": 2,
+  "id": "add-passphrase-encrypted-keys-and-algorand-mx-wallet-attach-sig-570",
+  "slug": "add-passphrase-encrypted-keys-and-algorand-mx-wallet-attach-sig-570",
+  "title": "Add passphrase-encrypted keys and Algorand MX wallet attach-sig (#570)",
+  "description": "Add passphrase-encrypted keys and Algorand MX wallet attach-sig (#570)",
+  "kind": "feature",
+  "state": "verifying",
+  "canonical_applied": true,
+  "base_commit": "1dcbb909055d994fffea4f40416f71ef7768c998",
+  "created_at": 1797895174,
+  "updated_at": 1797896267,
+  "affected_specs": [
+    "cli"
+  ],
+  "affected_paths": [
+    "Cargo.toml",
+    "Cargo.lock",
+    "docs/cli.md",
+    "specs/cli/requirements.md",
+    "src/attest.rs",
+    "tests/attest.rs"
+  ],
+  "no_spec_change": true,
+  "no_spec_change_rationale": "REQ-cli-092 and docs/cli.md updated directly in branch for #570",
+  "acceptance_criteria": [
+    "keygen --encrypt encrypts seeds with Argon2id + ChaCha20-Poly1305 with zero plaintext seed on disk, and attach-sig --alg ed25519-mx verifies Algorand MX wallet signatures"
+  ],
+  "selected_artifacts": [
+    "context",
+    "requirements",
+    "plan",
+    "tasks",
+    "testing",
+    "docs",
+    "design"
+  ],
+  "dependencies": [],
+  "answers": {
+    "architecture_risk": "no",
+    "constraints": "none",
+    "public_contract": "no"
+  }
+}
