@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "workflow_version": 2,
+  "workflow_origin_version": 2,
+  "id": "hi-1-0-0-pin",
+  "slug": "hi-1-0-0-pin",
+  "title": "Hi 1.0.0 pin",
+  "description": "hi 1.0.0 pin",
+  "kind": "operations",
+  "state": "verifying",
+  "canonical_applied": true,
+  "base_commit": "d15296996917fd65dab6240910ab29665aeb37f2",
+  "created_at": 1797887876,
+  "updated_at": 1797887978,
+  "affected_specs": [],
+  "affected_paths": [
+    ".github/workflows/ci.yml",
+    ".specsync/config.toml",
+    "AGENTS.md",
+    "README.md",
+    "docs/ci.md",
+    "docs/integrations.md",
+    "docs/DECISIONS.md",
+    "hi/AGENTS.md",
+    "tests/package.rs",
+    "changelog.d/2026-12-21-hi-1-0-0-pin.md"
+  ],
+  "no_spec_change": true,
+  "no_spec_change_rationale": "Toolchain pin only: REQ-cli-019 requires README, AGENTS.md, CI, the docs and the SpecSync config header to agree on the pinned hi version without naming it, so moving every pin from 0.8.0 to 1.0.0 together changes no requirement.",
+  "acceptance_criteria": [
+    "Every hi pin (CI installs, README, AGENTS.md, docs/ci.md, docs/integrations.md, the SpecSync config header) names 1.0.0 and tests/package.rs's pin agreement test passes; hi/AGENTS.md is the hi 1.0 seed; fledge lanes run verify passes with hi 1.0.0 on PATH, and hosted CI passes"
+  ],
+  "selected_artifacts": [
+    "context",
+    "plan",
+    "testing",
+    "design",
+    "tasks"
+  ],
+  "dependencies": [],
+  "answers": {
+    "architecture_risk": "no",
+    "constraints": "D-019 (one pinned toolchain stated in README, AGENTS.md and CI, kept in agreement), LIFE-21; hi 1.0.0 is published and frozen (HI-1.md)",
+    "public_contract": "no"
+  }
+}

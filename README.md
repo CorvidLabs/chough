@@ -90,7 +90,7 @@ Chough works with HI, SpecSync and Fledge. One command installs the versions CI
 uses:
 
 ```sh
-cargo install --locked human-intent@0.8.0 fledge@1.8.0 specsync@6.4.4
+cargo install --locked human-intent@1.0.0 fledge@1.8.0 specsync@6.4.4
 ```
 
 This command needs Rust 1.89 or later, because SpecSync 6.4.4 declares it. Cargo

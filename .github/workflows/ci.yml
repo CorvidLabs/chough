@@ -98,7 +98,7 @@ jobs:
           version: '6.4.4'
           strict: 'true'
           require-coverage: '100'
-      - run: cargo install human-intent --version 0.8.0 --locked
+      - run: cargo install human-intent --version 1.0.0 --locked
       - run: fledge lanes run verify
 
   archive:
@@ -155,7 +155,7 @@ jobs:
           version: '6.4.4'
           strict: 'true'
           require-coverage: '100'
-      - run: cargo install human-intent --version 0.8.0 --locked
+      - run: cargo install human-intent --version 1.0.0 --locked
       - run: cargo build --locked
       - run: CHOUGH="$PWD/target/debug/chough" sh tools/host-matrix/selftest.sh
 
