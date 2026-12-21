@@ -1,0 +1,22 @@
+{
+  "schema_version": 2,
+  "change_id": "add-corvid-cap-v2-hybrid-ed25519-ml-dsa-65-pq-signing-and-detached-attach-sig-to-chough-attest",
+  "reviewer": "0xLeif",
+  "provenance": {
+    "schema_version": 1,
+    "provider": "github_actions_check",
+    "required_check": "SpecSync scoped review"
+  },
+  "verdict": "pass",
+  "implementation_commit": "1b03e912bb0b04a1cb1f55b7371a4412e95a23dc",
+  "contract_digest": "57eb12ed012549219017c8009df3d5ec7651c033e760f273d41b3d58bea483b1",
+  "execution_digest": "136b92430806dcbfd147b85941e731b0d9357baadec1da16dc1234eb9dacec62",
+  "workspace_digest": "8596975a8dabffa8563600f95a3f0d3e34c28a77e1f8f33763fef2f1e770fba6",
+  "timestamp": 1797890599,
+  "relayed_by": {
+    "decided_by": "0xLeif",
+    "words": "i approve",
+    "where": "Antigravity CLI session 2026-12-21",
+    "recorded_by": "antigravity-lead"
+  }
+}

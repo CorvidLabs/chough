@@ -607,6 +607,467 @@ fn commit_attest_sign_verify_and_tamper_always_fails() {
     assert_eq!(report["passed"], false);
 }
 
+#[test]
+fn hybrid_mldsa65_chain_anchor_and_commit_verify_and_block_downgrade_or_pq_tamper() {
+    let tmp = tempfile::tempdir().unwrap();
+    let root = tmp.path();
+
+    // Generate hybrid Ed25519 + ML-DSA-65 keys for human, orch, and worker
+    let leif_key = root.join("leif-pq.json");
+    let orch_key = root.join("orch-pq.json");
+    let worker_key = root.join("worker-pq.json");
+    let classic_key = root.join("classic.json");
+
+    let leif_gen = run_chough(
+        root,
+        &[
+            "attest",
+            "keygen",
+            "--key",
+            leif_key.to_str().unwrap(),
+            "--label",
+            "human:leif-pq",
+            "--alg",
+            "ed25519+ml-dsa-65",
+        ],
+    );
+    assert!(
+        leif_gen.status.success(),
+        "hybrid keygen failed: {}",
+        String::from_utf8_lossy(&leif_gen.stderr)
+    );
+    let leif_json = json_stdout(&leif_gen);
+    assert_eq!(leif_json["version"], "corvid-key/v2");
+    assert_eq!(leif_json["alg"], "ed25519+ml-dsa-65");
+    assert!(
+        leif_json["key_id"]
+            .as_str()
+            .unwrap()
+            .starts_with("hybrid:ed25519-mldsa65:")
+    );
+    let leif_addr = leif_json["address"].as_str().unwrap().to_string();
+
+    let orch_addr = json_stdout(&run_chough(
+        root,
+        &[
+            "attest",
+            "keygen",
+            "--key",
+            orch_key.to_str().unwrap(),
+            "--alg",
+            "ed25519+ml-dsa-65",
+        ],
+    ))["address"]
+        .as_str()
+        .unwrap()
+        .to_string();
+    let worker_addr = json_stdout(&run_chough(
+        root,
+        &[
+            "attest",
+            "keygen",
+            "--key",
+            worker_key.to_str().unwrap(),
+            "--alg",
+            "ed25519+ml-dsa-65",
+        ],
+    ))["address"]
+        .as_str()
+        .unwrap()
+        .to_string();
+    let classic_addr = json_stdout(&run_chough(
+        root,
+        &[
+            "attest",
+            "keygen",
+            "--key",
+            classic_key.to_str().unwrap(),
+            "--alg",
+            "ed25519",
+        ],
+    ))["address"]
+        .as_str()
+        .unwrap()
+        .to_string();
+
+    let now = "1800000000";
+    let root_out = run_chough(
+        root,
+        &[
+            "attest",
+            "approve",
+            "--key",
+            leif_key.to_str().unwrap(),
+            "--subject",
+            &orch_addr,
+            "--repo",
+            "CorvidLabs/chough",
+            "--quest",
+            "pq-v2",
+            "--action",
+            "read",
+            "--action",
+            "write",
+            "--path",
+            "src/**",
+            "--intent",
+            "Ship hybrid PQ attestations",
+            "--ttl",
+            "3600",
+            "--now",
+            now,
+        ],
+    );
+    assert!(root_out.status.success());
+    let root_tok = json_stdout(&root_out);
+    assert_eq!(root_tok["payload"]["version"], "corvid-cap/v2");
+    assert_eq!(root_tok["signatures"].as_array().unwrap().len(), 2);
+    let root_file = root.join("root-v2.json");
+    std::fs::write(&root_file, serde_json::to_string_pretty(&root_tok).unwrap()).unwrap();
+
+    let del_out = run_chough(
+        root,
+        &[
+            "attest",
+            "delegate",
+            "--parent",
+            root_file.to_str().unwrap(),
+            "--key",
+            orch_key.to_str().unwrap(),
+            "--subject",
+            &worker_addr,
+            "--action",
+            "write",
+            "--path",
+            "src/attest.rs",
+            "--ttl",
+            "1800",
+            "--now",
+            now,
+        ],
+    );
+    assert!(del_out.status.success());
+    let del_tok = json_stdout(&del_out);
+    assert_eq!(del_tok["payload"]["version"], "corvid-cap/v2");
+    assert_eq!(del_tok["signatures"].as_array().unwrap().len(), 2);
+
+    let chain_file = root.join("chain-v2.json");
+    std::fs::write(
+        &chain_file,
+        serde_json::to_string_pretty(&vec![root_tok.clone(), del_tok.clone()]).unwrap(),
+    )
+    .unwrap();
+
+    // Hybrid policy passes cleanly
+    let ver_hybrid = run_chough(
+        root,
+        &[
+            "attest",
+            "verify-chain",
+            "--chain",
+            chain_file.to_str().unwrap(),
+            "--trusted-human",
+            &leif_addr,
+            "--policy",
+            "hybrid",
+            "--repo",
+            "CorvidLabs/chough",
+            "--action",
+            "write",
+            "--path",
+            "src/attest.rs",
+            "--now",
+            now,
+        ],
+    );
+    assert!(
+        ver_hybrid.status.success(),
+        "hybrid verify failed: {}",
+        String::from_utf8_lossy(&ver_hybrid.stderr)
+    );
+    let ver_json = json_stdout(&ver_hybrid);
+    assert_eq!(ver_json["ok"], true);
+    assert_eq!(ver_json["pq_verified"], true);
+
+    // Anchor note is 85-byte corvid-attest/v2:h1:<sha256>
+    let anchor = json_stdout(&run_chough(
+        root,
+        &[
+            "attest",
+            "anchor-note",
+            "--chain",
+            chain_file.to_str().unwrap(),
+        ],
+    ));
+    let note = anchor["note"].as_str().unwrap();
+    assert!(note.starts_with("corvid-attest/v2:h1:"), "got {note}");
+    assert_eq!(note.len(), 84);
+
+    // Tamper ONLY the ML-DSA-65 signature while keeping Ed25519 intact -> MUST fail even under classical policy!
+    let mut tampered_del = del_tok.clone();
+    let orig_pq_sig = tampered_del["signatures"][1]["sig"]
+        .as_str()
+        .unwrap()
+        .to_string();
+    let flipped = if let Some(rest) = orig_pq_sig.strip_prefix('A') {
+        format!("B{rest}")
+    } else {
+        format!("A{}", &orig_pq_sig[1..])
+    };
+    tampered_del["signatures"][1]["sig"] = Value::String(flipped);
+    let tampered_chain = root.join("tampered-pq.json");
+    std::fs::write(
+        &tampered_chain,
+        serde_json::to_string_pretty(&vec![root_tok.clone(), tampered_del]).unwrap(),
+    )
+    .unwrap();
+    let res_tampered = run_chough(
+        root,
+        &[
+            "attest",
+            "verify-chain",
+            "--chain",
+            tampered_chain.to_str().unwrap(),
+            "--trusted-human",
+            &leif_addr,
+            "--now",
+            now,
+        ],
+    );
+    assert!(
+        !res_tampered.status.success(),
+        "tampered ML-DSA-65 sig MUST fail"
+    );
+
+    // Classical-only chain MUST fail under --policy hybrid (downgrade protection)
+    let classic_root = json_stdout(&run_chough(
+        root,
+        &[
+            "attest",
+            "approve",
+            "--key",
+            classic_key.to_str().unwrap(),
+            "--subject",
+            &orch_addr,
+            "--repo",
+            "CorvidLabs/chough",
+            "--quest",
+            "pq-v2",
+            "--action",
+            "write",
+            "--path",
+            "src/**",
+            "--intent",
+            "classical",
+            "--now",
+            now,
+        ],
+    ));
+    let classic_chain = root.join("classic-chain.json");
+    std::fs::write(
+        &classic_chain,
+        serde_json::to_string_pretty(&vec![classic_root]).unwrap(),
+    )
+    .unwrap();
+    let res_downgrade = run_chough(
+        root,
+        &[
+            "attest",
+            "verify-chain",
+            "--chain",
+            classic_chain.to_str().unwrap(),
+            "--trusted-human",
+            &classic_addr,
+            "--policy",
+            "hybrid",
+            "--now",
+            now,
+        ],
+    );
+    assert!(
+        !res_downgrade.status.success(),
+        "classical chain MUST fail --policy hybrid"
+    );
+
+    // Repo revocation file .chough/trust/revocations.json auto-blocks revoked address
+    std::fs::create_dir_all(root.join(".chough/trust")).unwrap();
+    std::fs::write(
+        root.join(".chough/trust/revocations.json"),
+        serde_json::to_string(&serde_json::json!({ "revoked": [orch_addr] })).unwrap(),
+    )
+    .unwrap();
+    let res_revoked = run_chough(
+        root,
+        &[
+            "attest",
+            "verify-chain",
+            "--chain",
+            chain_file.to_str().unwrap(),
+            "--trusted-human",
+            &leif_addr,
+            "--policy",
+            "hybrid",
+            "--now",
+            now,
+        ],
+    );
+    assert!(
+        !res_revoked.status.success(),
+        "repo revocations.json MUST block revoked orch"
+    );
+
+    // Detached --prepare + attach-sig flow (rejects invalid sig, accepts valid sig)
+    let prep = run_chough(
+        root,
+        &[
+            "attest",
+            "approve",
+            "--prepare",
+            "--issuer",
+            &leif_addr,
+            "--subject",
+            &worker_addr,
+            "--repo",
+            "CorvidLabs/chough",
+            "--quest",
+            "detached",
+            "--action",
+            "read",
+            "--path",
+            "docs/**",
+            "--intent",
+            "Hardware wallet sign",
+            "--now",
+            now,
+        ],
+    );
+    assert!(prep.status.success());
+    let prep_json = json_stdout(&prep);
+    assert!(prep_json["signable_sha256"].as_str().unwrap().len() == 64);
+    let prep_file = root.join("prepared.json");
+    std::fs::write(
+        &prep_file,
+        serde_json::to_string_pretty(&prep_json).unwrap(),
+    )
+    .unwrap();
+
+    // Attaching garbage sig MUST be refused
+    let bad_attach = run_chough(
+        root,
+        &[
+            "attest",
+            "attach-sig",
+            "--token",
+            prep_file.to_str().unwrap(),
+            "--alg",
+            "ed25519",
+            "--sig",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        ],
+    );
+    assert!(
+        !bad_attach.status.success(),
+        "invalid detached sig MUST be refused"
+    );
+
+    // Attack: Substituting an attacker-controlled ML-DSA-65 pubkey/sig onto a hybrid token
+    // MUST fail because entry.pubkey does not match the signed payload["issuer_key_id"].
+    let _ = std::fs::remove_file(root.join(".chough/trust/revocations.json"));
+    let mut sub_tok = root_tok.clone();
+    sub_tok["signatures"][1] = del_tok["signatures"][1].clone();
+    let sub_chain = root.join("substituted-pq.json");
+    std::fs::write(
+        &sub_chain,
+        serde_json::to_string_pretty(&vec![sub_tok]).unwrap(),
+    )
+    .unwrap();
+    let res_sub = run_chough(
+        root,
+        &[
+            "attest",
+            "verify-chain",
+            "--chain",
+            sub_chain.to_str().unwrap(),
+            "--trusted-human",
+            &leif_addr,
+            "--policy",
+            "hybrid",
+            "--now",
+            now,
+        ],
+    );
+    assert!(
+        !res_sub.status.success(),
+        "substituted ML-DSA-65 pubkey MUST fail issuer_key_id binding"
+    );
+    assert!(
+        String::from_utf8_lossy(&res_sub.stderr).contains("issuer_key_id"),
+        "expected issuer_key_id mismatch error, got: {}",
+        String::from_utf8_lossy(&res_sub.stderr)
+    );
+
+    // Attack: Classical-only corvid-cap/v2 token (no issuer_key_id) with an appended ml-dsa-65
+    // entry MUST fail --policy hybrid (blocks hybrid bypass).
+    let mut v2_classic = json_stdout(&run_chough(
+        root,
+        &[
+            "attest",
+            "approve",
+            "--key",
+            classic_key.to_str().unwrap(),
+            "--v2",
+            "--subject",
+            &orch_addr,
+            "--repo",
+            "CorvidLabs/chough",
+            "--quest",
+            "pq-v2",
+            "--action",
+            "write",
+            "--path",
+            "src/**",
+            "--intent",
+            "v2-classical",
+            "--now",
+            now,
+        ],
+    ));
+    v2_classic["signatures"]
+        .as_array_mut()
+        .unwrap()
+        .push(del_tok["signatures"][1].clone());
+    let bypass_chain = root.join("bypass-pq.json");
+    std::fs::write(
+        &bypass_chain,
+        serde_json::to_string_pretty(&vec![v2_classic]).unwrap(),
+    )
+    .unwrap();
+    let res_bypass = run_chough(
+        root,
+        &[
+            "attest",
+            "verify-chain",
+            "--chain",
+            bypass_chain.to_str().unwrap(),
+            "--trusted-human",
+            &classic_addr,
+            "--policy",
+            "hybrid",
+            "--now",
+            now,
+        ],
+    );
+    assert!(
+        !res_bypass.status.success(),
+        "appended attacker ML-DSA-65 entry on classical v2 token MUST fail"
+    );
+    assert!(
+        String::from_utf8_lossy(&res_bypass.stderr).contains("issuer_key_id"),
+        "expected issuer_key_id requirement error, got: {}",
+        String::from_utf8_lossy(&res_bypass.stderr)
+    );
+}
+
 /// REQ-cli-091 (#568), TC-cli-attest-key-guards: `keygen` never overwrites a key file and
 /// never writes one inside a Git worktree, where one `git add` would commit the seed.
 #[test]

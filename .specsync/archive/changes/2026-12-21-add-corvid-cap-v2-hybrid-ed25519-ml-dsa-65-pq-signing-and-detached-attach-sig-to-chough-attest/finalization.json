@@ -1,0 +1,12 @@
+{
+  "schema_version": 2,
+  "change_id": "add-corvid-cap-v2-hybrid-ed25519-ml-dsa-65-pq-signing-and-detached-attach-sig-to-chough-attest",
+  "implementation_commit": "1b03e912bb0b04a1cb1f55b7371a4412e95a23dc",
+  "implementation_tree": "b120a57f98d5a941e363294ff557fc5672c7eed5",
+  "contract_digest": "57eb12ed012549219017c8009df3d5ec7651c033e760f273d41b3d58bea483b1",
+  "workspace_digest": "8596975a8dabffa8563600f95a3f0d3e34c28a77e1f8f33763fef2f1e770fba6",
+  "closing_digest": "f6549b8f49a5a5609c354971219b530c56c03f5d400aa9235a5f81a4d0bab0df",
+  "review_digest": "304af83e76686272323d8c69f58811ab994430284e458cc89791a1241f819a97",
+  "finalization_digest": "84c4af292a6fe716e6d321ef86533d81d73aae494c59e7d2b531f3eafe35fc49",
+  "timestamp": 1797890629
+}

@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "workflow_version": 3,
+  "workflow_origin_version": 2,
+  "id": "bind-ml-dsa-65-pubkey-and-kid-to-signed-issuer-key-id-in-corvid-cap-v2",
+  "slug": "bind-ml-dsa-65-pubkey-and-kid-to-signed-issuer-key-id-in-corvid-cap-v2",
+  "title": "Bind ML-DSA-65 pubkey and kid to signed issuer_key_id in corvid-cap/v2",
+  "description": "Bind ML-DSA-65 pubkey and kid to signed issuer_key_id in corvid-cap/v2",
+  "kind": "bug_fix",
+  "state": "accepted",
+  "canonical_applied": true,
+  "base_commit": "4f54b6f4754481460f70ece7aff2436870c32de3",
+  "created_at": 1797891559,
+  "updated_at": 1797891761,
+  "affected_specs": [
+    "cli"
+  ],
+  "affected_paths": [
+    "src/attest.rs",
+    "tests/attest.rs",
+    "docs/attest-pq-rfc.md"
+  ],
+  "no_spec_change": true,
+  "no_spec_change_rationale": "Tighten ML-DSA-65 verification to require pubkey/kid match signed payload issuer_key_id and add regression tests; no requirement text change.",
+  "acceptance_criteria": [
+    "ML-DSA-65 pubkey and kid are bound to signed issuer_key_id; substitution and classical-v2 hybrid bypass tests fail verification cleanly"
+  ],
+  "selected_artifacts": [
+    "context",
+    "testing",
+    "tasks"
+  ],
+  "dependencies": [],
+  "answers": {
+    "architecture_risk": "no",
+    "constraints": "none",
+    "public_contract": "no"
+  }
+}

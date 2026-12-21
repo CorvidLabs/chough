@@ -1,10 +1,18 @@
-//! Algorand-native Ed25519 identities, delegated capability chains (`corvid-cap/v1`),
-//! Algorand MainNet anchor notes, and tamper-checked commit attestations (`refs/notes/attest`)
+//! Algorand-native Ed25519 and hybrid post-quantum (`ed25519+ml-dsa-65`) identities,
+//! delegated capability chains (`corvid-cap/v1` and `corvid-cap/v2`),
+//! Algorand MainNet anchor notes (`corvid-attest/v1` and `corvid-attest/v2`),
+//! detached hardware-wallet signing (`--prepare` / `attach-sig`),
+//! and tamper-checked commit attestations (`refs/notes/attest`)
 //! (REQ-cli-091, REQ-records-018).
 
 use anyhow::{Context, Result, anyhow, bail};
 use clap::Subcommand;
 use ed25519_dalek::{Signature, Signer, SigningKey, Verifier, VerifyingKey};
+use ml_dsa::{
+    EncodedSignature as MlDsaEncodedSig, EncodedVerifyingKey as MlDsaEncodedVk, Keypair as _,
+    MlDsa65, Seed as MlDsaSeed, Signature as MlDsaSignature, SigningKey as MlDsaSigningKey,
+    VerifyingKey as MlDsaVerifyingKey,
+};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 use sha2::{Digest, Sha256, Sha512_256};
@@ -16,10 +24,12 @@ use std::time::{SystemTime, UNIX_EPOCH};
 const BASE32_ALPHABET: &[u8; 32] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
 const BASE64URL_ALPHABET: &[u8; 64] =
     b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+const PQ_DOMAIN_CAP_V2: &[u8] = b"corvid-cap/v2";
+const PQ_DOMAIN_COMMIT: &[u8] = b"corvid-attest-commit/v2";
 
 #[derive(Subcommand)]
 pub(super) enum AttestCommand {
-    /// Generate an Ed25519 keypair with a 58-character Algorand address.
+    /// Generate an Ed25519 or hybrid `ed25519+ml-dsa-65` keypair with a 58-character Algorand address.
     Keygen {
         /// Where to write the private key file (mode 0600 on Unix).
         #[arg(long)]
@@ -27,12 +37,24 @@ pub(super) enum AttestCommand {
         /// Optional human or agent label stored in the key file.
         #[arg(long, default_value = "")]
         label: String,
+        /// Key algorithm suite: `ed25519` (default) or `ed25519+ml-dsa-65` (FIPS 204 PQ hybrid).
+        #[arg(long, default_value = "ed25519")]
+        alg: String,
     },
-    /// Sign a root human approval capability (`corvid-cap/v1`) for an orchestrator wallet.
+    /// Sign (or `--prepare` unsigned) a root human approval capability (`corvid-cap/v1` or `corvid-cap/v2`).
     Approve {
-        /// Path to the human's Ed25519 key file.
+        /// Path to the human's key file (omit when using `--prepare`).
         #[arg(long)]
-        key: PathBuf,
+        key: Option<PathBuf>,
+        /// Issuer Algorand address (required with `--prepare` when no `--key` is supplied).
+        #[arg(long)]
+        issuer: Option<String>,
+        /// Emit an unsigned `corvid-cap/v2` token + canonical digest for external/hardware-wallet signing.
+        #[arg(long)]
+        prepare: bool,
+        /// Emit `corvid-cap/v2` envelope even with a classical `corvid-key/v1` key.
+        #[arg(long)]
+        v2: bool,
         /// Algorand address of the orchestrator receiving this root capability.
         #[arg(long)]
         subject: String,
@@ -64,12 +86,27 @@ pub(super) enum AttestCommand {
         #[arg(long)]
         now: Option<u64>,
     },
+    /// Attach and verify a detached signature (`ed25519` or `ml-dsa-65`) onto a prepared `corvid-cap/v2` token.
+    AttachSig {
+        /// Path to the prepared or partially signed `corvid-cap/v2` JSON token file.
+        #[arg(long)]
+        token: PathBuf,
+        /// Signature algorithm: `ed25519` or `ml-dsa-65`.
+        #[arg(long)]
+        alg: String,
+        /// Base64url-encoded signature bytes.
+        #[arg(long)]
+        sig: String,
+        /// Base64url-encoded ML-DSA-65 verifying key (required when `--alg ml-dsa-65`).
+        #[arg(long)]
+        pubkey: Option<String>,
+    },
     /// Narrow and delegate a child capability from a parent token to a downstream agent.
     Delegate {
         /// Path to the parent token JSON file (or a chain JSON array; the last token is used).
         #[arg(long)]
         parent: PathBuf,
-        /// Path to the delegator's Ed25519 key file.
+        /// Path to the delegator's key file (`corvid-key/v1` or `corvid-key/v2`).
         #[arg(long)]
         key: PathBuf,
         /// Algorand address of the downstream agent receiving the narrowed capability.
@@ -94,7 +131,7 @@ pub(super) enum AttestCommand {
         #[arg(long)]
         now: Option<u64>,
     },
-    /// Verify a `corvid-cap/v1` capability chain offline against a trusted human address.
+    /// Verify a `corvid-cap/v1` or `corvid-cap/v2` capability chain offline against a trusted human address.
     VerifyChain {
         /// Path to the JSON array of capability tokens `[root, ..., leaf]`.
         #[arg(long)]
@@ -102,6 +139,9 @@ pub(super) enum AttestCommand {
         /// Trusted human root Algorand address.
         #[arg(long)]
         trusted_human: String,
+        /// Verification policy: `classical` (default) or `hybrid` (requires Ed25519 + ML-DSA-65 on every hop).
+        #[arg(long, default_value = "classical")]
+        policy: String,
         /// Required repository match.
         #[arg(long)]
         repo: Option<String>,
@@ -111,25 +151,25 @@ pub(super) enum AttestCommand {
         /// Required path authorization.
         #[arg(long)]
         path: Option<String>,
-        /// Revoked Algorand address (repeatable).
+        /// Revoked Algorand address (repeatable; also auto-loads `.chough/trust/revocations.json` if present).
         #[arg(long = "revoked")]
         revoked: Vec<String>,
         /// Optional Unix timestamp override for deterministic tests.
         #[arg(long)]
         now: Option<u64>,
     },
-    /// Compute the deterministic 81-byte `corvid-attest/v1:<sha256>` Algorand MainNet anchor note.
+    /// Compute the deterministic Algorand MainNet anchor note (`corvid-attest/v1` or `corvid-attest/v2`).
     AnchorNote {
         /// Path to the JSON array of capability tokens `[root, ..., leaf]`.
         #[arg(long)]
         chain: PathBuf,
     },
-    /// Sign a commit attestation with Ed25519 and store it in `refs/notes/attest`.
+    /// Sign a commit attestation with Ed25519 (or hybrid `ed25519+ml-dsa-65`) and store it in `refs/notes/attest`.
     Sign {
         /// Commit SHA or revision (default HEAD).
         #[arg(long, default_value = "HEAD")]
         commit: String,
-        /// Path to the signer's Ed25519 key file.
+        /// Path to the signer's key file (`corvid-key/v1` or `corvid-key/v2`).
         #[arg(long)]
         key: PathBuf,
         /// Reviewer identity, e.g. `human:0xLeif` or `agent:qwen4`.
@@ -162,6 +202,9 @@ pub(super) enum AttestCommand {
         /// Require at least one valid signature from this Algorand address.
         #[arg(long)]
         trusted_signer: Option<String>,
+        /// Verification policy: `classical` (default) or `hybrid` (requires Ed25519 + ML-DSA-65).
+        #[arg(long, default_value = "classical")]
+        policy: String,
     },
 }
 
@@ -171,12 +214,42 @@ struct KeyFile {
     label: String,
     address: String,
     seed_hex: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    alg: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pq_alg: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pq_pubkey_b64: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pq_seed_hex: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    key_id: Option<String>,
+}
+
+struct LoadedKey {
+    ed_signing: SigningKey,
+    address: String,
+    pq_signing: Option<MlDsaSigningKey<MlDsa65>>,
+    pq_pubkey_b64: Option<String>,
+    key_id: Option<String>,
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
+struct CapSig {
+    alg: String,
+    kid: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pubkey: Option<String>,
+    sig: String,
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 struct CapToken {
     payload: Value,
-    sig: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    sig: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    signatures: Option<Vec<CapSig>>,
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -193,13 +266,28 @@ struct CommitAttestationRecord {
     timestamp: u64,
     public_key: String,
     signature: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pq_alg: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pq_public_key: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pq_signature: Option<String>,
+}
+
+#[derive(Clone, Debug, Deserialize)]
+struct RevocationFile {
+    #[serde(default)]
+    revoked: Vec<String>,
 }
 
 pub(super) fn run(root: &Path, command: AttestCommand) -> Result<()> {
     match command {
-        AttestCommand::Keygen { key, label } => cmd_keygen(&key, &label),
+        AttestCommand::Keygen { key, label, alg } => cmd_keygen(&key, &label, &alg),
         AttestCommand::Approve {
             key,
+            issuer,
+            prepare,
+            v2,
             subject,
             repo,
             quest,
@@ -211,7 +299,10 @@ pub(super) fn run(root: &Path, command: AttestCommand) -> Result<()> {
             max_depth,
             now,
         } => cmd_approve(
-            &key,
+            key.as_deref(),
+            issuer.as_deref(),
+            prepare,
+            v2,
             &subject,
             &repo,
             &quest,
@@ -223,6 +314,12 @@ pub(super) fn run(root: &Path, command: AttestCommand) -> Result<()> {
             max_depth,
             now.unwrap_or_else(unix_now),
         ),
+        AttestCommand::AttachSig {
+            token,
+            alg,
+            sig,
+            pubkey,
+        } => cmd_attach_sig(&token, &alg, &sig, pubkey.as_deref()),
         AttestCommand::Delegate {
             parent,
             key,
@@ -247,14 +344,17 @@ pub(super) fn run(root: &Path, command: AttestCommand) -> Result<()> {
         AttestCommand::VerifyChain {
             chain,
             trusted_human,
+            policy,
             repo,
             action,
             path,
             revoked,
             now,
         } => cmd_verify_chain(
+            root,
             &chain,
             &trusted_human,
+            &policy,
             repo.as_deref(),
             action.as_deref(),
             path.as_deref(),
@@ -287,11 +387,12 @@ pub(super) fn run(root: &Path, command: AttestCommand) -> Result<()> {
         AttestCommand::Verify {
             commit,
             trusted_signer,
-        } => cmd_verify(root, &commit, trusted_signer.as_deref()),
+            policy,
+        } => cmd_verify(root, &commit, trusted_signer.as_deref(), &policy),
     }
 }
 
-// MARK: - Algorand Ed25519 address codec
+// MARK: - Algorand Ed25519 address codec & Hybrid Key ID
 
 fn base32_encode(bytes: &[u8]) -> String {
     let mut bits: u32 = 0;
@@ -361,6 +462,19 @@ pub(super) fn algorand_address_to_pubkey(address: &str) -> Result<[u8; 32]> {
         bail!("non-canonical Algorand address encoding");
     }
     Ok(pubkey)
+}
+
+fn hybrid_key_id(ed_pubkey: &[u8; 32], pq_pubkey: &[u8]) -> String {
+    let mut hasher = Sha512_256::new();
+    hasher.update(ed_pubkey);
+    hasher.update(pq_pubkey);
+    let digest = hasher.finalize();
+    format!("hybrid:ed25519-mldsa65:{}", base32_encode(&digest))
+}
+
+fn mldsa_kid(pq_pubkey: &[u8]) -> String {
+    let digest = Sha512_256::digest(pq_pubkey);
+    format!("mldsa65:{}", base32_encode(&digest[..16]))
 }
 
 // MARK: - Base64url + Hex + Canonical JSON
@@ -495,9 +609,29 @@ fn unix_now() -> u64 {
         .unwrap_or(0)
 }
 
+// MARK: - ML-DSA-65 helpers
+
+fn mldsa_verify_bytes(pubkey_b64: &str, sig_b64: &str, msg: &[u8], ctx: &[u8]) -> Result<bool> {
+    let pk_bytes = base64url_decode(pubkey_b64)?;
+    let sig_bytes = base64url_decode(sig_b64)?;
+    let pk_enc: MlDsaEncodedVk<MlDsa65> = pk_bytes
+        .as_slice()
+        .try_into()
+        .map_err(|_| anyhow!("invalid ML-DSA-65 verifying key length"))?;
+    let sig_enc: MlDsaEncodedSig<MlDsa65> = sig_bytes
+        .as_slice()
+        .try_into()
+        .map_err(|_| anyhow!("invalid ML-DSA-65 signature length"))?;
+    let vk = MlDsaVerifyingKey::<MlDsa65>::decode(&pk_enc);
+    let Some(sig) = MlDsaSignature::<MlDsa65>::decode(&sig_enc) else {
+        return Ok(false);
+    };
+    Ok(vk.verify_with_context(msg, ctx, &sig))
+}
+
 // MARK: - Key management
 
-fn load_key(path: &Path) -> Result<(SigningKey, String)> {
+fn load_key(path: &Path) -> Result<LoadedKey> {
     let text = std::fs::read_to_string(path).with_context(|| "could not read signing key file")?;
     let kf: KeyFile =
         serde_json::from_str(&text).with_context(|| "invalid signing key file JSON")?;
@@ -507,12 +641,47 @@ fn load_key(path: &Path) -> Result<(SigningKey, String)> {
     }
     let mut seed = [0u8; 32];
     seed.copy_from_slice(&seed_vec);
-    let signing_key = SigningKey::from_bytes(&seed);
-    let derived = pubkey_to_algorand_address(signing_key.verifying_key().as_bytes());
+    let ed_signing = SigningKey::from_bytes(&seed);
+    let derived = pubkey_to_algorand_address(ed_signing.verifying_key().as_bytes());
     if derived != kf.address {
         bail!("signing key file address does not match Ed25519 public key");
     }
-    Ok((signing_key, derived))
+
+    let (pq_signing, pq_pubkey_b64, key_id) = if let Some(pq_seed_hex) = &kf.pq_seed_hex {
+        let pq_vec = hex_decode(pq_seed_hex)?;
+        if pq_vec.len() != 32 {
+            bail!("invalid ML-DSA-65 seed length");
+        }
+        let mut pq_arr = [0u8; 32];
+        pq_arr.copy_from_slice(&pq_vec);
+        let pq_seed: MlDsaSeed = pq_arr.into();
+        let pq_sk = MlDsaSigningKey::<MlDsa65>::from_seed(&pq_seed);
+        let pq_vk_enc = pq_sk.verifying_key().encode();
+        let derived_pq_b64 = base64url_encode(pq_vk_enc.as_slice());
+        if let Some(expected) = &kf.pq_pubkey_b64
+            && expected != &derived_pq_b64
+        {
+            bail!("signing key file pq_pubkey_b64 does not match ML-DSA-65 key");
+        }
+        let derived_kid =
+            hybrid_key_id(ed_signing.verifying_key().as_bytes(), pq_vk_enc.as_slice());
+        if let Some(expected_kid) = &kf.key_id
+            && expected_kid != &derived_kid
+        {
+            bail!("signing key file key_id does not match hybrid public keys");
+        }
+        (Some(pq_sk), Some(derived_pq_b64), Some(derived_kid))
+    } else {
+        (None, None, None)
+    };
+
+    Ok(LoadedKey {
+        ed_signing,
+        address: derived,
+        pq_signing,
+        pq_pubkey_b64,
+        key_id,
+    })
 }
 
 fn reject_unshowable(field: &str, value: &str) -> Result<()> {
@@ -558,26 +727,12 @@ fn refuse_key_path(key_path: &Path) -> Result<()> {
     Ok(())
 }
 
-fn cmd_keygen(key_path: &Path, label: &str) -> Result<()> {
-    reject_unshowable("--label", label)?;
-    refuse_key_path(key_path)?;
-    let mut seed = [0u8; 32];
-    getrandom::fill(&mut seed).map_err(|e| anyhow!("failed to read OS randomness: {e}"))?;
-    let signing_key = SigningKey::from_bytes(&seed);
-    let address = pubkey_to_algorand_address(signing_key.verifying_key().as_bytes());
-    let key_file = KeyFile {
-        version: "corvid-key/v1".to_string(),
-        label: label.to_string(),
-        address: address.clone(),
-        seed_hex: hex_encode(&seed),
-    };
-    if let Some(parent) = key_path.parent()
+fn write_secret_file(path: &Path, serialized: &str) -> Result<()> {
+    if let Some(parent) = path.parent()
         && !parent.as_os_str().is_empty()
     {
         std::fs::create_dir_all(parent)?;
     }
-    let mut serialized = serde_json::to_string_pretty(&key_file)?;
-    serialized.push('\n');
     #[cfg(unix)]
     {
         use std::io::Write as _;
@@ -586,7 +741,7 @@ fn cmd_keygen(key_path: &Path, label: &str) -> Result<()> {
             .write(true)
             .create_new(true)
             .mode(0o600)
-            .open(key_path)?;
+            .open(path)?;
         file.write_all(serialized.as_bytes())?;
     }
     #[cfg(not(unix))]
@@ -595,45 +750,222 @@ fn cmd_keygen(key_path: &Path, label: &str) -> Result<()> {
         std::fs::OpenOptions::new()
             .write(true)
             .create_new(true)
-            .open(key_path)?
+            .open(path)?
             .write_all(serialized.as_bytes())?;
     }
+    Ok(())
+}
+
+fn cmd_keygen(key_path: &Path, label: &str, alg: &str) -> Result<()> {
+    reject_unshowable("--label", label)?;
+    refuse_key_path(key_path)?;
+    if !matches!(alg, "ed25519" | "ed25519+ml-dsa-65") {
+        bail!("invalid --alg: expected `ed25519` or `ed25519+ml-dsa-65`");
+    }
+    let mut seed = [0u8; 32];
+    getrandom::fill(&mut seed).map_err(|e| anyhow!("failed to read OS randomness: {e}"))?;
+    let signing_key = SigningKey::from_bytes(&seed);
+    let address = pubkey_to_algorand_address(signing_key.verifying_key().as_bytes());
+
+    if alg == "ed25519" {
+        let key_file = KeyFile {
+            version: "corvid-key/v1".to_string(),
+            label: label.to_string(),
+            address: address.clone(),
+            seed_hex: hex_encode(&seed),
+            alg: None,
+            pq_alg: None,
+            pq_pubkey_b64: None,
+            pq_seed_hex: None,
+            key_id: None,
+        };
+        let mut serialized = serde_json::to_string_pretty(&key_file)?;
+        serialized.push('\n');
+        write_secret_file(key_path, &serialized)?;
+        return crate::records::print_json(&json!({
+            "version": "corvid-key/v1",
+            "label": label,
+            "address": address
+        }));
+    }
+
+    let mut pq_seed_bytes = [0u8; 32];
+    getrandom::fill(&mut pq_seed_bytes)
+        .map_err(|e| anyhow!("failed to read OS randomness: {e}"))?;
+    let pq_seed: MlDsaSeed = pq_seed_bytes.into();
+    let pq_sk = MlDsaSigningKey::<MlDsa65>::from_seed(&pq_seed);
+    let pq_vk_enc = pq_sk.verifying_key().encode();
+    let pq_pubkey_b64 = base64url_encode(pq_vk_enc.as_slice());
+    let key_id = hybrid_key_id(signing_key.verifying_key().as_bytes(), pq_vk_enc.as_slice());
+
+    let key_file = KeyFile {
+        version: "corvid-key/v2".to_string(),
+        label: label.to_string(),
+        address: address.clone(),
+        seed_hex: hex_encode(&seed),
+        alg: Some("ed25519+ml-dsa-65".to_string()),
+        pq_alg: Some("ml-dsa-65".to_string()),
+        pq_pubkey_b64: Some(pq_pubkey_b64.clone()),
+        pq_seed_hex: Some(hex_encode(&pq_seed_bytes)),
+        key_id: Some(key_id.clone()),
+    };
+    let mut serialized = serde_json::to_string_pretty(&key_file)?;
+    serialized.push('\n');
+    write_secret_file(key_path, &serialized)?;
     crate::records::print_json(&json!({
-        "version": "corvid-key/v1",
+        "version": "corvid-key/v2",
+        "alg": "ed25519+ml-dsa-65",
         "label": label,
-        "address": address
+        "address": address,
+        "pq_alg": "ml-dsa-65",
+        "pq_pubkey_b64": pq_pubkey_b64,
+        "key_id": key_id
     }))
 }
 
-// MARK: - Capability tokens & chain verification (`corvid-cap/v1`)
+// MARK: - Capability tokens & chain verification (`corvid-cap/v1` and `corvid-cap/v2`)
 
-fn sign_token(payload: Value, signing_key: &SigningKey) -> CapToken {
+fn cap_v2_signable_bytes(payload: &Value) -> Vec<u8> {
+    let canonical = canonical_json(payload);
+    let mut bytes = Vec::with_capacity(PQ_DOMAIN_CAP_V2.len() + 1 + canonical.len());
+    bytes.extend_from_slice(PQ_DOMAIN_CAP_V2);
+    bytes.push(0);
+    bytes.extend_from_slice(canonical.as_bytes());
+    bytes
+}
+
+fn sign_token_v1(payload: Value, loaded: &LoadedKey) -> CapToken {
     let canonical = canonical_json(&payload);
-    let sig: Signature = signing_key.sign(canonical.as_bytes());
+    let sig: Signature = loaded.ed_signing.sign(canonical.as_bytes());
     CapToken {
         payload,
-        sig: base64url_encode(&sig.to_bytes()),
+        sig: Some(base64url_encode(&sig.to_bytes())),
+        signatures: None,
     }
 }
 
-fn verify_token_signature(token: &CapToken) -> Result<bool> {
-    let issuer = token
-        .payload
-        .get("issuer")
-        .and_then(Value::as_str)
-        .ok_or_else(|| anyhow!("missing issuer"))?;
+fn sign_token_v2(payload: Value, loaded: &LoadedKey) -> Result<CapToken> {
+    let msg = cap_v2_signable_bytes(&payload);
+    let ed_sig: Signature = loaded.ed_signing.sign(&msg);
+    let mut sigs = vec![CapSig {
+        alg: "ed25519".to_string(),
+        kid: format!("algo:{}", loaded.address),
+        pubkey: None,
+        sig: base64url_encode(&ed_sig.to_bytes()),
+    }];
+    if let (Some(pq_sk), Some(pq_pk_b64)) = (&loaded.pq_signing, &loaded.pq_pubkey_b64) {
+        let pq_sig = pq_sk
+            .expanded_key()
+            .sign_deterministic(&msg, PQ_DOMAIN_CAP_V2)
+            .map_err(|e| anyhow!("ML-DSA-65 signing failed: {e}"))?;
+        let pq_vk_bytes = pq_sk.verifying_key().encode();
+        sigs.push(CapSig {
+            alg: "ml-dsa-65".to_string(),
+            kid: mldsa_kid(pq_vk_bytes.as_slice()),
+            pubkey: Some(pq_pk_b64.clone()),
+            sig: base64url_encode(pq_sig.encode().as_slice()),
+        });
+    }
+    Ok(CapToken {
+        payload,
+        sig: None,
+        signatures: Some(sigs),
+    })
+}
+
+fn verify_ed25519_sig(issuer: &str, msg: &[u8], sig_b64: &str) -> Result<bool> {
     let pubkey_bytes = algorand_address_to_pubkey(issuer)?;
     let verifying_key = VerifyingKey::from_bytes(&pubkey_bytes)
         .map_err(|e| anyhow!("invalid Ed25519 verifying key: {e}"))?;
-    let sig_bytes = base64url_decode(&token.sig)?;
+    let sig_bytes = base64url_decode(sig_b64)?;
     if sig_bytes.len() != 64 {
         return Ok(false);
     }
     let mut arr = [0u8; 64];
     arr.copy_from_slice(&sig_bytes);
     let sig = Signature::from_bytes(&arr);
-    let canonical = canonical_json(&token.payload);
-    Ok(verifying_key.verify(canonical.as_bytes(), &sig).is_ok())
+    Ok(verifying_key.verify(msg, &sig).is_ok())
+}
+
+/// Returns `(has_valid_ed25519, has_valid_pq)` when all present signatures verify,
+/// or `Err(...)` if any signature fails or is malformed.
+fn verify_token_signatures(token: &CapToken) -> Result<(bool, bool)> {
+    let version = token
+        .payload
+        .get("version")
+        .and_then(Value::as_str)
+        .unwrap_or("");
+    let issuer = token
+        .payload
+        .get("issuer")
+        .and_then(Value::as_str)
+        .ok_or_else(|| anyhow!("missing issuer"))?;
+
+    if version == "corvid-cap/v1" {
+        let sig_b64 = token
+            .sig
+            .as_deref()
+            .ok_or_else(|| anyhow!("missing v1 signature"))?;
+        let canonical = canonical_json(&token.payload);
+        if !verify_ed25519_sig(issuer, canonical.as_bytes(), sig_b64)? {
+            bail!("Ed25519 signature verification failed (tampered)");
+        }
+        return Ok((true, false));
+    }
+
+    if version == "corvid-cap/v2" {
+        let sigs = token
+            .signatures
+            .as_ref()
+            .ok_or_else(|| anyhow!("missing v2 signatures array"))?;
+        if sigs.is_empty() {
+            bail!("unsigned corvid-cap/v2 token (signatures array is empty)");
+        }
+        let msg = cap_v2_signable_bytes(&token.payload);
+        let mut has_ed = false;
+        let mut has_pq = false;
+        for entry in sigs {
+            match entry.alg.as_str() {
+                "ed25519" => {
+                    if !verify_ed25519_sig(issuer, &msg, &entry.sig)? {
+                        bail!("Ed25519 signature verification failed (tampered)");
+                    }
+                    has_ed = true;
+                }
+                "ml-dsa-65" => {
+                    let pk_b64 = entry
+                        .pubkey
+                        .as_deref()
+                        .ok_or_else(|| anyhow!("ml-dsa-65 signature missing pubkey"))?;
+                    let ed_pk = algorand_address_to_pubkey(issuer)?;
+                    let pq_pk_bytes = base64url_decode(pk_b64)?;
+                    let expected_kid = hybrid_key_id(&ed_pk, &pq_pk_bytes);
+                    let payload_kid = token
+                        .payload
+                        .get("issuer_key_id")
+                        .and_then(Value::as_str)
+                        .ok_or_else(|| {
+                            anyhow!("ml-dsa-65 signature requires signed issuer_key_id in payload")
+                        })?;
+                    if payload_kid != expected_kid {
+                        bail!("ml-dsa-65 pubkey does not match signed issuer_key_id");
+                    }
+                    let expected_sig_kid = mldsa_kid(&pq_pk_bytes);
+                    if entry.kid != expected_sig_kid {
+                        bail!("ml-dsa-65 signature kid does not match pubkey");
+                    }
+                    if !mldsa_verify_bytes(pk_b64, &entry.sig, &msg, PQ_DOMAIN_CAP_V2)? {
+                        bail!("ML-DSA-65 signature verification failed (tampered)");
+                    }
+                    has_pq = true;
+                }
+                other => bail!("unsupported signature algorithm '{other}'"),
+            }
+        }
+        return Ok((has_ed, has_pq));
+    }
+
+    bail!("unsupported version {version}")
 }
 
 fn token_digest(token: &CapToken) -> Result<String> {
@@ -666,7 +998,10 @@ fn path_covers(allowed_pattern: &str, requested_path: &str) -> bool {
 
 #[allow(clippy::too_many_arguments)]
 fn cmd_approve(
-    key_path: &Path,
+    key_path: Option<&Path>,
+    issuer_arg: Option<&str>,
+    prepare: bool,
+    force_v2: bool,
     subject: &str,
     repo: &str,
     quest: &str,
@@ -688,16 +1023,65 @@ fn cmd_approve(
     for p in &paths {
         reject_unshowable("--path", p)?;
     }
-    let (signing_key, issuer) = load_key(key_path)?;
     actions.sort();
     actions.dedup();
     paths.sort();
     paths.dedup();
-    let payload = json!({
-        "version": "corvid-cap/v1",
+
+    if prepare {
+        let issuer = issuer_arg.ok_or_else(|| {
+            anyhow!(
+                "--prepare requires --issuer <58-char Algorand address> (no private key needed)"
+            )
+        })?;
+        let _ = algorand_address_to_pubkey(issuer)
+            .with_context(|| "invalid --issuer Algorand address")?;
+        let payload = json!({
+            "version": "corvid-cap/v2",
+            "kind": "root",
+            "id": random_uuid_v4()?,
+            "issuer": issuer,
+            "subject": subject,
+            "scope": {
+                "repo": repo,
+                "quest": quest,
+                "actions": actions,
+                "paths": paths
+            },
+            "intent_digest": sha256_hex(intent.as_bytes()),
+            "issued_at": now,
+            "expires_at": now.saturating_add(ttl),
+            "can_delegate": can_delegate,
+            "max_depth": max_depth
+        });
+        let signable = cap_v2_signable_bytes(&payload);
+        let token = CapToken {
+            payload,
+            sig: None,
+            signatures: Some(Vec::new()),
+        };
+        return crate::records::print_json(&json!({
+            "token": token,
+            "signable_sha256": sha256_hex(&signable),
+            "signable_b64": base64url_encode(&signable)
+        }));
+    }
+
+    let key_path = key_path.ok_or_else(|| {
+        anyhow!("missing --key <path> (or pass --prepare --issuer <addr> for detached signing)")
+    })?;
+    let loaded = load_key(key_path)?;
+    let use_v2 = force_v2 || loaded.pq_signing.is_some();
+    let version = if use_v2 {
+        "corvid-cap/v2"
+    } else {
+        "corvid-cap/v1"
+    };
+    let mut payload = json!({
+        "version": version,
         "kind": "root",
         "id": random_uuid_v4()?,
-        "issuer": issuer,
+        "issuer": loaded.address,
         "subject": subject,
         "scope": {
             "repo": repo,
@@ -711,7 +1095,93 @@ fn cmd_approve(
         "can_delegate": can_delegate,
         "max_depth": max_depth
     });
-    let token = sign_token(payload, &signing_key);
+    if let Some(kid) = &loaded.key_id
+        && let Some(obj) = payload.as_object_mut()
+    {
+        obj.insert("issuer_key_id".to_string(), json!(kid));
+    }
+    let token = if use_v2 {
+        sign_token_v2(payload, &loaded)?
+    } else {
+        sign_token_v1(payload, &loaded)
+    };
+    crate::records::print_json(&serde_json::to_value(&token)?)
+}
+
+fn cmd_attach_sig(
+    token_path: &Path,
+    alg: &str,
+    sig_b64: &str,
+    pubkey_b64: Option<&str>,
+) -> Result<()> {
+    if !matches!(alg, "ed25519" | "ml-dsa-65") {
+        bail!("invalid --alg: expected `ed25519` or `ml-dsa-65`");
+    }
+    let text =
+        std::fs::read_to_string(token_path).with_context(|| "could not read --token file")?;
+    let val: Value = serde_json::from_str(&text)?;
+    let mut token: CapToken = if let Some(inner) = val.get("token") {
+        serde_json::from_value(inner.clone())?
+    } else {
+        serde_json::from_value(val)?
+    };
+    if token.payload.get("version").and_then(Value::as_str) != Some("corvid-cap/v2") {
+        bail!("attach-sig only supports corvid-cap/v2 tokens");
+    }
+    let issuer = token
+        .payload
+        .get("issuer")
+        .and_then(Value::as_str)
+        .ok_or_else(|| anyhow!("token missing issuer"))?;
+    let msg = cap_v2_signable_bytes(&token.payload);
+
+    let entry = match alg {
+        "ed25519" => {
+            if !verify_ed25519_sig(issuer, &msg, sig_b64)? {
+                bail!("refused:attest-sig-invalid: detached Ed25519 signature does not verify");
+            }
+            CapSig {
+                alg: "ed25519".to_string(),
+                kid: format!("algo:{issuer}"),
+                pubkey: None,
+                sig: sig_b64.to_string(),
+            }
+        }
+        "ml-dsa-65" => {
+            let pk_b64 = pubkey_b64.ok_or_else(|| {
+                anyhow!("--pubkey <base64url> is required when attaching an ml-dsa-65 signature")
+            })?;
+            let ed_pk = algorand_address_to_pubkey(issuer)?;
+            let pk_bytes = base64url_decode(pk_b64)?;
+            let expected_kid = hybrid_key_id(&ed_pk, &pk_bytes);
+            let payload_kid = token
+                .payload
+                .get("issuer_key_id")
+                .and_then(Value::as_str)
+                .ok_or_else(|| {
+                    anyhow!("ml-dsa-65 signature requires signed issuer_key_id in payload")
+                })?;
+            if payload_kid != expected_kid {
+                bail!(
+                    "refused:attest-sig-invalid: ml-dsa-65 pubkey does not match signed issuer_key_id"
+                );
+            }
+            if !mldsa_verify_bytes(pk_b64, sig_b64, &msg, PQ_DOMAIN_CAP_V2)? {
+                bail!("refused:attest-sig-invalid: detached ML-DSA-65 signature does not verify");
+            }
+            CapSig {
+                alg: "ml-dsa-65".to_string(),
+                kid: mldsa_kid(&pk_bytes),
+                pubkey: Some(pk_b64.to_string()),
+                sig: sig_b64.to_string(),
+            }
+        }
+        _ => unreachable!(),
+    };
+
+    let sigs = token.signatures.get_or_insert_with(Vec::new);
+    sigs.retain(|s| s.alg != alg);
+    sigs.push(entry);
     crate::records::print_json(&serde_json::to_value(&token)?)
 }
 
@@ -748,7 +1218,7 @@ fn cmd_delegate(
     } else {
         serde_json::from_value(parent_val)?
     };
-    let (signing_key, issuer) = load_key(key_path)?;
+    let loaded = load_key(key_path)?;
     actions.sort();
     actions.dedup();
     paths.sort();
@@ -768,12 +1238,20 @@ fn cmd_delegate(
         .get("intent_digest")
         .and_then(Value::as_str)
         .ok_or_else(|| anyhow!("parent missing intent_digest"))?;
-    let payload = json!({
-        "version": "corvid-cap/v1",
+    let parent_is_v2 =
+        parent_token.payload.get("version").and_then(Value::as_str) == Some("corvid-cap/v2");
+    let use_v2 = parent_is_v2 || loaded.pq_signing.is_some();
+    let version = if use_v2 {
+        "corvid-cap/v2"
+    } else {
+        "corvid-cap/v1"
+    };
+    let mut payload = json!({
+        "version": version,
         "kind": "delegation",
         "id": random_uuid_v4()?,
         "parent_digest": token_digest(&parent_token)?,
-        "issuer": issuer,
+        "issuer": loaded.address,
         "subject": subject,
         "scope": {
             "repo": repo,
@@ -787,19 +1265,50 @@ fn cmd_delegate(
         "can_delegate": can_delegate,
         "note": note
     });
-    let token = sign_token(payload, &signing_key);
+    if let Some(kid) = &loaded.key_id
+        && let Some(obj) = payload.as_object_mut()
+    {
+        obj.insert("issuer_key_id".to_string(), json!(kid));
+    }
+    let token = if use_v2 {
+        sign_token_v2(payload, &loaded)?
+    } else {
+        sign_token_v1(payload, &loaded)
+    };
     crate::records::print_json(&serde_json::to_value(&token)?)
 }
 
+fn load_repo_revocations(root: &Path, cli_revoked: &[String]) -> Result<BTreeSet<String>> {
+    let mut set: BTreeSet<String> = cli_revoked.iter().cloned().collect();
+    let rev_path = root.join(".chough").join("trust").join("revocations.json");
+    if rev_path.is_file() {
+        let text = std::fs::read_to_string(&rev_path)
+            .with_context(|| "could not read .chough/trust/revocations.json")?;
+        let rf: RevocationFile = serde_json::from_str(&text)
+            .with_context(|| "invalid JSON in .chough/trust/revocations.json")?;
+        for addr in rf.revoked {
+            set.insert(addr);
+        }
+    }
+    Ok(set)
+}
+
+#[allow(clippy::too_many_arguments)]
 fn verify_chain(
     chain: &[CapToken],
     trusted_human: &str,
+    policy: &str,
     required_repo: Option<&str>,
     required_action: Option<&str>,
     required_path: Option<&str>,
     revoked: &BTreeSet<String>,
     now_seconds: u64,
 ) -> std::result::Result<Value, String> {
+    if !matches!(policy, "classical" | "hybrid") {
+        return Err(format!(
+            "invalid --policy '{policy}': expected classical or hybrid"
+        ));
+    }
     if chain.is_empty() {
         return Err("empty capability chain".to_string());
     }
@@ -829,10 +1338,12 @@ fn verify_chain(
         ));
     }
 
+    let mut all_pq_verified = true;
+
     for (i, token) in chain.iter().enumerate() {
         let p = &token.payload;
         let version = p.get("version").and_then(Value::as_str).unwrap_or("");
-        if version != "corvid-cap/v1" {
+        if !matches!(version, "corvid-cap/v1" | "corvid-cap/v2") {
             return Err(format!("hop {i}: unsupported version {version}"));
         }
         let issuer = p.get("issuer").and_then(Value::as_str).unwrap_or("");
@@ -846,14 +1357,21 @@ fn verify_chain(
         if revoked.contains(subject) {
             return Err(format!("hop {i}: subject {subject} is revoked"));
         }
-        match verify_token_signature(token) {
-            Ok(true) => {}
-            Ok(false) => {
-                return Err(format!(
-                    "hop {i}: Ed25519 signature verification failed (tampered)"
-                ));
+        match verify_token_signatures(token) {
+            Ok((has_ed, has_pq)) => {
+                if !has_ed {
+                    return Err(format!("hop {i}: missing required Ed25519 signature"));
+                }
+                if !has_pq {
+                    all_pq_verified = false;
+                    if policy == "hybrid" {
+                        return Err(format!(
+                            "hop {i}: hybrid policy requires ML-DSA-65 signature alongside Ed25519"
+                        ));
+                    }
+                }
             }
-            Err(e) => return Err(format!("hop {i}: invalid key or signature ({e})")),
+            Err(e) => return Err(format!("hop {i}: {e}")),
         }
         let expires_at = p.get("expires_at").and_then(Value::as_u64).unwrap_or(0);
         if now_seconds > expires_at {
@@ -939,7 +1457,9 @@ fn verify_chain(
         "root_human": root_issuer,
         "leaf_subject": leaf.get("subject").and_then(Value::as_str).unwrap_or(""),
         "intent_digest": root.payload.get("intent_digest").and_then(Value::as_str).unwrap_or(""),
-        "hops": chain.len()
+        "hops": chain.len(),
+        "policy": policy,
+        "pq_verified": all_pq_verified
     }))
 }
 
@@ -954,9 +1474,12 @@ fn str_array(val: Option<&Value>) -> Vec<String> {
         .unwrap_or_default()
 }
 
+#[allow(clippy::too_many_arguments)]
 fn cmd_verify_chain(
+    root: &Path,
     chain_path: &Path,
     trusted_human: &str,
+    policy: &str,
     repo: Option<&str>,
     action: Option<&str>,
     path: Option<&str>,
@@ -966,8 +1489,17 @@ fn cmd_verify_chain(
     let text =
         std::fs::read_to_string(chain_path).with_context(|| "could not read --chain file")?;
     let chain: Vec<CapToken> = serde_json::from_str(&text)?;
-    let revoked: BTreeSet<String> = revoked_list.iter().cloned().collect();
-    match verify_chain(&chain, trusted_human, repo, action, path, &revoked, now) {
+    let revoked = load_repo_revocations(root, revoked_list)?;
+    match verify_chain(
+        &chain,
+        trusted_human,
+        policy,
+        repo,
+        action,
+        path,
+        &revoked,
+        now,
+    ) {
         Ok(report) => crate::records::print_json(&report),
         Err(reason) => {
             crate::records::print_json(&json!({ "ok": false, "reason": reason }))?;
@@ -981,11 +1513,31 @@ fn cmd_anchor_note(chain_path: &Path) -> Result<()> {
         std::fs::read_to_string(chain_path).with_context(|| "could not read --chain file")?;
     let chain: Vec<CapToken> = serde_json::from_str(&text)?;
     let mut digests = Vec::with_capacity(chain.len());
+    let mut any_v2 = false;
+    let mut all_hybrid = !chain.is_empty();
     for token in &chain {
         digests.push(token_digest(token)?);
+        let is_v2 = token.payload.get("version").and_then(Value::as_str) == Some("corvid-cap/v2");
+        if is_v2 {
+            any_v2 = true;
+            let has_pq = token
+                .signatures
+                .as_ref()
+                .is_some_and(|s| s.iter().any(|entry| entry.alg == "ml-dsa-65"));
+            if !has_pq {
+                all_hybrid = false;
+            }
+        } else {
+            all_hybrid = false;
+        }
     }
     let chain_hash = sha256_hex(digests.join(":").as_bytes());
-    let note_text = format!("corvid-attest/v1:{chain_hash}");
+    let note_text = if any_v2 {
+        let suite = if all_hybrid { "h1" } else { "e0" };
+        format!("corvid-attest/v2:{suite}:{chain_hash}")
+    } else {
+        format!("corvid-attest/v1:{chain_hash}")
+    };
     crate::records::print_json(&json!({
         "note": note_text,
         "chain_hash": chain_hash,
@@ -1009,6 +1561,12 @@ fn commit_signable_payload(rec: &CommitAttestationRecord) -> Value {
     map.insert("note".into(), json!(rec.note));
     map.insert("timestamp".into(), json!(rec.timestamp));
     map.insert("public_key".into(), json!(rec.public_key));
+    if let Some(pq_alg) = &rec.pq_alg {
+        map.insert("pq_alg".into(), json!(pq_alg));
+    }
+    if let Some(pq_pk) = &rec.pq_public_key {
+        map.insert("pq_public_key".into(), json!(pq_pk));
+    }
     Value::Object(map)
 }
 
@@ -1056,7 +1614,7 @@ fn cmd_sign(
         bail!("invalid --confidence {confidence}: expected 0.0..=1.0");
     }
     let commit = git_rev_parse(root, commit_rev)?;
-    let (signing_key, address) = load_key(key_path)?;
+    let loaded = load_key(key_path)?;
     let mut rec = CommitAttestationRecord {
         commit: commit.clone(),
         reviewer: reviewer.to_string(),
@@ -1067,12 +1625,22 @@ fn cmd_sign(
         chain_digest,
         note: note.to_string(),
         timestamp: unix_now(),
-        public_key: address,
+        public_key: loaded.address.clone(),
         signature: String::new(),
+        pq_alg: loaded.pq_signing.as_ref().map(|_| "ml-dsa-65".to_string()),
+        pq_public_key: loaded.pq_pubkey_b64.clone(),
+        pq_signature: None,
     };
     let canonical = canonical_json(&commit_signable_payload(&rec));
-    let sig: Signature = signing_key.sign(canonical.as_bytes());
+    let sig: Signature = loaded.ed_signing.sign(canonical.as_bytes());
     rec.signature = base64url_encode(&sig.to_bytes());
+    if let Some(pq_sk) = &loaded.pq_signing {
+        let pq_sig = pq_sk
+            .expanded_key()
+            .sign_deterministic(canonical.as_bytes(), PQ_DOMAIN_COMMIT)
+            .map_err(|e| anyhow!("ML-DSA-65 commit signing failed: {e}"))?;
+        rec.pq_signature = Some(base64url_encode(pq_sig.encode().as_slice()));
+    }
     let line = serde_json::to_string(&rec)?;
 
     let out = Command::new("git")
@@ -1090,7 +1658,15 @@ fn cmd_sign(
     crate::records::print_json(&serde_json::to_value(&rec)?)
 }
 
-fn cmd_verify(root: &Path, commit_rev: &str, trusted_signer: Option<&str>) -> Result<()> {
+fn cmd_verify(
+    root: &Path,
+    commit_rev: &str,
+    trusted_signer: Option<&str>,
+    policy: &str,
+) -> Result<()> {
+    if !matches!(policy, "classical" | "hybrid") {
+        bail!("invalid --policy: expected classical or hybrid");
+    }
     let commit = git_rev_parse(root, commit_rev)?;
     let out = Command::new("git")
         .arg("-C")
@@ -1103,6 +1679,7 @@ fn cmd_verify(root: &Path, commit_rev: &str, trusted_signer: Option<&str>) -> Re
             "commit": commit,
             "passed": false,
             "checked": 0,
+            "policy": policy,
             "violations": ["no attestation note found in refs/notes/attest"]
         });
         crate::records::print_json(&report)?;
@@ -1163,6 +1740,44 @@ fn cmd_verify(root: &Path, commit_rev: &str, trusted_signer: Option<&str>) -> Re
             ));
             continue;
         }
+
+        // Verify PQ signature when present or required by hybrid policy.
+        match (&rec.pq_alg, &rec.pq_public_key, &rec.pq_signature) {
+            (Some(alg), Some(pq_pk), Some(pq_sig)) => {
+                if alg != "ml-dsa-65" {
+                    violations.push(format!("record {checked}: unsupported pq_alg '{alg}'"));
+                    continue;
+                }
+                match mldsa_verify_bytes(pq_pk, pq_sig, canonical.as_bytes(), PQ_DOMAIN_COMMIT) {
+                    Ok(true) => {}
+                    Ok(false) => {
+                        violations.push(format!(
+                            "record {checked}: ML-DSA-65 signature verification failed (tampered note)"
+                        ));
+                        continue;
+                    }
+                    Err(e) => {
+                        violations.push(format!("record {checked}: invalid ML-DSA-65 field ({e})"));
+                        continue;
+                    }
+                }
+            }
+            (None, None, None) => {
+                if policy == "hybrid" {
+                    violations.push(format!(
+                        "record {checked}: hybrid policy requires ML-DSA-65 signature alongside Ed25519"
+                    ));
+                    continue;
+                }
+            }
+            _ => {
+                violations.push(format!(
+                    "record {checked}: incomplete PQ signature fields (pq_alg/pq_public_key/pq_signature)"
+                ));
+                continue;
+            }
+        }
+
         if let Some(wanted) = trusted_signer
             && rec.public_key == wanted
         {
@@ -1182,6 +1797,7 @@ fn cmd_verify(root: &Path, commit_rev: &str, trusted_signer: Option<&str>) -> Re
         "commit": commit,
         "passed": passed,
         "checked": checked,
+        "policy": policy,
         "violations": violations
     }))?;
     if !passed {

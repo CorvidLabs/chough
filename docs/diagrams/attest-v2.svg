@@ -1,0 +1,56 @@
+<svg id="chough-attest-v2" width="100%" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 360" role="graphics-document document" aria-roledescription="flowchart-v2">
+  <style>
+    #chough-attest-v2 { font-family: Arial, sans-serif; font-size: 13px; fill: #1d3024; }
+    #chough-attest-v2 .box { fill: #f0f5ee; stroke: #527252; stroke-width: 1.5; rx: 6; ry: 6; }
+    #chough-attest-v2 .edge { stroke: #526458; stroke-width: 1.5; fill: none; marker-end: url(#arrow-v2); }
+    #chough-attest-v2 .elabel { fill: #334a3c; font-size: 11px; text-anchor: middle; }
+    #chough-attest-v2 .nlabel { fill: #1d3024; font-size: 12px; font-weight: 600; text-anchor: middle; }
+  </style>
+  <defs>
+    <marker id="arrow-v2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#526458" />
+    </marker>
+  </defs>
+
+  <rect class="box" x="16" y="34" width="260" height="54" />
+  <text class="nlabel" x="146" y="65">Human Root Identity (Algorand Ed25519 + PQ Key)</text>
+
+  <path class="edge" d="M 276 61 L 416 61" />
+  <text class="elabel" x="346" y="50">detached sign / hardware wallet</text>
+
+  <rect class="box" x="416" y="34" width="280" height="54" />
+  <text class="nlabel" x="556" y="65">corvid-cap/v2 Root Token (alg: ed25519+ml-dsa-65)</text>
+
+  <path class="edge" d="M 696 61 L 866 61" />
+  <text class="elabel" x="781" y="50">chough attest delegate (narrowed scope + TTL)</text>
+
+  <rect class="box" x="866" y="34" width="290" height="54" />
+  <text class="nlabel" x="1011" y="65">Orchestrator Token (ephemeral hybrid key)</text>
+
+  <path class="edge" d="M 1011 88 L 1011 134" />
+  <text class="elabel" x="1011" y="116">chough attest delegate (repo + path subset)</text>
+
+  <rect class="box" x="866" y="134" width="290" height="52" />
+  <text class="nlabel" x="1011" y="164">Worker Token (short-lived, &lt;= 24h)</text>
+
+  <path class="edge" d="M 866 160 L 456 160" />
+  <text class="elabel" x="661" y="149">chough attest verify-chain --policy hybrid</text>
+
+  <rect class="box" x="16" y="134" width="440" height="52" />
+  <text class="nlabel" x="236" y="164">Offline Verifier (checks BOTH classical + PQ sigs)</text>
+
+  <path class="edge" d="M 1011 186 L 1011 224" />
+  <text class="elabel" x="1011" y="210">chough attest anchor-note</text>
+
+  <rect class="box" x="716" y="224" width="440" height="52" />
+  <text class="nlabel" x="936" y="254">Algorand MainNet Note (corvid-attest/v2:&lt;suite&gt;:&lt;sha256&gt;)</text>
+
+  <rect class="box" x="16" y="286" width="260" height="52" />
+  <text class="nlabel" x="146" y="316">Git Commit + refs/notes/attest</text>
+
+  <path class="edge" d="M 276 312 L 456 312" />
+  <text class="elabel" x="366" y="301">chough attest sign / verify</text>
+
+  <rect class="box" x="456" y="286" width="420" height="52" />
+  <text class="nlabel" x="666" y="316">Multi-Sig Commit Provenance (Ed25519 + ML-DSA-65)</text>
+</svg>

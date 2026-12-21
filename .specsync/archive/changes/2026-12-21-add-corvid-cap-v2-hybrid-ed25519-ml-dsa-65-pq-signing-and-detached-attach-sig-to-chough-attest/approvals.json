@@ -1,0 +1,57 @@
+{
+  "approvals": [
+    {
+      "gate": "definition",
+      "actor": "0xLeif",
+      "timestamp": 1797890461,
+      "digest": "57eb12ed012549219017c8009df3d5ec7651c033e760f273d41b3d58bea483b1",
+      "note": "relayed=pi chat; decided-by=0xLeif; words=i approve; where=Antigravity CLI session 2026-12-21; recorded-by=antigravity-lead",
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "add-corvid-cap-v2-hybrid-ed25519-ml-dsa-65-pq-signing-and-detached-attach-sig-to-chough-attest",
+        "title": "Add corvid-cap/v2 hybrid ed25519+ml-dsa-65 PQ signing and detached attach-sig to chough attest",
+        "description": "Add corvid-cap/v2 hybrid ed25519+ml-dsa-65 PQ signing and detached attach-sig to chough attest",
+        "kind": "feature",
+        "affected_specs": [
+          "cli"
+        ],
+        "affected_paths": [
+          "Cargo.lock",
+          "Cargo.toml",
+          "README.md",
+          "changelog.d/2026-12-21-attest-v2-pq-agility.md",
+          "docs/attest-pq-rfc.md",
+          "docs/cli.md",
+          "docs/diagrams/attest-v2.mmd",
+          "docs/diagrams/attest-v2.svg",
+          "src/attest.rs",
+          "tests/attest.rs"
+        ],
+        "no_spec_change": false,
+        "no_spec_change_rationale": null,
+        "acceptance_criteria": [
+          "Hybrid ed25519+ml-dsa-65 chains, detached prepare/attach-sig, downgrade protection, repo revocations, and docs/package/output_safety tests all pass"
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "no",
+          "constraints": "none",
+          "public_contract": "yes"
+        }
+      },
+      "approved_delta_digests": {
+        "cli": "ac6512f722e7f56bd4bcb181c0f4785af8afe82a0b2457e16a88400cd7381f22"
+      },
+      "approved_delta_bases": {}
+    },
+    {
+      "gate": "finalization",
+      "actor": "specsync:finalization",
+      "timestamp": 1797890629,
+      "digest": "f6549b8f49a5a5609c354971219b530c56c03f5d400aa9235a5f81a4d0bab0df",
+      "note": "Same-PR finalization closing digest"
+    }
+  ],
+  "reopenings": []
+}
