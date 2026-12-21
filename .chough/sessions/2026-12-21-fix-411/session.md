@@ -5,7 +5,7 @@ aliases: [fix-411]
 objective: "Narrow change ship's corrupt-history check to the shipping change's own id, now that SpecSync 6.4.4 isolates another change's broken history, and close #411"
 intent_scope: ""
 modules: []
-stage: accept
+stage: done
 stage_status: active
 iteration: 1
 callers: []
@@ -38,13 +38,9 @@ observations:
   - 2026-12-21-tc-cli-an-unreadable-change-folder-tree-refuses-0a601f
 bugs: []
 blockers: []
-waiting_on_human:
-  - gate: Implementation review of fix-411
-    holds: accept
-    drives: review
-    opened: 2026-12-21T20:05:40Z
+waiting_on_human: []
 run_consents: []
-next: Read scoped intent and native status, then choose the next action within the authorized scope.
+next: Continue done
 ---
 # Narrow change ship's corrupt-history check to the shipping change's own id, now that SpecSync 6.4.4 isolates another change's broken history, and close #411
 
@@ -57,6 +53,7 @@ Narrow change ship's corrupt-history check to the shipping change's own id, now 
 ## Decisions and why
 
 - Scope of fix-411 approved by claude-code-t2gc on Leif's advance authority in the 2026-12-21 task queue (#411 item); acceptance stays with Leif
+- 0xLeif decided "Implementation review of fix-411": "go ahead, keep going on #219 and #411.. make sure you are 95% confident" (Claude Code session (hc t2gc), 2026-12-21, Leif's reply to the review request for #219 and #411; to meet the 95% bar, the #333 leftover test was then retargeted to the shipping change after an independent review, and is mutation-checked); recorded by claude-code-t2gc; a relayed claim, not authenticated; ran specsync change review fix-411 as 0xLeif with verdict pass
 
 ## What was verified
 
@@ -119,4 +116,22 @@ Narrow change ship's corrupt-history check to the shipping change's own id, now 
   - revision: 0af4a3558677be97c447b514f617cdf0820b3564
   - holds: accept
   - drives: review
+  - by: claude-code (hc t2gc)
+- 2026-12-21T20:26:12Z · gate-closed · accept → accept · Implementation review of fix-411 ^t-c85e51
+  - native_change: fix-411
+  - revision: bfece0d3b364d9a763e3d743d0f4513723649a41
+  - relayed_by:
+    - decided_by: 0xLeif
+    - words: go ahead, keep going on #219 and #411.. make sure you are 95% confident
+    - where: Claude Code session (hc t2gc), 2026-12-21, Leif's reply to the review request for #219 and #411; to meet the 95% bar, the #333 leftover test was then retargeted to the shipping change after an independent review, and is mutation-checked
+    - recorded_by: claude-code-t2gc
+    - summary_digest: 7a2c15aea36219bfd27e453be95843f8973de7e92051fbad418b040568eee8e9
+    - list: 93718950327f
+    - native: specsync change review fix-411
+    - actor: 0xLeif
+  - by: claude-code (hc t2gc)
+- 2026-12-21T20:26:14Z · advance · accept → done · native:archived ^t-a8ae9e
+  - native_change: fix-411
+  - gate: native:archived
+  - revision: bfece0d3b364d9a763e3d743d0f4513723649a41
   - by: claude-code (hc t2gc)
