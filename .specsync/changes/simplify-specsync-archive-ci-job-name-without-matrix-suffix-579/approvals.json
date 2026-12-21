@@ -1,0 +1,41 @@
+{
+  "approvals": [
+    {
+      "gate": "definition",
+      "actor": "0xLeif",
+      "timestamp": 1797895928,
+      "digest": "5be8ec0c4f54ce8c784b976e5909d8f77fec8b468181083413d62868aca81dc7",
+      "note": "relayed=antigravity; decided-by=0xLeif; words=I want the name to not show (1/1); where=Antigravity chat 2026-12-21; recorded-by=antigravity-lead",
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "simplify-specsync-archive-ci-job-name-without-matrix-suffix-579",
+        "title": "Simplify SpecSync Archive CI job name without matrix suffix (#579)",
+        "description": "Simplify SpecSync Archive CI job name without matrix suffix (#579)",
+        "kind": "operations",
+        "affected_specs": [
+          "cli"
+        ],
+        "affected_paths": [
+          ".github/workflows/ci.yml",
+          "docs/ci.md",
+          "tests/package.rs"
+        ],
+        "no_spec_change": true,
+        "no_spec_change_rationale": "CI workflow job name cleanup only; no CLI contract change",
+        "acceptance_criteria": [
+          "CI job is named SpecSync Archive without matrix suffix and package/docs tests pass"
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "no",
+          "constraints": "none",
+          "public_contract": "no"
+        }
+      },
+      "approved_delta_digests": {},
+      "approved_delta_bases": {}
+    }
+  ],
+  "reopenings": []
+}
