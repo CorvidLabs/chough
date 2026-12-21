@@ -1,3 +1,5 @@
+mod common;
+
 use serde_json::Value;
 use std::path::Path;
 use std::process::Command;
@@ -530,7 +532,9 @@ fn commit_attest_sign_verify_and_tamper_always_fails() {
     git(&["add", "lib.rs"]);
     git(&["commit", "-q", "-m", "init"]);
 
-    let key = repo.join("signer.key");
+    // A key never lives in the repository it signs for (#568).
+    let keys = TempDir::new().unwrap();
+    let key = keys.path().join("signer.key");
     let addr = keygen(repo, &key, "human:leif");
 
     let signed = run_chough(
@@ -1061,5 +1065,86 @@ fn hybrid_mldsa65_chain_anchor_and_commit_verify_and_block_downgrade_or_pq_tampe
         String::from_utf8_lossy(&res_bypass.stderr).contains("issuer_key_id"),
         "expected issuer_key_id requirement error, got: {}",
         String::from_utf8_lossy(&res_bypass.stderr)
+    );
+}
+
+/// REQ-cli-091 (#568), TC-cli-attest-key-guards: `keygen` never overwrites a key file and
+/// never writes one inside a Git worktree, where one `git add` would commit the seed.
+#[test]
+fn keygen_refuses_an_existing_key_and_a_path_inside_a_repository() {
+    let dir = TempDir::new().unwrap();
+    let root = dir.path();
+    let key = root.join("human.key");
+    keygen(root, &key, "human");
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        let mode = std::fs::metadata(&key).unwrap().permissions().mode() & 0o777;
+        assert_eq!(mode, 0o600, "the key file is readable only by its owner");
+    }
+    let before = std::fs::read(&key).unwrap();
+    let again = run_chough(root, &["attest", "keygen", "--key", key.to_str().unwrap()]);
+    let said = String::from_utf8_lossy(&again.stderr);
+    assert!(
+        !again.status.success() && said.contains("refused:key-exists"),
+        "{said}"
+    );
+    assert_eq!(std::fs::read(&key).unwrap(), before, "the key is unchanged");
+
+    let repo = root.join("repo");
+    std::fs::create_dir(&repo).unwrap();
+    let init = Command::new("git")
+        .arg("-C")
+        .arg(&repo)
+        .args(["init", "-q"])
+        .output()
+        .unwrap();
+    assert!(init.status.success());
+    for inside in [repo.join("signer.key"), repo.join("keys/new/signer.key")] {
+        let refused = run_chough(
+            root,
+            &["attest", "keygen", "--key", inside.to_str().unwrap()],
+        );
+        let said = String::from_utf8_lossy(&refused.stderr);
+        assert!(
+            !refused.status.success() && said.contains("refused:key-in-repository"),
+            "{}: {said}",
+            inside.display()
+        );
+        assert!(
+            !inside.exists(),
+            "no key was written at {}",
+            inside.display()
+        );
+    }
+    assert!(!repo.join("keys").exists(), "no directory was created");
+}
+
+/// REQ-records-006 (#568), TC-records-key-seed-leak: a `chough attest` key seed is a
+/// private key, so a record never carries one.
+#[cfg(unix)]
+#[test]
+fn a_key_seed_is_refused_as_a_leak_and_redacted_under_redact() {
+    let fixture = common::Fixture::new();
+    fixture.init();
+    let seed = "\"seed_hex\": \"0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef\"";
+    let note = format!("SYNTHETIC: key file holds {seed}");
+    let refused = fixture.fails(&["checkpoint", "--next-action", &note]);
+    assert!(
+        refused.contains("refused:leak") && refused.contains("private-key"),
+        "{refused}"
+    );
+    assert!(
+        !refused.contains("0123456789abcdef"),
+        "the refusal never shows the seed"
+    );
+    fixture.ok(&["checkpoint", "--redact", "--next-action", &note]);
+    let kept = fixture.checkpoint()["next_action"]
+        .as_str()
+        .unwrap()
+        .to_string();
+    assert!(
+        kept.contains("<redacted:private-key>") && !kept.contains("0123456789abcdef"),
+        "{kept}"
     );
 }

@@ -1,0 +1,22 @@
+profile = "chough-testing/1"
+module = "records"
+
+# GitHub #568: keep the attest private key out of repositories and records.
+
+[[case]]
+id = "TC-records-key-seed-leak"
+title = "A chough attest key seed is refused as a private-key leak and redacted under --redact"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["LIFE-26"]
+requirements = ["REQ-records-006"]
+paths = ["src/attest.rs", "src/leaks.rs", "tests/attest.rs"]
+environments = ["local-macos-arm64", "ci-linux"]
+artifacts = ["test-log"]
+expected = ["tests/attest.rs::a_key_seed_is_refused_as_a_leak_and_redacted_under_redact passes"]
+
+[case.bind]
+adapter = "cargo-test"
+test_target = "attest"
+test = "a_key_seed_is_refused_as_a_leak_and_redacted_under_redact"
