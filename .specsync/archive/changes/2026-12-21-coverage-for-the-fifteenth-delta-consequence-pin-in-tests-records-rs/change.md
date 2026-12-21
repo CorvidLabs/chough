@@ -1,6 +1,6 @@
 ---
 id: coverage-for-the-fifteenth-delta-consequence-pin-in-tests-records-rs
-state: verifying
+state: archived
 type: bug_fix
 base_commit: eb52849fc22fdad22ec267337d31672e86d4deb3
 ---

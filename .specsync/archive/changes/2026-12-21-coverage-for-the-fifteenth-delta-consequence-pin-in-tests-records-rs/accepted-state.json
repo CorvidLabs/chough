@@ -7,11 +7,11 @@
   "title": "Coverage for the fifteenth delta-consequence pin in tests-records-rs",
   "description": "coverage for the fifteenth delta-consequence pin in tests-records-rs",
   "kind": "bug_fix",
-  "state": "verifying",
+  "state": "accepted",
   "canonical_applied": true,
   "base_commit": "eb52849fc22fdad22ec267337d31672e86d4deb3",
   "created_at": 1797826280,
-  "updated_at": 1797826345,
+  "updated_at": 1797826366,
   "affected_specs": [
     "records"
   ],

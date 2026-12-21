@@ -1,0 +1,82 @@
+{
+  "timestamp": 1797826343,
+  "commit": "06dd1d7ef7eb099ef99626fb0c742a3955fb0798",
+  "contract_digest": "494b9e9c57d9d3ae44454ea13917c9f910551c15350ec67f55ba51018ddab173",
+  "execution_digest": "0ce5ce9c40a7d646ee6375dd848dbec648a9d39f54183af570b0c92471aecb2e",
+  "workspace_digest": "3647e0ec195c15c8c7b9bf802025fbed5c45ccbc56df2d9319a9e584c473f2ac",
+  "acceptance_input_digest": "3a62f760c41b3fdc4ddb1aab50353803c8555f05e27eb839e60b0b3b2a3bda70",
+  "acceptance_manifest": {
+    "schema_version": 1,
+    "entries": [
+      {
+        "path": "specs/records/history/fix-442-and-384.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "5dcb652d527e65f4c4942ab11624caf41c0a41588df58681cfc3c01584538e48",
+        "entry_digest": "7b3d676cb6a9ca81aeb9c1d7da8a3f00b4b58fd1becca784f80d1fdf89f75738",
+        "owners": [
+          "records"
+        ]
+      },
+      {
+        "path": "specs/records/history/fix-539-archive-keeps-session-evidence-and-archives-itself-atomically.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "f51785c3630fd3d3cfefd9e1d5c5003246bdedb8ce23c1708d2cb1946be7732d",
+        "entry_digest": "56439c71ac5a0772985a3709e81c2c47bfd5b7898aa8d1b27dcc3ab48d3ab7f2",
+        "owners": [
+          "records"
+        ]
+      },
+      {
+        "path": "specs/records/history/leak-guard-repo-relative-paths-flagged-as-host-name-leaks.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "1e907103b5aea45e42a4eb734c627819c18f38cba0e103c7ba39839d47894ccf",
+        "entry_digest": "0751a6ea34ba641aae54993c35480c7fc7a1507ae0c44520190c4d8887216efc",
+        "owners": [
+          "records"
+        ]
+      },
+      {
+        "path": "specs/records/records.spec.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "e151328c975cf815f81955f69fbd62ee7e56cc88fb0297da9ba2b0ccb2e9669a",
+        "entry_digest": "0928903b2269dc60d943984af7a8a35f047bd70c286be0dd30a9b0ddcfd5fed0",
+        "owners": [
+          "records"
+        ]
+      },
+      {
+        "path": "specs/records/requirements.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "b5a8a823d8de5e703f00b6b34a7141e87c890d47c215d14af167173fb98830aa",
+        "entry_digest": "fd0e08d6e12c2a5552134eadd52b2bc708bb433e9d3a9f780a0b71e025ec241e",
+        "owners": [
+          "records"
+        ]
+      },
+      {
+        "path": "tests/records.rs",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "f2a24a5deea66c3f89c84b4ac1782c4673da278888f038670c4593fc9319e8c5",
+        "entry_digest": "0bce10a6ce563126903ce9dded86a4a293f79fbc22a48d5d0634c06271f74e8e",
+        "owners": [
+          "@exact:test"
+        ]
+      }
+    ]
+  },
+  "passed": true,
+  "commands": [
+    {
+      "command": "specsync check --spec records",
+      "success": true,
+      "exit_code": 0
+    }
+  ],
+  "requirement_ids": []
+}

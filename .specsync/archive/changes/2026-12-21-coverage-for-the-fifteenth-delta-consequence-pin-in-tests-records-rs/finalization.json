@@ -1,0 +1,12 @@
+{
+  "schema_version": 2,
+  "change_id": "coverage-for-the-fifteenth-delta-consequence-pin-in-tests-records-rs",
+  "implementation_commit": "06dd1d7ef7eb099ef99626fb0c742a3955fb0798",
+  "implementation_tree": "bc8ef1322fd0228d78b3e4199145d8838a41df7d",
+  "contract_digest": "494b9e9c57d9d3ae44454ea13917c9f910551c15350ec67f55ba51018ddab173",
+  "workspace_digest": "3647e0ec195c15c8c7b9bf802025fbed5c45ccbc56df2d9319a9e584c473f2ac",
+  "closing_digest": "bb178acdc5b43378708f4ee735f0b6590e19f450eca6f41b6ff85dd0d9c055a6",
+  "review_digest": "580e63056ce3afc5e10ae12ce6154033205a957facb9b3c75b242e7bfe0f0808",
+  "finalization_digest": "98ed0131008497ab12605ab858cbcb637ef758cbee897ed88db289001b17d4c6",
+  "timestamp": 1797826366
+}
