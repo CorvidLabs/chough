@@ -1,0 +1,23 @@
+profile = "chough-testing/1"
+module = "cli"
+
+# LIFE-24: integrations/ ships a multi-agent coordination guide beside the versioned
+# hc templates (REQ-cli-065, #219).
+
+[[case]]
+id = "TC-cli-coordination-guide"
+title = "integrations/coordination.md covers the coordinator, one worktree per agent, review and merge commands and the merge rule, and is linked"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["LIFE-24"]
+requirements = ["REQ-cli-065"]
+paths = ["integrations/coordination.md", "integrations/README.md", "docs/integrations.md", "tests/integrations.rs"]
+environments = ["local-macos-arm64", "ci-linux"]
+artifacts = ["test-log"]
+expected = ["tests/integrations.rs::the_coordination_guide_covers_the_coordinator_worktrees_review_and_merge_and_is_linked passes"]
+
+[case.bind]
+adapter = "cargo-test"
+test_target = "integrations"
+test = "the_coordination_guide_covers_the_coordinator_worktrees_review_and_merge_and_is_linked"
