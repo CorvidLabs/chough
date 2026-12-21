@@ -21,3 +21,21 @@ expected = ["tests/change.rs::ship_runs_when_another_change_was_both_open_and_ar
 adapter = "cargo-test"
 test_target = "change"
 test = "ship_runs_when_another_change_was_both_open_and_archived"
+
+[[case]]
+id = "TC-cli-ship-ignores-a-leftover-of-its-own-archive"
+title = "A leftover tasks.md under an archive folder of the shipping change, with no state.json there, is no second state and change ship runs (#333, #411)"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["LIFE-21", "DRIVE-20"]
+requirements = ["REQ-cli-059"]
+paths = ["src/change.rs", "tests/change.rs"]
+environments = ["local-macos-arm64", "ci-linux"]
+artifacts = ["test-log"]
+expected = ["tests/change.rs::ship_runs_with_a_leftover_file_of_an_archived_change passes"]
+
+[case.bind]
+adapter = "cargo-test"
+test_target = "change"
+test = "ship_runs_with_a_leftover_file_of_an_archived_change"

@@ -1763,8 +1763,8 @@ fn ship_refuses_a_history_with_a_change_both_open_and_archived() {
 }
 
 /// #333 review: SpecSync counts a change kept both ways only by its two `state.json`
-/// files, so a leftover `tasks.md` of an archived change, as a modify/delete conflict
-/// can keep, is no corrupt history and the ship runs.
+/// files, so a leftover `tasks.md` under an archive folder of the shipping change, as a
+/// modify/delete conflict can keep, is no corrupt history and the ship runs.
 #[test]
 fn ship_runs_with_a_leftover_file_of_an_archived_change() {
     let fixture = shipping_session_at("accept");
@@ -1785,13 +1785,19 @@ fn ship_runs_with_a_leftover_file_of_an_archived_change() {
         &format!("{{\"id\": \"a5\", \"state\": \"verifying\", \"base_commit\": \"{base}\"}}\n"),
     );
     fixture.commit("a5 in progress");
+    // A leftover tasks.md under an archive folder of a5 itself, with no state.json
+    // there: a5 stays open only, so this is no second state (#333, #411).
     fixture.write(
-        ".specsync/archive/changes/2026-11-01-old/state.json",
-        "{\"id\": \"old\", \"state\": \"archived\"}\n",
+        ".specsync/archive/changes/2026-11-01-a5/tasks.md",
+        "# Tasks\n\n- [x] Done\n",
     );
-    fixture.write(".specsync/changes/old/tasks.md", "# Tasks\n\n- [x] Done\n");
-    fixture.commit("merge main, keeping a leftover tasks.md of old");
-    std::fs::remove_dir_all(fixture.root().join(".specsync/changes/old")).unwrap();
+    fixture.commit("merge main, keeping a leftover tasks.md of an a5 archive");
+    std::fs::remove_dir_all(
+        fixture
+            .root()
+            .join(".specsync/archive/changes/2026-11-01-a5"),
+    )
+    .unwrap();
     fixture.commit("drop the leftover");
 
     let output = fixture.run(&ship_with(SHIP_ID, &review_relay()));

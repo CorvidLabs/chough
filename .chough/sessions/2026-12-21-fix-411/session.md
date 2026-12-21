@@ -18,6 +18,7 @@ cases:
   - TC-cli-ship-refuses-a-corrupt-history
   - TC-cli-ship-checks-the-whole-history
   - TC-cli-an-unreadable-change-folder-tree-refuses
+  - TC-cli-ship-ignores-a-leftover-of-its-own-archive
 design: []
 files: []
 observations:
@@ -30,6 +31,11 @@ observations:
   - 2026-12-21-tc-cli-ship-refuses-a-corrupt-history-3488fd
   - 2026-12-21-tc-cli-ship-checks-the-whole-history-47b4c6
   - 2026-12-21-tc-cli-an-unreadable-change-folder-tree-refuses-f59e2d
+  - 2026-12-21-tc-cli-ship-ignores-a-leftover-of-its-own-archive
+  - 2026-12-21-tc-cli-ship-ignores-another-changes-corrupt-history-55091c
+  - 2026-12-21-tc-cli-ship-refuses-a-corrupt-history-fb64fd
+  - 2026-12-21-tc-cli-ship-checks-the-whole-history-fce6c9
+  - 2026-12-21-tc-cli-an-unreadable-change-folder-tree-refuses-0a601f
 bugs: []
 blockers: []
 waiting_on_human:
@@ -63,6 +69,11 @@ Narrow change ship's corrupt-history check to the shipping change's own id, now 
 - [Ran cargo test --locked --test change -- --exact ship_refuses_a_history_with_a_change_both_open_and_archived for TC-cli-ship-refuses-a-corrupt-history: passed (exit 0, tests run 1).](evidence/2026-12-21-tc-cli-ship-refuses-a-corrupt-history-3488fd.md)
 - [Ran cargo test --locked --test change -- --exact ship_checks_the_whole_history_and_goes_on_without_a_base for TC-cli-ship-checks-the-whole-history: passed (exit 0, tests run 1).](evidence/2026-12-21-tc-cli-ship-checks-the-whole-history-47b4c6.md)
 - [Ran cargo test --locked --test change -- --exact an_unreadable_change_folder_tree_is_never_read_as_absent for TC-cli-an-unreadable-change-folder-tree-refuses: passed (exit 0, tests run 1).](evidence/2026-12-21-tc-cli-an-unreadable-change-folder-tree-refuses-f59e2d.md)
+- [Ran cargo test --locked --test change -- --exact ship_runs_with_a_leftover_file_of_an_archived_change for TC-cli-ship-ignores-a-leftover-of-its-own-archive: passed (exit 0, tests run 1).](evidence/2026-12-21-tc-cli-ship-ignores-a-leftover-of-its-own-archive.md)
+- [Ran cargo test --locked --test change -- --exact ship_runs_when_another_change_was_both_open_and_archived for TC-cli-ship-ignores-another-changes-corrupt-history: passed (exit 0, tests run 1).](evidence/2026-12-21-tc-cli-ship-ignores-another-changes-corrupt-history-55091c.md)
+- [Ran cargo test --locked --test change -- --exact ship_refuses_a_history_with_a_change_both_open_and_archived for TC-cli-ship-refuses-a-corrupt-history: passed (exit 0, tests run 1).](evidence/2026-12-21-tc-cli-ship-refuses-a-corrupt-history-fb64fd.md)
+- [Ran cargo test --locked --test change -- --exact ship_checks_the_whole_history_and_goes_on_without_a_base for TC-cli-ship-checks-the-whole-history: passed (exit 0, tests run 1).](evidence/2026-12-21-tc-cli-ship-checks-the-whole-history-fce6c9.md)
+- [Ran cargo test --locked --test change -- --exact an_unreadable_change_folder_tree_is_never_read_as_absent for TC-cli-an-unreadable-change-folder-tree-refuses: passed (exit 0, tests run 1).](evidence/2026-12-21-tc-cli-an-unreadable-change-folder-tree-refuses-0a601f.md)
 
 ## Open threads
 
