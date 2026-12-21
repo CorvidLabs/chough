@@ -6,6 +6,11 @@
 //! (REQ-cli-091, REQ-records-018).
 
 use anyhow::{Context, Result, anyhow, bail};
+use argon2::Argon2;
+use chacha20poly1305::{
+    ChaCha20Poly1305, KeyInit, Nonce,
+    aead::{Aead, Payload},
+};
 use clap::Subcommand;
 use ed25519_dalek::{Signature, Signer, SigningKey, Verifier, VerifyingKey};
 use ml_dsa::{
@@ -40,6 +45,9 @@ pub(super) enum AttestCommand {
         /// Key algorithm suite: `ed25519` (default) or `ed25519+ml-dsa-65` (FIPS 204 PQ hybrid).
         #[arg(long, default_value = "ed25519")]
         alg: String,
+        /// Encrypt private seed material at rest with Argon2id + ChaCha20-Poly1305 (#570).
+        #[arg(long)]
+        encrypt: bool,
     },
     /// Sign (or `--prepare` unsigned) a root human approval capability (`corvid-cap/v1` or `corvid-cap/v2`).
     Approve {
@@ -91,14 +99,14 @@ pub(super) enum AttestCommand {
         /// Path to the prepared or partially signed `corvid-cap/v2` JSON token file.
         #[arg(long)]
         token: PathBuf,
-        /// Signature algorithm: `ed25519` or `ml-dsa-65`.
+        /// Signature algorithm: `ed25519`, `ed25519-mx` (Algorand MX-prefixed wallet signData), or `ml-dsa-65`.
         #[arg(long)]
         alg: String,
         /// Base64url-encoded signature bytes.
-        #[arg(long)]
+        #[arg(long, allow_hyphen_values = true)]
         sig: String,
         /// Base64url-encoded ML-DSA-65 verifying key (required when `--alg ml-dsa-65`).
-        #[arg(long)]
+        #[arg(long, allow_hyphen_values = true)]
         pubkey: Option<String>,
     },
     /// Narrow and delegate a child capability from a parent token to a downstream agent.
@@ -209,11 +217,28 @@ pub(super) enum AttestCommand {
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
+struct KeyEncryption {
+    kdf: String,
+    cipher: String,
+    salt_b64: String,
+    nonce_b64: String,
+    ciphertext_b64: String,
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+struct EncryptedSeedPayload {
+    seed_hex: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pq_seed_hex: Option<String>,
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
 struct KeyFile {
     version: String,
     label: String,
     address: String,
-    seed_hex: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    seed_hex: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     alg: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -224,6 +249,8 @@ struct KeyFile {
     pq_seed_hex: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     key_id: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    encryption: Option<KeyEncryption>,
 }
 
 struct LoadedKey {
@@ -282,7 +309,12 @@ struct RevocationFile {
 
 pub(super) fn run(root: &Path, command: AttestCommand) -> Result<()> {
     match command {
-        AttestCommand::Keygen { key, label, alg } => cmd_keygen(&key, &label, &alg),
+        AttestCommand::Keygen {
+            key,
+            label,
+            alg,
+            encrypt,
+        } => cmd_keygen(&key, &label, &alg, encrypt),
         AttestCommand::Approve {
             key,
             issuer,
@@ -629,13 +661,159 @@ fn mldsa_verify_bytes(pubkey_b64: &str, sig_b64: &str, msg: &[u8], ctx: &[u8]) -
     Ok(vk.verify_with_context(msg, ctx, &sig))
 }
 
-// MARK: - Key management
+// MARK: - Key management & encrypted key storage (#570)
+
+fn read_passphrase(prompt: &str) -> Result<String> {
+    if let Ok(val) = std::env::var("CHOUGH_KEY_PASSPHRASE")
+        && !val.is_empty()
+    {
+        return Ok(val);
+    }
+    #[cfg(unix)]
+    {
+        use std::io::{BufRead, Write};
+        use std::os::unix::io::AsRawFd;
+        let Ok(tty) = std::fs::OpenOptions::new()
+            .read(true)
+            .write(true)
+            .open("/dev/tty")
+        else {
+            bail!(
+                "refused:key-locked: key file is passphrase-encrypted and no interactive terminal or CHOUGH_KEY_PASSPHRASE is available; an agent cannot unlock a human-encrypted key."
+            );
+        };
+        let fd = tty.as_raw_fd();
+        let mut orig = std::mem::MaybeUninit::<libc::termios>::uninit();
+        let had_termios = unsafe { libc::tcgetattr(fd, orig.as_mut_ptr()) == 0 };
+        if had_termios {
+            let mut no_echo = unsafe { orig.assume_init() };
+            no_echo.c_lflag &= !libc::ECHO;
+            unsafe {
+                libc::tcsetattr(fd, libc::TCSANOW, &no_echo);
+            }
+        }
+        let _ = write!(std::io::stderr(), "{prompt}");
+        let _ = std::io::stderr().flush();
+        let mut line = String::new();
+        let read_res = std::io::BufReader::new(&tty).read_line(&mut line);
+        if had_termios {
+            let orig = unsafe { orig.assume_init() };
+            unsafe {
+                libc::tcsetattr(fd, libc::TCSANOW, &orig);
+            }
+        }
+        let _ = writeln!(std::io::stderr());
+        read_res.with_context(|| "failed to read passphrase from /dev/tty")?;
+        let trimmed = line.trim_end_matches(&['\r', '\n'][..]).to_string();
+        if trimmed.is_empty() {
+            bail!("refused:key-locked: empty passphrase");
+        }
+        Ok(trimmed)
+    }
+    #[cfg(not(unix))]
+    {
+        let _ = prompt;
+        bail!(
+            "refused:key-locked: key file is passphrase-encrypted; set CHOUGH_KEY_PASSPHRASE to unlock."
+        );
+    }
+}
+
+fn encrypt_seeds(
+    address: &str,
+    passphrase: &str,
+    seed_hex: &str,
+    pq_seed_hex: Option<&str>,
+) -> Result<KeyEncryption> {
+    if passphrase.is_empty() {
+        bail!("refused:key-locked: passphrase must not be empty");
+    }
+    let mut salt = [0u8; 16];
+    getrandom::fill(&mut salt).map_err(|e| anyhow!("failed to read OS randomness: {e}"))?;
+    let mut nonce_bytes = [0u8; 12];
+    getrandom::fill(&mut nonce_bytes).map_err(|e| anyhow!("failed to read OS randomness: {e}"))?;
+    let mut kdf_key = [0u8; 32];
+    Argon2::default()
+        .hash_password_into(passphrase.as_bytes(), &salt, &mut kdf_key)
+        .map_err(|e| anyhow!("Argon2id key derivation failed: {e}"))?;
+    let cipher = ChaCha20Poly1305::new_from_slice(&kdf_key)
+        .map_err(|e| anyhow!("cipher init failed: {e}"))?;
+    let plaintext = serde_json::to_vec(&EncryptedSeedPayload {
+        seed_hex: seed_hex.to_string(),
+        pq_seed_hex: pq_seed_hex.map(str::to_string),
+    })?;
+    let aad = format!("corvid-key-enc/v1:{address}");
+    let ciphertext = cipher
+        .encrypt(
+            Nonce::from_slice(&nonce_bytes),
+            Payload {
+                msg: &plaintext,
+                aad: aad.as_bytes(),
+            },
+        )
+        .map_err(|_| anyhow!("key encryption failed"))?;
+    Ok(KeyEncryption {
+        kdf: "argon2id".to_string(),
+        cipher: "chacha20-poly1305".to_string(),
+        salt_b64: base64url_encode(&salt),
+        nonce_b64: base64url_encode(&nonce_bytes),
+        ciphertext_b64: base64url_encode(&ciphertext),
+    })
+}
+
+fn decrypt_seeds(address: &str, enc: &KeyEncryption) -> Result<EncryptedSeedPayload> {
+    if enc.kdf != "argon2id" || enc.cipher != "chacha20-poly1305" {
+        bail!(
+            "unsupported key encryption suite: kdf={} cipher={}",
+            enc.kdf,
+            enc.cipher
+        );
+    }
+    let passphrase = read_passphrase("Passphrase for encrypted Chough key: ")?;
+    let salt = base64url_decode(&enc.salt_b64)?;
+    let nonce_bytes = base64url_decode(&enc.nonce_b64)?;
+    if nonce_bytes.len() != 12 {
+        bail!("invalid encrypted key nonce length");
+    }
+    let ciphertext = base64url_decode(&enc.ciphertext_b64)?;
+    let mut kdf_key = [0u8; 32];
+    Argon2::default()
+        .hash_password_into(passphrase.as_bytes(), &salt, &mut kdf_key)
+        .map_err(|e| anyhow!("Argon2id key derivation failed: {e}"))?;
+    let cipher = ChaCha20Poly1305::new_from_slice(&kdf_key)
+        .map_err(|e| anyhow!("cipher init failed: {e}"))?;
+    let aad = format!("corvid-key-enc/v1:{address}");
+    let plaintext = cipher
+        .decrypt(
+            Nonce::from_slice(&nonce_bytes),
+            Payload {
+                msg: &ciphertext,
+                aad: aad.as_bytes(),
+            },
+        )
+        .map_err(|_| {
+            anyhow!("refused:key-decrypt-failed: wrong passphrase or tampered encrypted key file")
+        })?;
+    serde_json::from_slice(&plaintext).with_context(|| "invalid decrypted key seed payload")
+}
 
 fn load_key(path: &Path) -> Result<LoadedKey> {
     let text = std::fs::read_to_string(path).with_context(|| "could not read signing key file")?;
     let kf: KeyFile =
         serde_json::from_str(&text).with_context(|| "invalid signing key file JSON")?;
-    let seed_vec = hex_decode(&kf.seed_hex)?;
+
+    let (seed_hex, pq_seed_hex) = if let Some(enc) = &kf.encryption {
+        let decrypted = decrypt_seeds(&kf.address, enc)?;
+        (decrypted.seed_hex, decrypted.pq_seed_hex)
+    } else {
+        let seed_hex = kf
+            .seed_hex
+            .clone()
+            .ok_or_else(|| anyhow!("signing key file missing seed_hex and encryption"))?;
+        (seed_hex, kf.pq_seed_hex.clone())
+    };
+
+    let seed_vec = hex_decode(&seed_hex)?;
     if seed_vec.len() != 32 {
         bail!("invalid signing key seed length");
     }
@@ -647,7 +825,7 @@ fn load_key(path: &Path) -> Result<LoadedKey> {
         bail!("signing key file address does not match Ed25519 public key");
     }
 
-    let (pq_signing, pq_pubkey_b64, key_id) = if let Some(pq_seed_hex) = &kf.pq_seed_hex {
+    let (pq_signing, pq_pubkey_b64, key_id) = if let Some(pq_seed_hex) = &pq_seed_hex {
         let pq_vec = hex_decode(pq_seed_hex)?;
         if pq_vec.len() != 32 {
             bail!("invalid ML-DSA-65 seed length");
@@ -756,36 +934,59 @@ fn write_secret_file(path: &Path, serialized: &str) -> Result<()> {
     Ok(())
 }
 
-fn cmd_keygen(key_path: &Path, label: &str, alg: &str) -> Result<()> {
+fn cmd_keygen(key_path: &Path, label: &str, alg: &str, encrypt: bool) -> Result<()> {
     reject_unshowable("--label", label)?;
     refuse_key_path(key_path)?;
     if !matches!(alg, "ed25519" | "ed25519+ml-dsa-65") {
         bail!("invalid --alg: expected `ed25519` or `ed25519+ml-dsa-65`");
     }
+    let passphrase = if encrypt {
+        Some(read_passphrase(
+            "New passphrase for encrypted Chough key: ",
+        )?)
+    } else {
+        None
+    };
     let mut seed = [0u8; 32];
     getrandom::fill(&mut seed).map_err(|e| anyhow!("failed to read OS randomness: {e}"))?;
     let signing_key = SigningKey::from_bytes(&seed);
     let address = pubkey_to_algorand_address(signing_key.verifying_key().as_bytes());
+    let seed_hex = hex_encode(&seed);
 
     if alg == "ed25519" {
+        let (plain_seed, encryption) = if let Some(pass) = passphrase.as_deref() {
+            (None, Some(encrypt_seeds(&address, pass, &seed_hex, None)?))
+        } else {
+            (Some(seed_hex), None)
+        };
         let key_file = KeyFile {
-            version: "corvid-key/v1".to_string(),
+            version: if encrypt {
+                "corvid-key/v2".to_string()
+            } else {
+                "corvid-key/v1".to_string()
+            },
             label: label.to_string(),
             address: address.clone(),
-            seed_hex: hex_encode(&seed),
-            alg: None,
+            seed_hex: plain_seed,
+            alg: if encrypt {
+                Some("ed25519".to_string())
+            } else {
+                None
+            },
             pq_alg: None,
             pq_pubkey_b64: None,
             pq_seed_hex: None,
             key_id: None,
+            encryption,
         };
         let mut serialized = serde_json::to_string_pretty(&key_file)?;
         serialized.push('\n');
         write_secret_file(key_path, &serialized)?;
         return crate::records::print_json(&json!({
-            "version": "corvid-key/v1",
+            "version": key_file.version,
             "label": label,
-            "address": address
+            "address": address,
+            "encrypted": encrypt
         }));
     }
 
@@ -797,17 +998,34 @@ fn cmd_keygen(key_path: &Path, label: &str, alg: &str) -> Result<()> {
     let pq_vk_enc = pq_sk.verifying_key().encode();
     let pq_pubkey_b64 = base64url_encode(pq_vk_enc.as_slice());
     let key_id = hybrid_key_id(signing_key.verifying_key().as_bytes(), pq_vk_enc.as_slice());
+    let pq_seed_hex = hex_encode(&pq_seed_bytes);
+
+    let (plain_seed, plain_pq_seed, encryption) = if let Some(pass) = passphrase.as_deref() {
+        (
+            None,
+            None,
+            Some(encrypt_seeds(
+                &address,
+                pass,
+                &seed_hex,
+                Some(&pq_seed_hex),
+            )?),
+        )
+    } else {
+        (Some(seed_hex), Some(pq_seed_hex), None)
+    };
 
     let key_file = KeyFile {
         version: "corvid-key/v2".to_string(),
         label: label.to_string(),
         address: address.clone(),
-        seed_hex: hex_encode(&seed),
+        seed_hex: plain_seed,
         alg: Some("ed25519+ml-dsa-65".to_string()),
         pq_alg: Some("ml-dsa-65".to_string()),
         pq_pubkey_b64: Some(pq_pubkey_b64.clone()),
-        pq_seed_hex: Some(hex_encode(&pq_seed_bytes)),
+        pq_seed_hex: plain_pq_seed,
         key_id: Some(key_id.clone()),
+        encryption,
     };
     let mut serialized = serde_json::to_string_pretty(&key_file)?;
     serialized.push('\n');
@@ -819,7 +1037,8 @@ fn cmd_keygen(key_path: &Path, label: &str, alg: &str) -> Result<()> {
         "address": address,
         "pq_alg": "ml-dsa-65",
         "pq_pubkey_b64": pq_pubkey_b64,
-        "key_id": key_id
+        "key_id": key_id,
+        "encrypted": encrypt
     }))
 }
 
@@ -929,6 +1148,15 @@ fn verify_token_signatures(token: &CapToken) -> Result<(bool, bool)> {
                 "ed25519" => {
                     if !verify_ed25519_sig(issuer, &msg, &entry.sig)? {
                         bail!("Ed25519 signature verification failed (tampered)");
+                    }
+                    has_ed = true;
+                }
+                "ed25519-mx" => {
+                    let mut mx_msg = Vec::with_capacity(2 + msg.len());
+                    mx_msg.extend_from_slice(b"MX");
+                    mx_msg.extend_from_slice(&msg);
+                    if !verify_ed25519_sig(issuer, &mx_msg, &entry.sig)? {
+                        bail!("Ed25519-MX signature verification failed (tampered)");
                     }
                     has_ed = true;
                 }
@@ -1114,8 +1342,8 @@ fn cmd_attach_sig(
     sig_b64: &str,
     pubkey_b64: Option<&str>,
 ) -> Result<()> {
-    if !matches!(alg, "ed25519" | "ml-dsa-65") {
-        bail!("invalid --alg: expected `ed25519` or `ml-dsa-65`");
+    if !matches!(alg, "ed25519" | "ed25519-mx" | "ml-dsa-65") {
+        bail!("invalid --alg: expected `ed25519`, `ed25519-mx`, or `ml-dsa-65`");
     }
     let text =
         std::fs::read_to_string(token_path).with_context(|| "could not read --token file")?;
@@ -1142,6 +1370,20 @@ fn cmd_attach_sig(
             }
             CapSig {
                 alg: "ed25519".to_string(),
+                kid: format!("algo:{issuer}"),
+                pubkey: None,
+                sig: sig_b64.to_string(),
+            }
+        }
+        "ed25519-mx" => {
+            let mut mx_msg = Vec::with_capacity(2 + msg.len());
+            mx_msg.extend_from_slice(b"MX");
+            mx_msg.extend_from_slice(&msg);
+            if !verify_ed25519_sig(issuer, &mx_msg, sig_b64)? {
+                bail!("refused:attest-sig-invalid: detached Ed25519-MX signature does not verify");
+            }
+            CapSig {
+                alg: "ed25519-mx".to_string(),
                 kid: format!("algo:{issuer}"),
                 pubkey: None,
                 sig: sig_b64.to_string(),
