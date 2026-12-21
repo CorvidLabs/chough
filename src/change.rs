@@ -2332,12 +2332,14 @@ fn audit(root: &Path) -> Result<i32> {
 }
 
 /// Refuse a ship whose change history SpecSync would read as corrupt (REQ-cli-059, #298):
-/// a commit between the change's recorded base commit and HEAD that holds another change
-/// both open, `.specsync/changes/<id>/state.json`, and archived,
-/// `.specsync/archive/changes/<date>-<id>/state.json`, as a merge of main can leave; a
-/// leftover file other than `state.json` is not a second state, as SpecSync reads it. SpecSync then
-/// reports the archive's terminal evidence as `corrupt-history`, but only after it has
-/// archived, so the ship would stop halfway.
+/// a commit between the change's recorded base commit and HEAD that holds this change
+/// itself both open, `.specsync/changes/<id>/state.json`, and archived,
+/// `.specsync/archive/changes/<date>-<id>/state.json`; a leftover file other than
+/// `state.json` is not a second state, as SpecSync reads it. SpecSync then reports the
+/// archive's terminal evidence as `corrupt-history`, but only after it has archived, so
+/// the ship would stop halfway. Another change kept both ways, as a stacked branch's merge
+/// of main after a squash merge leaves, decides only its own evidence since SpecSync
+/// 6.4.2 (CorvidLabs/spec-sync#1104), so it is not checked (#411).
 ///
 /// Interim: this repeats one SpecSync rule in Chough until SpecSync offers a validity
 /// preflight before the review (CorvidLabs/spec-sync#1082); then Chough calls that
@@ -2509,17 +2511,17 @@ fn refuse_corrupt_history(root: &Path, id: &str) -> Result<()> {
     if tree_ids.len() != commits.lines().count() * 3 {
         return Err(unchecked("the trees of every commit in that range"));
     }
-    let mut by_trees: std::collections::HashMap<(String, String), Vec<String>> =
+    let mut by_trees: std::collections::HashMap<(String, String), bool> =
         std::collections::HashMap::new();
     // `missing` is also Git's answer for a folder that exists but whose own tree cannot
     // be read (corvid-agent's review of #413). `git ls-tree -d` reads only the parent
     // trees, so it still lists such a folder; one listing per distinct root tree.
     let mut folders_by_root: std::collections::HashMap<String, String> =
         std::collections::HashMap::new();
-    // Newest first, as `git rev-list` gives them: the change kept both ways, and every
-    // commit in the window that holds it, so the refusal can name the one that brought
-    // it in, as SpecSync's own reason does, and say how many hold it.
-    let mut found: Option<(String, Vec<String>)> = None;
+    // Newest first, as `git rev-list` gives them: every commit in the window that holds
+    // this change both ways, so the refusal can name the one that brought it in, as
+    // SpecSync's own reason does, and say how many hold it.
+    let mut holding: Vec<String> = Vec::new();
     for (index, commit) in commits.lines().enumerate() {
         let key = (
             tree_ids[index * 3].to_string(),
@@ -2554,32 +2556,23 @@ fn refuse_corrupt_history(root: &Path, id: &str) -> Result<()> {
                 return Err(unchecked(&format!("commit {commit}")));
             }
         }
-        let both: Vec<String> = match by_trees.get(&key) {
+        let both = match by_trees.get(&key) {
             // With either folder absent no change can be both open and archived.
-            _ if key.0 == "missing" || key.1 == "missing" => vec![],
-            Some(both) => both.clone(),
+            _ if key.0 == "missing" || key.1 == "missing" => false,
+            Some(both) => *both,
             None => {
-                let both = changes_both_ways(&git, commit, id)
+                let both = holds_both_ways(&git, commit, id)
                     .ok_or_else(|| unchecked(&format!("commit {commit}")))?;
-                by_trees.insert(key, both.clone());
+                by_trees.insert(key, both);
                 both
             }
         };
-        let both: Vec<&String> = both.iter().collect();
-        match &mut found {
-            None => {
-                if let Some(first) = both.first() {
-                    found = Some(((*first).clone(), vec![commit.to_string()]));
-                }
-            }
-            Some((change, holding)) => {
-                if both.iter().any(|both| *both == change) {
-                    holding.push(commit.to_string());
-                }
-            }
+        if both {
+            holding.push(commit.to_string());
         }
     }
-    if let Some((both, holding)) = found {
+    if !holding.is_empty() {
+        let both = id;
         let short = |commit: &str| commit[..commit.len().min(12)].to_string();
         let first = short(holding.last().map(String::as_str).unwrap_or_default());
         let (held, those) = match holding.len() {
@@ -2604,14 +2597,16 @@ fn shell_quoted(value: &str) -> String {
     format!("'{}'", value.replace('\'', "'\\''"))
 }
 
-/// The changes other than `id` that `commit` holds both open and archived, by their
-/// `state.json` on each side, as SpecSync counts them (#298, #333); None when Git
-/// cannot list that commit's tree.
-fn changes_both_ways(
+/// Whether `commit` holds the change `id` itself both open and archived, by its
+/// `state.json` on each side, as SpecSync counts it (#298, #333); None when Git cannot
+/// list that commit's tree. Another change kept both ways no longer matters: since
+/// SpecSync 6.4.2 its broken history decides only its own terminal evidence
+/// (CorvidLabs/spec-sync#1104, #411).
+fn holds_both_ways(
     git: &dyn Fn(&[&str]) -> Option<String>,
     commit: &str,
     id: &str,
-) -> Option<Vec<String>> {
+) -> Option<bool> {
     let paths = git(&[
         "ls-tree",
         "-r",
@@ -2623,32 +2618,26 @@ fn changes_both_ways(
     ])?;
     // SpecSync's rule counts a change's `state.json` on both sides, not any file: a
     // leftover such as a `tasks.md` beside an archive is not a second state (#333).
-    let mut open = std::collections::BTreeSet::new();
-    let mut archived = std::collections::BTreeSet::new();
+    let mut open = false;
+    let mut archived = false;
     for path in paths.lines() {
         let Some(folder) = path.strip_suffix("/state.json") else {
             continue;
         };
         if let Some(folder) = folder.strip_prefix(".specsync/archive/changes/") {
             // `<YYYY-MM-DD>-<id>`: the change ID follows the 11-byte date prefix.
-            if !folder.contains('/') && folder.len() > 11 && folder.as_bytes()[10] == b'-' {
-                archived.insert(folder[11..].to_string());
+            if !folder.contains('/')
+                && folder.len() > 11
+                && folder.as_bytes()[10] == b'-'
+                && &folder[11..] == id
+            {
+                archived = true;
             }
-        } else if let Some(folder) = folder.strip_prefix(".specsync/changes/")
-            && !folder.contains('/')
-        {
-            open.insert(folder.to_string());
+        } else if folder.strip_prefix(".specsync/changes/") == Some(id) {
+            open = true;
         }
     }
-    // The change being shipped is left out: its own archive appears only when
-    // SpecSync ships it, and a history is poisoned by another change kept both open
-    // and archived, as a merge of main leaves (#298).
-    Some(
-        open.intersection(&archived)
-            .filter(|both| both.as_str() != id)
-            .cloned()
-            .collect(),
-    )
+    Some(open && archived)
 }
 
 #[cfg(test)]

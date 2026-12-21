@@ -1,0 +1,50 @@
+{
+  "approvals": [
+    {
+      "gate": "definition",
+      "actor": "claude-code-t2gc",
+      "timestamp": 1797882581,
+      "digest": "ad17efee486143465d47e968c49aa311077eca08a21d39df7be83014f41d6efb",
+      "note": "Approved under Leif's task queue: \"Close #411 — Narrow change ship refuse_corrupt_history check ... narrow Chough's refuse_corrupt_history so it only checks the shipping change's own ID (not unrelated changes in base..HEAD that cause false refusals on stacked PRs after squash merges). Update REQ-cli-059 via a proper SpecSync delta + regression tests in tests/change.rs. Reference Closes #411.\" (task message to Claude Code, hc t2gc, 2026-12-21; repeated in the 2026-12-21 handoff as item 2). Covered scope: src/change.rs's history check, tests/change.rs, the REQ-cli-059 delta and the spec_split digest it moves, docs/cli.md, case files and a changelog fragment. Limits: one PR, not merged; implementation acceptance stays with Leif. Recorded by claude-code (claude-opus-5-5, hc t2gc).",
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "fix-411",
+        "title": "Fix 411",
+        "description": "fix 411",
+        "kind": "bug_fix",
+        "affected_specs": [
+          "cli"
+        ],
+        "affected_paths": [
+          ".chough/cases/cli.gates-and-pins.cases.toml",
+          ".chough/cases/cli.ship-ignores-another-changes-corrupt-history.cases.toml",
+          ".chough/cases/cli.ship-refuses-a-corrupt-history.cases.toml",
+          "changelog.d/2026-12-21-fix-411.md",
+          "docs/cli.md",
+          "src/change.rs",
+          "tests/change.rs",
+          "tests/spec_split.rs"
+        ],
+        "no_spec_change": false,
+        "no_spec_change_rationale": null,
+        "acceptance_criteria": [
+          "change ship refuses as refused:corrupt-history only when a commit between the change's base and HEAD holds the shipping change's own id both open and archived; a commit holding another change both ways, as a stacked branch that merged main after its base was squash-merged leaves, no longer stops the ship, which runs specsync change ship; the shallow-clone, unreadable-commit and unreadable-tree refusals and the whole-range check are kept (red then green in tests/change.rs)"
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "no",
+          "constraints": "SpecSync 6.4.4 behavior (spec-sync#1104: another change's broken records no longer decide this change's terminal evidence; a change both open and archived still reports its own failure); REQ-cli-059's shallow-clone and unreadable-history refusals stay; DRIVE-20",
+          "public_contract": "yes"
+        }
+      },
+      "approved_delta_digests": {
+        "cli": "b012cd6cfebfb319e97151f9d41f48e98ae4963b53d50e85d92a0befa587ac78"
+      },
+      "approved_delta_bases": {
+        "cli: REQUIREMENT REQ-cli-059": "b991f88a34408358ccc3f25e80247377e119872fa0e75e5b819f5704c6f499f5"
+      }
+    }
+  ],
+  "reopenings": []
+}
