@@ -1,0 +1,45 @@
+{
+  "approvals": [
+    {
+      "gate": "definition",
+      "actor": "leif",
+      "timestamp": 1797830925,
+      "digest": "71cce3a5b52a42e8adb12f5734951caf86f2311d4b0add5b71ca36021e58863c",
+      "note": null,
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "coverage-for-the-0-7-0-release-prep-version-surfaces",
+        "title": "Coverage for the 0.7.0 release-prep version surfaces",
+        "description": "coverage for the 0.7.0 release-prep version surfaces",
+        "kind": "documentation",
+        "affected_specs": [],
+        "affected_paths": [
+          "CHANGELOG.md",
+          "Cargo.lock",
+          "Cargo.toml"
+        ],
+        "no_spec_change": true,
+        "no_spec_change_rationale": "Release-prep version bump + changelog assembly + index rebuild per Leif's 'Approve 0.7.0' (21:39:37 MT via t1x6 release interview); a no-spec-change coverage change so the audit gate covers the manifest and changelog surfaces. Recorded as a relayed claim.",
+        "acceptance_criteria": [
+          "Cargo.toml/Cargo.lock say 0.7.0, CHANGELOG.md has the dated 0.7.0 section with its release link, and the knowledge index is rebuilt — all release-prep records, no product code."
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "no",
+          "constraints": "none",
+          "public_contract": "no"
+        }
+      },
+      "approved_delta_digests": {},
+      "approved_delta_bases": {},
+      "relayed_by": {
+        "decided_by": "leif",
+        "words": "Approve 0.7.0",
+        "where": "pi chat (t1x6 release interview), 21:39:37 MT, toolResult 2026-12-21T04:39:37.952Z, relayed via t1x6 hc message",
+        "recorded_by": "GLM-5.3-Flash-oQ4e-mtp (hc t27g orchestrator; a relayed claim, not authenticated)"
+      }
+    }
+  ],
+  "reopenings": []
+}
