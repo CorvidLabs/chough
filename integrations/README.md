@@ -30,6 +30,14 @@ The local template's command is a placeholder. Replace it with your local agent'
 invocation. It counts as a supported host only once a local setup passes the
 host-matrix run (#220).
 
+## Coordinating several agents
+
+[coordination.md](coordination.md) is the multi-agent coordination guide: the
+coordinator's role, one worktree, branch and session per agent, reporting with
+`chough inbox add`, human gates, review commands that run without hc, and the merge
+rule with the merge drivers. It pairs with the templates above, which start the
+workers.
+
 ## GitHub stage labels
 
 [github/README.md](github/README.md) is a separate optional template (LIFE-31).
