@@ -522,8 +522,45 @@ fn reject_unshowable(field: &str, value: &str) -> Result<()> {
     Ok(())
 }
 
+/// The Git worktree `path` would sit in, when there is one: its nearest existing
+/// directory asked with `git rev-parse --show-toplevel`.
+fn worktree_holding(path: &Path) -> Option<String> {
+    let absolute = std::path::absolute(path).ok()?;
+    let mut dir = absolute.parent()?.to_path_buf();
+    while !dir.is_dir() {
+        dir = dir.parent()?.to_path_buf();
+    }
+    let output = std::process::Command::new("git")
+        .arg("-C")
+        .arg(&dir)
+        .args(["rev-parse", "--show-toplevel"])
+        .output()
+        .ok()?;
+    output
+        .status
+        .success()
+        .then(|| String::from_utf8_lossy(&output.stdout).trim().to_string())
+}
+
+/// Where a key file may not go: over an existing file, or anywhere inside a Git
+/// worktree, where one `git add` would commit the seed that signs as its owner.
+fn refuse_key_path(key_path: &Path) -> Result<()> {
+    if std::fs::symlink_metadata(key_path).is_ok() {
+        bail!(
+            "refused:key-exists: --key names a file that already exists, and a key file is never overwritten, since that would lose the key it holds; nothing was written.\nChoose a new path, or move the old file away first if you mean to replace it."
+        );
+    }
+    if worktree_holding(key_path).is_some() {
+        bail!(
+            "refused:key-in-repository: --key names a path inside a Git worktree, where one `git add` would commit the private key; nothing was written.\nKeep keys outside every repository, for example under ~/.config/chough/keys/."
+        );
+    }
+    Ok(())
+}
+
 fn cmd_keygen(key_path: &Path, label: &str) -> Result<()> {
     reject_unshowable("--label", label)?;
+    refuse_key_path(key_path)?;
     let mut seed = [0u8; 32];
     getrandom::fill(&mut seed).map_err(|e| anyhow!("failed to read OS randomness: {e}"))?;
     let signing_key = SigningKey::from_bytes(&seed);
@@ -547,15 +584,19 @@ fn cmd_keygen(key_path: &Path, label: &str) -> Result<()> {
         use std::os::unix::fs::OpenOptionsExt;
         let mut file = std::fs::OpenOptions::new()
             .write(true)
-            .create(true)
-            .truncate(true)
+            .create_new(true)
             .mode(0o600)
             .open(key_path)?;
         file.write_all(serialized.as_bytes())?;
     }
     #[cfg(not(unix))]
     {
-        std::fs::write(key_path, serialized)?;
+        use std::io::Write as _;
+        std::fs::OpenOptions::new()
+            .write(true)
+            .create_new(true)
+            .open(key_path)?
+            .write_all(serialized.as_bytes())?;
     }
     crate::records::print_json(&json!({
         "version": "corvid-key/v1",

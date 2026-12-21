@@ -1,0 +1,52 @@
+{
+  "approvals": [
+    {
+      "gate": "definition",
+      "actor": "0xLeif",
+      "timestamp": 1797890351,
+      "digest": "f2546a7f4c87c170c2211f80f63ebbfd7fbb38578d05c575c1085d17baee0c0d",
+      "note": "relayed=pi chat; decided-by=0xLeif; words=yes go with 0.9.0, keep going; where=Claude Code session (hc t2gc), 2026-12-21, Leif's reply to the plan that named: finish #388, open the hi pin PR, add the three key guards (refuse a key path inside a repo or over an existing key, leak-scanner detection of key seeds) and a docs warning as one small change, then prepare 0.9.0 instead of 1.0; recorded-by=claude-code-t2gc",
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "fix-568",
+        "title": "Fix 568",
+        "description": "fix 568",
+        "kind": "bug_fix",
+        "affected_specs": [
+          "cli",
+          "records"
+        ],
+        "affected_paths": [
+          ".chough/cases/cli.attest-key-guards.cases.toml",
+          ".chough/cases/records.key-seed-leak.cases.toml",
+          "changelog.d/2026-12-21-fix-568.md",
+          "docs/cli.md",
+          "src/attest.rs",
+          "src/leaks.rs",
+          "tests/attest.rs"
+        ],
+        "no_spec_change": false,
+        "no_spec_change_rationale": null,
+        "acceptance_criteria": [
+          "keygen refuses an existing key path (refused:key-exists, file unchanged) and a path inside a Git worktree (refused:key-in-repository, nothing written, no directory created); a seed_hex value of 64 hex digits is refused as a private-key leak and redacted under --redact; docs warn where the key lives and that attest formats are experimental before 1.0. Two tests in tests/attest.rs, red then green."
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "no",
+          "constraints": "LIFE-26 (no credentials in records); REQ-records-006 leak rule; Leif's 2026-12-21 decision that attest's formats stay experimental before 1.0 (#569, #570, #571 hold the PQ, key storage and gate auth design)",
+          "public_contract": "yes"
+        }
+      },
+      "approved_delta_digests": {
+        "cli": "9faeb5068cbe3c76f856b861a377e1fbbe775baeb0b686172d28e7e290dfc5f8",
+        "records": "0a4dcdd7b228ebaa7ef6639bc846d983fa7e8bf4c9e72071c5a96e7e2e641c45"
+      },
+      "approved_delta_bases": {
+        "cli: REQUIREMENT REQ-cli-091": "4caae93582624a34532e87c504ccff379c8c115ec510abbcf780a932beac0ed0",
+        "records: REQUIREMENT REQ-records-006": "d1bbd6a1905131338a7ffe4850d73735270d9161c7a8e9f02cb9497a9c33cf5c"
+      }
+    }
+  ],
+  "reopenings": []
+}
