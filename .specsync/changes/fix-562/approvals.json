@@ -1,0 +1,39 @@
+{
+  "approvals": [
+    {
+      "gate": "definition",
+      "actor": "claude-code-t2gc",
+      "timestamp": 1797884237,
+      "digest": "c19dff3a7e0cf31d258c184ffe480554592d5ae09c0ef98c4c6a10ed80195475",
+      "note": "Approved under Leif's words \"check all of the issues to make sure you finish what needs to be finished before 1.0.0\" (Claude Code session, hc t2gc, 2026-12-21), given in reply to the proposal \"fix #562 now as a test-only change in its own worktree and PR (Closes #562), leaving attest's --key resolution unchanged\". Covered scope: tests/output_safety.rs's sweep harness working directory, one regression test, a case file and a changelog fragment. Limits: no src/ or spec change; one PR, not merged; acceptance stays with Leif. Recorded by claude-code (claude-opus-5-5, hc t2gc).",
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "fix-562",
+        "title": "Fix 562",
+        "description": "fix 562",
+        "kind": "bug_fix",
+        "affected_specs": [],
+        "affected_paths": [
+          ".chough/cases/records.sweep-working-directory.cases.toml",
+          "changelog.d/2026-12-21-fix-562.md",
+          "tests/output_safety.rs"
+        ],
+        "no_spec_change": true,
+        "no_spec_change_rationale": "Test harness only: the output-safety sweeps run each command with its working directory inside the fixture copy, so no command they run writes into the repository; no product behavior or requirement changes.",
+        "acceptance_criteria": [
+          "After a full cargo test, git status in the repository shows no new file; a test runs attest keygen --key with a relative path through the sweep harness and finds the key in the fixture copy, not the crate root (red then green in tests/output_safety.rs)"
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "no",
+          "constraints": "none",
+          "public_contract": "no"
+        }
+      },
+      "approved_delta_digests": {},
+      "approved_delta_bases": {}
+    }
+  ],
+  "reopenings": []
+}
