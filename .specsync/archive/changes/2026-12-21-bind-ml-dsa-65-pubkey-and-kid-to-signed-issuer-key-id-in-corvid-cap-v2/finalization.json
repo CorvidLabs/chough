@@ -1,0 +1,12 @@
+{
+  "schema_version": 2,
+  "change_id": "bind-ml-dsa-65-pubkey-and-kid-to-signed-issuer-key-id-in-corvid-cap-v2",
+  "implementation_commit": "27c6e3faf6c37c36e5b65b746374216d6a79a841",
+  "implementation_tree": "42a9dc3c9da8c73e3d45bad6279d51f9186c0969",
+  "contract_digest": "14ec05d04542fe4acacaedd595463206da70b0994e15c1c63f0a98428fcdbda7",
+  "workspace_digest": "477a35a61a0ed8bf22f97d93d1dfafda0ec9e414aebd37dff745c585993b645a",
+  "closing_digest": "b9bdefcebe23ff0454743cdd63ecbf196eb8889d6200e12f77027d673b22cb23",
+  "review_digest": "7628635805fbb834787e31fcec6d559322cb4e3d3147d308ba6d2eaeada043aa",
+  "finalization_digest": "f029a5705dd690008912854fde9d53048766d9a76c4d7e8a8e391d53500bef70",
+  "timestamp": 1797891761
+}

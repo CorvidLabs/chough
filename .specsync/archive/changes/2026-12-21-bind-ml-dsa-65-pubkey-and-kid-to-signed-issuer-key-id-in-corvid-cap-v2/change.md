@@ -1,6 +1,6 @@
 ---
 id: bind-ml-dsa-65-pubkey-and-kid-to-signed-issuer-key-id-in-corvid-cap-v2
-state: verifying
+state: archived
 type: bug_fix
 base_commit: 4f54b6f4754481460f70ece7aff2436870c32de3
 ---
