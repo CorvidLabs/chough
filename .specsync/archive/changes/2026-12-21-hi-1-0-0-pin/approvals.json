@@ -1,0 +1,53 @@
+{
+  "approvals": [
+    {
+      "gate": "definition",
+      "actor": "claude-code-t2gc",
+      "timestamp": 1797887924,
+      "digest": "1cd2b9496cc0379b54986c2a667248f90b78d4c3d38a599b6111c1e44d62a290",
+      "note": "Approved on Leif's authority: the chough 1.0.0 handoff he pasted into this Claude Code session (hc t2gc) on 2026-12-21 lists step 4, 'pin sync hi@0.8.0 -> 1.0.0 across chough CI, docs and tests, keeping tests/package.rs and tests/docs.rs in agreement', and he replied 'ok yes do all the planning and let's move towards 1.0.0'. Leif has not seen this exact scope text, so it is recorded in the agent's name. Recorded by claude-code (claude-opus-5-5, hc t2gc).",
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "hi-1-0-0-pin",
+        "title": "Hi 1.0.0 pin",
+        "description": "hi 1.0.0 pin",
+        "kind": "operations",
+        "affected_specs": [],
+        "affected_paths": [
+          ".github/workflows/ci.yml",
+          ".specsync/config.toml",
+          "AGENTS.md",
+          "README.md",
+          "changelog.d/2026-12-21-hi-1-0-0-pin.md",
+          "docs/DECISIONS.md",
+          "docs/ci.md",
+          "docs/integrations.md",
+          "hi/AGENTS.md",
+          "tests/package.rs"
+        ],
+        "no_spec_change": true,
+        "no_spec_change_rationale": "Toolchain pin only: REQ-cli-019 requires README, AGENTS.md, CI, the docs and the SpecSync config header to agree on the pinned hi version without naming it, so moving every pin from 0.8.0 to 1.0.0 together changes no requirement.",
+        "acceptance_criteria": [
+          "Every hi pin (CI installs, README, AGENTS.md, docs/ci.md, docs/integrations.md, the SpecSync config header) names 1.0.0 and tests/package.rs's pin agreement test passes; hi/AGENTS.md is the hi 1.0 seed; fledge lanes run verify passes with hi 1.0.0 on PATH, and hosted CI passes"
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "no",
+          "constraints": "D-019 (one pinned toolchain stated in README, AGENTS.md and CI, kept in agreement), LIFE-21; hi 1.0.0 is published and frozen (HI-1.md)",
+          "public_contract": "no"
+        }
+      },
+      "approved_delta_digests": {},
+      "approved_delta_bases": {}
+    },
+    {
+      "gate": "finalization",
+      "actor": "specsync:finalization",
+      "timestamp": 1797890534,
+      "digest": "bc99c27d05d108133e39bdae74910bf624622c2352dc14025abb19ec6038de00",
+      "note": "Same-PR finalization closing digest"
+    }
+  ],
+  "reopenings": []
+}

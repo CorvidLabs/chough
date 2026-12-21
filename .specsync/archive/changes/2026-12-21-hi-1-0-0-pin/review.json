@@ -1,0 +1,22 @@
+{
+  "schema_version": 2,
+  "change_id": "hi-1-0-0-pin",
+  "reviewer": "0xLeif",
+  "provenance": {
+    "schema_version": 1,
+    "provider": "github_actions_check",
+    "required_check": "SpecSync scoped review"
+  },
+  "verdict": "pass",
+  "implementation_commit": "8cbc4f463980bd0633cf71486fb91526d72b63ca",
+  "contract_digest": "1cd2b9496cc0379b54986c2a667248f90b78d4c3d38a599b6111c1e44d62a290",
+  "execution_digest": "11d646267ee7531ed4be5d74ef361257bc22196f73ad8dfda59e6c0eebedf1cb",
+  "workspace_digest": "d48e863934f90a0859833061c345828ea1213678e72853598d8bc7a45b836a5e",
+  "timestamp": 1797890510,
+  "relayed_by": {
+    "decided_by": "0xLeif",
+    "words": "yes",
+    "where": "Claude Code session (hc t2gc), 2026-12-21, Leif's reply to the review request naming the hi 1.0.0 pin change (pinned hi 0.8.0 to 1.0.0 in CI, docs and tests, and hi 1.0's hi export sentence in hi/AGENTS.md; list 78e79082df4d, gate 1)",
+    "recorded_by": "claude-code-t2gc"
+  }
+}
