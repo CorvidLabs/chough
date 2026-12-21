@@ -39,6 +39,17 @@ impl Drives {
         }
     }
 
+    /// The step a new gate drives by default: [`Drives::default_for`] when a native
+    /// change can apply, and nothing when none can, because SpecSync is not configured
+    /// or the session records that it needs none (REQ-cli-030, #388).
+    pub(crate) fn default_with(holds: &str, native: bool) -> Drives {
+        if native {
+            Drives::default_for(holds)
+        } else {
+            Drives::None
+        }
+    }
+
     pub(crate) fn parse(text: &str) -> Option<Drives> {
         match text {
             "approve" => Some(Drives::Approve),
@@ -65,11 +76,28 @@ pub(crate) struct Human {
     pub(crate) name: String,
     #[serde(default)]
     pub(crate) aliases: Vec<String>,
-    /// The actor SpecSync records for this human.
+    /// The actor SpecSync records for this human: needed only where a gate close runs a
+    /// native step as them, so a project without SpecSync names none (#388).
+    #[serde(default)]
     pub(crate) specsync_actor: String,
     /// Optional 58-character Algorand Ed25519 public key for authenticated gates (REQ-records-018).
     #[serde(default)]
     pub(crate) pubkey: Option<String>,
+}
+
+impl Human {
+    /// The SpecSync actor a native step runs as, refused before anything runs when the
+    /// identity file names none (REQ-records-008, #388).
+    pub(crate) fn native_actor(&self) -> Result<&str> {
+        let actor = self.specsync_actor.trim();
+        if actor.is_empty() {
+            bail!(
+                "refused:specsync-actor-missing: {} has no specsync_actor in the identity file, and this step runs SpecSync as them, so no native step ran and nothing was written.\nAdd `specsync_actor = \"<their SpecSync actor>\"` to their [[human]] in {LOCAL_FILE} or {USER_FILE_SHOWN}, then run the step again.",
+                self.name
+            );
+        }
+        Ok(actor)
+    }
 }
 
 #[derive(Deserialize)]
@@ -108,14 +136,14 @@ fn configured(root: &Path) -> Result<Vec<Human>> {
         .with_context(|| format!("the identity file {shown} cannot be read"))?;
     let file: File = toml::from_str(&text).map_err(|error| {
         anyhow::anyhow!(
-            "refused:identity-file-invalid: the identity file {shown} is not valid: {}; nothing ran or was written.\nGive each person as [[human]] with name, aliases (optional) and specsync_actor.",
+            "refused:identity-file-invalid: the identity file {shown} is not valid: {}; nothing ran or was written.\nGive each person as [[human]] with name, aliases (optional) and specsync_actor (needed only where a gate drives a SpecSync step).",
             error.message()
         )
     })?;
     for human in &file.human {
-        if human.name.trim().is_empty() || human.specsync_actor.trim().is_empty() {
+        if human.name.trim().is_empty() {
             bail!(
-                "refused:identity-file-invalid: a [[human]] in {shown} has a blank name or specsync_actor; nothing ran or was written."
+                "refused:identity-file-invalid: a [[human]] in {shown} has a blank name; nothing ran or was written."
             );
         }
         if let Some(pubkey) = &human.pubkey {
@@ -157,7 +185,7 @@ pub(crate) fn resolve(root: &Path, decided_by: &str) -> Result<Human> {
     match matches.as_slice() {
         [human] => Ok((*human).clone()),
         [] => bail!(
-            "refused:human-identity-unknown: {named} names no configured human, so no native step ran and nothing was written.\nAdd them to {LOCAL_FILE} or to {USER_FILE_SHOWN} as:\n[[human]]\nname = \"<display name>\"\naliases = [\"{alias}\"]\nspecsync_actor = \"<their SpecSync actor>\"\nThe user file covers every worktree of the project; the local file covers only this one (#475).\nThen run the step again."
+            "refused:human-identity-unknown: {named} names no configured human, so no native step ran and nothing was written.\nAdd them to {LOCAL_FILE} or to {USER_FILE_SHOWN} as:\n[[human]]\nname = \"<display name>\"\naliases = [\"{alias}\"]\nspecsync_actor = \"<their SpecSync actor, needed only where a gate drives a SpecSync step>\"\nThe user file covers every worktree of the project; the local file covers only this one (#475).\nThen run the step again."
         ),
         several => bail!(
             "refused:human-identity-unknown: {named} names {} configured humans ({}), so no native step ran and nothing was written.\nMake the name or alias unique in {LOCAL_FILE} or {USER_FILE_SHOWN} (the user file covers every worktree), then run the step again.",
@@ -285,6 +313,7 @@ pub(crate) struct Ran {
 /// write: the direct-write baseline follows it (REQ-cli-060), and a stop signal to
 /// Chough stops SpecSync too.
 pub(crate) fn run(root: &Path, change: &str, human: &Human, step: &Step) -> Result<Ran> {
+    human.native_actor()?;
     let before = crate::direct_writes::before_step(root, change);
     let mut command = Command::new(SPECSYNC);
     command
@@ -353,7 +382,21 @@ mod tests {
             two.contains("names 2 configured humans (Other, Third)"),
             "{two}"
         );
+        // #388: specsync_actor is optional; a native step as them refuses later.
         std::fs::write(root.path().join(LOCAL_FILE), "[[human]]\nname = \"x\"\n").unwrap();
+        let human = resolve(root.path(), "x").unwrap();
+        assert!(
+            human
+                .native_actor()
+                .unwrap_err()
+                .to_string()
+                .starts_with("refused:specsync-actor-missing")
+        );
+        std::fs::write(
+            root.path().join(LOCAL_FILE),
+            "[[human]]\nname = \" \"\naliases = [\"x\"]\nspecsync_actor = \"SYNTHETIC-actor\"\n",
+        )
+        .unwrap();
         let invalid = resolve(root.path(), "x").unwrap_err().to_string();
         assert!(
             invalid.starts_with("refused:identity-file-invalid"),

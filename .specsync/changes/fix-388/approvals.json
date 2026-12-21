@@ -1,0 +1,65 @@
+{
+  "approvals": [
+    {
+      "gate": "definition",
+      "actor": "0xLeif",
+      "timestamp": 1797889755,
+      "digest": "24f653632c792fe72779f02ff86921f952d4a9f0f477f3071a2c745f89c2ed1e",
+      "note": "relayed=pi chat; decided-by=0xLeif; words=yes approve all of them, keep going; where=Claude Code session (hc t2gc), 2026-12-21, Leif's reply approving the scopes of #388, #434, #561 and the #231 freeze work as proposed (#388: gates drive none by default without a native change, cases usable and manual evidence counting at test, specsync_actor optional, Run lines without a native change and stage moves replacing a custom next action); recorded-by=claude-code-t2gc",
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "fix-388",
+        "title": "Fix 388",
+        "description": "fix 388",
+        "kind": "bug_fix",
+        "affected_specs": [
+          "cli",
+          "records"
+        ],
+        "affected_paths": [
+          ".chough/cases/cli.without-specsync.cases.toml",
+          ".chough/cases/records.without-specsync.cases.toml",
+          "changelog.d/2026-12-21-fix-388.md",
+          "docs/cli.md",
+          "specs/records/records.spec.md",
+          "src/cases.rs",
+          "src/change.rs",
+          "src/checkpoint.rs",
+          "src/gates.rs",
+          "src/humans.rs",
+          "src/stage.rs",
+          "tests/checkpoint.rs",
+          "tests/humans.rs",
+          "tests/next.rs",
+          "tests/stages.rs",
+          "tests/without_specsync.rs"
+        ],
+        "no_spec_change": false,
+        "no_spec_change_rationale": null,
+        "acceptance_criteria": [
+          "Without a SpecSync configuration or with no_native_change recorded: gates drive none by default and close as the human; a human with no specsync_actor closes such gates, and a native step as them is refused as refused:specsync-actor-missing; a case may link no requirement; a passing evidence add counts at test; next shows Run lines at plan, build and accept; a forward move replaces an agent-written next action and back keeps it. Seven tests in tests/without_specsync.rs, red then green."
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "no",
+          "constraints": "FLOW-23 (a gate drives SpecSync only where there is a native change), FLOW-15, LIFE-4; FLOW-16 (decisions stay relayed claims); #434's rule for requests for changes (REQ-records-008) is unchanged",
+          "public_contract": "yes"
+        }
+      },
+      "approved_delta_digests": {
+        "cli": "167cb5b1e6cb283a5c89271939d83c5b63c365860019e61c932fef5332b51de7",
+        "records": "fd231db4ee385eaf31bdd75cb90116e0b331141551fafb469c1da49d783c5b7f"
+      },
+      "approved_delta_bases": {
+        "cli: REQUIREMENT REQ-cli-009": "04ad843d3a2de603da10a79a74004d3ad5969e58eec514b821f71a4d3ce2980e",
+        "cli: REQUIREMENT REQ-cli-021": "1ab57952def7b9f48e1d4de047192566aa71d4a80dc419f0ed45f10823d3f596",
+        "cli: REQUIREMENT REQ-cli-030": "3de7b08b58a31a719f486be7a76db0de707c942d7623666f67ec892ec692f764",
+        "cli: REQUIREMENT REQ-cli-038": "ee196bad93ef18f6ce47c99b371d078111e4db1298a3ab710aca3c4b7f8955ac",
+        "cli: REQUIREMENT REQ-cli-076": "91726912c83718332f4ac89fddcd55425de537733c79f20344686bc100ff7e7e",
+        "records: REQUIREMENT REQ-records-008": "f7593555782cf5df21e5528c72bccdc6f1e6ba9860a9912e3e44ee586baa2c99"
+      }
+    }
+  ],
+  "reopenings": []
+}

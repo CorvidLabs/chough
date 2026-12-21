@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "workflow_version": 2,
+  "workflow_origin_version": 2,
+  "id": "fix-388",
+  "slug": "fix-388",
+  "title": "Fix 388",
+  "description": "fix 388",
+  "kind": "bug_fix",
+  "state": "verifying",
+  "canonical_applied": true,
+  "base_commit": "b7c0f0231d66e1d76d9cb05edccfcf0edc3f2bfc",
+  "created_at": 1797889663,
+  "updated_at": 1797889848,
+  "affected_specs": [
+    "cli",
+    "records"
+  ],
+  "affected_paths": [
+    "src/humans.rs",
+    "src/checkpoint.rs",
+    "src/gates.rs",
+    "src/change.rs",
+    "src/cases.rs",
+    "src/stage.rs",
+    "tests/without_specsync.rs",
+    "tests/checkpoint.rs",
+    "tests/humans.rs",
+    "tests/next.rs",
+    "tests/stages.rs",
+    "docs/cli.md",
+    "specs/records/records.spec.md",
+    "changelog.d/2026-12-21-fix-388.md",
+    ".chough/cases/cli.without-specsync.cases.toml",
+    ".chough/cases/records.without-specsync.cases.toml"
+  ],
+  "no_spec_change": false,
+  "no_spec_change_rationale": null,
+  "acceptance_criteria": [
+    "Without a SpecSync configuration or with no_native_change recorded: gates drive none by default and close as the human; a human with no specsync_actor closes such gates, and a native step as them is refused as refused:specsync-actor-missing; a case may link no requirement; a passing evidence add counts at test; next shows Run lines at plan, build and accept; a forward move replaces an agent-written next action and back keeps it. Seven tests in tests/without_specsync.rs, red then green."
+  ],
+  "selected_artifacts": [
+    "context",
+    "testing",
+    "tasks",
+    "design",
+    "requirements",
+    "docs"
+  ],
+  "dependencies": [],
+  "answers": {
+    "architecture_risk": "no",
+    "constraints": "FLOW-23 (a gate drives SpecSync only where there is a native change), FLOW-15, LIFE-4; FLOW-16 (decisions stay relayed claims); #434's rule for requests for changes (REQ-records-008) is unchanged",
+    "public_contract": "yes"
+  }
+}

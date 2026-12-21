@@ -1624,6 +1624,9 @@ fn ship(root: &Path, args: ShipArgs) -> Result<i32> {
         // drives, before SpecSync runs.
         let human = crate::humans::resolve(root, &relay.decided_by)?;
         decided_human = Some(human.clone());
+        if drives == crate::humans::Drives::Review {
+            human.native_actor()?;
+        }
         if drives != crate::humans::Drives::None {
             native_ran = Some(if drives != crate::humans::Drives::Review {
                 format!(
@@ -1861,7 +1864,9 @@ fn approve(root: &Path, args: ApproveArgs) -> Result<i32> {
     // --redact replaced is no longer a name, so nothing resolves for it and the
     // redacted relay runs as before.
     let native_actor = if actor == spoken_actor {
-        crate::humans::resolve(root, &actor)?.specsync_actor
+        crate::humans::resolve(root, &actor)?
+            .native_actor()?
+            .to_string()
     } else {
         actor.clone()
     };

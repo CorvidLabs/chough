@@ -1265,6 +1265,13 @@ pub(super) struct NativeStep {
     pub(super) step: crate::humans::Step,
 }
 
+/// Whether a native change can apply to this session: SpecSync is configured and the
+/// session does not record that it needs none (`no_native_change`). Without one, a gate
+/// drives nothing by default and closes as one that drives nothing (REQ-cli-030, #388).
+pub(super) fn native_applies(root: &Path, session: &Checkpoint) -> Result<bool> {
+    Ok(session.no_native_change.is_none() && stage::native_configured(root)?)
+}
+
 /// Why the close of a gate that drives no native step ran none: its report's
 /// `native_step` says so, while its decision names no step (REQ-records-008).
 const DRIVES_NONE: &str = "no native step ran (the gate drives none)";
@@ -1286,7 +1293,13 @@ pub(super) fn native_step_for(
     Option<crate::humans::Human>,
 )> {
     use crate::humans::{Drives, Step};
-    let drives = crate::session_md::gate(session, gate).drives();
+    // #388: a gate recorded as driving a native step closes as one that drives nothing
+    // when no native change can apply, such as one opened at plan before the session
+    // recorded `--no-native-change`.
+    let drives = match crate::session_md::gate(session, gate).drives() {
+        _ if !native_applies(root, session)? => Drives::None,
+        recorded => recorded,
+    };
     match (drives, verdict) {
         (Drives::Review, None) if !no_native => bail!(
             "refused:verdict-required: gate \"{gate}\" drives the native review, which needs the human's verdict as --verdict pass or --verdict block (never read from their words), so nothing ran or was saved.\nRun the same command with --verdict, or with --no-native for a decision that is neither an approval nor a review."
@@ -1321,6 +1334,7 @@ pub(super) fn native_step_for(
             Some(human),
         ));
     }
+    human.native_actor()?;
     let Some(change) = session.native_change.clone() else {
         bail!(
             "refused:no-native-change: gate \"{gate}\" drives the native {}, and the session records no native change, so nothing ran or was saved.\nRun `chough checkpoint --native-change <id>` first, or close the gate with --no-native for a decision that is neither an approval nor a review.",
@@ -1526,7 +1540,12 @@ fn refuse_unstated_holds(session: &Checkpoint, args: &CheckpointArgs) -> Result<
 /// Re-home one open gate to the stage `--holds` names and the step `--drives` names, by
 /// default that stage's step, keeping it open and recording no decision (REQ-cli-030,
 /// #506). Returns the gate, for its `gate-moved` Timeline entry.
-fn move_gate(session: &mut Checkpoint, gate: &str, args: &CheckpointArgs) -> Result<String> {
+fn move_gate(
+    root: &Path,
+    session: &mut Checkpoint,
+    gate: &str,
+    args: &CheckpointArgs,
+) -> Result<String> {
     if !session.awaiting_human.iter().any(|open| open == gate) {
         bail!(
             "refused:gate-not-open: no open gate has that exact text: {}; `chough gate list` names the open gates, so nothing was saved",
@@ -1537,8 +1556,9 @@ fn move_gate(session: &mut Checkpoint, gate: &str, args: &CheckpointArgs) -> Res
         .holds
         .clone()
         .context("--move-gate needs --holds naming the stage the gate moves to")?;
+    let native = native_applies(root, session)?;
     let drives = args.drives.clone().unwrap_or_else(|| {
-        crate::humans::Drives::default_for(&holds)
+        crate::humans::Drives::default_with(&holds, native)
             .name()
             .to_string()
     });
@@ -1985,7 +2005,7 @@ pub(super) fn checkpoint_command(root: &Path, args: CheckpointArgs) -> Result<()
     }
     refuse_unstated_holds(&session, &args)?;
     let moved = match &args.move_gate {
-        Some(gate) => Some(move_gate(&mut session, gate, &args)?),
+        Some(gate) => Some(move_gate(root, &mut session, gate, &args)?),
         None => None,
     };
     let mut changed = moved.is_some();
@@ -2126,7 +2146,9 @@ pub(super) fn checkpoint_command(root: &Path, args: CheckpointArgs) -> Result<()
         changed = true;
     }
     // REQ-cli-030: the gates added here hold --holds (by default the current stage) and
-    // drive --drives (by default that stage's step).
+    // drive --drives (by default that stage's step, or nothing when no native change can
+    // apply, #388).
+    let native_default = native_applies(root, &session)?;
     for gate in &args.awaiting_human {
         if session.awaiting_human.contains(gate) {
             continue;
@@ -2136,7 +2158,7 @@ pub(super) fn checkpoint_command(root: &Path, args: CheckpointArgs) -> Result<()
             .clone()
             .unwrap_or_else(|| session.stage.current.clone());
         let drives = args.drives.clone().unwrap_or_else(|| {
-            crate::humans::Drives::default_for(&holds)
+            crate::humans::Drives::default_with(&holds, native_default)
                 .name()
                 .to_string()
         });
