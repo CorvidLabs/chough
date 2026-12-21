@@ -97,6 +97,13 @@
         "cli: REQUIREMENT REQ-cli-050": "8d420b9eb2a5a4eac9845496368e4724ff376c3a93888319aae20cda4bdd4272",
         "records: REQUIREMENT REQ-records-008": "30f9c5037cb7d305ada261cbd60344c6b0d29da14094602dbeddbeadc6715ff9"
       }
+    },
+    {
+      "gate": "finalization",
+      "actor": "specsync:finalization",
+      "timestamp": 1797887332,
+      "digest": "cbed92cfbb8b4e6c0ec17050d16237905367bcb8e76d5d5a4da1d887822e3c61",
+      "note": "Same-PR finalization closing digest"
     }
   ],
   "reopenings": [],

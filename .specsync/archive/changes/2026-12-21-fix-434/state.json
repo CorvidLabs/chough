@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
-  "workflow_version": 2,
+  "workflow_version": 3,
   "workflow_origin_version": 2,
   "id": "fix-434",
   "slug": "fix-434",
   "title": "Fix 434",
   "description": "fix 434",
   "kind": "bug_fix",
-  "state": "verifying",
+  "state": "archived",
   "canonical_applied": true,
   "base_commit": "0af4a3558677be97c447b514f617cdf0820b3564",
   "created_at": 1797884352,
-  "updated_at": 1797886385,
+  "updated_at": 1797887337,
   "affected_specs": [
     "records",
     "cli"
