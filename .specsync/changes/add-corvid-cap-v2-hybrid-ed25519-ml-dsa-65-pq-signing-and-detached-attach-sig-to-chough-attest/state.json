@@ -7,10 +7,11 @@
   "title": "Add corvid-cap/v2 hybrid ed25519+ml-dsa-65 PQ signing and detached attach-sig to chough attest",
   "description": "Add corvid-cap/v2 hybrid ed25519+ml-dsa-65 PQ signing and detached attach-sig to chough attest",
   "kind": "feature",
-  "state": "approved",
+  "state": "verifying",
+  "canonical_applied": true,
   "base_commit": "26a4d6a46c7ffb22173e0003101507e3a1d80aad",
   "created_at": 1797890354,
-  "updated_at": 1797890461,
+  "updated_at": 1797890543,
   "affected_specs": [
     "cli"
   ],
