@@ -1,0 +1,12 @@
+{
+  "schema_version": 2,
+  "change_id": "fix-539-archive-keeps-session-evidence-and-archives-itself-atomically",
+  "implementation_commit": "b675f5847721f90457c84a082afec7275ab11ba5",
+  "implementation_tree": "be535c27141839104709818ca4464635c82e6e50",
+  "contract_digest": "8ac889992a60f960dcaf16d2877feabba6d9c5f7398992b4b7076eb33b23105b",
+  "workspace_digest": "3647e0ec195c15c8c7b9bf802025fbed5c45ccbc56df2d9319a9e584c473f2ac",
+  "closing_digest": "893c9aea20a3821e96719c607ecfcacb14e3ab84a6589ebdcacd06bf705e2535",
+  "review_digest": "c361238c6067fc077232b4b25a2f7257d38e894dfb576e4b545b162e5aae2ff0",
+  "finalization_digest": "7f06b02e6d11f88557d9653fef1bad5f5cb74ddde899c3a7daefca02071dff42",
+  "timestamp": 1797825250
+}

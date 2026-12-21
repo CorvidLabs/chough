@@ -1,6 +1,6 @@
 ---
 id: fix-539-archive-keeps-session-evidence-and-archives-itself-atomically
-state: verifying
+state: archived
 type: feature
 base_commit: 5ce441e3a6c467b993f4edd043e0f9a2690ce300
 ---

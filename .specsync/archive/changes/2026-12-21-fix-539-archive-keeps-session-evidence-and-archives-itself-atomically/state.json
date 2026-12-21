@@ -7,11 +7,11 @@
   "title": "Fix-539: archive keeps session evidence and archives itself atomically",
   "description": "fix-539: archive keeps session evidence and archives itself atomically",
   "kind": "feature",
-  "state": "verifying",
+  "state": "archived",
   "canonical_applied": true,
   "base_commit": "5ce441e3a6c467b993f4edd043e0f9a2690ce300",
   "created_at": 1797743642,
-  "updated_at": 1797825212,
+  "updated_at": 1797825253,
   "affected_specs": [
     "cli",
     "history",
