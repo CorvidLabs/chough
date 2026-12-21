@@ -116,7 +116,7 @@ key_id = "hybrid:ed25519-mldsa65:..."              # derived & validated on load
 
 ### 4.4 Anchor Note (`corvid-attest/v2`)
 - **v1 (81 bytes):** `corvid-attest/v1:<64-hex-sha256>`
-- **v2 (85 bytes):** `corvid-attest/v2:h1:<64-hex-sha256>` where `h1` = hybrid suite tag (`e0` = ed25519-only, `h1` = ed25519+ml-dsa-65, `h2` = ed25519+falcon-512). Still fits trivially inside Algorand's 1,024-byte transaction `note` field.
+- **v2 (84 bytes):** `corvid-attest/v2:h1:<64-hex-sha256>` where `h1` = hybrid suite tag (`e0` = ed25519-only, `h1` = ed25519+ml-dsa-65, `h2` = ed25519+falcon-512). Still fits trivially inside Algorand's 1,024-byte transaction `note` field.
 
 ---
 

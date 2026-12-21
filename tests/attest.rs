@@ -965,4 +965,101 @@ fn hybrid_mldsa65_chain_anchor_and_commit_verify_and_block_downgrade_or_pq_tampe
         !bad_attach.status.success(),
         "invalid detached sig MUST be refused"
     );
+
+    // Attack: Substituting an attacker-controlled ML-DSA-65 pubkey/sig onto a hybrid token
+    // MUST fail because entry.pubkey does not match the signed payload["issuer_key_id"].
+    let _ = std::fs::remove_file(root.join(".chough/trust/revocations.json"));
+    let mut sub_tok = root_tok.clone();
+    sub_tok["signatures"][1] = del_tok["signatures"][1].clone();
+    let sub_chain = root.join("substituted-pq.json");
+    std::fs::write(
+        &sub_chain,
+        serde_json::to_string_pretty(&vec![sub_tok]).unwrap(),
+    )
+    .unwrap();
+    let res_sub = run_chough(
+        root,
+        &[
+            "attest",
+            "verify-chain",
+            "--chain",
+            sub_chain.to_str().unwrap(),
+            "--trusted-human",
+            &leif_addr,
+            "--policy",
+            "hybrid",
+            "--now",
+            now,
+        ],
+    );
+    assert!(
+        !res_sub.status.success(),
+        "substituted ML-DSA-65 pubkey MUST fail issuer_key_id binding"
+    );
+    assert!(
+        String::from_utf8_lossy(&res_sub.stderr).contains("issuer_key_id"),
+        "expected issuer_key_id mismatch error, got: {}",
+        String::from_utf8_lossy(&res_sub.stderr)
+    );
+
+    // Attack: Classical-only corvid-cap/v2 token (no issuer_key_id) with an appended ml-dsa-65
+    // entry MUST fail --policy hybrid (blocks hybrid bypass).
+    let mut v2_classic = json_stdout(&run_chough(
+        root,
+        &[
+            "attest",
+            "approve",
+            "--key",
+            classic_key.to_str().unwrap(),
+            "--v2",
+            "--subject",
+            &orch_addr,
+            "--repo",
+            "CorvidLabs/chough",
+            "--quest",
+            "pq-v2",
+            "--action",
+            "write",
+            "--path",
+            "src/**",
+            "--intent",
+            "v2-classical",
+            "--now",
+            now,
+        ],
+    ));
+    v2_classic["signatures"]
+        .as_array_mut()
+        .unwrap()
+        .push(del_tok["signatures"][1].clone());
+    let bypass_chain = root.join("bypass-pq.json");
+    std::fs::write(
+        &bypass_chain,
+        serde_json::to_string_pretty(&vec![v2_classic]).unwrap(),
+    )
+    .unwrap();
+    let res_bypass = run_chough(
+        root,
+        &[
+            "attest",
+            "verify-chain",
+            "--chain",
+            bypass_chain.to_str().unwrap(),
+            "--trusted-human",
+            &classic_addr,
+            "--policy",
+            "hybrid",
+            "--now",
+            now,
+        ],
+    );
+    assert!(
+        !res_bypass.status.success(),
+        "appended attacker ML-DSA-65 entry on classical v2 token MUST fail"
+    );
+    assert!(
+        String::from_utf8_lossy(&res_bypass.stderr).contains("issuer_key_id"),
+        "expected issuer_key_id requirement error, got: {}",
+        String::from_utf8_lossy(&res_bypass.stderr)
+    );
 }

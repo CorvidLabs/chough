@@ -896,6 +896,23 @@ fn verify_token_signatures(token: &CapToken) -> Result<(bool, bool)> {
                         .pubkey
                         .as_deref()
                         .ok_or_else(|| anyhow!("ml-dsa-65 signature missing pubkey"))?;
+                    let ed_pk = algorand_address_to_pubkey(issuer)?;
+                    let pq_pk_bytes = base64url_decode(pk_b64)?;
+                    let expected_kid = hybrid_key_id(&ed_pk, &pq_pk_bytes);
+                    let payload_kid = token
+                        .payload
+                        .get("issuer_key_id")
+                        .and_then(Value::as_str)
+                        .ok_or_else(|| {
+                            anyhow!("ml-dsa-65 signature requires signed issuer_key_id in payload")
+                        })?;
+                    if payload_kid != expected_kid {
+                        bail!("ml-dsa-65 pubkey does not match signed issuer_key_id");
+                    }
+                    let expected_sig_kid = mldsa_kid(&pq_pk_bytes);
+                    if entry.kid != expected_sig_kid {
+                        bail!("ml-dsa-65 signature kid does not match pubkey");
+                    }
                     if !mldsa_verify_bytes(pk_b64, &entry.sig, &msg, PQ_DOMAIN_CAP_V2)? {
                         bail!("ML-DSA-65 signature verification failed (tampered)");
                     }
@@ -1093,10 +1110,24 @@ fn cmd_attach_sig(
             let pk_b64 = pubkey_b64.ok_or_else(|| {
                 anyhow!("--pubkey <base64url> is required when attaching an ml-dsa-65 signature")
             })?;
+            let ed_pk = algorand_address_to_pubkey(issuer)?;
+            let pk_bytes = base64url_decode(pk_b64)?;
+            let expected_kid = hybrid_key_id(&ed_pk, &pk_bytes);
+            let payload_kid = token
+                .payload
+                .get("issuer_key_id")
+                .and_then(Value::as_str)
+                .ok_or_else(|| {
+                    anyhow!("ml-dsa-65 signature requires signed issuer_key_id in payload")
+                })?;
+            if payload_kid != expected_kid {
+                bail!(
+                    "refused:attest-sig-invalid: ml-dsa-65 pubkey does not match signed issuer_key_id"
+                );
+            }
             if !mldsa_verify_bytes(pk_b64, sig_b64, &msg, PQ_DOMAIN_CAP_V2)? {
                 bail!("refused:attest-sig-invalid: detached ML-DSA-65 signature does not verify");
             }
-            let pk_bytes = base64url_decode(pk_b64)?;
             CapSig {
                 alg: "ml-dsa-65".to_string(),
                 kid: mldsa_kid(&pk_bytes),
