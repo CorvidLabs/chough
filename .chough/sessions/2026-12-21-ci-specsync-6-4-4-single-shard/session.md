@@ -19,7 +19,11 @@ files: []
 observations: []
 bugs: []
 blockers: []
-waiting_on_human: []
+waiting_on_human:
+  - gate: Review ci-specsync-6-4-4-single-shard
+    holds: accept
+    drives: review
+    opened: 2026-12-21T18:29:22Z
 run_consents: []
 next: Read scoped intent and native status, then choose the next action within the authorized scope.
 ---
@@ -62,4 +66,10 @@ Pin SpecSync 6.4.4 across CI/docs/pins and collapse SpecSync Archive to 1 shard
   - native_change: ci-specsync-6-4-4-single-shard
   - gate: native:approved
   - revision: 55f866ebe21045a7d3b43c8d2c860e9259ec044c
+  - by: unknown agent (hc t2fs)
+- 2026-12-21T18:29:22Z · gate-opened · accept → accept · Review ci-specsync-6-4-4-single-shard ^t-2aae66
+  - native_change: ci-specsync-6-4-4-single-shard
+  - revision: 3772603cc4d3636190f68a17a9d845a2d725a71e
+  - holds: accept
+  - drives: review
   - by: unknown agent (hc t2fs)

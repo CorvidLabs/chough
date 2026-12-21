@@ -1,6 +1,6 @@
 ---
 id: ci-specsync-6-4-4-single-shard
-state: approved
+state: verifying
 type: operations
 base_commit: 55f866ebe21045a7d3b43c8d2c860e9259ec044c
 ---
