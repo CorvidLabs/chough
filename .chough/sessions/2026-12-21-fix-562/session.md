@@ -5,7 +5,7 @@ aliases: [fix-562]
 objective: "Keep cargo test from writing into the repository root, so the verify lane runs end to end again, and close #562"
 intent_scope: ""
 modules: []
-stage: accept
+stage: done
 stage_status: active
 iteration: 1
 callers: []
@@ -21,13 +21,9 @@ observations:
   - 2026-12-21-tc-records-sweep-runs-inside-its-copy-1a9ca8
 bugs: []
 blockers: []
-waiting_on_human:
-  - gate: Implementation review of fix-562
-    holds: accept
-    drives: review
-    opened: 2026-12-21T20:27:56Z
+waiting_on_human: []
 run_consents: []
-next: Read scoped intent and native status, then choose the next action within the authorized scope.
+next: Continue done
 ---
 # Keep cargo test from writing into the repository root, so the verify lane runs end to end again, and close #562
 
@@ -38,6 +34,8 @@ Keep cargo test from writing into the repository root, so the verify lane runs e
 ## Where it stands
 
 ## Decisions and why
+
+- 0xLeif decided "Implementation review of fix-562": "merge #564 and accept #562, keep going" (Claude Code session (hc t2gc), 2026-12-21, Leif's reply to the review request for #562); recorded by claude-code-t2gc; a relayed claim, not authenticated; ran specsync change review fix-562 as 0xLeif with verdict pass
 
 ## What was verified
 
@@ -88,4 +86,22 @@ Keep cargo test from writing into the repository root, so the verify lane runs e
   - revision: 0af4a3558677be97c447b514f617cdf0820b3564
   - holds: accept
   - drives: review
+  - by: claude-code (hc t2gc)
+- 2026-12-21T20:56:08Z · gate-closed · accept → accept · Implementation review of fix-562 ^t-4facad
+  - native_change: fix-562
+  - revision: 89a8c2f306b2676705b25c4fcb52dfc966aabd6e
+  - relayed_by:
+    - decided_by: 0xLeif
+    - words: merge #564 and accept #562, keep going
+    - where: Claude Code session (hc t2gc), 2026-12-21, Leif's reply to the review request for #562
+    - recorded_by: claude-code-t2gc
+    - summary_digest: 7bf362ef3736773664aa4411de307f230dc41e4af5796bb89a9536d0cb4c146c
+    - list: 12f7f0b40d24
+    - native: specsync change review fix-562
+    - actor: 0xLeif
+  - by: claude-code (hc t2gc)
+- 2026-12-21T20:56:13Z · advance · accept → done · native:archived ^t-02fd03
+  - native_change: fix-562
+  - gate: native:archived
+  - revision: 89a8c2f306b2676705b25c4fcb52dfc966aabd6e
   - by: claude-code (hc t2gc)
