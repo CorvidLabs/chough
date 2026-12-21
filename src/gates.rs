@@ -1185,6 +1185,7 @@ fn record(root: &Path, args: RecordArgs) -> Result<()> {
         // text is in the front matter), and the save refreshes the evidence links before
         // it renders, so the dry run mirrors that order exactly.
         crate::checkpoint::apply_gate_close_next_action(
+            root,
             &mut dry,
             &listed.gate,
             &holds,

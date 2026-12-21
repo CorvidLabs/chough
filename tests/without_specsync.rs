@@ -156,7 +156,18 @@ fn a_scope_gate_opened_before_no_native_change_closes_with_no_native_step() {
     fixture.write(".chough/local/identity.toml", HUMAN);
     move_to(&fixture, "plan");
     fixture.ok(&["checkpoint", "--awaiting-human", "Approve the scope"]);
+    // A review gate for later, opened while a native change could still apply.
+    fixture.ok(&[
+        "checkpoint",
+        "--awaiting-human",
+        "Review the work",
+        "--holds",
+        "accept",
+        "--drives",
+        "review",
+    ]);
     assert_eq!(gates(&fixture)[0]["drives"], "approve");
+    assert_eq!(gates(&fixture)[1]["drives"], "review");
     fixture.ok(&[
         "checkpoint",
         "--no-native-change",
@@ -164,16 +175,43 @@ fn a_scope_gate_opened_before_no_native_change_closes_with_no_native_step() {
     ]);
     // After it, a new gate at plan drives nothing by default.
     fixture.ok(&["checkpoint", "--awaiting-human", "Approve the wording"]);
-    assert_eq!(gates(&fixture)[1]["drives"], "none");
+    assert_eq!(gates(&fixture)[2]["drives"], "none");
     fixture.write(".stub-count", "");
+    let next_action = |fixture: &Fixture| {
+        fixture.checkpoint()["next_action"]
+            .as_str()
+            .unwrap()
+            .to_string()
+    };
+    // Each close is the human's decision on a gate that drives nothing: no native step,
+    // and no decision the human did not make.
     fixture.ok(&args(&relay("Approve the scope")));
     fixture.ok(&args(&relay("Approve the wording")));
+    let left = next_action(&fixture);
+    assert!(
+        left.contains("closed") && !left.contains("no native") && !left.contains("(approved)"),
+        "{left}"
+    );
+    let decisions = fixture.checkpoint()["decisions"].to_string();
+    assert!(
+        !decisions.contains("specsync change approve") && !decisions.contains("--no-native"),
+        "{decisions}"
+    );
+    move_to(&fixture, "accept");
+    // A --verdict does not apply to a gate that drives nothing.
+    let refused =
+        fixture.fails(&[&args(&relay("Review the work"))[..], &["--verdict", "pass"]].concat());
+    assert!(
+        refused.contains("refused:verdict-not-applicable"),
+        "{refused}"
+    );
+    fixture.ok(&args(&relay("Review the work")));
+    let left = next_action(&fixture);
+    assert!(
+        left.contains("closed") && !left.contains("review pass") && !left.contains("change ship"),
+        "the review gate records no review: {left}"
+    );
     assert!(!specsync_ran(&fixture), "SpecSync ran");
-    let left = fixture.checkpoint()["next_action"]
-        .as_str()
-        .unwrap()
-        .to_string();
-    assert!(!left.contains("no native"), "not a change request: {left}");
 }
 
 /// REQ-records-008 (#388), TC-records-specsync-actor-missing: a native step as a person
@@ -190,6 +228,7 @@ fn a_native_step_as_a_person_without_a_specsync_actor_is_refused() {
     move_to(&fixture, "plan");
     fixture.ok(&["checkpoint", "--awaiting-human", "Approve the scope"]);
     let before = fixture.checkpoint();
+    let record = fixture.read(&fixture.session_file());
     fixture.write(".stub-count", "");
     let refused = fixture.fails(&args(&relay("Approve the scope")));
     assert!(
@@ -200,6 +239,11 @@ fn a_native_step_as_a_person_without_a_specsync_actor_is_refused() {
     );
     assert!(!specsync_ran(&fixture), "SpecSync ran");
     assert_eq!(fixture.checkpoint(), before, "nothing was written");
+    assert_eq!(
+        fixture.read(&fixture.session_file()),
+        record,
+        "the session record is byte-identical"
+    );
 }
 
 const CASES: &str = "profile = \"chough-testing/1\"\nmodule = \"cli\"\n\n[[case]]\nid = \"TC-cli-plain-check\"\ntitle = \"A plain check\"\nstatus = \"active\"\ntrack = \"functional\"\nmethod = \"manual\"\ncriteria = [\"LIFE-1\"]\nrequirements = []\nenvironments = [\"local\"]\nartifacts = [\"reviewer-note\"]\nsetup = [\"Fixture\"]\nsteps = [\"Look\"]\nexpected = [\"It is right\"]\n";
@@ -216,6 +260,16 @@ fn a_case_links_no_requirement_only_without_specsync() {
 
     fixture.native("approved");
     let refused = fixture.fails(&["cases", "check"]);
+    assert!(
+        refused.contains("requirements must not be empty"),
+        "{refused}"
+    );
+    // With SpecSync, a retired case is held to it too, as before.
+    fixture.write(
+        ".chough/cases/cli.cases.toml",
+        &CASES.replace("status = \"active\"", "status = \"retired\""),
+    );
+    let refused = fixture.fails(&["cases", "list"]);
     assert!(
         refused.contains("requirements must not be empty"),
         "{refused}"

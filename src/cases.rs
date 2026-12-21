@@ -228,6 +228,9 @@ pub(super) fn load(root: &Path) -> Result<Vec<Located>> {
     if !directory.exists() {
         return Ok(vec![]);
     }
+    // #388: requirements are SpecSync's, so a case links at least one only in a project
+    // with a SpecSync configuration.
+    let native = stage::native_configured(root)?;
     let mut names = vec![];
     for entry in fs::read_dir(directory)? {
         let name = entry?
@@ -297,7 +300,7 @@ pub(super) fn load(root: &Path) -> Result<Vec<Located>> {
                 "{file}: duplicate case ID {}",
                 case.id
             );
-            validate_shape(&parsed.module, &case)
+            validate_shape(&parsed.module, &case, native)
                 .with_context(|| format!("{file}: case {}", case.id))?;
             located.push(Located {
                 module: parsed.module.clone(),
@@ -318,7 +321,7 @@ fn non_blank(label: &str, values: &[String]) -> Result<()> {
     Ok(())
 }
 
-fn validate_shape(module: &str, case: &Case) -> Result<()> {
+fn validate_shape(module: &str, case: &Case, native: bool) -> Result<()> {
     let prefix = format!("TC-{module}-");
     ensure!(
         identity::valid_case_id(module, &case.id),
@@ -340,14 +343,16 @@ fn validate_shape(module: &str, case: &Case) -> Result<()> {
         METHODS.join(", ")
     );
     non_blank("criteria", &case.criteria)?;
-    // #388: a project without SpecSync has no requirements to link, so an empty list
-    // is checked against the project in `check_links`; entries are never blank.
-    ensure!(
-        case.requirements
-            .iter()
-            .all(|value| !value.trim().is_empty()),
-        "requirements entries must not be blank"
-    );
+    if native {
+        non_blank("requirements", &case.requirements)?;
+    } else {
+        ensure!(
+            case.requirements
+                .iter()
+                .all(|value| !value.trim().is_empty()),
+            "requirements entries must not be blank"
+        );
+    }
     non_blank("environments", &case.environments)?;
     non_blank("expected", &case.expected)?;
     ensure!(!case.artifacts.is_empty(), "artifacts must not be empty");
@@ -674,13 +679,6 @@ fn check_links(
         );
     }
     evidence::validate_criteria(root, &case.criteria).with_context(context)?;
-    // #388: requirements are SpecSync's; without a SpecSync configuration a case links
-    // none, and with one it links at least one.
-    ensure!(
-        !case.requirements.is_empty() || !stage::native_configured(root)?,
-        "{}: requirements must not be empty in a project with a SpecSync configuration",
-        context()
-    );
     for requirement in &case.requirements {
         if let Err(miss) = evidence::validate_requirements(
             root,

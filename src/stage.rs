@@ -1490,7 +1490,9 @@ pub(super) fn assess(
         // REQ-cli-030: only a gate holding the current stage waits here; a gate holding
         // a later stage is listed and waits there (#237).
         let review = holding.iter().any(|gate| {
-            crate::session_md::gate(session, gate).drives() == crate::humans::Drives::Review
+            crate::checkpoint::effective_drives(root, session, gate)
+                .unwrap_or_else(|_| crate::session_md::gate(session, gate).drives())
+                == crate::humans::Drives::Review
         });
         Action {
             action: format!(
@@ -1585,7 +1587,9 @@ pub(super) fn assess(
         // #76: at accept the human reviews; an agent never reviews for them.
         let id = session.native_change.as_deref().unwrap_or("<id>");
         let open_review = session.awaiting_human.iter().find(|gate| {
-            crate::session_md::gate(session, gate).drives() == crate::humans::Drives::Review
+            crate::checkpoint::effective_drives(root, session, gate)
+                .unwrap_or_else(|_| crate::session_md::gate(session, gate).drives())
+                == crate::humans::Drives::Review
         });
         // REQ-records-014: while SpecSync's verification counts Chough's records, the
         // gate is committed and the change checked again before the ship.
@@ -2119,13 +2123,13 @@ fn append_transition(root: &Path, session: &mut Checkpoint, transition: Transiti
     crate::history::append(root, session, transition)
 }
 
-/// Transition kinds that end the open stage segment and start the next one.
 /// Whether `next_action` is the one a reset left: Chough's guidance for the whole new
 /// cycle, which forward moves keep until the agent replaces it (#388).
 fn is_reset_next_action(next_action: &str) -> bool {
     next_action.starts_with("New cycle from ") && next_action.contains(" after reset: ")
 }
 
+/// Transition kinds that end the open stage segment and start the next one.
 pub(super) const STAGE_KINDS: [&str; 9] = [
     "advance", "iterate", "back", "reset", "skip", "pause", "resume", "enter", "return",
 ];

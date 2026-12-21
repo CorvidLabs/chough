@@ -1272,6 +1272,20 @@ pub(super) fn native_applies(root: &Path, session: &Checkpoint) -> Result<bool> 
     Ok(session.no_native_change.is_none() && stage::native_configured(root)?)
 }
 
+/// The step `gate` drives when it closes: the recorded step, or none when no native
+/// change can apply to the session (#388), so a close, its decision and the next action
+/// it leaves all read the same step.
+pub(super) fn effective_drives(
+    root: &Path,
+    session: &Checkpoint,
+    gate: &str,
+) -> Result<crate::humans::Drives> {
+    if !native_applies(root, session)? {
+        return Ok(crate::humans::Drives::None);
+    }
+    Ok(crate::session_md::gate(session, gate).drives())
+}
+
 /// Why the close of a gate that drives no native step ran none: its report's
 /// `native_step` says so, while its decision names no step (REQ-records-008).
 const DRIVES_NONE: &str = "no native step ran (the gate drives none)";
@@ -1296,10 +1310,7 @@ pub(super) fn native_step_for(
     // #388: a gate recorded as driving a native step closes as one that drives nothing
     // when no native change can apply, such as one opened at plan before the session
     // recorded `--no-native-change`.
-    let drives = match crate::session_md::gate(session, gate).drives() {
-        _ if !native_applies(root, session)? => Drives::None,
-        recorded => recorded,
-    };
+    let drives = effective_drives(root, session, gate)?;
     match (drives, verdict) {
         (Drives::Review, None) if !no_native => bail!(
             "refused:verdict-required: gate \"{gate}\" drives the native review, which needs the human's verdict as --verdict pass or --verdict block (never read from their words), so nothing ran or was saved.\nRun the same command with --verdict, or with --no-native for a decision that is neither an approval nor a review."
@@ -1334,13 +1345,15 @@ pub(super) fn native_step_for(
             Some(human),
         ));
     }
-    human.native_actor()?;
     let Some(change) = session.native_change.clone() else {
         bail!(
             "refused:no-native-change: gate \"{gate}\" drives the native {}, and the session records no native change, so nothing ran or was saved.\nRun `chough checkpoint --native-change <id>` first, or close the gate with --no-native for a decision that is neither an approval nor a review.",
             drives.name()
         );
     };
+    // REQ-records-008 (#388): a native step runs as the person's SpecSync actor, so a
+    // person with none is refused here, before anything runs.
+    human.native_actor()?;
     let step = match drives {
         Drives::Approve => {
             // #487: when the change's approval ledger already records a definition
@@ -1738,7 +1751,9 @@ pub(super) fn closed_gate_next_action(gate: &str, closed: Closed, change: Option
 /// (F3, REQ-cli-021): unless the call gives its own, it names the gate the decision closed,
 /// on one line and cut so the next action stays within its bound, and the step it allows,
 /// never `chough next`; the decision closed the gate, so the move it names is replaced.
+#[allow(clippy::too_many_arguments)]
 pub(super) fn apply_gate_close_next_action(
+    root: &Path,
     session: &mut Checkpoint,
     gate: &str,
     holds: &str,
@@ -1748,7 +1763,8 @@ pub(super) fn apply_gate_close_next_action(
     native_ran: bool,
 ) -> bool {
     let decision = close_decision(
-        crate::session_md::gate(session, gate).drives(),
+        effective_drives(root, session, gate)
+            .unwrap_or_else(|_| crate::session_md::gate(session, gate).drives()),
         verdict,
         no_native,
         native_ran,
@@ -1988,7 +2004,7 @@ pub(super) fn checkpoint_command(root: &Path, args: CheckpointArgs) -> Result<()
     let closing = relayed.as_ref().map(|(gate, _, _)| {
         let meta = crate::session_md::gate(&session, gate);
         let decision = close_decision(
-            meta.drives(),
+            effective_drives(root, &session, gate).unwrap_or_else(|_| meta.drives()),
             args.verdict.as_deref(),
             args.no_native,
             args.native_ran.is_some(),

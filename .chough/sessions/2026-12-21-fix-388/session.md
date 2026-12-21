@@ -38,6 +38,13 @@ observations:
   - 2026-12-21-tc-cli-forward-move-replaces-the-agents-next-action-60ba7c
   - 2026-12-21-tc-records-no-native-change-closes-a-scope-gate-9595ad
   - 2026-12-21-tc-records-specsync-actor-missing-bcb23b
+  - 2026-12-21-tc-cli-gates-drive-nothing-without-specsync-f8a424
+  - 2026-12-21-tc-cli-cases-without-specsync-4419ac
+  - 2026-12-21-tc-cli-manual-evidence-counts-without-a-native-change-c05546
+  - 2026-12-21-tc-cli-run-lines-without-specsync-1c646d
+  - 2026-12-21-tc-cli-forward-move-replaces-the-agents-next-action-caf43f
+  - 2026-12-21-tc-records-no-native-change-closes-a-scope-gate-1d90ae
+  - 2026-12-21-tc-records-specsync-actor-missing-a7fa4f
 bugs: []
 blockers: []
 waiting_on_human:
@@ -74,6 +81,13 @@ Chough works without SpecSync: gates drive nothing with no native change, cases 
 - [Ran cargo test --locked --test without_specsync -- --exact a_stage_move_replaces_a_next_action_the_agent_wrote for TC-cli-forward-move-replaces-the-agents-next-action: passed (exit 0, tests run 1).](evidence/2026-12-21-tc-cli-forward-move-replaces-the-agents-next-action-60ba7c.md)
 - [Ran cargo test --locked --test without_specsync -- --exact a_scope_gate_opened_before_no_native_change_closes_with_no_native_step for TC-records-no-native-change-closes-a-scope-gate: passed (exit 0, tests run 1).](evidence/2026-12-21-tc-records-no-native-change-closes-a-scope-gate-9595ad.md)
 - [Ran cargo test --locked --test without_specsync -- --exact a_native_step_as_a_person_without_a_specsync_actor_is_refused for TC-records-specsync-actor-missing: passed (exit 0, tests run 1).](evidence/2026-12-21-tc-records-specsync-actor-missing-bcb23b.md)
+- [Ran cargo test --locked --test without_specsync -- --exact without_specsync_gates_at_plan_and_accept_drive_nothing_and_close_as_the_human for TC-cli-gates-drive-nothing-without-specsync: passed (exit 0, tests run 1).](evidence/2026-12-21-tc-cli-gates-drive-nothing-without-specsync-f8a424.md)
+- [Ran cargo test --locked --test without_specsync -- --exact a_case_links_no_requirement_only_without_specsync for TC-cli-cases-without-specsync: passed (exit 0, tests run 1).](evidence/2026-12-21-tc-cli-cases-without-specsync-4419ac.md)
+- [Ran cargo test --locked --test without_specsync -- --exact a_passing_evidence_add_counts_at_test_without_a_native_change for TC-cli-manual-evidence-counts-without-a-native-change: passed (exit 0, tests run 1).](evidence/2026-12-21-tc-cli-manual-evidence-counts-without-a-native-change-c05546.md)
+- [Ran cargo test --locked --test without_specsync -- --exact next_shows_a_run_line_at_plan_build_and_accept_without_specsync for TC-cli-run-lines-without-specsync: passed (exit 0, tests run 1).](evidence/2026-12-21-tc-cli-run-lines-without-specsync-1c646d.md)
+- [Ran cargo test --locked --test without_specsync -- --exact a_stage_move_replaces_a_next_action_the_agent_wrote for TC-cli-forward-move-replaces-the-agents-next-action: passed (exit 0, tests run 1).](evidence/2026-12-21-tc-cli-forward-move-replaces-the-agents-next-action-caf43f.md)
+- [Ran cargo test --locked --test without_specsync -- --exact a_scope_gate_opened_before_no_native_change_closes_with_no_native_step for TC-records-no-native-change-closes-a-scope-gate: passed (exit 0, tests run 1).](evidence/2026-12-21-tc-records-no-native-change-closes-a-scope-gate-1d90ae.md)
+- [Ran cargo test --locked --test without_specsync -- --exact a_native_step_as_a_person_without_a_specsync_actor_is_refused for TC-records-specsync-actor-missing: passed (exit 0, tests run 1).](evidence/2026-12-21-tc-records-specsync-actor-missing-a7fa4f.md)
 
 ## Open threads
 
