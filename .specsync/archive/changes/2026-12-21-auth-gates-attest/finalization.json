@@ -1,0 +1,12 @@
+{
+  "schema_version": 2,
+  "change_id": "auth-gates-attest",
+  "implementation_commit": "71d576e960d080e7ffcce1acd1cd5ec94822fa41",
+  "implementation_tree": "fbcf89c253dabe61bfb2d8e48d07185a04c4dcfc",
+  "contract_digest": "aeca138f479d5a25d7f69458f427d18b23f7335b4e413f9e2857a0b36973bb86",
+  "workspace_digest": "b27e2cbea113f10f96a84b66a283a8364cd7d2fbd5acdc618ca3aa21647d6d09",
+  "closing_digest": "39308ff9b202185a6c8be5b721b22771f02ab7f14cf34c80d3f3387936fd5c45",
+  "review_digest": "ab5baf0f4ba500752bc334ccea86ae5fd8323e194a7391625ad43918be420968",
+  "finalization_digest": "6188b167459c17ddb4433b8763ed1cdc53917a362d4131f5f0de77f2ab7f0d1d",
+  "timestamp": 1797874534
+}

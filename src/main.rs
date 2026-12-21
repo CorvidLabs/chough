@@ -18,6 +18,7 @@ macro_rules! eprintln {
 }
 
 mod actor;
+mod attest;
 mod bugs;
 mod cases;
 mod change;
@@ -228,6 +229,12 @@ enum Commands {
         #[command(subcommand)]
         command: gates::GateCommand,
     },
+    /// Algorand Ed25519 keypairs, delegated human approvals (`corvid-cap/v1`), and
+    /// tamper-checked commit attestations in `refs/notes/attest` (REQ-cli-091).
+    Attest {
+        #[command(subcommand)]
+        command: attest::AttestCommand,
+    },
     /// Find the Chough debt that stops a fresh worktree from entering Chough; `--fix`
     /// fixes it, and decision fixes also need `--reason` (DRIVE-17).
     Doctor(Box<doctor::DoctorArgs>),
@@ -337,7 +344,10 @@ fn run() -> Result<()> {
     if migration_preference
         || matches!(
             cli.command,
-            Commands::Migrate(_) | Commands::Doctor(_) | Commands::Skill { .. }
+            Commands::Migrate(_)
+                | Commands::Doctor(_)
+                | Commands::Skill { .. }
+                | Commands::Attest { .. }
         )
     {
         migrate::exempt_from_guard();
@@ -379,6 +389,7 @@ fn run() -> Result<()> {
                 | Commands::Migrate(_)
                 | Commands::Skill { .. }
                 | Commands::Doctor(_)
+                | Commands::Attest { .. }
                 | Commands::Ci { .. }
                 | Commands::Inbox {
                     command: sessions::InboxCommand::Add { .. }
@@ -528,6 +539,7 @@ fn run() -> Result<()> {
             }
         }
         Commands::Gate { command } => gates::run(&root, command)?,
+        Commands::Attest { command } => attest::run(&root, command)?,
         Commands::Doctor(args) => {
             if doctor::run(&root, *args)? {
                 std::process::exit(1);

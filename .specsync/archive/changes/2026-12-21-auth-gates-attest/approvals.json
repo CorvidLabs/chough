@@ -1,0 +1,57 @@
+{
+  "approvals": [
+    {
+      "gate": "definition",
+      "actor": "0xLeif",
+      "timestamp": 1797872231,
+      "digest": "aeca138f479d5a25d7f69458f427d18b23f7335b4e413f9e2857a0b36973bb86",
+      "note": "relayed=pi chat; decided-by=0xLeif; words=Can you just update chough itself and do all this? make a worktree and use chough and all; where=Antigravity CLI session 2026-12-21; recorded-by=antigravity-lead",
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "auth-gates-attest",
+        "title": "Auth-gates-attest",
+        "description": "auth-gates-attest",
+        "kind": "feature",
+        "affected_specs": [
+          "cli",
+          "records"
+        ],
+        "affected_paths": [
+          "Cargo.lock",
+          "Cargo.toml",
+          "changelog.d/2026-12-21-auth-gates-attest.md",
+          "specs/cli/cli.spec.md",
+          "src/attest.rs",
+          "src/humans.rs",
+          "src/main.rs",
+          "tests/attest.rs"
+        ],
+        "no_spec_change": false,
+        "no_spec_change_rationale": null,
+        "acceptance_criteria": [
+          "chough attest keygen/approve/delegate/verify-chain/anchor-note/sign/verify work offline with 58-char Algorand Ed25519 addresses; tampered signatures always fail verify (exit non-zero); humans identity.toml supports optional Algorand pubkey; full test suite passes"
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "yes",
+          "constraints": "FLOW-16 and FLOW-23 govern human gate identity claims; REQ-records-006 forbids local paths or secrets in committed records",
+          "public_contract": "yes"
+        }
+      },
+      "approved_delta_digests": {
+        "cli": "ad196709b1e6b8fa1becd973a871b294d83eb7e502664e8765fdc097c5c17fad",
+        "records": "a05d5a81146beca2bee55a7370616824ab4a6d4a9792f316a8db8e98795e4e77"
+      },
+      "approved_delta_bases": {}
+    },
+    {
+      "gate": "finalization",
+      "actor": "specsync:finalization",
+      "timestamp": 1797874534,
+      "digest": "39308ff9b202185a6c8be5b721b22771f02ab7f14cf34c80d3f3387936fd5c45",
+      "note": "Same-PR finalization closing digest"
+    }
+  ],
+  "reopenings": []
+}

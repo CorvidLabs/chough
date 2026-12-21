@@ -3,60 +3,49 @@ module: cli
 version: 133
 status: active
 files:
-  - src/main.rs
+  - src/attest.rs
   - src/bugs.rs
   - src/cases.rs
+  - src/change.rs
   - src/checkpoint.rs
   - src/ci.rs
   - src/context.rs
+  - src/direct_writes.rs
   - src/doctor.rs
   - src/drift.rs
-  - src/change.rs
-  - src/ready.rs
-  - src/gates.rs
-  - src/direct_writes.rs
   - src/evidence.rs
+  - src/gates.rs
   - src/library.rs
+  - src/main.rs
   - src/native.rs
   - src/native_check.rs
   - src/policy.rs
   - src/prefs.rs
+  - src/ready.rs
   - src/records.rs
   - src/skill.rs
   - src/stage.rs
   - src/validate.rs
   - src/vault.rs
-  - tests/cli.rs
-  - tests/ci_check.rs
+  - tests/attest.rs
   - tests/bugs.rs
   - tests/cases.rs
-  - tests/optional.rs
-  - tests/package.rs
-  - tests/integrations.rs
-  - tests/stages.rs
-  - tests/common/mod.rs
-  - tests/native.rs
-  - tests/workflow_authority.rs
-  - tests/linux_image.rs
-  - tests/subdirectory.rs
-  - tests/doctor.rs
   - tests/change.rs
-  - tests/ready.rs
-  - tests/gates.rs
+  - tests/ci_check.rs
+  - tests/cli.rs
+  - tests/common/mod.rs
   - tests/direct_writes.rs
-  - tests/fixtures/workflow-at-825a380-SKILL.md
-  - tests/fixtures/workflow-at-825a380-lifecycle.md
-  - tests/fixtures/workflow-at-edbc3c1-lifecycle.md
-  - tests/fixtures/workflow-at-edbc3c1-checkpoint.md
-  - tests/next.rs
-  - tests/librarian_trim.rs
-  - tests/native_check.rs
-  - tests/verification.rs
-  - tests/knowledge_default.rs
-  - tests/vault.rs
-  - tests/reduce.rs
-  - tests/skill_releases.rs
-  - tests/fixtures/skill-releases/manifest.json
+  - tests/doctor.rs
+  - tests/evidence_inventory_compatibility.rs
+  - tests/fixtures/evidence-inventory/OBS-tc-cli-release-corpus-identity-ef1726110e673bd961ec3f56.json
+  - tests/fixtures/evidence-inventory/OBS-tc-cli-release-edited-preservation-0e13b37adb18b0e04c90dd23.json
+  - tests/fixtures/evidence-inventory/OBS-tc-cli-release-host-current-missing-ee55b3fe9e5380440663ed62.json
+  - tests/fixtures/evidence-inventory/OBS-tc-cli-release-legacy-policy-9aaea89ee334873bcfa7b314.json
+  - tests/fixtures/evidence-inventory/OBS-tc-cli-release-name-byte-matching-9218194092c97b28451038d3.json
+  - tests/fixtures/evidence-inventory/OBS-tc-cli-release-pristine-status-3d85d0c9a5a4d2c1afd63fe7.json
+  - tests/fixtures/evidence-inventory/OBS-tc-cli-release-pristine-status-82d60293ee2debd19108f65b.json
+  - tests/fixtures/evidence-inventory/OBS-tc-cli-release-pristine-update-0fe36d77c0cce7dc9abb0619.json
+  - tests/fixtures/evidence-inventory/OBS-tc-cli-release-pristine-update-15820c959f00e33dec5a751e.json
   - tests/fixtures/skill-releases/blobs/00b3c3f4ffaaeeaaca6d829ff0277c9eb354ce0911f66f41a55639d27fc7d35d.txt
   - tests/fixtures/skill-releases/blobs/1022db57d0c114effc8669ede9ebb453f932109f608f883712725e57ba53551d.txt
   - tests/fixtures/skill-releases/blobs/10cd3cbe76a8a56e6e931bed15a42d4ec1a10ccc8a9091fac3f60ca507856069.txt
@@ -108,17 +97,29 @@ files:
   - tests/fixtures/skill-releases/blobs/e92e5a8fdc2e7b02ac6e01f34e15ee66501f7e3a312970069abb9e409aca167a.txt
   - tests/fixtures/skill-releases/blobs/ef831afa1094da91e5766c2d9597d6c933abe11b4d1a50913893415bd0d511a4.txt
   - tests/fixtures/skill-releases/blobs/fcbc759ab4605a6dd8fffd4af4498783186e308c6d771284bb9a2626f6e0b4e8.txt
-  - tests/evidence_inventory_compatibility.rs
-  - tests/fixtures/evidence-inventory/OBS-tc-cli-release-corpus-identity-ef1726110e673bd961ec3f56.json
-  - tests/fixtures/evidence-inventory/OBS-tc-cli-release-edited-preservation-0e13b37adb18b0e04c90dd23.json
-  - tests/fixtures/evidence-inventory/OBS-tc-cli-release-host-current-missing-ee55b3fe9e5380440663ed62.json
-  - tests/fixtures/evidence-inventory/OBS-tc-cli-release-legacy-policy-9aaea89ee334873bcfa7b314.json
-  - tests/fixtures/evidence-inventory/OBS-tc-cli-release-name-byte-matching-9218194092c97b28451038d3.json
-  - tests/fixtures/evidence-inventory/OBS-tc-cli-release-pristine-status-3d85d0c9a5a4d2c1afd63fe7.json
-  - tests/fixtures/evidence-inventory/OBS-tc-cli-release-pristine-status-82d60293ee2debd19108f65b.json
-  - tests/fixtures/evidence-inventory/OBS-tc-cli-release-pristine-update-0fe36d77c0cce7dc9abb0619.json
-  - tests/fixtures/evidence-inventory/OBS-tc-cli-release-pristine-update-15820c959f00e33dec5a751e.json
-
+  - tests/fixtures/skill-releases/manifest.json
+  - tests/fixtures/workflow-at-825a380-SKILL.md
+  - tests/fixtures/workflow-at-825a380-lifecycle.md
+  - tests/fixtures/workflow-at-edbc3c1-checkpoint.md
+  - tests/fixtures/workflow-at-edbc3c1-lifecycle.md
+  - tests/gates.rs
+  - tests/integrations.rs
+  - tests/knowledge_default.rs
+  - tests/librarian_trim.rs
+  - tests/linux_image.rs
+  - tests/native.rs
+  - tests/native_check.rs
+  - tests/next.rs
+  - tests/optional.rs
+  - tests/package.rs
+  - tests/ready.rs
+  - tests/reduce.rs
+  - tests/skill_releases.rs
+  - tests/stages.rs
+  - tests/subdirectory.rs
+  - tests/vault.rs
+  - tests/verification.rs
+  - tests/workflow_authority.rs
 db_tables: []
 depends_on: []
 ---

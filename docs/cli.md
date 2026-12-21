@@ -101,6 +101,7 @@ Chough prints its help with `--help` or `-h` on every command, and `chough -V` a
 | `session new\|use\|list\|close\|finish\|shelve`, `inbox add\|list\|fold` | Sessions in their own folders, setting aside an unreadable one, and the subagent inbox. Starting or switching work never touches another session. See [Sessions](#sessions). |
 | `doctor [--dry-run\|--fix] [--reason R] [--close KEY]... [--leaks]` | Finds and fixes the Chough debt that stops a fresh worktree from entering Chough. `--leaks` reports only the `leak` and `oversize` findings, changes nothing and exits 1 on any, for the verify lane's `leaks` step. See [Doctor](#doctor). |
 | `gate list\|record` | Numbers the open human gates, each with a one-screen summary and its digest, and records one relayed reply for listed gates only, with `--verdict` or `--no-native` for a gate that drives a native step. See [Gate lists](#gate-lists). |
+| `attest keygen\|approve\|delegate\|verify-chain\|anchor-note\|sign\|verify` | Algorand-native Ed25519 keypairs (58-char canonical addresses, atomic `0600` key creation), offline delegated human-to-agent approval chains (`corvid-cap/v1` with strict path/action/TTL/depth attenuation and revocation), deterministic 81-byte Algorand MainNet anchor notes (`corvid-attest/v1:<sha256>`), and tamper-checked commit attestations in `refs/notes/attest` where any invalid signature always exits non-zero (REQ-cli-091, REQ-records-018). |
 | `change new\|answer\|check\|status\|ready\|approve\|ship\|audit` | Runs SpecSync's change new, answer, check (with `--commit`), status or audit step in `--root` and passes its output, refusals and exit code through unchanged, except `status`, which adds `summary.approval_basis` (`relayed` or `direct`) and `summary.approval_relayed_by` when the reply's `recorded_claims` include a definition approval, and except `audit`, which appends an attribution block after SpecSync's bytes when another change is open on the base and the audit has findings (REQ-cli-086, #531); `ready` lists everything still missing before approval and names each fix, writing nothing, and when a definition approval is recorded prints `Approved by <name>, relayed by <recorder>` or `Approved by <name> (direct)`; `approve` records a relayed human approval of the change definition, carrying who decided, their words, the citation and the recording agent in SpecSync's note, and refuses before SpecSync runs without them; `ship` checks first, runs the human's review when the gate drives one, ships, then closes the review gate with its relay and moves to done. See [SpecSync change steps](#specsync-change-steps). |
 | `ci check [--base REF] [--code-path PREFIX]... [--waived-by ACTOR --waiver-reason TEXT] [--json]` | Read-only CI process gate: verifies that a diff touching product code or configuration carries a Chough session, a SpecSync change (when `.specsync/` exists), and a cited existing HI criterion ID (when `hi/` or `INTENT.md` exists). Passes docs-only diffs and explicit waivers; exits 1 listing missing requirements on failure. See [CI process gate](#ci-process-gate). |
 
@@ -2505,5 +2506,33 @@ records (REQ-cli-082).
 - `--json`: prints a JSON object with `passed`, `mode` (`docs-only`, `verified`,
   `waived` or `failed`), `base`, `touched_code`, `sessions`, `changes`, `hi_ids`,
   `missing` and `waiver`.
+
+## Authenticated approvals and commit attestations
+
+`chough attest` (`REQ-cli-091`, `REQ-records-018`) provides offline Ed25519
+cryptographic verification using canonical 58-character Algorand addresses:
+
+- `chough attest keygen --key <path> [--label <name>]` — generates an Ed25519 keypair
+  atomically at mode `0600` on Unix and prints its canonical 58-character Algorand
+  address.
+- `chough attest approve --key <path> --subject <addr> --repo <repo> --quest <id> --action <act>... --path <glob>... --intent <text> [--ttl 3600] [--can-delegate true] [--max-depth 3]`
+  — signs a root `corvid-cap/v1` capability from a human wallet.
+- `chough attest delegate --parent <path> --key <path> --subject <addr> --action <act>... --path <glob>... [--ttl 1800] [--can-delegate false]`
+  — narrows and delegates a child capability to a downstream agent.
+- `chough attest verify-chain --chain <path> --trusted-human <addr> [--repo <repo>] [--action <act>] [--path <path>] [--revoked <addr>]...`
+  — verifies every hop offline (root issuer, Ed25519 signatures, subject chaining,
+  `parent_digest`, path-traversal-safe attenuation, TTL non-extension, `can_delegate`,
+  `max_depth`, canonical Algorand addresses, and revocations).
+- `chough attest anchor-note --chain <path>` — computes the deterministic 81-byte
+  `corvid-attest/v1:<sha256>` commitment ready for a 0-ALGO Algorand MainNet self-tx
+  `note` field (zero private repo data on-chain).
+- `chough attest sign --commit <rev> --key <path> --reviewer <id> [--verdict proceed|review|block] [--confidence 1.0] [--tests-passed] [--human-approved] [--chain-digest <hex>] [--note <text>]`
+  — records an Ed25519-signed commit attestation in `refs/notes/attest`.
+- `chough attest verify [--commit HEAD] [--trusted-signer <addr>]` — verifies
+  `refs/notes/attest` and exits non-zero whenever any signed note fails signature
+  verification, even with no policy file.
+- `chough/identity.toml` (or `.chough/local/identity.toml`) accepts an optional
+  `pubkey = "<58-char Algorand address>"` on each `[[human]]` entry, refusing
+  malformed or non-canonical keys plainly.
 
 See the [walkthrough](walkthrough.md) and [exercises](exercises/feature-bug-loop.md).

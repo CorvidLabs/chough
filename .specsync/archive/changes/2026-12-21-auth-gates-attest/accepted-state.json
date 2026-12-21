@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "workflow_version": 3,
+  "workflow_origin_version": 2,
+  "id": "auth-gates-attest",
+  "slug": "auth-gates-attest",
+  "title": "Auth-gates-attest",
+  "description": "auth-gates-attest",
+  "kind": "feature",
+  "state": "accepted",
+  "canonical_applied": true,
+  "base_commit": "d7d2e5d6ff2c0d478f37af44da8b793696ef3e52",
+  "created_at": 1797872058,
+  "updated_at": 1797874534,
+  "affected_specs": [
+    "records",
+    "cli"
+  ],
+  "affected_paths": [
+    "Cargo.toml",
+    "Cargo.lock",
+    "src/attest.rs",
+    "src/humans.rs",
+    "src/main.rs",
+    "specs/cli/cli.spec.md",
+    "tests/attest.rs",
+    "changelog.d/2026-12-21-auth-gates-attest.md"
+  ],
+  "no_spec_change": false,
+  "no_spec_change_rationale": null,
+  "acceptance_criteria": [
+    "chough attest keygen/approve/delegate/verify-chain/anchor-note/sign/verify work offline with 58-char Algorand Ed25519 addresses; tampered signatures always fail verify (exit non-zero); humans identity.toml supports optional Algorand pubkey; full test suite passes"
+  ],
+  "selected_artifacts": [
+    "context",
+    "requirements",
+    "plan",
+    "tasks",
+    "testing",
+    "docs",
+    "design",
+    "research"
+  ],
+  "dependencies": [],
+  "answers": {
+    "architecture_risk": "yes",
+    "constraints": "FLOW-16 and FLOW-23 govern human gate identity claims; REQ-records-006 forbids local paths or secrets in committed records",
+    "public_contract": "yes"
+  }
+}

@@ -1,0 +1,53 @@
+<svg id="chough-attest" width="100%" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 340" role="graphics-document document" aria-roledescription="flowchart-v2">
+  <style>
+    #chough-attest { font-family: Arial, sans-serif; font-size: 13px; fill: #1d3024; }
+    #chough-attest .box { fill: #f0f5ee; stroke: #527252; stroke-width: 1.5; rx: 6; ry: 6; }
+    #chough-attest .edge { stroke: #526458; stroke-width: 1.5; fill: none; marker-end: url(#arrow); }
+    #chough-attest .elabel { fill: #334a3c; font-size: 11px; text-anchor: middle; }
+    #chough-attest .nlabel { fill: #1d3024; font-size: 12px; font-weight: 600; text-anchor: middle; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#526458" />
+    </marker>
+  </defs>
+
+  <!-- Row 1: Delegation Chain -->
+  <rect class="box" x="16" y="40" width="230" height="58" />
+  <text class="nlabel" x="131" y="73">Human Wallet (58-char Algorand Ed25519)</text>
+
+  <path class="edge" d="M 246 69 L 366 69" />
+  <text class="elabel" x="306" y="58">chough attest approve</text>
+
+  <rect class="box" x="366" y="40" width="210" height="58" />
+  <text class="nlabel" x="471" y="73">Root Capability (corvid-cap/v1)</text>
+
+  <path class="edge" d="M 576 69 L 746 69" />
+  <text class="elabel" x="661" y="58">chough attest delegate (narrowed scope)</text>
+
+  <rect class="box" x="746" y="40" width="230" height="58" />
+  <text class="nlabel" x="861" y="73">Delegated Capability (Orch to Worker)</text>
+
+  <!-- Branches from Delegated Capability -->
+  <path class="edge" d="M 861 98 L 861 130 L 310 130 L 310 156" />
+  <text class="elabel" x="520" y="122">chough attest verify-chain</text>
+
+  <rect class="box" x="110" y="156" width="400" height="52" />
+  <text class="nlabel" x="310" y="186">Offline Verification (root, attenuation, TTL, revocations)</text>
+
+  <path class="edge" d="M 861 98 L 861 156" />
+  <text class="elabel" x="945" y="132">chough attest anchor-note</text>
+
+  <rect class="box" x="660" y="156" width="400" height="52" />
+  <text class="nlabel" x="860" y="186">81-byte Algorand MainNet Note (corvid-attest/v1)</text>
+
+  <!-- Row 3: Commit Attestation -->
+  <rect class="box" x="110" y="254" width="280" height="54" />
+  <text class="nlabel" x="250" y="285">Git Commit + refs/notes/attest</text>
+
+  <path class="edge" d="M 390 281 L 570 281" />
+  <text class="elabel" x="480" y="270">chough attest sign / verify</text>
+
+  <rect class="box" x="570" y="254" width="450" height="54" />
+  <text class="nlabel" x="795" y="285">Tamper-Checked Commit Provenance (non-zero on invalid sig)</text>
+</svg>
