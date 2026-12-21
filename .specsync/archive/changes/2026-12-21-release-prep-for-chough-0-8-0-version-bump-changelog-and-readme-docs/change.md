@@ -1,6 +1,6 @@
 ---
 id: release-prep-for-chough-0-8-0-version-bump-changelog-and-readme-docs
-state: verifying
+state: archived
 type: operations
 base_commit: e1737c9428fccc54961b94cd10cbfbb7aea6538e
 ---
