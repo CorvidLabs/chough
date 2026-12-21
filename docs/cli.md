@@ -628,7 +628,7 @@ When a human decides a gate, the agent records their decision on their behalf
 ```sh
 chough checkpoint --close-gate "<exact gate text>" --decided-by "<who>" \
   --words "<their exact words>" --where "<where and when, and who relayed it>" \
-  --recorded-by "<agent>" [--verdict pass|block] [--no-native]
+  --recorded-by "<agent>" [--verdict pass|block] [--no-native] [--attest-chain <path>]
 ```
 
 It closes only that gate. Other open gates stay open and still refuse the moves they
@@ -743,6 +743,9 @@ Each refusal runs nothing, saves nothing, writes no entry and names its recovery
 | `refused:human-identity-unknown` | `--decided-by` names no configured human, or two | Add them, or make the name unique, in the identity file the message names |
 | `refused:identity-file-invalid` | The identity file cannot be parsed, or a human has a blank `name` | Fix the file the message names |
 | `refused:specsync-actor-missing` | The close would run a native step as a person whose `[[human]]` has no `specsync_actor` | Add `specsync_actor` to their entry in the identity file the message names |
+| `refused:missing-pubkey` | `--attest-chain` is passed for a person whose `[[human]]` has no `pubkey` | Add `pubkey = "<58-char Algorand address>"` to their entry in the identity file |
+| `refused:invalid-attestation` | `--attest-chain` fails offline verification against the human's configured `pubkey` (wrong root issuer, tampered signature, expired or revoked) | Supply a valid capability chain signed by their configured key |
+| `refused:signature-required` | `--attest-chain` is omitted for a person with `require_signed = true` | Re-run with `--attest-chain <path>` pointing to a valid capability chain signed by their configured key |
 | `refused:leak` | A value holds a local path, user or host name, email or credential | Remove it, or pass `--redact` |
 | `refused:control-character` | A value you gave holds a control character, named by its code point (#366) | Remove it; a line break is kept only where the field takes one |
 
@@ -760,11 +763,19 @@ otherwise the user file `$XDG_CONFIG_HOME/chough/identity.toml` (by default
 name = "<display name>"
 aliases = ["<another name they go by>"]
 specsync_actor = "<their SpecSync actor>"
+pubkey = "<58-char Algorand address>" # optional
+require_signed = false                # optional; when true, unsigned closes are refused
 ```
 
 `name` is the display name the decision text and SpecSync's approval note show (the
 relay keeps the `--decided-by` text as given, for its audit trail), `aliases` is
-optional, and `specsync_actor` is the actor SpecSync records. `specsync_actor` is
+optional, and `specsync_actor` is the actor SpecSync records. `pubkey` is an optional
+58-character Algorand Ed25519 address used to verify `--attest-chain <path>` offline
+at gate close (REQ-records-018, #571); when verified, the decision text records
+`authenticated via <version> (chain <short-digest>)` instead of
+`a relayed claim, not authenticated`. `require_signed` (default `false`) refuses
+unsigned gate closes in that human's name with `refused:signature-required` before
+writing anything. `specsync_actor` is
 needed only where a gate close runs a native step as that person; a project without
 SpecSync leaves it out, and a native step as a person without one is refused as
 `refused:specsync-actor-missing` before anything runs (#388). At every gate close,
@@ -1659,7 +1670,8 @@ relay, for the gates whose change is not verifying, and for each gate whose chan
 with the relay, since such a gate closes through the ship.
 
 `chough gate record <list> --gates <n>[,<n>…] --decided-by <who> --words <words>
---where <where> --recorded-by <agent> [--verdict pass|block] [--no-native]` is one reply
+--where <where> --recorded-by <agent> [--verdict pass|block] [--no-native]
+[--attest-chain <path>]` is one reply
 for several listed gates. It closes each one as `chough checkpoint --close-gate` would,
 and each relay keeps the same words, its own `summary_digest` and the `list`. A named
 gate that drives a native step runs it as the decided human before any gate is closed.
@@ -2539,8 +2551,11 @@ cryptographic verification using canonical 58-character Algorand addresses:
   — records an Ed25519 (or hybrid `ed25519+ml-dsa-65`) signed commit attestation in `refs/notes/attest`.
 - `chough attest verify [--commit HEAD] [--trusted-signer <addr>] [--policy classical|hybrid]` — verifies `refs/notes/attest` and exits non-zero whenever any signed note fails signature verification or violates `--policy hybrid`.
 - `chough/identity.toml` (or `.chough/local/identity.toml`) accepts an optional
-  `pubkey = "<58-char Algorand address>"` on each `[[human]]` entry, refusing
-  malformed or non-canonical keys plainly.
+  `pubkey = "<58-char Algorand address>"` and optional `require_signed = true|false`
+  (default `false`) on each `[[human]]` entry, refusing malformed or non-canonical
+  keys plainly. Passing `--attest-chain <path>` to `chough checkpoint --close-gate` or
+  `chough gate record` verifies the capability chain offline against the human's
+  configured `pubkey` and records the gate decision as cryptographically authenticated.
 
 **Keep the key file safe.** The key file holds the private seed as plain hex, readable
 by your user account and so by any agent running as you; it is not encrypted and not

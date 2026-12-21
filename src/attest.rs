@@ -1474,6 +1474,90 @@ fn str_array(val: Option<&Value>) -> Vec<String> {
         .unwrap_or_default()
 }
 
+/// Result of offline capability-chain verification for an authenticated gate close (#571).
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub(crate) struct VerifiedGateChain {
+    /// Highest capability version in the verified chain (`corvid-cap/v1` or `corvid-cap/v2`).
+    pub(crate) version: String,
+    /// Full 64-hex-char SHA-256 chain digest (same commitment hash as `anchor-note`).
+    pub(crate) chain_digest: String,
+    /// Whether every hop carried a valid ML-DSA-65 signature alongside Ed25519.
+    pub(crate) pq_verified: bool,
+}
+
+impl VerifiedGateChain {
+    /// Short 12-hex-char prefix of the chain digest for human-readable decision text.
+    pub(crate) fn short_digest(&self) -> &str {
+        &self.chain_digest[..self.chain_digest.len().min(12)]
+    }
+
+    /// Provenance phrase used in gate decision text and approval notes.
+    pub(crate) fn provenance_phrase(&self) -> String {
+        format!(
+            "authenticated via {} (chain {})",
+            self.version,
+            self.short_digest()
+        )
+    }
+}
+
+/// Verify a `corvid-cap/v1` or `corvid-cap/v2` capability chain file offline against
+/// `trusted_human_pubkey` (checking root issuer, signatures, expiry, delegation scope,
+/// and `.chough/trust/revocations.json`) and return its version and chain digest (#571).
+/// Accepts either a JSON array `[root, ..., leaf]` or a single root token JSON object.
+pub(crate) fn verify_gate_chain(
+    root: &Path,
+    chain_path: &Path,
+    trusted_human_pubkey: &str,
+    policy: &str,
+) -> Result<VerifiedGateChain> {
+    let text = std::fs::read_to_string(chain_path)
+        .with_context(|| "could not read --attest-chain file")?;
+    let val: Value =
+        serde_json::from_str(&text).with_context(|| "invalid JSON in --attest-chain file")?;
+    let chain: Vec<CapToken> = if val.is_array() {
+        serde_json::from_value(val).with_context(|| "invalid capability chain array")?
+    } else {
+        vec![serde_json::from_value(val).with_context(|| "invalid capability token")?]
+    };
+    let revoked = load_repo_revocations(root, &[])?;
+    let report = verify_chain(
+        &chain,
+        trusted_human_pubkey,
+        policy,
+        None,
+        None,
+        None,
+        &revoked,
+        unix_now(),
+    )
+    .map_err(|reason| anyhow!("{reason}"))?;
+
+    let mut digests = Vec::with_capacity(chain.len());
+    let mut any_v2 = false;
+    for token in &chain {
+        digests.push(token_digest(token)?);
+        if token.payload.get("version").and_then(Value::as_str) == Some("corvid-cap/v2") {
+            any_v2 = true;
+        }
+    }
+    let chain_digest = sha256_hex(digests.join(":").as_bytes());
+    let version = if any_v2 {
+        "corvid-cap/v2".to_string()
+    } else {
+        "corvid-cap/v1".to_string()
+    };
+    let pq_verified = report
+        .get("pq_verified")
+        .and_then(Value::as_bool)
+        .unwrap_or(false);
+    Ok(VerifiedGateChain {
+        version,
+        chain_digest,
+        pq_verified,
+    })
+}
+
 #[allow(clippy::too_many_arguments)]
 fn cmd_verify_chain(
     root: &Path,

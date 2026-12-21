@@ -1208,3 +1208,316 @@ fn the_no_native_help_names_verdict_block_for_a_request_for_changes_at_review() 
         "the --no-native help still offers it for any request for changes: {described}"
     );
 }
+
+/// Generate a keypair outside the fixture's Git repository and return its 58-char
+/// Algorand address.
+#[cfg(unix)]
+fn attest_keygen(fixture: &Fixture, key_path: &Path, label: &str, alg: &str) -> String {
+    let out = fixture.ok(&[
+        "attest",
+        "keygen",
+        "--key",
+        key_path.to_str().unwrap(),
+        "--label",
+        label,
+        "--alg",
+        alg,
+    ]);
+    out["address"].as_str().unwrap().to_string()
+}
+
+/// Build a signed 1-hop capability chain file `[root]` outside the repository.
+#[cfg(unix)]
+fn write_attest_chain(
+    fixture: &Fixture,
+    key_path: &Path,
+    subject_addr: &str,
+    chain_path: &Path,
+) -> Value {
+    let token = fixture.ok(&[
+        "attest",
+        "approve",
+        "--key",
+        key_path.to_str().unwrap(),
+        "--subject",
+        subject_addr,
+        "--repo",
+        "CorvidLabs/chough",
+        "--quest",
+        "q-571",
+        "--action",
+        "approve",
+        "--path",
+        "src/**",
+        "--intent",
+        "Approve scope gate",
+        "--ttl",
+        "3600",
+    ]);
+    std::fs::write(
+        chain_path,
+        serde_json::to_string_pretty(&vec![token.clone()]).unwrap(),
+    )
+    .unwrap();
+    token
+}
+
+/// #571 (REQ-records-018, REQ-cli-050, REQ-cli-061): closing a gate with a valid
+/// `--attest-chain` verifies offline against the human's configured `pubkey` and records
+/// the decision as cryptographically authenticated instead of a relayed claim, through
+/// both `checkpoint --close-gate` and `gate record`.
+#[cfg(unix)]
+#[test]
+fn authenticated_gate_close_with_valid_attest_chain() {
+    let fixture = project();
+    let keys = tempfile::tempdir().unwrap();
+    let human_key = keys.path().join("human.key");
+    let agent_key = keys.path().join("agent.key");
+    let human_addr = attest_keygen(&fixture, &human_key, "SYNTHETIC-human", "ed25519+ml-dsa-65");
+    let agent_addr = attest_keygen(&fixture, &agent_key, "SYNTHETIC-agent", "ed25519");
+
+    fixture.write(
+        ".chough/local/identity.toml",
+        &format!(
+            "[[human]]\nname = \"SYNTHETIC Person\"\naliases = [\"SYNTHETIC-human\"]\nspecsync_actor = \"SYNTHETIC-actor\"\npubkey = \"{human_addr}\"\nrequire_signed = true\n"
+        ),
+    );
+    let chain_path = keys.path().join("chain.json");
+    write_attest_chain(&fixture, &human_key, &agent_addr, &chain_path);
+
+    // 1. checkpoint --close-gate on a gate that drives approval
+    fixture.ok(&["checkpoint", "--awaiting-human", SCOPE, "--holds", "plan"]);
+    let _ = std::fs::remove_file(fixture.root().join(".stub-calls"));
+    let mut cmd = relay(SCOPE, "SYNTHETIC-human");
+    cmd.extend(["--attest-chain".into(), chain_path.to_str().unwrap().into()]);
+    let closed = fixture.ok(&args(&cmd));
+
+    let decision = decisions(&fixture).pop().unwrap();
+    assert!(
+        decision.contains("authenticated via corvid-cap/v2 (chain "),
+        "expected authenticated decision text: {decision}"
+    );
+    assert!(
+        !decision.contains("relayed claim"),
+        "authenticated decision must not say relayed claim: {decision}"
+    );
+    assert_eq!(
+        closed["relayed_decision"]["attestation"]["version"],
+        "corvid-cap/v2"
+    );
+    assert_eq!(
+        closed["relayed_decision"]["attestation"]["pq_verified"],
+        true
+    );
+    let calls = calls(&fixture);
+    assert_eq!(calls.len(), 1, "{calls:?}");
+    assert!(
+        calls[0].contains("authenticated via corvid-cap/v2 (chain ")
+            && !calls[0].contains("relayed claim"),
+        "approval note should record authenticated provenance: {calls:?}"
+    );
+
+    // 2. gate record with --attest-chain on a gate that drives none
+    const INTENT_GATE: &str = "Approve intent";
+    fixture.ok(&[
+        "checkpoint",
+        "--awaiting-human",
+        INTENT_GATE,
+        "--holds",
+        "intent",
+    ]);
+    let (list, number) = listed(&fixture, INTENT_GATE);
+    let reply = fixture.ok(&[
+        "gate",
+        "record",
+        &list,
+        "--gates",
+        &number,
+        "--decided-by",
+        "SYNTHETIC-human",
+        "--words",
+        "yes, signed",
+        "--where",
+        "SYNTHETIC chat",
+        "--recorded-by",
+        "SYNTHETIC-agent",
+        "--attest-chain",
+        chain_path.to_str().unwrap(),
+    ]);
+    assert_eq!(reply["closed"][0]["gate"], INTENT_GATE);
+    let decision = decisions(&fixture).pop().unwrap();
+    assert!(
+        decision.contains("authenticated via corvid-cap/v2 (chain "),
+        "{decision}"
+    );
+    assert!(!decision.contains("relayed claim"), "{decision}");
+}
+
+/// #571 (REQ-records-018): `--attest-chain` with a wrong root issuer or tampered
+/// signature refuses with `refused:invalid-attestation` and writes nothing; passing
+/// `--attest-chain` when the human has no `pubkey` refuses with `refused:missing-pubkey`.
+#[cfg(unix)]
+#[test]
+fn invalid_attest_chain_and_missing_pubkey_are_refused_with_nothing_written() {
+    let fixture = project();
+    let keys = tempfile::tempdir().unwrap();
+    let human_key = keys.path().join("human.key");
+    let rogue_key = keys.path().join("rogue.key");
+    let agent_key = keys.path().join("agent.key");
+    let human_addr = attest_keygen(&fixture, &human_key, "SYNTHETIC-human", "ed25519");
+    let _rogue_addr = attest_keygen(&fixture, &rogue_key, "SYNTHETIC-rogue", "ed25519");
+    let agent_addr = attest_keygen(&fixture, &agent_key, "SYNTHETIC-agent", "ed25519");
+
+    let valid_chain = keys.path().join("valid.json");
+    let mut token = write_attest_chain(&fixture, &human_key, &agent_addr, &valid_chain);
+
+    // 1. Human has no pubkey configured -> refused:missing-pubkey
+    fixture.ok(&["checkpoint", "--awaiting-human", SCOPE, "--holds", "plan"]);
+    let _ = std::fs::remove_file(fixture.root().join(".stub-calls"));
+    let before = records(fixture.root());
+    let mut cmd = relay(SCOPE, "SYNTHETIC-human");
+    cmd.extend([
+        "--attest-chain".into(),
+        valid_chain.to_str().unwrap().into(),
+    ]);
+    let refused = fixture.fails(&args(&cmd));
+    assert!(refused.contains("refused:missing-pubkey"), "{refused}");
+    assert_eq!(records(fixture.root()), before, "something was written");
+    assert!(calls(&fixture).is_empty(), "a SpecSync process started");
+
+    // Configure pubkey on the human
+    fixture.write(
+        ".chough/local/identity.toml",
+        &format!(
+            "[[human]]\nname = \"SYNTHETIC Person\"\naliases = [\"SYNTHETIC-human\"]\nspecsync_actor = \"SYNTHETIC-actor\"\npubkey = \"{human_addr}\"\n"
+        ),
+    );
+
+    // 2. Wrong root issuer (signed by rogue key) -> refused:invalid-attestation
+    let rogue_chain = keys.path().join("rogue.json");
+    write_attest_chain(&fixture, &rogue_key, &agent_addr, &rogue_chain);
+    let mut cmd = relay(SCOPE, "SYNTHETIC-human");
+    cmd.extend([
+        "--attest-chain".into(),
+        rogue_chain.to_str().unwrap().into(),
+    ]);
+    let refused = fixture.fails(&args(&cmd));
+    assert!(refused.contains("refused:invalid-attestation"), "{refused}");
+    assert_eq!(records(fixture.root()), before, "something was written");
+    assert!(calls(&fixture).is_empty(), "a SpecSync process started");
+
+    // 3. Tampered signature -> refused:invalid-attestation on both close-gate and gate record
+    token["payload"]["scope"]["quest"] = serde_json::json!("tampered-quest");
+    let tampered_chain = keys.path().join("tampered.json");
+    std::fs::write(
+        &tampered_chain,
+        serde_json::to_string_pretty(&vec![token]).unwrap(),
+    )
+    .unwrap();
+    let mut cmd = relay(SCOPE, "SYNTHETIC-human");
+    cmd.extend([
+        "--attest-chain".into(),
+        tampered_chain.to_str().unwrap().into(),
+    ]);
+    let refused = fixture.fails(&args(&cmd));
+    assert!(refused.contains("refused:invalid-attestation"), "{refused}");
+    assert_eq!(records(fixture.root()), before, "something was written");
+
+    let (list, number) = listed(&fixture, SCOPE);
+    let refused = fixture.fails(&[
+        "gate",
+        "record",
+        &list,
+        "--gates",
+        &number,
+        "--decided-by",
+        "SYNTHETIC-human",
+        "--words",
+        "yes",
+        "--where",
+        "SYNTHETIC chat",
+        "--recorded-by",
+        "SYNTHETIC-agent",
+        "--attest-chain",
+        tampered_chain.to_str().unwrap(),
+    ]);
+    assert!(refused.contains("refused:invalid-attestation"), "{refused}");
+    assert_eq!(records(fixture.root()), before, "something was written");
+    assert!(calls(&fixture).is_empty(), "a SpecSync process started");
+}
+
+/// #571 (REQ-records-018): when `require_signed = true`, omitting `--attest-chain`
+/// refuses with `refused:signature-required` naming the human and `--attest-chain`,
+/// writing nothing and running no native step, on both `checkpoint --close-gate` and
+/// `gate record`.
+#[cfg(unix)]
+#[test]
+fn require_signed_refuses_unsigned_gate_close_with_nothing_written() {
+    let fixture = project();
+    let keys = tempfile::tempdir().unwrap();
+    let human_key = keys.path().join("human.key");
+    let human_addr = attest_keygen(&fixture, &human_key, "SYNTHETIC-human", "ed25519");
+    fixture.write(
+        ".chough/local/identity.toml",
+        &format!(
+            "[[human]]\nname = \"SYNTHETIC Person\"\naliases = [\"SYNTHETIC-human\"]\nspecsync_actor = \"SYNTHETIC-actor\"\npubkey = \"{human_addr}\"\nrequire_signed = true\n"
+        ),
+    );
+    fixture.ok(&["checkpoint", "--awaiting-human", SCOPE, "--holds", "plan"]);
+    let _ = std::fs::remove_file(fixture.root().join(".stub-calls"));
+    let before = records(fixture.root());
+
+    // checkpoint --close-gate without --attest-chain
+    let refused = fixture.fails(&args(&relay(SCOPE, "SYNTHETIC-human")));
+    assert!(refused.contains("refused:signature-required"), "{refused}");
+    assert!(refused.contains("SYNTHETIC Person"), "{refused}");
+    assert!(refused.contains("--attest-chain"), "{refused}");
+    assert_eq!(records(fixture.root()), before, "something was written");
+    assert!(calls(&fixture).is_empty(), "a SpecSync process started");
+
+    // gate record without --attest-chain
+    let (list, number) = listed(&fixture, SCOPE);
+    let refused = fixture.fails(&[
+        "gate",
+        "record",
+        &list,
+        "--gates",
+        &number,
+        "--decided-by",
+        "SYNTHETIC-human",
+        "--words",
+        "yes",
+        "--where",
+        "SYNTHETIC chat",
+        "--recorded-by",
+        "SYNTHETIC-agent",
+    ]);
+    assert!(refused.contains("refused:signature-required"), "{refused}");
+    assert!(refused.contains("--attest-chain"), "{refused}");
+    assert_eq!(records(fixture.root()), before, "something was written");
+    assert!(calls(&fixture).is_empty(), "a SpecSync process started");
+}
+
+/// #571 backwards compatibility: when `require_signed` is omitted or `false`, existing
+/// unsigned relayed closes continue to work and record `a relayed claim, not authenticated`.
+#[cfg(unix)]
+#[test]
+fn unsigned_relayed_close_still_works_when_require_signed_is_false_or_omitted() {
+    let fixture = project();
+    fixture.write(
+        ".chough/local/identity.toml",
+        "[[human]]\nname = \"SYNTHETIC Person\"\naliases = [\"SYNTHETIC-human\"]\nspecsync_actor = \"SYNTHETIC-actor\"\nrequire_signed = false\n",
+    );
+    fixture.ok(&["checkpoint", "--awaiting-human", SCOPE, "--holds", "plan"]);
+    let _ = std::fs::remove_file(fixture.root().join(".stub-calls"));
+    fixture.ok(&args(&relay(SCOPE, "SYNTHETIC-human")));
+    let decision = decisions(&fixture).pop().unwrap();
+    assert!(
+        decision.contains("a relayed claim, not authenticated"),
+        "{decision}"
+    );
+    assert_eq!(
+        fixture.checkpoint()["awaiting_human"],
+        serde_json::json!([])
+    );
+}

@@ -83,6 +83,11 @@ pub(crate) struct Human {
     /// Optional 58-character Algorand Ed25519 public key for authenticated gates (REQ-records-018).
     #[serde(default)]
     pub(crate) pubkey: Option<String>,
+    /// When true, closing a gate in this human's name requires a valid `--attest-chain`
+    /// signed by their configured `pubkey`; unsigned relayed closes are refused
+    /// (REQ-records-018, #571).
+    #[serde(default)]
+    pub(crate) require_signed: bool,
 }
 
 impl Human {
@@ -291,13 +296,18 @@ pub(crate) fn approval_note(
     gate: &str,
     relay: &crate::stage::RelayedBy,
     at: &str,
+    attestation: Option<&crate::attest::VerifiedGateChain>,
 ) -> String {
     let through = match &relay.list {
         Some(list) => format!("chough gate record {list}"),
         None => "chough checkpoint --close-gate".to_string(),
     };
+    let provenance = match attestation {
+        Some(verified) => verified.provenance_phrase(),
+        None => "a relayed claim, not authenticated".to_string(),
+    };
     format!(
-        "Approved by {} at the Chough gate \"{gate}\": \"{}\" ({}). Relayed and recorded by {} at {at} through {through}; a relayed claim, not authenticated.",
+        "Approved by {} at the Chough gate \"{gate}\": \"{}\" ({}). Relayed and recorded by {} at {at} through {through}; {provenance}.",
         human.name, relay.words, relay.place, relay.recorded_by
     )
 }
