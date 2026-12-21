@@ -1,0 +1,47 @@
+{
+  "approvals": [
+    {
+      "gate": "definition",
+      "actor": "0xLeif",
+      "timestamp": 1797896416,
+      "digest": "efb87223957028bed18f10512ef078c5d28cab71d15022186381626ee9aee6e2",
+      "note": "relayed=antigravity; decided-by=0xLeif; words=Add --attest-chain to gate close + opt-in require_signed = true; where=Antigravity chat 2026-12-21; recorded-by=antigravity-lead",
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "authenticate-gate-decisions-with-attest-chain-and-require-signed-571",
+        "title": "Authenticate gate decisions with --attest-chain and require_signed (#571)",
+        "description": "Authenticate gate decisions with --attest-chain and require_signed (#571)",
+        "kind": "feature",
+        "affected_specs": [
+          "cli",
+          "records"
+        ],
+        "affected_paths": [
+          "docs/cli.md",
+          "specs/cli/requirements.md",
+          "specs/records/requirements.md",
+          "src/attest.rs",
+          "src/checkpoint.rs",
+          "src/gates.rs",
+          "src/humans.rs",
+          "tests/humans.rs"
+        ],
+        "no_spec_change": true,
+        "no_spec_change_rationale": "REQ-cli-091, REQ-records-018, and docs/cli.md updated directly in branch for #571",
+        "acceptance_criteria": [
+          "gate record and checkpoint --close-gate accept --attest-chain verified against identity.toml pubkey, record authenticated provenance, and refuse unsigned closes when require_signed = true"
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "no",
+          "constraints": "none",
+          "public_contract": "no"
+        }
+      },
+      "approved_delta_digests": {},
+      "approved_delta_bases": {}
+    }
+  ],
+  "reopenings": []
+}
