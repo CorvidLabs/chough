@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
-  "workflow_version": 2,
+  "workflow_version": 3,
   "workflow_origin_version": 2,
   "id": "ci-specsync-6-4-4-single-shard",
   "slug": "ci-specsync-6-4-4-single-shard",
   "title": "Ci-specsync-6-4-4-single-shard",
   "description": "ci-specsync-6-4-4-single-shard",
   "kind": "operations",
-  "state": "verifying",
+  "state": "archived",
   "canonical_applied": true,
   "base_commit": "55f866ebe21045a7d3b43c8d2c860e9259ec044c",
   "created_at": 1797877703,
-  "updated_at": 1797877771,
+  "updated_at": 1797877858,
   "affected_specs": [
     "cli"
   ],
