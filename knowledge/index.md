@@ -24,6 +24,7 @@ changes. Changes archived before the journal began are in [.specsync/archive/cha
 
 Newest posts:
 
+- [chough 0.7.0 published: tag v0.7.0 at 1b5a509f, crates.io, GitHub release, isolated install verified (Leif 'Approve 0.7.0' 21:39:37 MT via t1x6)](journal/2026-12-21-chough-0-7-0-published-tag-v0-7-0-at-1b5a509f-crates-io-github.md) (2026-12-21, shipped)
 - [chough 0.7.0 release prep: version bump, changelog assembly, index rebuild (Leif 'Approve 0.7.0' 21:39:37 MT via t1x6)](journal/2026-12-21-chough-0-7-0-release-prep-version-bump-changelog-assembly.md) (2026-12-21, shipped)
 - [Fix chough #544: when a relayed approval's gate close drives the…](journal/2026-12-20-fix-chough-544-when-a-relayed-approval-s-gate-close-drives-the.md) (2026-12-20, shipped)
 - [Fix #524: labeler must distinguish a PR with no Chough session from…](journal/2026-12-20-fix-524-labeler-must-distinguish-a-pr-with-no-chough-session.md) (2026-12-20, shipped)
@@ -33,7 +34,6 @@ Newest posts:
 - [Fix 543: requirement-ID registry across open changes + idempotent…](journal/2026-12-20-fix-543-requirement-id-registry-across-open-changes-idempotent.md) (2026-12-20, shipped)
 - [Leif accepts the fix-543 history-fragment finding (waiver)](journal/2026-12-20-leif-accepts-the-fix-543-history-fragment-finding-waiver.md) (2026-12-20, learned)
 - [Fix chough #532 (Jackdaw process audit wave 1)](journal/2026-12-19-fix-chough-532-jackdaw-process-audit-wave-1.md) (2026-12-19, shipped)
-- [Fix chough #531 (Jackdaw process audit wave 1)](journal/2026-12-19-fix-chough-531-jackdaw-process-audit-wave-1.md) (2026-12-19, shipped)
 
 ## Where things live
 
@@ -91,9 +91,9 @@ Lessons that span projects:
 
 Lesson bundles of the newest 3 archived changes:
 
+- [coverage-for-the-0-7-0-release-prep-version-surfaces](../.specsync/archive/changes/2026-12-21-coverage-for-the-0-7-0-release-prep-version-surfaces/lesson-bundle.md), Coverage for the 0.7.0 release-prep version surfaces
 - [coverage-for-the-fifteenth-delta-consequence-pin-in-tests-records-rs](../.specsync/archive/changes/2026-12-21-coverage-for-the-fifteenth-delta-consequence-pin-in-tests-records-rs/lesson-bundle.md), Coverage for the fifteenth delta-consequence pin in tests-records-rs
 - [fix-539-archive-keeps-session-evidence-and-archives-itself-atomically](../.specsync/archive/changes/2026-12-21-fix-539-archive-keeps-session-evidence-and-archives-itself-atomically/lesson-bundle.md), Fix-539: archive keeps session evidence and archives itself atomically
-- [coverage-for-the-fix-544-delta-consequence-pin-swaps-in-tests-humans-rs](../.specsync/archive/changes/2026-12-20-coverage-for-the-fix-544-delta-consequence-pin-swaps-in-tests-humans-rs/lesson-bundle.md), Coverage for the fix-544 delta-consequence pin swaps in tests/humans.rs
 
 ## Snapshots and briefs
 
