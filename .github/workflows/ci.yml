@@ -104,7 +104,7 @@ jobs:
   archive:
     # Authentication of every archive and the walk of every PR revision run on a single
     # shard with SpecSync 6.4.4 (7x check speedup from v6.4.3+ makes 4 shards unnecessary).
-    name: SpecSync Archive (${{ matrix.shard }}/1)
+    name: SpecSync Archive
     needs: archive-gate
     runs-on: ubuntu-latest
     timeout-minutes: 10
