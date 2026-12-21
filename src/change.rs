@@ -1619,11 +1619,13 @@ fn ship(root: &Path, args: ShipArgs) -> Result<i32> {
     if let Some((gate, relay, _)) = relayed.as_mut() {
         crate::checkpoint::guard_relay(relay)?;
         let checkpoint = crate::checkpoint::read_checkpoint_unlocked(root)?;
-        let drives = crate::session_md::gate(&checkpoint, gate).drives();
+        let drives = crate::checkpoint::effective_drives(root, &checkpoint, gate)?;
         // REQ-records-008: every close names one configured human, whatever the gate
         // drives, before SpecSync runs.
         let human = crate::humans::resolve(root, &relay.decided_by)?;
         decided_human = Some(human.clone());
+        // #388: `humans::run` refuses a person with no `specsync_actor` before SpecSync
+        // runs, so a ship whose review is already current needs none.
         if drives != crate::humans::Drives::None {
             native_ran = Some(if drives != crate::humans::Drives::Review {
                 format!(
@@ -1861,7 +1863,9 @@ fn approve(root: &Path, args: ApproveArgs) -> Result<i32> {
     // --redact replaced is no longer a name, so nothing resolves for it and the
     // redacted relay runs as before.
     let native_actor = if actor == spoken_actor {
-        crate::humans::resolve(root, &actor)?.specsync_actor
+        crate::humans::resolve(root, &actor)?
+            .native_actor()?
+            .to_string()
     } else {
         actor.clone()
     };
@@ -1958,7 +1962,7 @@ fn print_summary(lines: &[String]) -> Result<()> {
 /// (REQ-records-008).
 fn other_gate_flags(root: &Path, gate: &str) -> &'static str {
     let drives = crate::checkpoint::read_checkpoint_unlocked(root)
-        .map(|session| crate::session_md::gate(&session, gate).drives());
+        .and_then(|session| crate::checkpoint::effective_drives(root, &session, gate));
     match drives {
         Ok(crate::humans::Drives::Review) => {
             " --verdict <pass|block> (or --no-native for a decision that is not a review)"

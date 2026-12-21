@@ -1,0 +1,94 @@
+profile = "chough-testing/1"
+module = "cli"
+
+# GitHub #388: Chough works without SpecSync.
+
+[[case]]
+id = "TC-cli-gates-drive-nothing-without-specsync"
+title = "Without SpecSync, gates at plan and accept drive nothing by default and close as the human"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["FLOW-23", "LIFE-4"]
+requirements = ["REQ-cli-030"]
+paths = ["src/", "tests/without_specsync.rs"]
+environments = ["local-macos-arm64", "ci-linux"]
+artifacts = ["test-log"]
+expected = ["tests/without_specsync.rs::without_specsync_gates_at_plan_and_accept_drive_nothing_and_close_as_the_human passes"]
+
+[case.bind]
+adapter = "cargo-test"
+test_target = "without_specsync"
+test = "without_specsync_gates_at_plan_and_accept_drive_nothing_and_close_as_the_human"
+
+[[case]]
+id = "TC-cli-cases-without-specsync"
+title = "A case may link no requirement only without a SpecSync configuration"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["LIFE-4"]
+requirements = ["REQ-cli-009"]
+paths = ["src/", "tests/without_specsync.rs"]
+environments = ["local-macos-arm64", "ci-linux"]
+artifacts = ["test-log"]
+expected = ["tests/without_specsync.rs::a_case_links_no_requirement_only_without_specsync passes"]
+
+[case.bind]
+adapter = "cargo-test"
+test_target = "without_specsync"
+test = "a_case_links_no_requirement_only_without_specsync"
+
+[[case]]
+id = "TC-cli-manual-evidence-counts-without-a-native-change"
+title = "At test with no native change and no case, a passing evidence add counts as the test evidence"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["FLOW-15", "LIFE-4"]
+requirements = ["REQ-cli-038"]
+paths = ["src/", "tests/without_specsync.rs"]
+environments = ["local-macos-arm64", "ci-linux"]
+artifacts = ["test-log"]
+expected = ["tests/without_specsync.rs::a_passing_evidence_add_counts_at_test_without_a_native_change passes"]
+
+[case.bind]
+adapter = "cargo-test"
+test_target = "without_specsync"
+test = "a_passing_evidence_add_counts_at_test_without_a_native_change"
+
+[[case]]
+id = "TC-cli-run-lines-without-specsync"
+title = "Without SpecSync, next shows a Run line naming stage advance at plan, build and accept"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["LIFE-4"]
+requirements = ["REQ-cli-076"]
+paths = ["src/", "tests/without_specsync.rs"]
+environments = ["local-macos-arm64", "ci-linux"]
+artifacts = ["test-log"]
+expected = ["tests/without_specsync.rs::next_shows_a_run_line_at_plan_build_and_accept_without_specsync passes"]
+
+[case.bind]
+adapter = "cargo-test"
+test_target = "without_specsync"
+test = "next_shows_a_run_line_at_plan_build_and_accept_without_specsync"
+
+[[case]]
+id = "TC-cli-forward-move-replaces-the-agents-next-action"
+title = "A forward stage move replaces a next action the agent wrote, and a move back keeps it"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["LIFE-4"]
+requirements = ["REQ-cli-021"]
+paths = ["src/", "tests/without_specsync.rs"]
+environments = ["local-macos-arm64", "ci-linux"]
+artifacts = ["test-log"]
+expected = ["tests/without_specsync.rs::a_stage_move_replaces_a_next_action_the_agent_wrote passes"]
+
+[case.bind]
+adapter = "cargo-test"
+test_target = "without_specsync"
+test = "a_stage_move_replaces_a_next_action_the_agent_wrote"

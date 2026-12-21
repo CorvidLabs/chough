@@ -582,7 +582,9 @@ approve|review|none]` records a real gate still waiting for a person (REQ-cli-03
 `--holds` names the stage it holds: a main stage, release or a side stage, by default
 the current stage. `--drives` names the native step a human's decision at it runs: by
 default `approve` for a gate held at plan, `review` for one held at accept and `none`
-otherwise. A gate that was not already open appends one `gate-opened` Timeline entry
+otherwise. In a project without a SpecSync configuration, or in a session that records
+`--no-native-change`, every gate drives `none` by default, and a gate recorded as
+driving a native step closes as one that drives none (#388). A gate that was not already open appends one `gate-opened` Timeline entry
 with its `holds` and `drives`. `--drives approve` away from plan, or `--drives review`
 away from accept, without `--holds`, is refused as `refused:gate-holds-unstated`: name
 `--holds plan` or `--holds accept`, or `--holds <current stage>` to keep the gate where
@@ -739,7 +741,8 @@ Each refusal runs nothing, saves nothing, writes no entry and names its recovery
 | `refused:verdict-not-applicable` | `--verdict` is given for a gate that does not drive review | Leave `--verdict` out |
 | `refused:no-native-change` | The gate drives a native step and the session records no native change | `chough checkpoint --native-change <id>`, or `--no-native` |
 | `refused:human-identity-unknown` | `--decided-by` names no configured human, or two | Add them, or make the name unique, in the identity file the message names |
-| `refused:identity-file-invalid` | The identity file cannot be parsed, or a human has a blank `name` or `specsync_actor` | Fix the file the message names |
+| `refused:identity-file-invalid` | The identity file cannot be parsed, or a human has a blank `name` | Fix the file the message names |
+| `refused:specsync-actor-missing` | The close would run a native step as a person whose `[[human]]` has no `specsync_actor` | Add `specsync_actor` to their entry in the identity file the message names |
 | `refused:leak` | A value holds a local path, user or host name, email or credential | Remove it, or pass `--redact` |
 | `refused:control-character` | A value you gave holds a control character, named by its code point (#366) | Remove it; a line break is kept only where the field takes one |
 
@@ -761,7 +764,10 @@ specsync_actor = "<their SpecSync actor>"
 
 `name` is the display name the decision text and SpecSync's approval note show (the
 relay keeps the `--decided-by` text as given, for its audit trail), `aliases` is
-optional, and `specsync_actor` is the actor SpecSync records. At every gate close,
+optional, and `specsync_actor` is the actor SpecSync records. `specsync_actor` is
+needed only where a gate close runs a native step as that person; a project without
+SpecSync leaves it out, and a native step as a person without one is refused as
+`refused:specsync-actor-missing` before anything runs (#388). At every gate close,
 through `checkpoint --close-gate`, `gate record` or `change ship --close-gate`,
 whatever the gate drives and with or without `--no-native`, `--decided-by` must name
 exactly one configured human, by name or alias, ignoring case and surrounding space;
@@ -792,6 +798,10 @@ A cases file is `<module>.cases.toml`, or `<module>.<part>.cases.toml`. Its `mod
 field names the module, and `<part>` uses letters, digits, `-` and `_`. Case IDs stay
 unique across all files. Add a change's cases in a file named after it, for example
 `cli.no-conflicting-files.cases.toml`.
+A case's `requirements` lists SpecSync requirement IDs. In a project with a SpecSync
+configuration it names at least one; in a project without one it may be `[]`, and a
+passing `chough evidence add` then counts as the session's test evidence at the test
+stage when it references no case (#388).
 
 `chough bug merge <base> <ours> <theirs>` merges two edits of one bug into `ours`:
 - a front matter field only one side changed takes that change;

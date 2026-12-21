@@ -3679,7 +3679,8 @@ fn a_stage_move_prints_a_short_summary_and_its_full_report_under_json() {
     );
     let lines = text.lines().count();
     assert!((1..=10).contains(&lines), "{lines} lines:\n{text}");
-    for part in ["intent", "design", "SYNTHETIC sketch the design"] {
+    // The forward move replaces the next action written at intent (#388).
+    for part in ["intent", "design", "Next action: Continue design"] {
         assert!(text.contains(part), "{part:?} missing from\n{text}");
     }
     assert_eq!(stage(&fixture), "design");

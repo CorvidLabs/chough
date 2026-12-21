@@ -1,0 +1,40 @@
+profile = "chough-testing/1"
+module = "records"
+
+# GitHub #388: Chough works without SpecSync.
+
+[[case]]
+id = "TC-records-no-native-change-closes-a-scope-gate"
+title = "A scope gate opened before no-native-change closes with no native step"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["FLOW-23"]
+requirements = ["REQ-records-008"]
+paths = ["src/", "tests/without_specsync.rs"]
+environments = ["local-macos-arm64", "ci-linux"]
+artifacts = ["test-log"]
+expected = ["tests/without_specsync.rs::a_scope_gate_opened_before_no_native_change_closes_with_no_native_step passes"]
+
+[case.bind]
+adapter = "cargo-test"
+test_target = "without_specsync"
+test = "a_scope_gate_opened_before_no_native_change_closes_with_no_native_step"
+
+[[case]]
+id = "TC-records-specsync-actor-missing"
+title = "A native step as a person without specsync_actor is refused before anything runs"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["FLOW-23"]
+requirements = ["REQ-records-008"]
+paths = ["src/", "tests/without_specsync.rs"]
+environments = ["local-macos-arm64", "ci-linux"]
+artifacts = ["test-log"]
+expected = ["tests/without_specsync.rs::a_native_step_as_a_person_without_a_specsync_actor_is_refused passes"]
+
+[case.bind]
+adapter = "cargo-test"
+test_target = "without_specsync"
+test = "a_native_step_as_a_person_without_a_specsync_actor_is_refused"

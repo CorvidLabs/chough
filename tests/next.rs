@@ -2541,7 +2541,6 @@ fn status_gives_the_next_valid_action_whole() {
         "Check each SYNTHETIC part of the plan against the scope before moving on. ".repeat(9)
     );
     assert!(next_action.len() > 600);
-    fixture.ok(&["checkpoint", "--next-action", &next_action]);
     fixture.ok(&["stage", "advance", "--json"]);
     fixture.ok(&[
         "stage",
@@ -2551,7 +2550,11 @@ fn status_gives_the_next_valid_action_whole() {
         "SYNTHETIC: no visuals",
     ]);
     fixture.ok(&["stage", "advance", "--json"]);
-    let whole = format!("Continue build: {next_action}");
+    // A stage move replaces the next action (#388), so it is written at build.
+    fixture.ok(&["checkpoint", "--next-action", &next_action]);
+    let whole = format!(
+        "Continue build: {next_action} Implement within the approved plan, then advance to `test` (`chough stage advance`) and record test evidence there."
+    );
 
     let status: Value = serde_json::from_str(&text(&fixture, &["status"])).unwrap();
     assert_eq!(status["summary"]["stage"]["current"], "build", "{status:#}");
@@ -2564,7 +2567,9 @@ fn status_gives_the_next_valid_action_whole() {
 
     let next = fixture.ok(&["next", "--json"]);
     let shown = next["next_valid_action"]["action"].as_str().unwrap();
-    let command = " `chough stage advance`";
+    // The cut keeps every code span of the text it drops, in order: the agent's
+    // command, then the stage and command of the build guidance (#388).
+    let command = " `chough stage advance` `test` `chough stage advance`";
     assert!(
         shown.ends_with(&format!(" [cut]{command}")) && shown.len() <= 512 + command.len(),
         "{shown}"

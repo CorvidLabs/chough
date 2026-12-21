@@ -411,9 +411,14 @@ fn clear_awaiting_human_marks_gate_closed_entries_withdrawn() {
 /// to accept, where it drives review, without closing it. It stays listed, the Timeline
 /// gains one `gate-moved` entry and no `gate-closed`, and the advance out of intent is
 /// no longer refused by it (REQ-cli-030, REQ-history-002).
+#[cfg(unix)]
 #[test]
 fn move_gate_rehomes_an_open_gate_without_closing_it() {
     let fixture = Fixture::new();
+    // #506 re-homes a gate in a SpecSync project, where a gate at accept drives review
+    // by default; without SpecSync it drives none (#388).
+    fixture.stubs();
+    fixture.native("approved");
     fixture.init();
     let gate = "Implementation review by a human";
     fixture.ok(&["checkpoint", "--awaiting-human", gate]);
@@ -471,9 +476,14 @@ fn move_gate_rehomes_an_open_gate_without_closing_it() {
 /// TC-cli-gate-move-refusals: `--move-gate` for a gate that is not open, with a stage that
 /// is not one, or to where the gate already is, is refused with the session file
 /// byte-identical; it needs `--holds` and does not combine with the other gate flags.
+#[cfg(unix)]
 #[test]
 fn move_gate_refuses_what_it_cannot_move() {
     let fixture = Fixture::new();
+    // #506 re-homes a gate in a SpecSync project, where a gate at accept drives review
+    // by default; without SpecSync it drives none (#388).
+    fixture.stubs();
+    fixture.native("approved");
     fixture.init();
     fixture.ok(&[
         "checkpoint",
