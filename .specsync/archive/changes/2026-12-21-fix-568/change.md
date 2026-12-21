@@ -1,6 +1,6 @@
 ---
 id: fix-568
-state: verifying
+state: archived
 type: bug_fix
 base_commit: d91fef42e4c623357397e17b1e18dc2109731a17
 ---

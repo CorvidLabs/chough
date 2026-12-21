@@ -1,0 +1,22 @@
+{
+  "schema_version": 2,
+  "change_id": "fix-568",
+  "reviewer": "0xLeif",
+  "provenance": {
+    "schema_version": 1,
+    "provider": "github_actions_check",
+    "required_check": "SpecSync scoped review"
+  },
+  "verdict": "pass",
+  "implementation_commit": "ff8b49c9ac2d429af0d119ea0f11120bb42e91b3",
+  "contract_digest": "f2546a7f4c87c170c2211f80f63ebbfd7fbb38578d05c575c1085d17baee0c0d",
+  "execution_digest": "e0800ea0a1a102688c494fb7e128cb9ba85d4f891bdeea82190df726a9a8f16a",
+  "workspace_digest": "2f6566bee31d99d9d6b5f414c9ac17890c4db1f79374180cb2a8c8eb9dbcf062",
+  "timestamp": 1797891559,
+  "relayed_by": {
+    "decided_by": "0xLeif",
+    "words": "yes",
+    "where": "Claude Code session (hc t2gc), 2026-12-21, Leif's reply to the review request naming #568 (attest keygen refuses an existing key and a path inside a Git worktree, key seeds count as leaks, docs warning; list 396089d66b12, gate 1)",
+    "recorded_by": "claude-code-t2gc"
+  }
+}

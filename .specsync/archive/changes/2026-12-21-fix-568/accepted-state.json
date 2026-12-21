@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
-  "workflow_version": 2,
+  "workflow_version": 3,
   "workflow_origin_version": 2,
   "id": "fix-568",
   "slug": "fix-568",
   "title": "Fix 568",
   "description": "fix 568",
   "kind": "bug_fix",
-  "state": "verifying",
+  "state": "accepted",
   "canonical_applied": true,
   "base_commit": "d91fef42e4c623357397e17b1e18dc2109731a17",
   "created_at": 1797890260,
-  "updated_at": 1797890916,
+  "updated_at": 1797891585,
   "affected_specs": [
     "cli",
     "records"

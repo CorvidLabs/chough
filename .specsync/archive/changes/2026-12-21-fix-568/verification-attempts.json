@@ -1,0 +1,677 @@
+{
+  "schema_version": 1,
+  "attempts": [
+    {
+      "timestamp": 1797890895,
+      "commit": "d91fef42e4c623357397e17b1e18dc2109731a17",
+      "contract_digest": "f2546a7f4c87c170c2211f80f63ebbfd7fbb38578d05c575c1085d17baee0c0d",
+      "execution_digest": "e0800ea0a1a102688c494fb7e128cb9ba85d4f891bdeea82190df726a9a8f16a",
+      "workspace_digest": "938860292c19d72a80b20488f6f8a267ff3f249afdf6a55c3ac11cb1b418b155",
+      "passed": true,
+      "commands": [
+        {
+          "command": "specsync check --spec cli --spec records",
+          "success": true,
+          "exit_code": 0
+        }
+      ],
+      "requirement_ids": [
+        "REQ-cli-091",
+        "REQ-records-006"
+      ]
+    },
+    {
+      "timestamp": 1797890907,
+      "commit": "61f4b4ed402cb5909764e1843712c21cf360c5f0",
+      "contract_digest": "f2546a7f4c87c170c2211f80f63ebbfd7fbb38578d05c575c1085d17baee0c0d",
+      "execution_digest": "e0800ea0a1a102688c494fb7e128cb9ba85d4f891bdeea82190df726a9a8f16a",
+      "workspace_digest": "2f6566bee31d99d9d6b5f414c9ac17890c4db1f79374180cb2a8c8eb9dbcf062",
+      "passed": true,
+      "commands": [
+        {
+          "command": "specsync check --spec cli --spec records",
+          "success": true,
+          "exit_code": 0
+        }
+      ],
+      "requirement_ids": [
+        "REQ-cli-091",
+        "REQ-records-006"
+      ]
+    },
+    {
+      "timestamp": 1797890913,
+      "commit": "c44d4bf5beb6e7405abdd591607228a1605708f5",
+      "contract_digest": "f2546a7f4c87c170c2211f80f63ebbfd7fbb38578d05c575c1085d17baee0c0d",
+      "execution_digest": "e0800ea0a1a102688c494fb7e128cb9ba85d4f891bdeea82190df726a9a8f16a",
+      "workspace_digest": "2f6566bee31d99d9d6b5f414c9ac17890c4db1f79374180cb2a8c8eb9dbcf062",
+      "passed": true,
+      "commands": [
+        {
+          "command": "specsync check --spec cli --spec records",
+          "success": true,
+          "exit_code": 0
+        }
+      ],
+      "requirement_ids": [
+        "REQ-cli-091",
+        "REQ-records-006"
+      ]
+    },
+    {
+      "timestamp": 1797890913,
+      "commit": "ff8b49c9ac2d429af0d119ea0f11120bb42e91b3",
+      "contract_digest": "f2546a7f4c87c170c2211f80f63ebbfd7fbb38578d05c575c1085d17baee0c0d",
+      "execution_digest": "e0800ea0a1a102688c494fb7e128cb9ba85d4f891bdeea82190df726a9a8f16a",
+      "workspace_digest": "2f6566bee31d99d9d6b5f414c9ac17890c4db1f79374180cb2a8c8eb9dbcf062",
+      "acceptance_input_digest": "1844a4855c30ff1ae011265acaaf29408e77f866278631a849c3dfb48178efa7",
+      "acceptance_manifest": {
+        "schema_version": 1,
+        "entries": [
+          {
+            "path": ".chough/cases/cli.attest-key-guards.cases.toml",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "d55b2ff63295d62d839f00a651f2f3c392450dbc216f11167da1dc3023b2e352",
+            "entry_digest": "d9b00b7b1e8bd9eb57285aae14930e7f30141c38ac10b61a74e1647fd51adc92",
+            "owners": [
+              "@exact:delivery"
+            ]
+          },
+          {
+            "path": ".chough/cases/records.key-seed-leak.cases.toml",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "64746f1c4b63d9dec85248f2be97f2b340b0407e1f63edcb8cdd1b5b55381a9f",
+            "entry_digest": "bff322514c80925fc745f7602cbe12a91c172522c90c759983c01ad591fb944d",
+            "owners": [
+              "@exact:delivery"
+            ]
+          },
+          {
+            "path": "changelog.d/2026-12-21-fix-568.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "1ffeb9de50e347293b1a2feb2856c2a7934e930d7a6643a8eb6080bb6bc7418b",
+            "entry_digest": "7342e74852fd38cdcb0b62c3e5ec97204dd2180602fe5559302fdfa02fa5a123",
+            "owners": [
+              "@exact:delivery"
+            ]
+          },
+          {
+            "path": "docs/cli.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "826b935bd2c513de13332697a7062ae1e6f576f9155f48f0efdde5d795c5cc92",
+            "entry_digest": "ca13321bdfe24b79b431dfcf73fecb0819d2ac82eb38c7b9177ed157f0d63b9d",
+            "owners": [
+              "@exact:delivery"
+            ]
+          },
+          {
+            "path": "specs/cli/cli.3md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "b216829d39f9510664e7aaaca91ac523b426396f6534d6bc0027d590035c5c21",
+            "entry_digest": "c85079b728908bff821cadc9c0b5428c00917830b6cb11327c3e753ebc27c71e",
+            "owners": [
+              "cli"
+            ]
+          },
+          {
+            "path": "specs/cli/cli.spec.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "43426e67afa727630142dfd6d07ebd7954d8a0092fab5a3d081699c809f167c8",
+            "entry_digest": "c315a48d2d263a9dfac3adf0e8ec0dafaa60292777245402c0e3d10934a76431",
+            "owners": [
+              "cli"
+            ]
+          },
+          {
+            "path": "specs/cli/context.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "8b46f365bff777029f5fdd15c4e1acbd5e21bc59020c42f5d7c3401641235588",
+            "entry_digest": "bdaff9b6032ceb643b10c08714e9b812e9d8ff9fa18b6f3317999e0afb112f0d",
+            "owners": [
+              "cli"
+            ]
+          },
+          {
+            "path": "specs/cli/history/a-fork-pull-request-does-not-fail-the-label-job-a-symlinked-session-is-not-read-and-a-matching-stage-label-is-not.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "5bd091fd0a63178389b4fa834323812516c1462aee2eb7c6a2e3c4268623c6a7",
+            "entry_digest": "79c24a12df12f178418cedf5e4117eccc8154490e544484b2e34def33c3ec9b6",
+            "owners": [
+              "cli"
+            ]
+          },
+          {
+            "path": "specs/cli/history/align-the-chough-workflow-skill-with-drive-20-route-every-lifecycle-writer-through-chough-subcommands-and-mark-direct.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "632188c955b755db552e4673e2d9770af0247a0584e0cf97ab829b2dc5603818",
+            "entry_digest": "f71da1552651d939cceac93d409f5048588ae719d32082852978ebacd6bf4647",
+            "owners": [
+              "cli"
+            ]
+          },
+          {
+            "path": "specs/cli/history/an-open-session-sets-the-stage-label-when-archived-sessions-are-also-on-the-pull-request.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "ca0c4a8e25c2a353e0286e98ec6d11dd67246d05a395685e7f7f89f4c51f5416",
+            "entry_digest": "e116eff5c94df0cea9e6b958b495cdbdf3308a25ac50c431ee902750721c23df",
+            "owners": [
+              "cli"
+            ]
+          },
+          {
+            "path": "specs/cli/history/auth-gates-attest.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "eb83dc9aedb8f190aa02b3dc41af92efbb58ec1cf99cdcd84eca4409e1ba8e2f",
+            "entry_digest": "d98eb512c6be3f24af1eb51c8fdbd9bf90daf3ff44105114fd93950d6101d4a6",
+            "owners": [
+              "cli"
+            ]
+          },
+          {
+            "path": "specs/cli/history/bound-the-relayed-approvals-doctor-finding.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "aa18657ecc9f705078a70c207a9d90ce16125bda7ee519132e0884d1ffca981e",
+            "entry_digest": "7643d902420ea3535b7ece5a8ade8379b0448a5abca9c9d9b0523157d8ac8bcc",
+            "owners": [
+              "cli"
+            ]
+          },
+          {
+            "path": "specs/cli/history/chough-change-approve-relays-a-human-s-approval-of-a-change-definition-to-specsync-with-a-required-citation-req-cli-071.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "97666bc2d32406eebde22c1fc9ce5352af8e22ad9c8662344091e7cb08ec6774",
+            "entry_digest": "a89e66fa145b2c174285d14de826a0046aa2dc047a909eeca7a1aba2d2e681b5",
+            "owners": [
+              "cli"
+            ]
+          },
+          {
+            "path": "specs/cli/history/chough-doctor-surfaces-recorded-relayed-gate-approvals-as-an-advisory-audit-finding-so-a-reviewer-can-check-their.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "8706ad12d47df4c801873d7556e8169764e4030ca029c30055e468796e20848b",
+            "entry_digest": "4d5132b2ab11b097812568220908355184ad1614d903a020a5be310baf998f67",
+            "owners": [
+              "cli"
+            ]
+          },
+          {
+            "path": "specs/cli/history/chough-owned-bootstrap-paths-are-exempt-from-the-affected-paths-outside-check-in-chough-change-ready.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "a69713d4ab244059327ff33f2176abc3d803e8c023889d4f54ab5a37c4d246cc",
+            "entry_digest": "625c145144ddd53321ed986a5abe0b0841c27a1b2c17569a7744191ffc991f6b",
+            "owners": [
+              "cli"
+            ]
+          },
+          {
+            "path": "specs/cli/history/chough-s-own-output-teaches-the-lifecycle-stage-aware-run-lines-passthrough-stderr-next-lines-wrapper-naming-ready-fix.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "91d4329345c6dd608691aba0c93b42d521c25efbe6db46f8f11946f99675ba7c",
+            "entry_digest": "8822879537bd5e45dcba578fca5a09958183ea1587498cf452efd667973fb636",
+            "owners": [
+              "cli"
+            ]
+          },
+          {
+            "path": "specs/cli/history/chough-s-plan-stage-and-next-output-surfaces-the-fork-seam-question-and-the-exact-worker-report-command-so-an-agent.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "00fbb643ba811cead54ca1339c6a792c7a7b38ba0a17c7f68981f736e3eb4ab7",
+            "entry_digest": "fcc671f424e5cc90f19348ce608be9a13cb6b739f4aa4350c8f0c310b50cd2f8",
+            "owners": [
+              "cli"
+            ]
+          },
+          {
+            "path": "specs/cli/history/ci-check-process-gate.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "075b57cea2cad91bfe1dee4bdcbdaf7138bbdf1f7455a24003a0ff3b80ae8bf3",
+            "entry_digest": "dffaa60b28f4a147f41b0581fdd73237dab367e3566f085646d2cfdbfd22787a",
+            "owners": [
+              "cli"
+            ]
+          },
+          {
+            "path": "specs/cli/history/delta-requirement-id-resolution-accepts-specsync-s-canonical-heading-case-chough-s-added-and-modified-parses-only-added.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "e638fa278c70a0e0a07c1994f2f530ffd19f2297f4b89cd82f7a403b0bbad53d",
+            "entry_digest": "9d302a5557fdcdf641437f252320b2a8e333184a09e953c687e5b88f9ea6bb9f",
+            "owners": [
+              "cli"
+            ]
+          },
+          {
+            "path": "specs/cli/history/doctor-reports-advisory-findings-for-placeholder-session-objectives-and-ephemeral-tmp-evidence-paths.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "ce893f6e2ceada1b5beef921faa2308477d7a46eeb8fe679d498ee140db7381b",
+            "entry_digest": "c486b02eb4a7e9b903bdbeb744a4092c2720c38fb26d8eb512aad55e147137eb",
+            "owners": [
+              "cli"
+            ]
+          },
+          {
+            "path": "specs/cli/history/fix-219.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "093d3ae346414ea55b55a50942a14abf0a69f0ea0757959c5d66e9f514c948fd",
+            "entry_digest": "dcb99b4fd9a32ca83797984f4f39013b2e545f9d8e01a266fb031f11b39c3a06",
+            "owners": [
+              "cli"
+            ]
+          },
+          {
+            "path": "specs/cli/history/fix-397.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "5b30ccbbdef844c21e3bc9086f7bb5f89cb615d1a1b84a4268e89c7c48f3043d",
+            "entry_digest": "86adaa847b3edad9cd893116401fb7ed0b74a23641ecef4c065bc6f5b068fb41",
+            "owners": [
+              "cli"
+            ]
+          },
+          {
+            "path": "specs/cli/history/fix-411.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "f9fcc9c8e38310bb64ee76474ad74914526678ab9e19e7d1e82f02e1f9dd8902",
+            "entry_digest": "26f0a17114cc48f12c52df8aa5f501a9395f51095e22c2b84634d5217000f2d7",
+            "owners": [
+              "cli"
+            ]
+          },
+          {
+            "path": "specs/cli/history/fix-434.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "0e1032a246bc021e1a649db9febdaa8165f936cd649e900c02dba1e26e2d4d3c",
+            "entry_digest": "5a345563a0fa164779af1128ea61f0bfe129ccfb1a114753449215e1544fb33c",
+            "owners": [
+              "cli"
+            ]
+          },
+          {
+            "path": "specs/cli/history/fix-439.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "abd4df656014e833debca197c64b3880ea21e2bc1824d71f88062f289b3fb0e7",
+            "entry_digest": "797234ecf11f8beed05375da249dcd75fa92c9ba468f0dcd65addf04d026d07b",
+            "owners": [
+              "cli"
+            ]
+          },
+          {
+            "path": "specs/cli/history/fix-442-and-384.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "5dcb652d527e65f4c4942ab11624caf41c0a41588df58681cfc3c01584538e48",
+            "entry_digest": "643741ece2a807c7019988e7002e6442cc0785643a499bd41a141a10af122f6a",
+            "owners": [
+              "cli"
+            ]
+          },
+          {
+            "path": "specs/cli/history/fix-474.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "f7d8e87f7d0dcd01bc44a9074d258305f384f33f35a68a5d94ea348e2f1fcf1a",
+            "entry_digest": "15e94bc54c08323d28d342bd21c9cc849747fb1c20f99f7d60957102cf75af63",
+            "owners": [
+              "cli"
+            ]
+          },
+          {
+            "path": "specs/cli/history/fix-506.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "ad0c8e97ebdceee51f87718cf60fc111c2c3d82c4ff46726d9f8e8b1bca68133",
+            "entry_digest": "7d1cd6a7420463d6f6a642a22d8f096eef02d816f69afa829f0d870fa0369a47",
+            "owners": [
+              "cli"
+            ]
+          },
+          {
+            "path": "specs/cli/history/fix-524-labeler-no-session.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "cab167b8933adbfca76abc807697e391eb74c03378dee75af17276b6c4f034d3",
+            "entry_digest": "f9b95d034fa73f8da812109213aec8a2af07c74d909ac1c3f8b23eab10cc0d19",
+            "owners": [
+              "cli"
+            ]
+          },
+          {
+            "path": "specs/cli/history/fix-526.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "83ab9e796ddc1ee4ddb2114b8a9ec10da0c97914b2212653d66b166644e67082",
+            "entry_digest": "150ff5a60b2fa2fe065a81c26b5e811ebc90c693f53a7d7063ad181f707fc10f",
+            "owners": [
+              "cli"
+            ]
+          },
+          {
+            "path": "specs/cli/history/fix-528.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "1046a6c484f9bb04adeed0a6bc7d4a349a0c07679afffdbbf75949b7db5b560b",
+            "entry_digest": "4d3ae4594424c4422efe3f91957e7731b2b5e9d6aeadf1df6ac613e942719e45",
+            "owners": [
+              "cli"
+            ]
+          },
+          {
+            "path": "specs/cli/history/fix-529.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "84779574608755c047d81b4e1bd6471814da0a3bbd7af53f28fd6d67f13b181e",
+            "entry_digest": "66dd7a90221e0ecddbff0f5b6abd7c2a50ddf8bfcc71566fc30affe33bd12679",
+            "owners": [
+              "cli"
+            ]
+          },
+          {
+            "path": "specs/cli/history/fix-530-and-532.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "47c8aa00a98fbb5139c76872065475e386558f0f0c3727414914bd0211785986",
+            "entry_digest": "99c6ad94de7d58d313f5ff78af94d8456e35ed76678d1472c11b487522085acc",
+            "owners": [
+              "cli"
+            ]
+          },
+          {
+            "path": "specs/cli/history/fix-531.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "2f932f440e8af65175d0e9d2eaf8dc6806da8f4e5aedc8a31a4ea0158723f281",
+            "entry_digest": "790b29323d690e8349be62af12762b33368f77e71acfe238fc7d03c72fc1823a",
+            "owners": [
+              "cli"
+            ]
+          },
+          {
+            "path": "specs/cli/history/fix-539-archive-keeps-session-evidence-and-archives-itself-atomically.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "f51785c3630fd3d3cfefd9e1d5c5003246bdedb8ce23c1708d2cb1946be7732d",
+            "entry_digest": "92b3c449267c257e7b7bebd45d7aa79d5a6faa6f79573c2656351af9c153c1bf",
+            "owners": [
+              "cli"
+            ]
+          },
+          {
+            "path": "specs/cli/history/fix-543.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "ea400edf4a8657045da5f54a61bacaf0e59caf2908a6453cbacb1ebf10548f49",
+            "entry_digest": "b1973760025df566f4724fbac463335dd42911a9ed5a561e48c709f7f092307b",
+            "owners": [
+              "cli"
+            ]
+          },
+          {
+            "path": "specs/cli/history/fix-544-relayed-approval-decisions-read-as-passthrough-not-direct-approve.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "f7450f0db103b0b8848557db0bf97880ee07b527c72a8f05a42b15672d04db89",
+            "entry_digest": "082c2d986b3074e6a2a31bf69658eddb4e247c4c25a528bcd5c679fcc7762c54",
+            "owners": [
+              "cli"
+            ]
+          },
+          {
+            "path": "specs/cli/history/fix-561.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "d2930048f3ebe3aa16ea40f64ed3db99d163a1d7fffbea1aa13ac99aa7dcf867",
+            "entry_digest": "5878cede76894208fc9afff6b14f1312772ab2e0deced03dc7272a3c5953615b",
+            "owners": [
+              "cli"
+            ]
+          },
+          {
+            "path": "specs/cli/history/fix-568.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "cf9ab2db8ce7ee1c2f496f106bd3d65a510af85d2d1f57b8370122c733e9f416",
+            "entry_digest": "6fd03b5be4e7f34c881614c16bff7b90855aca983734658e0a7b34aed40fb7ac",
+            "owners": [
+              "cli"
+            ]
+          },
+          {
+            "path": "specs/cli/history/optional-github-template-labels-a-pull-request-with-the-seven-main-chough-stages.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "9844978e2d347d81a80568f48ec480f801c3c1a4ba7314535267697ced464bb9",
+            "entry_digest": "89e74a0d5459c1df34547e4c5d92263fd041d4e610ca595100e7cbfec84a6ad6",
+            "owners": [
+              "cli"
+            ]
+          },
+          {
+            "path": "specs/cli/history/scope-doctor-session-sweep-to-the-named-session.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "5339fc2fb16211f889ad8f6a904f861b728c9779f88bcc135c09f89e4900e36d",
+            "entry_digest": "c27a3a81f6fa25fef686f215f70c9833116a2cb7ebee1275757f09ea6961ee72",
+            "owners": [
+              "cli"
+            ]
+          },
+          {
+            "path": "specs/cli/history/specsync-6-4-0-change-ready-asks-the-approval-dry-run-and-spec-history-is-recorded-in-fragments.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "c4460cf634bd6efb4b367086d41ab1c9d53843c91478b26200850d6c45912248",
+            "entry_digest": "f74cadc9c763c6b131c904047e64afa7f11d94822089460e9cabc27565305d8e",
+            "owners": [
+              "cli"
+            ]
+          },
+          {
+            "path": "specs/cli/history/stage-advance-test-accept-refuses-when-the-session-holds-no-verification-evidence-for-the-changes-requirements.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "9127d5ce3608ddbb239fed39e66fc4d8fbc9a1a77c2f4790bf3edacd382b0241",
+            "entry_digest": "8f1b2835f77aed0b008ae932773989d5eef74d97251acf2229573ddbbbc48dcf",
+            "owners": [
+              "cli"
+            ]
+          },
+          {
+            "path": "specs/cli/history/surface-fork-seam-question-and-worker-report-command-on-ungated-plan-sessions.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "163896f29ab78cd309e192a0ad5b4f83a6fd9f5946eba015c15a7153f53cb63a",
+            "entry_digest": "f89e2eefb7feff45c2c7602960220c92dac2369433f04aa1fab87c0d6aab9604",
+            "owners": [
+              "cli"
+            ]
+          },
+          {
+            "path": "specs/cli/history/the-linux-test-container-runs-as-a-user-that-does-not-collide-with-the-leak-tests-example-username-so-the-verify-lane-s.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "8497415b5ce5920b13a7584eee1ea86f49742e7bdc98bdec515eaf3663fbfe55",
+            "entry_digest": "cf157f3c4a69b6f6bf854025c5e5def84c188a1a15a0b1d8f42d1aa33e96dbb7",
+            "owners": [
+              "cli"
+            ]
+          },
+          {
+            "path": "specs/cli/requirements.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "c1d34553fba88c424483fe20e28c4a37544ddf4e1e9a673984ef62a60688dba7",
+            "entry_digest": "9b204e6f2fd76e329284b32af113ef0b2d5d0ba876b0b282003b37a6576614d7",
+            "owners": [
+              "cli"
+            ]
+          },
+          {
+            "path": "specs/cli/tasks.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "06f3a8c0850c62325383f36e79273eb2fd9d355ce4d83a543f3c306c43294c3d",
+            "entry_digest": "8f5dc063d921267ddba11b030ed5d923c31baaedd8368d9816a654c8bf950e56",
+            "owners": [
+              "cli"
+            ]
+          },
+          {
+            "path": "specs/cli/testing.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "483933ab74792a113e55a1b3bf4ab1bc2e36578229a52a89c5dbee82d5375eec",
+            "entry_digest": "8ff2dbf45ad083bbcbd7ab754fb4bf49d644ee8baea9f02dc8dd4f4c313ce848",
+            "owners": [
+              "cli"
+            ]
+          },
+          {
+            "path": "specs/records/history/auth-gates-attest.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "eb83dc9aedb8f190aa02b3dc41af92efbb58ec1cf99cdcd84eca4409e1ba8e2f",
+            "entry_digest": "f866b70b6421da9a0c3385d667e26a2c2f64f003e0f1d7147b05c43ceb3816b4",
+            "owners": [
+              "records"
+            ]
+          },
+          {
+            "path": "specs/records/history/fix-434.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "0e1032a246bc021e1a649db9febdaa8165f936cd649e900c02dba1e26e2d4d3c",
+            "entry_digest": "5e6bea6781e6be5a23959e65710d589479b71c9402535f4d00fa51495d6d5b23",
+            "owners": [
+              "records"
+            ]
+          },
+          {
+            "path": "specs/records/history/fix-442-and-384.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "5dcb652d527e65f4c4942ab11624caf41c0a41588df58681cfc3c01584538e48",
+            "entry_digest": "7b3d676cb6a9ca81aeb9c1d7da8a3f00b4b58fd1becca784f80d1fdf89f75738",
+            "owners": [
+              "records"
+            ]
+          },
+          {
+            "path": "specs/records/history/fix-539-archive-keeps-session-evidence-and-archives-itself-atomically.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "f51785c3630fd3d3cfefd9e1d5c5003246bdedb8ce23c1708d2cb1946be7732d",
+            "entry_digest": "56439c71ac5a0772985a3709e81c2c47bfd5b7898aa8d1b27dcc3ab48d3ab7f2",
+            "owners": [
+              "records"
+            ]
+          },
+          {
+            "path": "specs/records/history/fix-568.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "cf9ab2db8ce7ee1c2f496f106bd3d65a510af85d2d1f57b8370122c733e9f416",
+            "entry_digest": "d2b8481b72c53626e505968e0a5f4dd7835b7d1a0f0bc7797e2a95509842c601",
+            "owners": [
+              "records"
+            ]
+          },
+          {
+            "path": "specs/records/history/leak-guard-repo-relative-paths-flagged-as-host-name-leaks.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "1e907103b5aea45e42a4eb734c627819c18f38cba0e103c7ba39839d47894ccf",
+            "entry_digest": "0751a6ea34ba641aae54993c35480c7fc7a1507ae0c44520190c4d8887216efc",
+            "owners": [
+              "records"
+            ]
+          },
+          {
+            "path": "specs/records/records.spec.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "e151328c975cf815f81955f69fbd62ee7e56cc88fb0297da9ba2b0ccb2e9669a",
+            "entry_digest": "0928903b2269dc60d943984af7a8a35f047bd70c286be0dd30a9b0ddcfd5fed0",
+            "owners": [
+              "records"
+            ]
+          },
+          {
+            "path": "specs/records/requirements.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "35913d77cfa257a6afbf94933b3629c07d91402e69934d332e1cced56c30de01",
+            "entry_digest": "a74f739e9999dee074fe0d8f2f506369a5775d6bb3cc7813088b383a04842bcc",
+            "owners": [
+              "records"
+            ]
+          },
+          {
+            "path": "src/attest.rs",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "f764bb172b8f498d90ce42f7b7f252fb8a6405ec323ee9bdb800fd7baca9d75d",
+            "entry_digest": "8f51390902a952f5a28ad864fdc8fdef85200ce24eb2ce24cb98957c9d75f2b3",
+            "owners": [
+              "cli"
+            ]
+          },
+          {
+            "path": "src/leaks.rs",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "6d2dfec0fdb2b053aec92d72f3c8346cec1ab0a6d5e7fcda7657a0f984fb5708",
+            "entry_digest": "84698be8655451cab33f9c8ab0d38a35164a5281170d56f97d872170a06c320a",
+            "owners": [
+              "records"
+            ]
+          },
+          {
+            "path": "tests/attest.rs",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "50a05cdfbd04b051cec082f2417be62ce061a6c9c3d5fba9b684f0a96bd701a9",
+            "entry_digest": "ab328d57fc61496823b15309377960c849b08a4fc4c9a2026c38c2eb65166f09",
+            "owners": [
+              "@exact:test"
+            ]
+          }
+        ]
+      },
+      "passed": true,
+      "commands": [
+        {
+          "command": "specsync check --spec cli --spec records",
+          "success": true,
+          "exit_code": 0
+        }
+      ],
+      "requirement_ids": [
+        "REQ-cli-091",
+        "REQ-records-006"
+      ]
+    }
+  ]
+}
