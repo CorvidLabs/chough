@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "workflow_version": 2,
+  "workflow_origin_version": 2,
+  "id": "authenticate-gate-decisions-with-attest-chain-and-require-signed-571",
+  "slug": "authenticate-gate-decisions-with-attest-chain-and-require-signed-571",
+  "title": "Authenticate gate decisions with --attest-chain and require_signed (#571)",
+  "description": "Authenticate gate decisions with --attest-chain and require_signed (#571)",
+  "kind": "feature",
+  "state": "accepted",
+  "canonical_applied": true,
+  "base_commit": "6109f19585580dba24c7545305a2761242772f59",
+  "created_at": 1797895186,
+  "updated_at": 1797896452,
+  "affected_specs": [
+    "cli",
+    "records"
+  ],
+  "affected_paths": [
+    "docs/cli.md",
+    "specs/cli/requirements.md",
+    "specs/records/requirements.md",
+    "src/attest.rs",
+    "src/checkpoint.rs",
+    "src/gates.rs",
+    "src/humans.rs",
+    "tests/humans.rs"
+  ],
+  "no_spec_change": true,
+  "no_spec_change_rationale": "REQ-cli-091, REQ-records-018, and docs/cli.md updated directly in branch for #571",
+  "acceptance_criteria": [
+    "gate record and checkpoint --close-gate accept --attest-chain verified against identity.toml pubkey, record authenticated provenance, and refuse unsigned closes when require_signed = true"
+  ],
+  "selected_artifacts": [
+    "context",
+    "requirements",
+    "plan",
+    "tasks",
+    "testing",
+    "docs",
+    "design"
+  ],
+  "dependencies": [],
+  "answers": {
+    "architecture_risk": "no",
+    "constraints": "none",
+    "public_contract": "no"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema_version": 2,
+  "change_id": "authenticate-gate-decisions-with-attest-chain-and-require-signed-571",
+  "reviewer": "0xLeif",
+  "provenance": {
+    "schema_version": 1,
+    "provider": "github_actions_check",
+    "required_check": "SpecSync scoped review"
+  },
+  "verdict": "pass",
+  "implementation_commit": "d78bbdedb70abb452d3e7b56f36f592b737c6afd",
+  "contract_digest": "efb87223957028bed18f10512ef078c5d28cab71d15022186381626ee9aee6e2",
+  "execution_digest": "898add239729eda60c2d068e21507ef0bc5f54be32fb002bcc83ea122eeeb6bf",
+  "workspace_digest": "7d751aa700e0047a57e57da0d6c7e015e6e186fbf38d674f759b9a9db37da535",
+  "timestamp": 1797896432
+}

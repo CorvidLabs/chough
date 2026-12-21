@@ -982,6 +982,11 @@ pub(super) struct CheckpointArgs {
     /// A request for changes at a review gate is a review: use `--verdict block`.
     #[arg(long, requires = "close_gate")]
     no_native: bool,
+    /// Path to a signed capability chain (`corvid-cap/v1` or `corvid-cap/v2`)
+    /// authenticating the human's decision offline against their configured `pubkey`
+    /// (REQ-records-018, #571).
+    #[arg(long, value_name = "PATH", requires = "close_gate")]
+    attest_chain: Option<PathBuf>,
     /// Run every check a gate close runs, write nothing and run no native step, and
     /// report the projected record size; a rehearsal of the close that refuses like the
     /// close would (fix-438).
@@ -1210,11 +1215,49 @@ pub(super) fn check_relay(
     // REQ-records-008: the decision names the display name the relay's decided-by
     // resolved to, while the relay keeps the typed value as its audit trail.
     let human = crate::humans::resolve(root, &relay.decided_by).map_err(RelayProblem::from)?;
-    let decision = decision_text(gate, &relay, None, &human.name);
+    let decision = decision_text(gate, &relay, None, &human.name, None);
     if decision.len() > stage::RELAY_TEXT_LIMIT {
         return Err(RelayProblem::TooLong(gate.into(), decision.len()));
     }
     Ok(Some((gate.into(), relay, decision)))
+}
+
+/// Verify an optional `--attest-chain` against `human.pubkey` and enforce
+/// `human.require_signed` before any native step runs or any file is written
+/// (REQ-records-018, #571).
+pub(super) fn verify_gate_attestation(
+    root: &Path,
+    human: &crate::humans::Human,
+    attest_chain: Option<&Path>,
+) -> Result<Option<crate::attest::VerifiedGateChain>> {
+    match attest_chain {
+        Some(chain_path) => {
+            let Some(pubkey) = human.pubkey.as_deref().filter(|k| !k.trim().is_empty()) else {
+                bail!(
+                    "refused:missing-pubkey: {} has no pubkey configured in the identity file, so --attest-chain cannot be verified and nothing was written.\nAdd `pubkey = \"<58-char Algorand address>\"` to their [[human]] in {} or $XDG_CONFIG_HOME/chough/identity.toml, then run the step again.",
+                    human.name,
+                    crate::humans::LOCAL_FILE
+                );
+            };
+            let verified = crate::attest::verify_gate_chain(root, chain_path, pubkey, "classical")
+                .map_err(|error| {
+                    anyhow::anyhow!(
+                        "refused:invalid-attestation: capability chain failed verification against {}'s configured pubkey ({error}); nothing ran or was written.",
+                        human.name
+                    )
+                })?;
+            Ok(Some(verified))
+        }
+        None => {
+            if human.require_signed {
+                bail!(
+                    "refused:signature-required: {} requires cryptographically authenticated gate decisions (`require_signed = true`), so an unsigned relayed close is refused and nothing ran or was written.\nPass `--attest-chain <path>` with a valid capability chain signed by their configured key.",
+                    human.name
+                );
+            }
+            Ok(None)
+        }
+    }
 }
 
 /// The decision a relayed gate close adds: who decided, their words, where, the
@@ -1224,9 +1267,14 @@ pub(super) fn decision_text(
     relay: &stage::RelayedBy,
     step: Option<&str>,
     display_name: &str,
+    attestation: Option<&crate::attest::VerifiedGateChain>,
 ) -> String {
+    let provenance = match attestation {
+        Some(verified) => verified.provenance_phrase(),
+        None => "a relayed claim, not authenticated".to_string(),
+    };
     let mut text = format!(
-        "{} decided \"{gate}\": \"{}\" ({}); recorded by {}; a relayed claim, not authenticated",
+        "{} decided \"{gate}\": \"{}\" ({}); recorded by {}; {provenance}",
         display_name, relay.words, relay.place, relay.recorded_by
     );
     if let Some(step) = step {
@@ -1238,13 +1286,23 @@ pub(super) fn decision_text(
 
 /// The sentence a gate-driven native approval's decision names the step by
 /// (REQ-cli-090, #544): the passthrough the gate close drove (REQ-cli-071), with the
-/// relayed-claim marker adjacent. It never reads as an agent running an approve
+/// provenance marker adjacent. It never reads as an agent running an approve
 /// command as the human — the form REQ-cli-090 forbids after #544; the mechanism is
 /// untouched.
-fn passthrough_approval(actor: &str, recorder: &str) -> String {
-    format!(
-        "native approval driven by the gate close as {actor} (relayed: human words quoted above, recorded by {recorder}; a relayed claim, not authenticated)"
-    )
+fn passthrough_approval(
+    actor: &str,
+    recorder: &str,
+    attestation: Option<&crate::attest::VerifiedGateChain>,
+) -> String {
+    match attestation {
+        Some(verified) => format!(
+            "native approval driven by the gate close as {actor} (human words quoted above, recorded by {recorder}; {})",
+            verified.provenance_phrase()
+        ),
+        None => format!(
+            "native approval driven by the gate close as {actor} (relayed: human words quoted above, recorded by {recorder}; a relayed claim, not authenticated)"
+        ),
+    }
 }
 
 /// Check the four relay values for leaks, or redact them under `--redact`, before
@@ -1301,6 +1359,7 @@ pub(super) fn native_step_for(
     relay: &stage::RelayedBy,
     verdict: Option<&str>,
     no_native: bool,
+    attestation: Option<&crate::attest::VerifiedGateChain>,
 ) -> Result<(
     Option<NativeStep>,
     Option<String>,
@@ -1376,6 +1435,7 @@ pub(super) fn native_step_for(
                     gate,
                     relay,
                     &crate::session_md::iso_time(crate::records::now()?),
+                    attestation,
                 ),
                 relay: relay.into(),
             }
@@ -1389,7 +1449,9 @@ pub(super) fn native_step_for(
     // close drove, never an agent running an approve command as the human; the review's
     // sentence keeps the step summary.
     let summary = match &step {
-        Step::Approve { .. } => passthrough_approval(&human.specsync_actor, &relay.recorded_by),
+        Step::Approve { .. } => {
+            passthrough_approval(&human.specsync_actor, &relay.recorded_by, attestation)
+        }
         Step::Review { .. } => step.summary(&change, &human),
     };
     Ok((
@@ -1405,7 +1467,11 @@ pub(super) fn native_step_for(
 
 /// Run a checked native step; on a SpecSync refusal pass its output and exit code
 /// through and end the process, so nothing is recorded (REQ-records-008).
-pub(super) fn run_native_step(root: &Path, native: &NativeStep) -> Result<serde_json::Value> {
+pub(super) fn run_native_step(
+    root: &Path,
+    native: &NativeStep,
+    attestation: Option<&crate::attest::VerifiedGateChain>,
+) -> Result<serde_json::Value> {
     use std::io::Write;
     let ran = crate::humans::run(root, &native.change, &native.human, &native.step)?;
     if ran.code != 0 {
@@ -1426,6 +1492,7 @@ pub(super) fn run_native_step(root: &Path, native: &NativeStep) -> Result<serde_
             crate::humans::Step::Approve { relay, .. } => passthrough_approval(
                 &native.human.specsync_actor,
                 &relay.recorded_by,
+                attestation,
             ),
             other => other.summary(&native.change, &native.human),
         },
@@ -1812,6 +1879,7 @@ impl CheckpointArgs {
             recorded_by,
             verdict,
             no_native,
+            attest_chain,
             dry_run,
             native_ran,
             native_command,
@@ -1843,6 +1911,7 @@ impl CheckpointArgs {
             && place.is_none()
             && recorded_by.is_none()
             && verdict.is_none()
+            && attest_chain.is_none()
             && native_ran.is_none()
             && native_command.is_none()
             && native_actor.is_none()
@@ -1944,8 +2013,13 @@ pub(super) fn checkpoint_command(root: &Path, args: CheckpointArgs) -> Result<()
     let mut native = None;
     let mut native_text = None;
     let mut native_report: Option<serde_json::Value> = None;
+    let mut attested: Option<crate::attest::VerifiedGateChain> = None;
+    let mut attested_human_name: Option<String> = None;
     if let Some((gate, relay, decision)) = relayed.as_mut() {
         guard_relay(relay)?;
+        let human = crate::humans::resolve(root, &relay.decided_by)?;
+        attested = verify_gate_attestation(root, &human, args.attest_chain.as_deref())?;
+        attested_human_name = Some(human.name.clone());
         let (next_native, next_native_text, next_native_human) = match &args.native_ran {
             Some(ran) => {
                 // REQ-history-010: the review `chough change ship` ran for this gate is
@@ -1960,7 +2034,6 @@ pub(super) fn checkpoint_command(root: &Path, args: CheckpointArgs) -> Result<()
                         "ran_by": "chough change ship",
                     }));
                 }
-                let human = crate::humans::resolve(root, &relay.decided_by)?;
                 (None, Some(ran.clone()), Some(human))
             }
             None => native_step_for(
@@ -1970,6 +2043,7 @@ pub(super) fn checkpoint_command(root: &Path, args: CheckpointArgs) -> Result<()
                 relay,
                 args.verdict.as_deref(),
                 args.no_native,
+                attested.as_ref(),
             )?,
         };
         native = next_native;
@@ -1990,7 +2064,13 @@ pub(super) fn checkpoint_command(root: &Path, args: CheckpointArgs) -> Result<()
             .as_ref()
             .map(|human| human.name.as_str())
             .unwrap_or(&relay.decided_by);
-        *decision = decision_text(gate, relay, native_text.as_deref(), display_name);
+        *decision = decision_text(
+            gate,
+            relay,
+            native_text.as_deref(),
+            display_name,
+            attested.as_ref(),
+        );
         if decision.len() > stage::RELAY_TEXT_LIMIT {
             bail!(
                 "refused:relay-too-long: the decision for gate \"{gate}\" would be {} bytes, over the {}-byte checkpoint text bound, so nothing ran or was saved.\nShorten --words or --where (keep the full text in a committed file and name it in --where), then run `chough checkpoint --close-gate \"{gate}\"` with the four values again.",
@@ -2297,7 +2377,7 @@ pub(super) fn checkpoint_command(root: &Path, args: CheckpointArgs) -> Result<()
                 // Every check the save makes, before the native step runs, so a refused
                 // save never follows a native write.
                 render_checkpoint(&session)?;
-                native_report = Some(run_native_step(root, native)?);
+                native_report = Some(run_native_step(root, native, attested.as_ref())?);
             }
             save_checkpoint(root, &mut session)?;
         }
@@ -2327,12 +2407,28 @@ pub(super) fn checkpoint_command(root: &Path, args: CheckpointArgs) -> Result<()
         // A close that ran nothing says why: the step `--no-native` skipped, or that
         // the gate drives none (F12b).
         let why = native_text.as_deref().unwrap_or(DRIVES_NONE);
-        output["relayed_decision"] = json!({
+        let provenance = match &attested {
+            Some(verified) => format!(
+                "{}: verified offline against {}'s configured pubkey",
+                verified.provenance_phrase(),
+                attested_human_name.as_deref().unwrap_or(&relay.decided_by)
+            ),
+            None => RELAY_PROVENANCE.to_string(),
+        };
+        let mut decision_json = json!({
             "gate": gate,
             "relayed_by": relay,
-            "provenance": RELAY_PROVENANCE,
+            "provenance": provenance,
             "native_step": native_report.clone().unwrap_or_else(|| json!({"ran": null, "why": why})),
         });
+        if let Some(verified) = &attested {
+            decision_json["attestation"] = json!({
+                "version": verified.version,
+                "chain_digest": verified.chain_digest,
+                "pq_verified": verified.pq_verified,
+            });
+        }
+        output["relayed_decision"] = decision_json;
     }
     if dry_run_close {
         // The close was checked, not run: nothing was written and no native step ran, so

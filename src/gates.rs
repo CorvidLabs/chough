@@ -11,7 +11,7 @@ use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
 use std::fs;
-use std::path::Path;
+use std::path::{Path, PathBuf};
 use std::process::Command;
 
 /// The bounds of one summary: a screen.
@@ -65,6 +65,11 @@ pub(super) struct RecordArgs {
     /// neither an approval nor a review.
     #[arg(long)]
     no_native: bool,
+    /// Path to a signed capability chain (`corvid-cap/v1` or `corvid-cap/v2`)
+    /// authenticating the human's decision offline against their configured `pubkey`
+    /// (REQ-records-018, #571).
+    #[arg(long, value_name = "PATH")]
+    attest_chain: Option<PathBuf>,
 }
 
 /// One listed gate.
@@ -1046,7 +1051,9 @@ fn record(root: &Path, args: RecordArgs) -> Result<()> {
     }
     // REQ-records-008: every reply names one configured human, whatever its gates
     // drive, before anything runs or is written.
-    crate::humans::resolve(root, args.decided_by.as_deref().unwrap_or_default())?;
+    let human = crate::humans::resolve(root, args.decided_by.as_deref().unwrap_or_default())?;
+    let attested =
+        crate::checkpoint::verify_gate_attestation(root, &human, args.attest_chain.as_deref())?;
     // REQ-cli-061: at most one named gate may drive a native step, and it runs first,
     // as the decided human, before any gate is closed.
     // #388: with no native change able to apply, every gate closes as one that drives
@@ -1128,6 +1135,7 @@ fn record(root: &Path, args: RecordArgs) -> Result<()> {
             &relay,
             verdict,
             args.no_native,
+            attested.as_ref(),
         )
         .map_err(|error| {
             let named: Vec<String> = checked
@@ -1162,6 +1170,7 @@ fn record(root: &Path, args: RecordArgs) -> Result<()> {
                 .as_ref()
                 .map(|human| human.name.as_str())
                 .unwrap_or(&relay.decided_by),
+            attested.as_ref(),
         );
         if decision.len() > crate::stage::RELAY_TEXT_LIMIT {
             bail!(
@@ -1204,6 +1213,10 @@ fn record(root: &Path, args: RecordArgs) -> Result<()> {
     // The dry runs held the checkpoint writer lock for the rest of this process; release
     // it so the real closes below take it again before they read and save (REQ-cli-040).
     crate::checkpoint::release_checkpoint_locks();
+    let resolved_chain = args
+        .attest_chain
+        .as_deref()
+        .map(|path| std::path::absolute(path).unwrap_or_else(|_| path.to_path_buf()));
     for (index, listed) in checked.iter().enumerate() {
         let mut command = close_command(
             root,
@@ -1219,6 +1232,7 @@ fn record(root: &Path, args: RecordArgs) -> Result<()> {
             false,
             args.no_native,
             args.verdict.as_deref(),
+            resolved_chain.as_deref(),
         );
         let output = records::run_owned(&mut command, None)?;
         if !output.status.success() {
@@ -1325,6 +1339,7 @@ fn close_command(
     dry_run: bool,
     no_native: bool,
     verdict: Option<&str>,
+    attest_chain: Option<&Path>,
 ) -> Command {
     let mut command = Command::new(chough);
     command.arg("--root").arg(root);
@@ -1340,6 +1355,9 @@ fn close_command(
         .args(["--recorded-by", recorded_by])
         .args(["--summary-digest", digest, "--list", list])
         .current_dir(root);
+    if let Some(chain) = attest_chain {
+        command.arg("--attest-chain").arg(chain);
+    }
     if dry_run {
         // fix-438: a dry run of the close adds its own flag, so the close checks every gate
         // the close checks but writes nothing and runs no native step.

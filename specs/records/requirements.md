@@ -246,11 +246,14 @@ A pending archive move is session state. A session whose archive move is pending
 
 ### REQ-records-018
 
-Optional cryptographic public key on configured human identities. Each human entry in `chough/identity.toml` (or `.chough/local/identity.toml`) SHALL accept an optional `pubkey` field holding a 58-character Algorand Ed25519 address. When present, Chough SHALL validate the address checksum and refuse malformed keys plainly; when absent, existing unauthenticated relayed-claim behavior (REQ-records-008) SHALL remain unchanged. Trace: FLOW-16, FLOW-23.
+Optional cryptographic public key and signed-gate enforcement on configured human identities. Each human entry in `chough/identity.toml` (or `.chough/local/identity.toml`) SHALL accept an optional `pubkey` field holding a 58-character Algorand Ed25519 address and an optional `require_signed` boolean (default `false`). When `pubkey` is present, Chough SHALL validate the address checksum and refuse malformed keys plainly. When `--attest-chain <path>` is passed to `chough checkpoint --close-gate` or `chough gate record`, Chough SHALL require `pubkey` (`refused:missing-pubkey` when absent), verify the capability chain offline against `pubkey` (`refused:invalid-attestation` on failure, writing nothing), and record the gate decision as cryptographically authenticated (`authenticated via <version> (chain <short-digest>)`). When `--attest-chain` is omitted and `require_signed = true`, Chough SHALL refuse before writing anything with `refused:signature-required`. When `require_signed` is omitted or `false` and `--attest-chain` is omitted, existing unauthenticated relayed-claim behavior (REQ-records-008) SHALL remain unchanged. Trace: FLOW-16, FLOW-23.
 
 #### Acceptance Criteria
 
 - A human identity entry with a valid 58-character Algorand `pubkey` loads and preserves the key.
 - A human identity entry with a malformed or bad-checksum `pubkey` is refused with a plain error naming the key problem.
-- Existing `identity.toml` files without `pubkey` continue to load identically.
+- Closing a gate with a valid `--attest-chain` signed by the human's configured `pubkey` succeeds and records `authenticated via <version> (chain <short-digest>)` instead of `a relayed claim, not authenticated`.
+- Closing a gate with an `--attest-chain` whose root issuer does not match `pubkey` or whose signature is tampered refuses with `refused:invalid-attestation` and writes nothing.
+- Closing a gate without `--attest-chain` for a human with `require_signed = true` refuses with `refused:signature-required` and writes nothing.
+- Existing `identity.toml` files without `pubkey` or `require_signed` continue to load and allow unsigned relayed closes identically.
 
