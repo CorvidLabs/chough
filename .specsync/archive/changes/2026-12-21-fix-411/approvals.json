@@ -44,6 +44,13 @@
       "approved_delta_bases": {
         "cli: REQUIREMENT REQ-cli-059": "b991f88a34408358ccc3f25e80247377e119872fa0e75e5b819f5704c6f499f5"
       }
+    },
+    {
+      "gate": "finalization",
+      "actor": "specsync:finalization",
+      "timestamp": 1797884661,
+      "digest": "bb40040f3451ecf2edb351840347e7c60ddab7ace696c57009db6b3ff7f3051d",
+      "note": "Same-PR finalization closing digest"
     }
   ],
   "reopenings": []
