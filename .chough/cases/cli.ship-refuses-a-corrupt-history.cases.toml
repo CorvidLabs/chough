@@ -6,7 +6,7 @@ module = "cli"
 
 [[case]]
 id = "TC-cli-ship-refuses-a-corrupt-history"
-title = "With a commit in the change's history holding a change both open and archived, change ship refuses as refused:corrupt-history naming the commit and the change, runs no SpecSync step and leaves the session unchanged"
+title = "With a commit in the change's history holding the shipping change itself both open and archived, change ship refuses as refused:corrupt-history naming the commit and the change, runs no SpecSync step and leaves the session unchanged"
 status = "active"
 track = "functional"
 method = "automated"

@@ -362,3 +362,55 @@ fn the_readme_names_every_template_and_says_chough_has_no_runtime_dependency() {
     assert!(readme.contains("separate Fledge plugin"));
     assert!(readme.contains("templates.toml"));
 }
+
+#[test]
+fn the_coordination_guide_covers_the_coordinator_worktrees_review_and_merge_and_is_linked() {
+    let guide = read("integrations/coordination.md");
+    assert!(guide.contains("optional"), "the guide says it is optional");
+    assert!(
+        guide.contains("no runtime dependency on hc, Herdr or Rune"),
+        "the guide says Chough has no runtime dependency on hc, Herdr or Rune"
+    );
+    for (host, _, _) in HOSTS {
+        assert!(
+            guide.contains(&format!("{host}/hc-template.md")),
+            "the guide names {host}'s template"
+        );
+    }
+    for topic in [
+        "## The coordinator",
+        "## One agent, one worktree",
+        "## The merge rule",
+        "chough session new",
+        "CHOUGH_SESSION",
+        "chough inbox add",
+        "chough inbox fold",
+        "chough gate list",
+        "chough change ready",
+        "chough change check",
+        "chough change ship",
+        "chough doctor --fix",
+        "chough bug merge",
+        "chough library merge",
+        "specsync merge-file",
+    ] {
+        assert!(guide.contains(topic), "the guide covers {topic}");
+    }
+    for line in guide.lines() {
+        for token in line.split(|c: char| c.is_whitespace() || "`'\"()".contains(c)) {
+            let local = token.starts_with('/')
+                || token.starts_with("~/")
+                || token.starts_with("$HOME")
+                || token.contains(":\\");
+            assert!(!local, "the guide holds a local path: {token}");
+        }
+    }
+    assert!(
+        read("integrations/README.md").contains("(coordination.md)"),
+        "integrations/README.md links the guide"
+    );
+    assert!(
+        read("docs/integrations.md").contains("(../integrations/coordination.md)"),
+        "docs/integrations.md links the guide"
+    );
+}

@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "workflow_version": 3,
+  "workflow_origin_version": 2,
+  "id": "fix-219",
+  "slug": "fix-219",
+  "title": "Fix 219",
+  "description": "fix 219",
+  "kind": "documentation",
+  "state": "accepted",
+  "canonical_applied": true,
+  "base_commit": "6136703abc1de18202a2ad0bac96492b815bb0b6",
+  "created_at": 1797880835,
+  "updated_at": 1797883846,
+  "affected_specs": [
+    "cli"
+  ],
+  "affected_paths": [
+    "integrations/coordination.md",
+    "integrations/README.md",
+    "docs/integrations.md",
+    "tests/integrations.rs",
+    "changelog.d/2026-12-21-fix-219.md",
+    ".chough/cases/cli.coordination-guide.cases.toml"
+  ],
+  "no_spec_change": false,
+  "no_spec_change_rationale": null,
+  "acceptance_criteria": [
+    "integrations/coordination.md exists and covers the coordinator role, the one worktree, branch and session per agent rule, the merge rule, chough inbox add reporting, and standalone review and merge commands that run without hc; it names each of the five hc templates and says Chough has no runtime dependency on hc, Herdr or Rune; integrations/README.md and docs/integrations.md link it; tests/integrations.rs fails without the guide or without any of those topics (red then green)"
+  ],
+  "selected_artifacts": [
+    "context",
+    "docs",
+    "design",
+    "tasks"
+  ],
+  "dependencies": [],
+  "answers": {
+    "architecture_risk": "no",
+    "constraints": "LIFE-24 (no runtime dependency on hc, Herdr or Rune); LIFE-26 (no local paths or names in committed files); AGENTS.md per-session rule (DRIVE-3, DRIVE-12) and the #387 rule against worktree-rewriting Git commands while another agent works there",
+    "public_contract": "no"
+  }
+}

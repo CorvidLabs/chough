@@ -1,0 +1,55 @@
+{
+  "approvals": [
+    {
+      "gate": "definition",
+      "actor": "claude-code-t2gc",
+      "timestamp": 1797880936,
+      "digest": "d4d83e5c606a9b99f4b2ec016a08dcd825ebd3ea3a5b7bae3ec2fa1f1b4aad2b",
+      "note": "Approved under Leif's task queue: \"Close #219 — integrations/coordination.md ... Write integrations/coordination.md: the concise multi-agent coordination guide (coordinator role, per-session worktree/merge rule, chough inbox add, standalone review/merge commands, and how it pairs with the 5 versioned hc-template.md files). Link it from integrations/README.md (and docs/integrations.md if appropriate), add/update any test\" (task message to Claude Code, hc t2gc, 2026-12-21). Covered scope: the guide, its links, its test, the REQ-cli-065 delta requiring it, a case file and a changelog fragment. Limits: no src/ or skill change; open one PR and do not merge; implementation acceptance stays with Leif. Recorded by claude-code (claude-opus-5-5, hc t2gc).",
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "fix-219",
+        "title": "Fix 219",
+        "description": "fix 219",
+        "kind": "documentation",
+        "affected_specs": [
+          "cli"
+        ],
+        "affected_paths": [
+          ".chough/cases/cli.coordination-guide.cases.toml",
+          "changelog.d/2026-12-21-fix-219.md",
+          "docs/integrations.md",
+          "integrations/README.md",
+          "integrations/coordination.md",
+          "tests/integrations.rs"
+        ],
+        "no_spec_change": false,
+        "no_spec_change_rationale": null,
+        "acceptance_criteria": [
+          "integrations/coordination.md exists and covers the coordinator role, the one worktree, branch and session per agent rule, the merge rule, chough inbox add reporting, and standalone review and merge commands that run without hc; it names each of the five hc templates and says Chough has no runtime dependency on hc, Herdr or Rune; integrations/README.md and docs/integrations.md link it; tests/integrations.rs fails without the guide or without any of those topics (red then green)"
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "no",
+          "constraints": "LIFE-24 (no runtime dependency on hc, Herdr or Rune); LIFE-26 (no local paths or names in committed files); AGENTS.md per-session rule (DRIVE-3, DRIVE-12) and the #387 rule against worktree-rewriting Git commands while another agent works there",
+          "public_contract": "no"
+        }
+      },
+      "approved_delta_digests": {
+        "cli": "4db86fe428b68f44d2baa221330b98f18f6ac41cd4337345424ebcf4765d7e4d"
+      },
+      "approved_delta_bases": {
+        "cli: REQUIREMENT REQ-cli-065": "a2b8ab4c82646696032c8a695ef6d4fa69b880afd5b1fce6dab493c86e753455"
+      }
+    },
+    {
+      "gate": "finalization",
+      "actor": "specsync:finalization",
+      "timestamp": 1797883846,
+      "digest": "7c31baad77700f3c030ac71a9c54676bc38262086d852f5123c8e7d32a2f9233",
+      "note": "Same-PR finalization closing digest"
+    }
+  ],
+  "reopenings": []
+}

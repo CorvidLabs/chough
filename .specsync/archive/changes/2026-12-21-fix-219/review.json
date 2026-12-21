@@ -1,0 +1,22 @@
+{
+  "schema_version": 2,
+  "change_id": "fix-219",
+  "reviewer": "0xLeif",
+  "provenance": {
+    "schema_version": 1,
+    "provider": "github_actions_check",
+    "required_check": "SpecSync scoped review"
+  },
+  "verdict": "pass",
+  "implementation_commit": "0fbe0d5a615a7f6ae68f04a916ad5057d2ee941b",
+  "contract_digest": "d4d83e5c606a9b99f4b2ec016a08dcd825ebd3ea3a5b7bae3ec2fa1f1b4aad2b",
+  "execution_digest": "01300220b4595898bbd9907799beac1810c6bdec338b2d0f9fb7aebd53769067",
+  "workspace_digest": "83f655372aa8abea4443a7280d66e9a1a40006e242d8bf8565743880acda10d1",
+  "timestamp": 1797883822,
+  "relayed_by": {
+    "decided_by": "0xLeif",
+    "words": "go ahead, keep going on #219 and #411.. make sure you are 95% confident",
+    "where": "Claude Code session (hc t2gc), 2026-12-21, Leif's reply to the review request for #219 and #411",
+    "recorded_by": "claude-code-t2gc"
+  }
+}
