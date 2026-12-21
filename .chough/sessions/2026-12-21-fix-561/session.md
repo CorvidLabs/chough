@@ -5,7 +5,7 @@ aliases: [fix-561]
 objective: "Mark the local hc template supported now that #220 qualified local agents; close #561"
 intent_scope: ""
 modules: []
-stage: accept
+stage: done
 stage_status: active
 iteration: 1
 callers: []
@@ -22,13 +22,9 @@ observations:
   - 2026-12-21-tc-cli-local-template-supported-82f267
 bugs: []
 blockers: []
-waiting_on_human:
-  - gate: Implementation review of fix-561
-    holds: accept
-    drives: review
-    opened: 2026-12-21T21:03:14Z
+waiting_on_human: []
 run_consents: []
-next: Read scoped intent and native status, then choose the next action within the authorized scope.
+next: Continue done
 ---
 # Mark the local hc template supported now that #220 qualified local agents; close #561
 
@@ -39,6 +35,8 @@ Mark the local hc template supported now that #220 qualified local agents; close
 ## Where it stands
 
 ## Decisions and why
+
+- 0xLeif decided "Implementation review of fix-561": "yes continue" (Claude Code session (hc t2gc), 2026-12-21, Leif's reply to the review request naming #561 (local hc template marked supported; list 2d54866d5f42, gate 1)); recorded by claude-code-t2gc; a relayed claim, not authenticated; ran specsync change review fix-561 as 0xLeif with verdict pass
 
 ## What was verified
 
@@ -79,4 +77,22 @@ Mark the local hc template supported now that #220 qualified local agents; close
   - revision: 742250018d1737e02c7f746aed4e95dc56e93b69
   - holds: accept
   - drives: review
+  - by: claude-code (hc t2gc)
+- 2026-12-21T21:15:55Z · gate-closed · accept → accept · Implementation review of fix-561 ^t-eaca70
+  - native_change: fix-561
+  - revision: 56fbcfaa3766d430e863503358ca1af1ee598705
+  - relayed_by:
+    - decided_by: 0xLeif
+    - words: yes continue
+    - where: Claude Code session (hc t2gc), 2026-12-21, Leif's reply to the review request naming #561 (local hc template marked supported; list 2d54866d5f42, gate 1)
+    - recorded_by: claude-code-t2gc
+    - summary_digest: 6e8577be32f2b6b2ebefe4dbe801ddaa901a446662d602f13107bf440770cf71
+    - list: 2d54866d5f42
+    - native: specsync change review fix-561
+    - actor: 0xLeif
+  - by: claude-code (hc t2gc)
+- 2026-12-21T21:15:57Z · advance · accept → done · native:archived ^t-64805c
+  - native_change: fix-561
+  - gate: native:archived
+  - revision: 56fbcfaa3766d430e863503358ca1af1ee598705
   - by: claude-code (hc t2gc)
