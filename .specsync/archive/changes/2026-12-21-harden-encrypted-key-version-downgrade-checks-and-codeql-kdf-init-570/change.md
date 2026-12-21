@@ -1,6 +1,6 @@
 ---
 id: harden-encrypted-key-version-downgrade-checks-and-codeql-kdf-init-570
-state: verifying
+state: archived
 type: bug_fix
 base_commit: 00ccefab9046874b2418ea9023aa916a980e578c
 ---

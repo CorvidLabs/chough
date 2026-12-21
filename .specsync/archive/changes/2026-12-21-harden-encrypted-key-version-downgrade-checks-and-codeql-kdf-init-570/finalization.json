@@ -1,0 +1,12 @@
+{
+  "schema_version": 2,
+  "change_id": "harden-encrypted-key-version-downgrade-checks-and-codeql-kdf-init-570",
+  "implementation_commit": "0f6798fdb3ae11ae19e57ab35f59db9f84cb3a86",
+  "implementation_tree": "6f352d6c4a38ddb30e2d5f4740def623e860186e",
+  "contract_digest": "dad7ebbdb32268a790aa8b4fdca53f7c2fa0af9bd498e8dfdd7daa9ae1d8595f",
+  "workspace_digest": "d35bbe51a68022810204a56fdc3b2882aa0b22574e1d2786fcfbdf4631bd6584",
+  "closing_digest": "d02d2897982a8b8a84711d7212f6b3308b5e47e25ac1b2844cacc063e7aef13e",
+  "review_digest": "9cab3e322372d62fd953f0d0e2faa14c6267803ad863a9195611ad198e540cd9",
+  "finalization_digest": "dea1abe0c382359b3e1bfe4d42282f9eea5504f4da3cb43d162155c34d32eb92",
+  "timestamp": 1797897361
+}

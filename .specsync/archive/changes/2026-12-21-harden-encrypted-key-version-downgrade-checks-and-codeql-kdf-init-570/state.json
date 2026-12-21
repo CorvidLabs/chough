@@ -7,11 +7,11 @@
   "title": "Harden encrypted key version/downgrade checks and CodeQL KDF init (#570)",
   "description": "Harden encrypted key version/downgrade checks and CodeQL KDF init (#570)",
   "kind": "bug_fix",
-  "state": "verifying",
+  "state": "archived",
   "canonical_applied": true,
   "base_commit": "00ccefab9046874b2418ea9023aa916a980e578c",
   "created_at": 1797897142,
-  "updated_at": 1797897333,
+  "updated_at": 1797897366,
   "affected_specs": [
     "cli"
   ],

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "reviews": [
+    {
+      "schema_version": 2,
+      "change_id": "harden-encrypted-key-version-downgrade-checks-and-codeql-kdf-init-570",
+      "reviewer": "0xLeif",
+      "provenance": {
+        "schema_version": 1,
+        "provider": "github_actions_check",
+        "required_check": "SpecSync scoped review"
+      },
+      "verdict": "pass",
+      "implementation_commit": "0f6798fdb3ae11ae19e57ab35f59db9f84cb3a86",
+      "contract_digest": "dad7ebbdb32268a790aa8b4fdca53f7c2fa0af9bd498e8dfdd7daa9ae1d8595f",
+      "execution_digest": "3e9330bfd7243ac1fbb258ec8e3712b778efb933c4ef5fe392d88b0824e11298",
+      "workspace_digest": "d35bbe51a68022810204a56fdc3b2882aa0b22574e1d2786fcfbdf4631bd6584",
+      "timestamp": 1797897341
+    }
+  ]
+}
