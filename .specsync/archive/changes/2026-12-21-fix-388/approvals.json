@@ -59,6 +59,13 @@
         "cli: REQUIREMENT REQ-cli-076": "91726912c83718332f4ac89fddcd55425de537733c79f20344686bc100ff7e7e",
         "records: REQUIREMENT REQ-records-008": "f7593555782cf5df21e5528c72bccdc6f1e6ba9860a9912e3e44ee586baa2c99"
       }
+    },
+    {
+      "gate": "finalization",
+      "actor": "specsync:finalization",
+      "timestamp": 1797891235,
+      "digest": "4786eab8f97236c783bc6ef3eedaf47fab0cd23b3bcefc7266bab4cd971c8aae",
+      "note": "Same-PR finalization closing digest"
     }
   ],
   "reopenings": []

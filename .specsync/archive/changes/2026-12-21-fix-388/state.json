@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
-  "workflow_version": 2,
+  "workflow_version": 3,
   "workflow_origin_version": 2,
   "id": "fix-388",
   "slug": "fix-388",
   "title": "Fix 388",
   "description": "fix 388",
   "kind": "bug_fix",
-  "state": "verifying",
+  "state": "archived",
   "canonical_applied": true,
   "base_commit": "b7c0f0231d66e1d76d9cb05edccfcf0edc3f2bfc",
   "created_at": 1797889663,
-  "updated_at": 1797890241,
+  "updated_at": 1797891247,
   "affected_specs": [
     "cli",
     "records"

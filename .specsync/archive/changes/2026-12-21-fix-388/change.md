@@ -1,6 +1,6 @@
 ---
 id: fix-388
-state: verifying
+state: archived
 type: bug_fix
 base_commit: b7c0f0231d66e1d76d9cb05edccfcf0edc3f2bfc
 ---
