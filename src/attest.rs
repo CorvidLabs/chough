@@ -1476,23 +1476,23 @@ fn str_array(val: Option<&Value>) -> Vec<String> {
 
 /// Result of offline capability-chain verification for an authenticated gate close (#571).
 #[derive(Clone, Debug, PartialEq, Eq)]
-pub(crate) struct VerifiedGateChain {
+pub(super) struct VerifiedGateChain {
     /// Highest capability version in the verified chain (`corvid-cap/v1` or `corvid-cap/v2`).
-    pub(crate) version: String,
+    pub(super) version: String,
     /// Full 64-hex-char SHA-256 chain digest (same commitment hash as `anchor-note`).
-    pub(crate) chain_digest: String,
+    pub(super) chain_digest: String,
     /// Whether every hop carried a valid ML-DSA-65 signature alongside Ed25519.
-    pub(crate) pq_verified: bool,
+    pub(super) pq_verified: bool,
 }
 
 impl VerifiedGateChain {
     /// Short 12-hex-char prefix of the chain digest for human-readable decision text.
-    pub(crate) fn short_digest(&self) -> &str {
+    pub(super) fn short_digest(&self) -> &str {
         &self.chain_digest[..self.chain_digest.len().min(12)]
     }
 
     /// Provenance phrase used in gate decision text and approval notes.
-    pub(crate) fn provenance_phrase(&self) -> String {
+    pub(super) fn provenance_phrase(&self) -> String {
         format!(
             "authenticated via {} (chain {})",
             self.version,
@@ -1505,7 +1505,7 @@ impl VerifiedGateChain {
 /// `trusted_human_pubkey` (checking root issuer, signatures, expiry, delegation scope,
 /// and `.chough/trust/revocations.json`) and return its version and chain digest (#571).
 /// Accepts either a JSON array `[root, ..., leaf]` or a single root token JSON object.
-pub(crate) fn verify_gate_chain(
+pub(super) fn verify_gate_chain(
     root: &Path,
     chain_path: &Path,
     trusted_human_pubkey: &str,
