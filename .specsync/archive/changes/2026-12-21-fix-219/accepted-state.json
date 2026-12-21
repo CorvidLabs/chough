@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
-  "workflow_version": 2,
+  "workflow_version": 3,
   "workflow_origin_version": 2,
   "id": "fix-219",
   "slug": "fix-219",
   "title": "Fix 219",
   "description": "fix 219",
   "kind": "documentation",
-  "state": "verifying",
+  "state": "accepted",
   "canonical_applied": true,
   "base_commit": "6136703abc1de18202a2ad0bac96492b815bb0b6",
   "created_at": 1797880835,
-  "updated_at": 1797882494,
+  "updated_at": 1797883846,
   "affected_specs": [
     "cli"
   ],
