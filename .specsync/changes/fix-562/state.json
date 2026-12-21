@@ -7,10 +7,11 @@
   "title": "Fix 562",
   "description": "fix 562",
   "kind": "bug_fix",
-  "state": "approved",
+  "state": "verifying",
+  "canonical_applied": true,
   "base_commit": "0af4a3558677be97c447b514f617cdf0820b3564",
   "created_at": 1797884206,
-  "updated_at": 1797884237,
+  "updated_at": 1797884880,
   "affected_specs": [],
   "affected_paths": [
     "tests/output_safety.rs",
