@@ -2246,9 +2246,12 @@ fn git(fixture: &Fixture, args: &[&str]) -> std::process::Output {
 
 /// REQ-history-012, REQ-history-006 (#381), TC-history-the-archive-finish-keeps-what-the-story-does-not-hold:
 /// a branch adds an evidence entry and an inbox entry to a session that main closes and
-/// archives; the merge keeps main's deletion of `session.md`. `doctor --fix` then removes
-/// the folder's other files but keeps both entries, byte for byte, and its
-/// `unfinished_archive` finding is `skipped`, naming each and the way out by hand.
+/// archives. Main's archive moved `session.md` into the archive folder with its bytes
+/// unchanged at HEAD, so git's rename detection follows the move: the branch's edit to
+/// `session.md` lands on the archived copy and the merge is clean, leaving the session
+/// folder with only the branch's two entries. `doctor --fix` then removes the folder's
+/// other files but keeps both entries, byte for byte, and its `unfinished_archive` finding
+/// is `skipped`, naming each and the way out by hand.
 #[cfg(unix)]
 #[test]
 fn the_archive_finish_keeps_what_the_story_does_not_hold() {
@@ -2279,14 +2282,19 @@ fn the_archive_finish_keeps_what_the_story_does_not_hold() {
     let _ = fixture.run(&["doctor", "--fix"]);
     fixture.commit("its archive finished");
     assert!(!fixture.exists(&format!(".chough/sessions/{id}")));
+    // Main's archive moved `session.md` into the archive folder with its bytes unchanged
+    // at HEAD, so git's rename detection follows the move: the branch's edit lands on
+    // the archived copy and the merge is clean. The session folder comes back with only
+    // the branch's two entries — `session.md` is not restored to it.
     let merged = git(&fixture, &["merge", "--no-edit", "late"]);
-    assert!(!merged.status.success(), "the merge had no conflict");
-    let session = format!(".chough/sessions/{id}/session.md");
-    assert!(git(&fixture, &["rm", "-q", &session]).status.success());
     assert!(
-        git(&fixture, &["commit", "-q", "--no-edit"])
-            .status
-            .success()
+        merged.status.success(),
+        "the merge conflicted: {}",
+        String::from_utf8_lossy(&merged.stderr)
+    );
+    assert!(
+        !fixture.exists(&format!(".chough/sessions/{id}/session.md")),
+        "the merge restored session.md to the session folder"
     );
     let entry = format!(".chough/sessions/{id}/evidence/{late}.md");
     let inbox = format!(".chough/sessions/{id}/agent/inbox/{note}.md");
@@ -3535,9 +3543,10 @@ fn session_new_warns_and_reports_previous_when_flipping_active_pointer() {
 
 /// REQ-history-006, REQ-history-012 (#488): `chough session close` ingests valid
 /// top-level `evidence/*.md` entries into `## Receipts` and `What was verified` even when
-/// `session.md` does not reference them, moves `.jpeg` screenshots beside the story, and
-/// preserves + reports any unheld files under `evidence/` (such as non-`.md` artifacts or
-/// nested files) instead of silently deleting them.
+/// `session.md` does not reference them, carries `.jpeg` screenshots beside their entries
+/// under the moved archive folder (the directory form supersedes the beside-the-story
+/// placement), and preserves + reports any unheld files under `evidence/` (such as non-`.md`
+/// artifacts or nested files) instead of silently deleting them.
 #[test]
 fn session_close_preserves_unheld_evidence_and_ingests_unreferenced_entries() {
     let fixture = Fixture::new();
@@ -3612,8 +3621,10 @@ observed: 2026-12-10T06:16:55Z\n\
         "held committed evidence entry should be removed after archiving"
     );
 
-    // The .jpeg screenshot was moved beside the story, not silently deleted.
-    let archived_jpeg = format!(".chough/archive/sessions/{id}/{unref_id}.jpeg");
+    // The .jpeg screenshot stays beside its entry under the moved folder (the reconciled
+    // REQ-history-017 supersedes the beside-the-story placement for the directory form),
+    // never beside the story and never silently deleted.
+    let archived_jpeg = format!(".chough/archive/sessions/{id}/evidence/{unref_id}.jpeg");
     assert_eq!(
         std::fs::read(fixture.root().join(&archived_jpeg)).unwrap_or_default(),
         jpeg_bytes,
@@ -3636,22 +3647,52 @@ observed: 2026-12-10T06:16:55Z\n\
         kept.contains(&nested_path.as_str()),
         "expected {nested_path} in kept, got {kept:?}"
     );
-    assert_eq!(fixture.read(&extra_path), extra_body);
-    assert_eq!(fixture.read(&nested_path), nested_body);
+    // The unheld files were carried to the archive folder, byte-identical, at their
+    // relative paths under it.
+    assert_eq!(
+        fixture.read(&format!(
+            ".chough/archive/sessions/{id}/evidence/extra-report.txt"
+        )),
+        extra_body
+    );
+    assert_eq!(
+        fixture.read(&format!(
+            ".chough/archive/sessions/{id}/evidence/nested/note.md"
+        )),
+        nested_body
+    );
 
-    // Committing the close and running `doctor --fix` also keeps both unheld files.
+    // The close moved every committed file and ingested the held entry, so the session
+    // folder is gone and `doctor --fix` has no unfinished archive to keep; the unheld
+    // files rest byte-identical under the archive folder, and a later commit and doctor
+    // run leave them there.
     fixture.commit("archive session");
+    assert!(
+        !fixture.exists(&format!(".chough/sessions/{id}")),
+        "the session folder survived the close"
+    );
     let output = fixture.run(&["doctor", "--fix"]);
     let report: Value = serde_json::from_slice(&output.stdout).unwrap();
-    let finding = report["findings"]
-        .as_array()
-        .unwrap()
-        .iter()
-        .find(|finding| finding["kind"] == "unfinished_archive")
-        .unwrap_or_else(|| panic!("{report:#}"));
-    assert_eq!(finding["status"], "skipped", "{report:#}");
-    assert_eq!(fixture.read(&extra_path), extra_body);
-    assert_eq!(fixture.read(&nested_path), nested_body);
+    assert!(
+        report["findings"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .all(|finding| finding["kind"] != "unfinished_archive"),
+        "doctor --fix found an unfinished archive: {report:#}"
+    );
+    assert_eq!(
+        fixture.read(&format!(
+            ".chough/archive/sessions/{id}/evidence/extra-report.txt"
+        )),
+        extra_body
+    );
+    assert_eq!(
+        fixture.read(&format!(
+            ".chough/archive/sessions/{id}/evidence/nested/note.md"
+        )),
+        nested_body
+    );
 }
 
 /// REQ-cli-037 (CorvidLabs/jackdaw#368): on a non-default git branch with no local
@@ -3774,4 +3815,189 @@ fn default_branch_with_two_open_sessions_still_refuses_without_a_pointer() {
             fixture.commit("open session beta on main");
         }
     }
+}
+
+/// REQ-history-017 (chough #539 C1, reconciled), TC-cli-archive-keeps-evidence: archiving
+/// a session whose directory holds files beyond `session.md` ingests the held evidence
+/// entries into the flat story and carries the rest of the directory to
+/// `.chough/archive/sessions/<id>/` byte-for-byte — `evidence/` included — so no record is
+/// silently deleted, and the flat story is still written beside it for every reader.
+#[cfg(unix)]
+#[test]
+fn an_archive_of_a_session_with_evidence_keeps_every_file_under_archive_sessions_id() {
+    let fixture = Fixture::new();
+    fixture.stubs();
+    fixture.init();
+    fixture.commit("start");
+    let id = fixture.active_id();
+    let entry = evidence_entry(&fixture, "SYNTHETIC check the archive must carry");
+    let nested = format!(".chough/sessions/{id}/evidence/nested/note.md");
+    fixture.write(&nested, "SYNTHETIC nested evidence note\n");
+    let extra = format!(".chough/sessions/{id}/notes.md");
+    fixture.write(&extra, "SYNTHETIC a note beyond session.md\n");
+    fixture.commit("a session with evidence beyond session.md");
+    let before = snapshot(&fixture);
+
+    fixture.ok(&[
+        "session",
+        "close",
+        &id,
+        "--reason",
+        "SYNTHETIC work landed elsewhere",
+    ]);
+
+    // Every file that was under the session directory is now under the archive
+    // directory, byte for byte, except the held evidence entry: that one was ingested
+    // into the story's receipts and its file removed, so its record lives on in the
+    // story rather than being deleted.
+    let archived = format!(".chough/archive/sessions/{id}");
+    let folder = format!(".chough/sessions/{id}/");
+    let entry_file = format!(".chough/sessions/{id}/evidence/{entry}.md");
+    let mut carried = 0;
+    for (path, bytes) in &before {
+        let Some(relative) = path.strip_prefix(&folder) else {
+            continue;
+        };
+        if *path == entry_file {
+            assert!(
+                !fixture.exists(path),
+                "the ingested entry {path} was not removed"
+            );
+            continue;
+        }
+        let to = format!("{archived}/{relative}");
+        assert_eq!(
+            std::fs::read(fixture.root().join(&to)).ok().as_ref(),
+            Some(bytes),
+            "{path} was not carried byte-for-byte to {to}"
+        );
+        carried += 1;
+    }
+    assert!(
+        carried >= 3,
+        "only {carried} files were checked: {before:#?}"
+    );
+    // The session directory itself is gone: the move left nothing behind to delete.
+    assert!(
+        !fixture.exists(&format!(".chough/sessions/{id}")),
+        "the session folder survived the archive move"
+    );
+    // The flat story is still written, as every reader of an archived session expects.
+    let story = fixture.read(&format!(".chough/archive/sessions/{id}.md"));
+    assert!(
+        story.contains(&format!("^{entry}")),
+        "the story holds no receipt for the carried entry:\n{story}"
+    );
+}
+
+/// REQ-history-017 (chough #539 C2.1), TC-cli-archive-self-recording: the archive step
+/// records itself — chough's own single commit staging exactly the move, never an
+/// unrelated dirty file — so a later third-party auto-commit can only observe a
+/// completed, self-recorded move; where committing is not possible, a pending marker
+/// under `.chough/archive/` names the move instead.
+#[cfg(unix)]
+#[test]
+fn the_archive_step_records_itself_in_its_own_commit_or_pending_marker() {
+    // In a repository, chough makes its own commit holding exactly the move.
+    let fixture = Fixture::new();
+    fixture.stubs();
+    fixture.init();
+    fixture.commit("start");
+    let id = fixture.active_id();
+    let entry = evidence_entry(&fixture, "SYNTHETIC check the archive commits itself");
+    fixture.commit("a session with one entry");
+    let story = format!(".chough/archive/sessions/{id}.md");
+    let session_file = format!(".chough/sessions/{id}/session.md");
+    let entry_file = format!(".chough/sessions/{id}/evidence/{entry}.md");
+    fixture.ok(&[
+        "session",
+        "close",
+        &id,
+        "--reason",
+        "SYNTHETIC done elsewhere",
+    ]);
+
+    let changed = git(
+        &fixture,
+        &["show", "--name-only", "--no-renames", "--format=", "HEAD"],
+    );
+    assert!(changed.status.success());
+    let mut paths: Vec<String> = String::from_utf8_lossy(&changed.stdout)
+        .lines()
+        .filter(|line| !line.is_empty())
+        .map(str::to_string)
+        .collect();
+    paths.sort();
+    // The commit holds exactly the move: the story, `session.md` from the session folder
+    // to the archive folder, and the ingested entry — its file removed, so its old path
+    // is staged as a deletion and no archive-side copy exists.
+    let mut expected = vec![
+        story.clone(),
+        session_file.clone(),
+        entry_file.clone(),
+        format!(".chough/archive/sessions/{id}/session.md"),
+    ];
+    expected.sort();
+    assert_eq!(
+        paths, expected,
+        "chough's commit does not hold exactly the move"
+    );
+
+    // An unrelated auto-commit after it records no chough-record deletions.
+    fixture.write("unrelated.txt", "SYNTHETIC unrelated work\n");
+    fixture.git(&["add", "--", "unrelated.txt"]);
+    fixture.git(&["commit", "-q", "-m", "an unrelated auto-commit"]);
+    let auto = git(
+        &fixture,
+        &["show", "--name-only", "--no-renames", "--format=", "HEAD"],
+    );
+    let auto_paths: Vec<String> = String::from_utf8_lossy(&auto.stdout)
+        .lines()
+        .filter(|line| !line.is_empty())
+        .map(str::to_string)
+        .collect();
+    assert_eq!(
+        auto_paths,
+        vec!["unrelated.txt".to_string()],
+        "{auto_paths:?}"
+    );
+
+    // Where committing is not possible — an index holding other staged changes — the
+    // step writes a pending marker naming the move, and the move itself still happened.
+    let bare = Fixture::new();
+    bare.stubs();
+    bare.init();
+    bare.commit("start");
+    let bare_id = bare.active_id();
+    let bare_note = format!(".chough/sessions/{bare_id}/notes.md");
+    bare.write(&bare_note, "SYNTHETIC a note beyond session.md\n");
+    bare.commit("a session with a note");
+    bare.write("unrelated.txt", "SYNTHETIC unrelated staged work\n");
+    bare.git(&["add", "--", "unrelated.txt"]);
+    bare.ok(&[
+        "session",
+        "close",
+        &bare_id,
+        "--reason",
+        "SYNTHETIC index holds other changes",
+    ]);
+    let marker = format!(".chough/archive/pending-archive-{bare_id}");
+    assert!(
+        bare.exists(&marker),
+        "the archive step wrote no pending marker: {:?}",
+        std::fs::read_dir(bare.root().join(".chough/archive"))
+    );
+    let text = bare.read(&marker);
+    assert!(
+        text.contains(&bare_note),
+        "the marker does not name the move's old path: {text}"
+    );
+    assert!(
+        text.contains(&format!(".chough/archive/sessions/{bare_id}/notes.md")),
+        "the marker does not name the move's new path: {text}"
+    );
+    assert!(
+        bare.exists(&format!(".chough/archive/sessions/{bare_id}/notes.md")),
+        "the pending move left the note behind"
+    );
 }

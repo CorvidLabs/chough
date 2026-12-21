@@ -1,0 +1,52 @@
+{
+  "approvals": [
+    {
+      "gate": "definition",
+      "actor": "leif",
+      "timestamp": 1797826333,
+      "digest": "494b9e9c57d9d3ae44454ea13917c9f910551c15350ec67f55ba51018ddab173",
+      "note": null,
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "coverage-for-the-fifteenth-delta-consequence-pin-in-tests-records-rs",
+        "title": "Coverage for the fifteenth delta-consequence pin in tests-records-rs",
+        "description": "coverage for the fifteenth delta-consequence pin in tests-records-rs",
+        "kind": "bug_fix",
+        "affected_specs": [
+          "records"
+        ],
+        "affected_paths": [
+          "tests/records.rs"
+        ],
+        "no_spec_change": true,
+        "no_spec_change_rationale": "The small_key screenshot pin rides the adopted fix-539 reconciliation (proposal (a)); a no-spec-change coverage change so the CI audit's meaningful-paths gate covers tests/records.rs on this PR branch. Scope approval = Leif's 'Pass + ship' + delegated merge authority (20:58:26 MT via t1x6), recorded as a relayed claim.",
+        "acceptance_criteria": [
+          "The small_key screenshot pin in tests/records.rs matches the adopted fix-539 reconciliation on this branch; no product or spec text changes ride this coverage change."
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "no",
+          "constraints": "none",
+          "public_contract": "no"
+        }
+      },
+      "approved_delta_digests": {},
+      "approved_delta_bases": {},
+      "relayed_by": {
+        "decided_by": "leif",
+        "words": "Pass + ship",
+        "where": "pi chat (t1x6 batched interview), 19:58:12 MT + merge delegation 20:58:26 MT, toolResult 2026-12-21T03:58:26.274Z, relayed via t1x6 hc message",
+        "recorded_by": "GLM-5.3-Flash-oQ4e-mtp (hc t27g orchestrator; a relayed claim, not authenticated)"
+      }
+    },
+    {
+      "gate": "finalization",
+      "actor": "specsync:finalization",
+      "timestamp": 1797826366,
+      "digest": "bb178acdc5b43378708f4ee735f0b6590e19f450eca6f41b6ff85dd0d9c055a6",
+      "note": "Same-PR finalization closing digest"
+    }
+  ],
+  "reopenings": []
+}
