@@ -76,6 +76,25 @@
         "REQ-cli-050",
         "REQ-records-008"
       ]
+    },
+    {
+      "timestamp": 1797886383,
+      "commit": "e34cd564e468d397fc082097ed87e126b596b84d",
+      "contract_digest": "750c628a320db764dba1542aacd5cb169153c0c6e2ce9d5e73a2f612e6107494",
+      "execution_digest": "bf7452ef2d1f2e42f24a9f19b0d1a7ec53da60f5b2644d231d874384fd1ff90a",
+      "workspace_digest": "e4c604d54954401ba896b984d719878cc0bebc0007a6ef54152aa25978fddd80",
+      "passed": true,
+      "commands": [
+        {
+          "command": "specsync check --spec cli --spec records",
+          "success": true,
+          "exit_code": 0
+        }
+      ],
+      "requirement_ids": [
+        "REQ-cli-050",
+        "REQ-records-008"
+      ]
     }
   ]
 }
