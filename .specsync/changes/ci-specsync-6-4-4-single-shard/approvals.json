@@ -1,0 +1,52 @@
+{
+  "approvals": [
+    {
+      "gate": "definition",
+      "actor": "0xLeif",
+      "timestamp": 1797877760,
+      "digest": "aab422b0c5f07259170f10b9a3b9aa35d990a7468dd18b06c184175cc25db942",
+      "note": "relayed=pi chat; decided-by=0xLeif; words=make amke a seperate pr for this; where=Antigravity CLI session 2026-12-21; recorded-by=antigravity-lead",
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "ci-specsync-6-4-4-single-shard",
+        "title": "Ci-specsync-6-4-4-single-shard",
+        "description": "ci-specsync-6-4-4-single-shard",
+        "kind": "operations",
+        "affected_specs": [
+          "cli"
+        ],
+        "affected_paths": [
+          ".github/scripts/check-specsync-archive.py",
+          ".github/scripts/test-specsync-archive.py",
+          ".github/workflows/ci.yml",
+          ".specsync/config.toml",
+          "AGENTS.md",
+          "README.md",
+          "docs/ci.md",
+          "docs/cli.md",
+          "docs/exercises/feature-bug-loop.md",
+          "docs/integrations.md",
+          "docs/walkthrough.md",
+          "src/change.rs",
+          "src/ready.rs",
+          "tests/package.rs"
+        ],
+        "no_spec_change": true,
+        "no_spec_change_rationale": "CI workflow and tool version pin update only; no requirement text changes",
+        "acceptance_criteria": [
+          "All SpecSync pins updated to 6.4.4, SpecSync Archive collapsed to 1 shard, tests/package.rs and tests/docs.rs pass"
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "no",
+          "constraints": "none",
+          "public_contract": "no"
+        }
+      },
+      "approved_delta_digests": {},
+      "approved_delta_bases": {}
+    }
+  ],
+  "reopenings": []
+}
