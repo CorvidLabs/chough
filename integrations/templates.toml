@@ -59,9 +59,10 @@ host = "local"
 file = "integrations/local/hc-template.md"
 name = "chough-local"
 init_host = "openai"
-status = "unqualified"
+status = "supported"
 versions = [
   { version = 1, sha256 = "d5a3832fb9485df343d753544058b91a3dfd6aefb171b044db585b8944197bdd" },
   { version = 2, sha256 = "b3e2efb21f302df0644c7c5241352dda5ca30f4f577f451a92f89283a136df1c" },
   { version = 3, sha256 = "ad4839c915a2f8f7aa95d3af400779e292eb4062b9d1dee3b77fd4675bb80161" },
+  { version = 4, sha256 = "63722a4dbdd4af36cf1d3a0144ad0e9467c442ffa384fd6362a5c67cf36b86de" },
 ]

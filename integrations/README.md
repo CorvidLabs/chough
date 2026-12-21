@@ -14,7 +14,7 @@ terminal. Rune is a separate Fledge plugin, not Chough behavior (LIFE-24).
 | Codex | [codex/hc-template.md](codex/hc-template.md) | `codex --no-daemon` | `openai` | supported |
 | Kimi Code | [kimi/hc-template.md](kimi/hc-template.md) | `kimi` | `openai` | supported |
 | Grok | [grok/hc-template.md](grok/hc-template.md) | `grok` | `openai` | supported |
-| Local agent | [local/hc-template.md](local/hc-template.md) | `chough-local-agent` (a placeholder) | `openai` | unqualified until #220 |
+| Local agent | [local/hc-template.md](local/hc-template.md) | `chough-local-agent` (a placeholder) | `openai` | supported |
 
 Every template tells the agent to read the project's `AGENTS.md`, load the
 chough-workflow skill, resume with `chough next --environment local`, stop at the human
@@ -27,8 +27,8 @@ template also says to open the skill file directly, since Claude Code does not
 discover `.agents/skills` on its own. Codex runs with `--no-daemon`, as hc requires.
 
 The local template's command is a placeholder. Replace it with your local agent's
-invocation. It counts as a supported host only once a local setup passes the
-host-matrix run (#220).
+invocation. Local agents are a supported host since #220 qualified them, after a month
+of local models running Chough in daily work.
 
 ## Coordinating several agents
 
