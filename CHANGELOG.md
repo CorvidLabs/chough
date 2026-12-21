@@ -6,6 +6,12 @@ All notable changes to Chough are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-21
+
+- Added `chough attest` (`keygen`, `approve`, `delegate`, `verify-chain`, `anchor-note`, `sign`, `verify`) with canonical 58-character Algorand Ed25519 addresses, offline `corvid-cap/v1` delegation chain verification, deterministic 81-byte Algorand MainNet anchor notes (`corvid-attest/v1`), and tamper-checked `refs/notes/attest` commit attestations (`REQ-cli-091`, `REQ-records-018`) (#558).
+- Added optional validated Algorand `pubkey` field on `[[human]]` entries in `chough/identity.toml` (#558).
+- Pinned SpecSync to `6.4.4` across CI, docs, install hints, and tests, and collapsed `SpecSync Archive` from 4 shards to a single `SpecSync Archive (1/1)` job (#559).
+
 ## [0.7.0] - 2026-12-21
 
 - Taught the archive step to keep session evidence (fix #539, REQ-history-017/REQ-records-017/REQ-cli-089): the directory-form archive carries `evidence/` whole under `.chough/archive/sessions/<id>/`, the held `session.md` is ingested into receipts and removed pre-move, screenshots stay beside their entries inside the moved folder, the move is atomic and self-recording so unrelated auto-commits cannot half-capture it, and `chough doctor --leaks` names every file a past archive left unreferenced, with the session it belonged to. Flat `session.md`-only archives are unchanged.
@@ -1730,6 +1736,7 @@ Release steps are in [docs/releasing.md](docs/releasing.md).
 
 See [Known limitations](README.md#known-limitations) in the README.
 
+[0.8.0]: https://github.com/CorvidLabs/chough/releases/tag/v0.8.0
 [0.7.0]: https://github.com/CorvidLabs/chough/releases/tag/v0.7.0
 [0.6.8]: https://github.com/CorvidLabs/chough/releases/tag/v0.6.8
 [0.6.7]: https://github.com/CorvidLabs/chough/releases/tag/v0.6.7

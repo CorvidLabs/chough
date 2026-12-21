@@ -1,0 +1,51 @@
+{
+  "approvals": [
+    {
+      "gate": "definition",
+      "actor": "0xLeif",
+      "timestamp": 1797879889,
+      "digest": "d5c429b59b88e70cda2b0df6673c2729a2e4154f04d70320851cd2123d97c6a9",
+      "note": "relayed=pi chat; decided-by=0xLeif; words=ok continue and get the README updated too and get all this merged and then let's do a release; where=Antigravity CLI session 2026-12-21; recorded-by=antigravity-lead",
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "release-prep-for-chough-0-8-0-version-bump-changelog-and-readme-docs",
+        "title": "Release prep for chough 0.8.0 version bump changelog and README docs",
+        "description": "Release prep for chough 0.8.0 version bump changelog and README docs",
+        "kind": "operations",
+        "affected_specs": [],
+        "affected_paths": [
+          "CHANGELOG.md",
+          "Cargo.lock",
+          "Cargo.toml",
+          "README.md",
+          "docs/architecture.md",
+          "docs/ci.md",
+          "docs/verification.md",
+          "knowledge/index.md",
+          "knowledge/journal/feed.xml"
+        ],
+        "no_spec_change": true,
+        "no_spec_change_rationale": "Version bump to 0.8.0, changelog assembly, knowledge index rebuild, and README/docs attest diagram polish; no contract behavior changes.",
+        "acceptance_criteria": [
+          "Cargo.toml and Cargo.lock are at 0.8.0, CHANGELOG.md has 0.8.0, README.md documents chough attest with its Mermaid SVG, and tests/docs + tests/package + release-check pass"
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "no",
+          "public_contract": "no"
+        }
+      },
+      "approved_delta_digests": {},
+      "approved_delta_bases": {}
+    },
+    {
+      "gate": "finalization",
+      "actor": "specsync:finalization",
+      "timestamp": 1797880005,
+      "digest": "55b7454c9fbc56898c97d3517ce93bfaeefa23055643d358f83d763aff8838fd",
+      "note": "Same-PR finalization closing digest"
+    }
+  ],
+  "reopenings": []
+}
