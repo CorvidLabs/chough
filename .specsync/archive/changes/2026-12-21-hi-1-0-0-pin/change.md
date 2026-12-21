@@ -1,6 +1,6 @@
 ---
 id: hi-1-0-0-pin
-state: verifying
+state: archived
 type: operations
 base_commit: d15296996917fd65dab6240910ab29665aeb37f2
 ---
