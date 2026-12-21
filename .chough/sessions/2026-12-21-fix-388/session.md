@@ -5,7 +5,7 @@ aliases: [fix-388]
 objective: "Chough works without SpecSync: gates drive nothing with no native change, cases link no requirement, a passing evidence add counts at test, next shows Run lines, specsync_actor optional (#388)"
 intent_scope: ""
 modules: []
-stage: accept
+stage: done
 stage_status: active
 iteration: 1
 callers: []
@@ -49,13 +49,9 @@ observations:
   - 2026-12-21-tc-cli-0093
 bugs: []
 blockers: []
-waiting_on_human:
-  - gate: Implementation review of fix-388
-    holds: accept
-    drives: review
-    opened: 2026-12-21T21:51:04Z
+waiting_on_human: []
 run_consents: []
-next: Read scoped intent and native status, then choose the next action within the authorized scope.
+next: Continue done
 ---
 # Chough works without SpecSync: gates drive nothing with no native change, cases link no requirement, a passing evidence add counts at test, next shows Run lines, specsync_actor optional (#388)
 
@@ -66,6 +62,8 @@ Chough works without SpecSync: gates drive nothing with no native change, cases 
 ## Where it stands
 
 ## Decisions and why
+
+- 0xLeif decided "Implementation review of fix-388": "1" (Claude Code session (hc t2gc), 2026-12-21, Leif's reply choosing option 1, "Accept #388", to the question whether Chough keeps working without SpecSync (accept #388), after the review request for fix-388 (list 8276398652b6, gate 1)); recorded by claude-code-t2gc; a relayed claim, not authenticated; ran specsync change review fix-388 as 0xLeif with verdict pass
 
 ## What was verified
 
@@ -125,4 +123,22 @@ Chough works without SpecSync: gates drive nothing with no native change, cases 
   - revision: b7c0f0231d66e1d76d9cb05edccfcf0edc3f2bfc
   - holds: accept
   - drives: review
+  - by: claude-code (hc t2gc)
+- 2026-12-21T22:16:51Z · gate-closed · accept → accept · Implementation review of fix-388 ^t-b3a45b
+  - native_change: fix-388
+  - revision: bf992de7b19c62e3768dbaae54fc0bf5b2d28286
+  - relayed_by:
+    - decided_by: 0xLeif
+    - words: 1
+    - where: Claude Code session (hc t2gc), 2026-12-21, Leif's reply choosing option 1, "Accept #388", to the question whether Chough keeps working without SpecSync (accept #388), after the review request for fix-388 (list 8276398652b6, gate 1)
+    - recorded_by: claude-code-t2gc
+    - summary_digest: 3850ed34bf0f840307c8570c296d8b39c6d10afd4d7a119e3e32ae1a48e386f5
+    - list: 8276398652b6
+    - native: specsync change review fix-388
+    - actor: 0xLeif
+  - by: claude-code (hc t2gc)
+- 2026-12-21T22:16:53Z · advance · accept → done · native:archived ^t-adb337
+  - native_change: fix-388
+  - gate: native:archived
+  - revision: bf992de7b19c62e3768dbaae54fc0bf5b2d28286
   - by: claude-code (hc t2gc)
