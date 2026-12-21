@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "workflow_version": 2,
+  "workflow_origin_version": 2,
+  "id": "add-corvid-cap-v2-hybrid-ed25519-ml-dsa-65-pq-signing-and-detached-attach-sig-to-chough-attest",
+  "slug": "add-corvid-cap-v2-hybrid-ed25519-ml-dsa-65-pq-signing-and-detached-attach-sig-to-chough-attest",
+  "title": "Add corvid-cap/v2 hybrid ed25519+ml-dsa-65 PQ signing and detached attach-sig to chough attest",
+  "description": "Add corvid-cap/v2 hybrid ed25519+ml-dsa-65 PQ signing and detached attach-sig to chough attest",
+  "kind": "feature",
+  "state": "approved",
+  "base_commit": "26a4d6a46c7ffb22173e0003101507e3a1d80aad",
+  "created_at": 1797890354,
+  "updated_at": 1797890461,
+  "affected_specs": [
+    "cli"
+  ],
+  "affected_paths": [
+    "Cargo.toml",
+    "Cargo.lock",
+    "src/attest.rs",
+    "tests/attest.rs",
+    "README.md",
+    "docs/cli.md",
+    "docs/attest-pq-rfc.md",
+    "docs/diagrams/attest-v2.mmd",
+    "docs/diagrams/attest-v2.svg",
+    "changelog.d/2026-12-21-attest-v2-pq-agility.md"
+  ],
+  "no_spec_change": false,
+  "no_spec_change_rationale": null,
+  "acceptance_criteria": [
+    "Hybrid ed25519+ml-dsa-65 chains, detached prepare/attach-sig, downgrade protection, repo revocations, and docs/package/output_safety tests all pass"
+  ],
+  "selected_artifacts": [
+    "context",
+    "requirements",
+    "plan",
+    "tasks",
+    "testing",
+    "docs",
+    "design"
+  ],
+  "dependencies": [],
+  "answers": {
+    "architecture_risk": "no",
+    "constraints": "none",
+    "public_contract": "yes"
+  }
+}
