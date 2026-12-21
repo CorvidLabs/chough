@@ -1,0 +1,49 @@
+{
+  "approvals": [
+    {
+      "gate": "definition",
+      "actor": "0xLeif",
+      "timestamp": 1797895383,
+      "digest": "0578bb7626e86cfee4e0ee7934caec43a5c3579390e04eb199bc388384a294e0",
+      "note": "relayed=antigravity; decided-by=0xLeif; words=yes; where=Antigravity chat 2026-12-21; recorded-by=antigravity-lead",
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "add-via-channel-flag-and-default-relayed-yes-for-change-approve-575",
+        "title": "Add --via channel flag and default relayed=yes for change approve (#575)",
+        "description": "Add --via channel flag and default relayed=yes for change approve (#575)",
+        "kind": "bug_fix",
+        "affected_specs": [
+          "cli"
+        ],
+        "affected_paths": [
+          "docs/cli.md",
+          "specs/cli/requirements.md",
+          "src/change.rs",
+          "tests/change.rs"
+        ],
+        "no_spec_change": true,
+        "no_spec_change_rationale": "REQ-cli-071 and docs/cli.md updated directly in branch for #575",
+        "acceptance_criteria": [
+          "change approve writes relayed=yes by default, relayed=<channel> with --via, and refuses blank --via as refused:incomplete-relay"
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "no",
+          "constraints": "none",
+          "public_contract": "no"
+        }
+      },
+      "approved_delta_digests": {},
+      "approved_delta_bases": {}
+    },
+    {
+      "gate": "finalization",
+      "actor": "specsync:finalization",
+      "timestamp": 1797895612,
+      "digest": "6bf803b2fb5d26d2651e2bdb36bd6294757d51b342138f45873ec1be900712c8",
+      "note": "Same-PR finalization closing digest"
+    }
+  ],
+  "reopenings": []
+}

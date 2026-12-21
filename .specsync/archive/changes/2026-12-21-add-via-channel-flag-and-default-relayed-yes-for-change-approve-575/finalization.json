@@ -1,0 +1,12 @@
+{
+  "schema_version": 2,
+  "change_id": "add-via-channel-flag-and-default-relayed-yes-for-change-approve-575",
+  "implementation_commit": "8ec4cc5e9356e4e4fbfda2dee778aefe006da6ed",
+  "implementation_tree": "8ed1c714b7ebf467c357a4104ba15cc8ebf2d9c5",
+  "contract_digest": "0578bb7626e86cfee4e0ee7934caec43a5c3579390e04eb199bc388384a294e0",
+  "workspace_digest": "def76f8283cb6077e0797000dcc2531a6457385897707616d95099e1f0be6e67",
+  "closing_digest": "6bf803b2fb5d26d2651e2bdb36bd6294757d51b342138f45873ec1be900712c8",
+  "review_digest": "8f42937639ce89c398b4ec3b829273b11a91f7cf369bee826514734890a57842",
+  "finalization_digest": "8b260b3fd39937e815f2e8f1593b9d630f328b95231ac1b427bee46660868d7e",
+  "timestamp": 1797895612
+}

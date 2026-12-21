@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "workflow_version": 2,
+  "workflow_origin_version": 2,
+  "id": "add-via-channel-flag-and-default-relayed-yes-for-change-approve-575",
+  "slug": "add-via-channel-flag-and-default-relayed-yes-for-change-approve-575",
+  "title": "Add --via channel flag and default relayed=yes for change approve (#575)",
+  "description": "Add --via channel flag and default relayed=yes for change approve (#575)",
+  "kind": "bug_fix",
+  "state": "archived",
+  "canonical_applied": true,
+  "base_commit": "6b0ac19183ba237da1cb424a0a60a554d23094d0",
+  "created_at": 1797895149,
+  "updated_at": 1797895616,
+  "affected_specs": [
+    "cli"
+  ],
+  "affected_paths": [
+    "docs/cli.md",
+    "specs/cli/requirements.md",
+    "src/change.rs",
+    "tests/change.rs"
+  ],
+  "no_spec_change": true,
+  "no_spec_change_rationale": "REQ-cli-071 and docs/cli.md updated directly in branch for #575",
+  "acceptance_criteria": [
+    "change approve writes relayed=yes by default, relayed=<channel> with --via, and refuses blank --via as refused:incomplete-relay"
+  ],
+  "selected_artifacts": [
+    "context",
+    "testing",
+    "tasks",
+    "requirements",
+    "docs"
+  ],
+  "dependencies": [],
+  "answers": {
+    "architecture_risk": "no",
+    "constraints": "none",
+    "public_contract": "no"
+  }
+}
