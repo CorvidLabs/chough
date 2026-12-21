@@ -22,6 +22,8 @@ observations:
   - 2026-12-21-in-a-fresh-project-chough-init-host-openai-then-the-v0-8-0
   - 2026-12-21-tc-records-request-for-changes-rule-8ebdd4
   - 2026-12-21-tc-records-request-for-changes-rule-07be38
+  - 2026-12-21-tc-records-request-for-changes-rule-1158b9
+  - 2026-12-21-tc-records-request-for-changes-rule-ce566a
 bugs: []
 blockers: []
 waiting_on_human:
@@ -49,6 +51,8 @@ One rule for recording a request for changes: --verdict block at a review gate, 
 - [In a fresh project, chough init --host openai, then the v0.8.0 references/lifecycle.md (origin/main 0af4a355) written over the installed copy: chough skill status reports it known-outdated (before the KNOWN_PREVIOUS entry it reported edited, so skill update would have kept it), and chough skill update --host openai makes it current.](evidence/2026-12-21-in-a-fresh-project-chough-init-host-openai-then-the-v0-8-0.md)
 - [Ran cargo test --locked --test humans -- --exact the_no_native_help_names_verdict_block_for_a_request_for_changes_at_review for TC-records-request-for-changes-rule: passed (exit 0, tests run 1).](evidence/2026-12-21-tc-records-request-for-changes-rule-8ebdd4.md)
 - [Ran cargo test --locked --test humans -- --exact the_no_native_help_names_verdict_block_for_a_request_for_changes_at_review for TC-records-request-for-changes-rule: passed (exit 0, tests run 1).](evidence/2026-12-21-tc-records-request-for-changes-rule-07be38.md)
+- [Ran cargo test --locked --test humans -- --exact the_no_native_help_names_verdict_block_for_a_request_for_changes_at_review for TC-records-request-for-changes-rule: passed (exit 0, tests run 1).](evidence/2026-12-21-tc-records-request-for-changes-rule-1158b9.md)
+- [REQ-cli-050's #434 criterion (the --no-native help names --verdict block for a request for changes at a review gate) is the help text tests/humans.rs::the_no_native_help_names_verdict_block_for_a_request_for_changes_at_review checks; that test passed in case run 2026-12-21-tc-records-request-for-changes-rule-1158b9 on this tree. The case itself links only REQ-records-008, since a records case may link only records requirements (tests/spec_split.rs).](evidence/2026-12-21-tc-records-request-for-changes-rule-ce566a.md)
 
 ## Open threads
 
