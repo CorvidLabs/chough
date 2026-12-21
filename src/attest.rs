@@ -719,6 +719,15 @@ fn read_passphrase(prompt: &str) -> Result<String> {
     }
 }
 
+fn derive_kdf_key(passphrase: &str, salt: &[u8]) -> Result<[u8; 32]> {
+    let mut kdf_key = [0u8; 32];
+    getrandom::fill(&mut kdf_key).map_err(|e| anyhow!("failed to read OS randomness: {e}"))?;
+    Argon2::default()
+        .hash_password_into(passphrase.as_bytes(), salt, &mut kdf_key)
+        .map_err(|e| anyhow!("Argon2id key derivation failed: {e}"))?;
+    Ok(kdf_key)
+}
+
 fn encrypt_seeds(
     address: &str,
     passphrase: &str,
@@ -732,10 +741,7 @@ fn encrypt_seeds(
     getrandom::fill(&mut salt).map_err(|e| anyhow!("failed to read OS randomness: {e}"))?;
     let mut nonce_bytes = [0u8; 12];
     getrandom::fill(&mut nonce_bytes).map_err(|e| anyhow!("failed to read OS randomness: {e}"))?;
-    let mut kdf_key = [0u8; 32];
-    Argon2::default()
-        .hash_password_into(passphrase.as_bytes(), &salt, &mut kdf_key)
-        .map_err(|e| anyhow!("Argon2id key derivation failed: {e}"))?;
+    let kdf_key = derive_kdf_key(passphrase, &salt)?;
     let cipher = ChaCha20Poly1305::new_from_slice(&kdf_key)
         .map_err(|e| anyhow!("cipher init failed: {e}"))?;
     let plaintext = serde_json::to_vec(&EncryptedSeedPayload {
@@ -776,10 +782,7 @@ fn decrypt_seeds(address: &str, enc: &KeyEncryption) -> Result<EncryptedSeedPayl
         bail!("invalid encrypted key nonce length");
     }
     let ciphertext = base64url_decode(&enc.ciphertext_b64)?;
-    let mut kdf_key = [0u8; 32];
-    Argon2::default()
-        .hash_password_into(passphrase.as_bytes(), &salt, &mut kdf_key)
-        .map_err(|e| anyhow!("Argon2id key derivation failed: {e}"))?;
+    let kdf_key = derive_kdf_key(&passphrase, &salt)?;
     let cipher = ChaCha20Poly1305::new_from_slice(&kdf_key)
         .map_err(|e| anyhow!("cipher init failed: {e}"))?;
     let aad = format!("corvid-key-enc/v1:{address}");
@@ -803,6 +806,11 @@ fn load_key(path: &Path) -> Result<LoadedKey> {
         serde_json::from_str(&text).with_context(|| "invalid signing key file JSON")?;
 
     let (seed_hex, pq_seed_hex) = if let Some(enc) = &kf.encryption {
+        if kf.seed_hex.is_some() || kf.pq_seed_hex.is_some() {
+            bail!(
+                "refused:key-malformed: encrypted key file must not also carry plaintext seed_hex or pq_seed_hex"
+            );
+        }
         let decrypted = decrypt_seeds(&kf.address, enc)?;
         (decrypted.seed_hex, decrypted.pq_seed_hex)
     } else {
@@ -812,6 +820,13 @@ fn load_key(path: &Path) -> Result<LoadedKey> {
             .ok_or_else(|| anyhow!("signing key file missing seed_hex and encryption"))?;
         (seed_hex, kf.pq_seed_hex.clone())
     };
+    if (kf.alg.as_deref() == Some("ed25519+ml-dsa-65") || kf.version == "corvid-key/v2")
+        && pq_seed_hex.is_none()
+    {
+        bail!(
+            "refused:key-downgrade: hybrid key file declares ed25519+ml-dsa-65/corvid-key/v2 but lacks pq_seed_hex"
+        );
+    }
 
     let seed_vec = hex_decode(&seed_hex)?;
     if seed_vec.len() != 32 {
@@ -960,19 +975,11 @@ fn cmd_keygen(key_path: &Path, label: &str, alg: &str, encrypt: bool) -> Result<
             (Some(seed_hex), None)
         };
         let key_file = KeyFile {
-            version: if encrypt {
-                "corvid-key/v2".to_string()
-            } else {
-                "corvid-key/v1".to_string()
-            },
+            version: "corvid-key/v1".to_string(),
             label: label.to_string(),
             address: address.clone(),
             seed_hex: plain_seed,
-            alg: if encrypt {
-                Some("ed25519".to_string())
-            } else {
-                None
-            },
+            alg: None,
             pq_alg: None,
             pq_pubkey_b64: None,
             pq_seed_hex: None,

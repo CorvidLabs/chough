@@ -1289,6 +1289,100 @@ fn encrypted_keys_hide_seeds_at_rest_and_verify_with_correct_passphrase() {
         "verify-chain on encrypted hybrid key failed: {}",
         String::from_utf8_lossy(&verify.stderr)
     );
+
+    // Encrypted classical Ed25519 key keeps version `corvid-key/v1` with `encryption` block.
+    let enc_ed_key = root.join("human-enc-ed.json");
+    let gen_ed = Command::new(env!("CARGO_BIN_EXE_chough"))
+        .current_dir(root)
+        .env("CHOUGH_KEY_PASSPHRASE", "ed-passphrase")
+        .args([
+            "attest",
+            "keygen",
+            "--key",
+            enc_ed_key.to_str().unwrap(),
+            "--alg",
+            "ed25519",
+            "--encrypt",
+        ])
+        .output()
+        .unwrap();
+    assert!(gen_ed.status.success());
+    assert_eq!(json_stdout(&gen_ed)["version"], "corvid-key/v1");
+
+    // Mixing plaintext seed_hex with encryption block is refused.
+    let mut mixed: serde_json::Value =
+        serde_json::from_str(&std::fs::read_to_string(&enc_key).unwrap()).unwrap();
+    mixed["seed_hex"] = serde_json::json!("00".repeat(32));
+    let mixed_path = root.join("mixed.json");
+    std::fs::write(&mixed_path, serde_json::to_string_pretty(&mixed).unwrap()).unwrap();
+    let res_mixed = Command::new(env!("CARGO_BIN_EXE_chough"))
+        .current_dir(root)
+        .env("CHOUGH_KEY_PASSPHRASE", "correct-horse-battery-staple")
+        .args([
+            "attest",
+            "approve",
+            "--key",
+            mixed_path.to_str().unwrap(),
+            "--subject",
+            &orch_addr,
+            "--repo",
+            "CorvidLabs/chough",
+            "--quest",
+            "q-570",
+            "--action",
+            "read",
+            "--path",
+            "src/**",
+            "--intent",
+            "Should refuse mixed key",
+        ])
+        .output()
+        .unwrap();
+    assert!(!res_mixed.status.success());
+    assert!(
+        String::from_utf8_lossy(&res_mixed.stderr).contains("refused:key-malformed"),
+        "expected refused:key-malformed, got: {}",
+        String::from_utf8_lossy(&res_mixed.stderr)
+    );
+
+    // Stripping encryption from a hybrid corvid-key/v2 and pasting a classical seed_hex is refused.
+    let mut downgraded: serde_json::Value =
+        serde_json::from_str(&std::fs::read_to_string(&enc_key).unwrap()).unwrap();
+    downgraded.as_object_mut().unwrap().remove("encryption");
+    downgraded["seed_hex"] = serde_json::json!("11".repeat(32));
+    let down_path = root.join("downgraded.json");
+    std::fs::write(
+        &down_path,
+        serde_json::to_string_pretty(&downgraded).unwrap(),
+    )
+    .unwrap();
+    let res_down = run_chough(
+        root,
+        &[
+            "attest",
+            "approve",
+            "--key",
+            down_path.to_str().unwrap(),
+            "--subject",
+            &orch_addr,
+            "--repo",
+            "CorvidLabs/chough",
+            "--quest",
+            "q-570",
+            "--action",
+            "read",
+            "--path",
+            "src/**",
+            "--intent",
+            "Should refuse downgrade",
+        ],
+    );
+    assert!(!res_down.status.success());
+    assert!(
+        String::from_utf8_lossy(&res_down.stderr).contains("refused:key-downgrade"),
+        "expected refused:key-downgrade, got: {}",
+        String::from_utf8_lossy(&res_down.stderr)
+    );
 }
 
 /// REQ-cli-092 (#570): `attach-sig --alg ed25519-mx` verifies Algorand `MX`-prefixed
