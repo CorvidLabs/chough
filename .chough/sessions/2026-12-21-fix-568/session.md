@@ -5,7 +5,7 @@ aliases: [fix-568]
 objective: attest keygen refuses a key path inside a repository or over an existing key, and key seeds count as leaks (#568)
 intent_scope: ""
 modules: []
-stage: accept
+stage: done
 stage_status: active
 iteration: 1
 callers: []
@@ -23,13 +23,9 @@ observations:
   - 2026-12-21-tc-records-key-seed-leak-6bade8
 bugs: []
 blockers: []
-waiting_on_human:
-  - gate: Implementation review of fix-568
-    holds: accept
-    drives: review
-    opened: 2026-12-21T22:08:23Z
+waiting_on_human: []
 run_consents: []
-next: Read scoped intent and native status, then choose the next action within the authorized scope.
+next: Continue done
 ---
 # attest keygen refuses a key path inside a repository or over an existing key, and key seeds count as leaks (#568)
 
@@ -40,6 +36,8 @@ attest keygen refuses a key path inside a repository or over an existing key, an
 ## Where it stands
 
 ## Decisions and why
+
+- 0xLeif decided "Implementation review of fix-568": "yes" (Claude Code session (hc t2gc), 2026-12-21, Leif's reply to the review request naming #568 (attest keygen refuses an existing key and a path inside a Git worktree, key seeds count as leaks, docs warning; list 396089d66b12, gate 1)); recorded by claude-code-t2gc; a relayed claim, not authenticated; ran specsync change review fix-568 as 0xLeif with verdict pass
 
 ## What was verified
 
@@ -81,4 +79,22 @@ attest keygen refuses a key path inside a repository or over an existing key, an
   - revision: d91fef42e4c623357397e17b1e18dc2109731a17
   - holds: accept
   - drives: review
+  - by: claude-code (hc t2gc)
+- 2026-12-21T22:21:41Z · gate-closed · accept → accept · Implementation review of fix-568 ^t-24d908
+  - native_change: fix-568
+  - revision: 343371acfd91c60f19c95ca696eb7f6235843d84
+  - relayed_by:
+    - decided_by: 0xLeif
+    - words: yes
+    - where: Claude Code session (hc t2gc), 2026-12-21, Leif's reply to the review request naming #568 (attest keygen refuses an existing key and a path inside a Git worktree, key seeds count as leaks, docs warning; list 396089d66b12, gate 1)
+    - recorded_by: claude-code-t2gc
+    - summary_digest: 0f7be5725990b7c384b60b32a8c9f212123ab8908d7c94957b7d2094b6dad03b
+    - list: 396089d66b12
+    - native: specsync change review fix-568
+    - actor: 0xLeif
+  - by: claude-code (hc t2gc)
+- 2026-12-21T22:21:45Z · advance · accept → done · native:archived ^t-956359
+  - native_change: fix-568
+  - gate: native:archived
+  - revision: 343371acfd91c60f19c95ca696eb7f6235843d84
   - by: claude-code (hc t2gc)
