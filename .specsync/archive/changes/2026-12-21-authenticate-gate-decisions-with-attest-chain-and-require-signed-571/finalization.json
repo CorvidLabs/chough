@@ -1,0 +1,12 @@
+{
+  "schema_version": 2,
+  "change_id": "authenticate-gate-decisions-with-attest-chain-and-require-signed-571",
+  "implementation_commit": "d78bbdedb70abb452d3e7b56f36f592b737c6afd",
+  "implementation_tree": "c27de517466015848198da7c4b4bfb37d46f1fa6",
+  "contract_digest": "efb87223957028bed18f10512ef078c5d28cab71d15022186381626ee9aee6e2",
+  "workspace_digest": "7d751aa700e0047a57e57da0d6c7e015e6e186fbf38d674f759b9a9db37da535",
+  "closing_digest": "dd7cac206aa6022563a768b200fed97e0b1a7c66744f3690254d63a1ca3d3593",
+  "review_digest": "a147c681b44baa9f4b312d753b8ca53fabea7ac931ee94b9628d659057004bf4",
+  "finalization_digest": "135ac23d44e9ac1111db7ff3c31b6fdfefb6af11e8cf3f39e2b2c869a73d45ec",
+  "timestamp": 1797896452
+}

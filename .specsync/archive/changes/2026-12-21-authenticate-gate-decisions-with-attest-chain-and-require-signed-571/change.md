@@ -1,6 +1,6 @@
 ---
 id: authenticate-gate-decisions-with-attest-chain-and-require-signed-571
-state: verifying
+state: archived
 type: feature
 base_commit: 6109f19585580dba24c7545305a2761242772f59
 ---
