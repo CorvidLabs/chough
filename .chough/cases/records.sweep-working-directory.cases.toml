@@ -1,0 +1,23 @@
+profile = "chough-testing/1"
+module = "records"
+
+# GitHub #562: the output-safety sweeps ran commands with the crate root as their
+# working directory, so attest keygen wrote key files into the repository.
+
+[[case]]
+id = "TC-records-sweep-runs-inside-its-copy"
+title = "A command the output-safety sweeps run writes a relative path inside its fixture copy, never in the crate root"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["LIFE-21"]
+requirements = ["REQ-records-006"]
+paths = ["tests/output_safety.rs"]
+environments = ["local-macos-arm64", "ci-linux"]
+artifacts = ["test-log"]
+expected = ["tests/output_safety.rs::a_swept_command_writes_inside_its_copy_and_never_in_the_crate_root passes"]
+
+[case.bind]
+adapter = "cargo-test"
+test_target = "output_safety"
+test = "a_swept_command_writes_inside_its_copy_and_never_in_the_crate_root"

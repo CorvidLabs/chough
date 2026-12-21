@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "workflow_version": 3,
+  "workflow_origin_version": 2,
+  "id": "fix-562",
+  "slug": "fix-562",
+  "title": "Fix 562",
+  "description": "fix 562",
+  "kind": "bug_fix",
+  "state": "accepted",
+  "canonical_applied": true,
+  "base_commit": "0af4a3558677be97c447b514f617cdf0820b3564",
+  "created_at": 1797884206,
+  "updated_at": 1797886435,
+  "affected_specs": [],
+  "affected_paths": [
+    "tests/output_safety.rs",
+    "changelog.d/2026-12-21-fix-562.md",
+    ".chough/cases/records.sweep-working-directory.cases.toml"
+  ],
+  "no_spec_change": true,
+  "no_spec_change_rationale": "Test harness only: the output-safety sweeps run each command with its working directory inside the fixture copy, so no command they run writes into the repository; no product behavior or requirement changes.",
+  "acceptance_criteria": [
+    "After a full cargo test, git status in the repository shows no new file; a test runs attest keygen --key with a relative path through the sweep harness and finds the key in the fixture copy, not the crate root (red then green in tests/output_safety.rs)"
+  ],
+  "selected_artifacts": [
+    "context",
+    "testing",
+    "tasks"
+  ],
+  "dependencies": [],
+  "answers": {
+    "architecture_risk": "no",
+    "constraints": "none",
+    "public_contract": "no"
+  }
+}

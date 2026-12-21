@@ -426,7 +426,11 @@ fn sweep_run(root: &Path, args: &[&str]) -> (bool, String, String) {
     let home = root.join(".sweep-home");
     fs::create_dir_all(&home).unwrap();
     let mut command = Command::new(env!("CARGO_BIN_EXE_chough"));
+    // Run inside the copy, so a command that reads a relative path against its working
+    // directory, such as `attest keygen --key`, writes there and never in the crate
+    // root (#562).
     command
+        .current_dir(root)
         .arg("--root")
         .arg(root)
         .args(args)
@@ -857,4 +861,33 @@ fn an_explicit_evidence_id_is_named_by_what_it_holds() {
     assert!(!output.status.success(), "{said}");
     assert!(said.contains("<evidence ID holding"), "{said}");
     assert!(!said.contains("ghp_"), "{said}");
+}
+
+/// #562, TC-records-sweep-runs-inside-its-copy: a command the sweeps run resolves a
+/// relative path inside the fixture copy it was given, never in the crate root, so a
+/// full `cargo test` leaves the repository as it found it (`attest keygen --key` reads
+/// its path against the working directory).
+#[test]
+fn a_swept_command_writes_inside_its_copy_and_never_in_the_crate_root() {
+    let fixture = Fixture::new();
+    let name = "sweep-probe-562.key";
+    let crate_root = Path::new(env!("CARGO_MANIFEST_DIR")).join(name);
+    assert!(
+        !crate_root.exists(),
+        "{} is left over",
+        crate_root.display()
+    );
+    let (_, _, both) = sweep_run(fixture.root(), &["attest", "keygen", "--key", name]);
+    let landed_in_crate_root = crate_root.exists();
+    if landed_in_crate_root {
+        fs::remove_file(&crate_root).unwrap();
+    }
+    assert!(
+        !landed_in_crate_root,
+        "the swept command wrote {name} into the crate root: {both}"
+    );
+    assert!(
+        fixture.root().join(name).is_file(),
+        "the key is not in the fixture copy: {both}"
+    );
 }
