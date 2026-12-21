@@ -23,7 +23,7 @@ test = "a_hand_edited_no_native_change_cannot_unlock_the_ungated_move"
 
 [[case]]
 id = "TC-cli-ship-checks-the-whole-history"
-title = "A history holding a change both open and archived and then 1,001 more commits is still refused as refused:corrupt-history, and in a complete clone whose base commit is gone the ship says so and goes on"
+title = "A history holding the shipping change both open and archived and then 1,001 more commits is still refused as refused:corrupt-history, and in a complete clone whose base commit is gone the ship says so and goes on"
 status = "active"
 track = "functional"
 method = "automated"

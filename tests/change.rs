@@ -1695,7 +1695,7 @@ fn a_refused_step_for_an_unknown_change_leaves_no_baseline() {
 }
 
 /// REQ-cli-059 (#298), TC-cli-ship-refuses-a-corrupt-history: a commit between the
-/// change's base commit and HEAD that holds a change both open and archived is a
+/// change's base commit and HEAD that holds the shipping change itself both open and archived is a
 /// history SpecSync reads as corrupt, so the archive would not authenticate; the ship
 /// refuses before it runs SpecSync's review or ship, naming the commit and the change,
 /// with every file unchanged.
@@ -1725,19 +1725,20 @@ fn ship_refuses_a_history_with_a_change_both_open_and_archived() {
     fixture.commit("a5 in progress");
     // A merge of main kept the branch's copy of change old beside main's archive of it.
     fixture.write(
-        ".specsync/changes/old/state.json",
-        "{\"id\": \"old\", \"state\": \"verifying\"}\n",
+        ".specsync/archive/changes/2026-11-01-a5/state.json",
+        "{\"id\": \"a5\", \"state\": \"archived\"}\n",
     );
-    fixture.write(
-        ".specsync/archive/changes/2026-11-01-old/state.json",
-        "{\"id\": \"old\", \"state\": \"archived\"}\n",
-    );
-    fixture.commit("merge main, keeping both copies of old");
+    fixture.commit("a merge keeps a5 open beside an archive of a5");
     let duplicated = head(&fixture);
     fixture.write("notes.txt", "later work\n");
     fixture.commit("later work, with both copies still there");
-    std::fs::remove_dir_all(fixture.root().join(".specsync/changes/old")).unwrap();
-    fixture.commit("drop the duplicate copy of old");
+    std::fs::remove_dir_all(
+        fixture
+            .root()
+            .join(".specsync/archive/changes/2026-11-01-a5"),
+    )
+    .unwrap();
+    fixture.commit("drop the archive copy of a5");
 
     let record = format!(".chough/sessions/{}/session.md", fixture.active_id());
     let before = fixture.read(&record);
@@ -1755,15 +1756,15 @@ fn ship_refuses_a_history_with_a_change_both_open_and_archived() {
     );
     assert!(said.contains("2 commits"), "{said}");
     assert!(said.contains("without those commits"), "{said}");
-    assert!(said.contains("`old`"), "the change is not named: {said}");
+    assert!(said.contains("`a5`"), "the change is not named: {said}");
     assert_eq!(ship_calls(&fixture), Vec::<String>::new(), "SpecSync ran");
     assert!(native_arguments(&fixture).is_empty(), "a native step ran");
     assert_eq!(fixture.read(&record), before);
 }
 
 /// #333 review: SpecSync counts a change kept both ways only by its two `state.json`
-/// files, so a leftover `tasks.md` of an archived change, as a modify/delete conflict
-/// can keep, is no corrupt history and the ship runs.
+/// files, so a leftover `tasks.md` under an archive folder of the shipping change, as a
+/// modify/delete conflict can keep, is no corrupt history and the ship runs.
 #[test]
 fn ship_runs_with_a_leftover_file_of_an_archived_change() {
     let fixture = shipping_session_at("accept");
@@ -1784,14 +1785,63 @@ fn ship_runs_with_a_leftover_file_of_an_archived_change() {
         &format!("{{\"id\": \"a5\", \"state\": \"verifying\", \"base_commit\": \"{base}\"}}\n"),
     );
     fixture.commit("a5 in progress");
+    // A leftover tasks.md under an archive folder of a5 itself, with no state.json
+    // there: a5 stays open only, so this is no second state (#333, #411).
+    fixture.write(
+        ".specsync/archive/changes/2026-11-01-a5/tasks.md",
+        "# Tasks\n\n- [x] Done\n",
+    );
+    fixture.commit("merge main, keeping a leftover tasks.md of an a5 archive");
+    std::fs::remove_dir_all(
+        fixture
+            .root()
+            .join(".specsync/archive/changes/2026-11-01-a5"),
+    )
+    .unwrap();
+    fixture.commit("drop the leftover");
+
+    let output = fixture.run(&ship_with(SHIP_ID, &review_relay()));
+    let said = format!(
+        "{}{}",
+        String::from_utf8_lossy(&output.stdout),
+        String::from_utf8_lossy(&output.stderr)
+    );
+    assert!(!said.contains("refused:corrupt-history"), "{said}");
+    assert!(output.status.success(), "the ship did not run: {said}");
+    assert_eq!(ship_calls(&fixture), ["change", "ship", SHIP_ID], "{said}");
+}
+
+/// REQ-cli-059 (#411), TC-cli-ship-ignores-another-changes-corrupt-history: a stacked
+/// branch merges the default branch after its base pull request was squash-merged, so
+/// the merge commit holds the base's change `old` both open and archived. Since
+/// SpecSync 6.4.2 that history decides only `old`'s own evidence (spec-sync#1104), so
+/// the ship of `a5` is not refused and runs SpecSync's ship.
+#[test]
+fn ship_runs_when_another_change_was_both_open_and_archived() {
+    let fixture = shipping_session_at("accept");
+    let base = head_of(&fixture);
+    std::fs::remove_dir_all(
+        fixture
+            .root()
+            .join(".specsync/archive/changes/2026-11-01-a5"),
+    )
+    .unwrap();
+    fixture.write(
+        ".specsync/changes/a5/state.json",
+        &format!("{{\"id\": \"a5\", \"state\": \"verifying\", \"base_commit\": \"{base}\"}}\n"),
+    );
+    fixture.write(
+        ".specsync/changes/old/state.json",
+        "{\"id\": \"old\", \"state\": \"verifying\"}\n",
+    );
+    fixture.commit("a5 stacked on old, both open");
     fixture.write(
         ".specsync/archive/changes/2026-11-01-old/state.json",
         "{\"id\": \"old\", \"state\": \"archived\"}\n",
     );
-    fixture.write(".specsync/changes/old/tasks.md", "# Tasks\n\n- [x] Done\n");
-    fixture.commit("merge main, keeping a leftover tasks.md of old");
+    fixture.commit("merge main after old was squash-merged, keeping both copies of old");
     std::fs::remove_dir_all(fixture.root().join(".specsync/changes/old")).unwrap();
-    fixture.commit("drop the leftover");
+    fixture.commit("drop the stale open copy of old");
 
     let output = fixture.run(&ship_with(SHIP_ID, &review_relay()));
     let said = format!(
@@ -1815,7 +1865,7 @@ fn head_of(fixture: &Fixture) -> String {
 }
 
 /// REQ-cli-059 (#400): the history check covers every commit from the change's base
-/// to HEAD, however many: a commit holding a change both open and archived, followed by
+/// to HEAD, however many: a commit holding the shipping change both open and archived, followed by
 /// 1,001 more commits, is still refused, with nothing run. A recorded base commit the
 /// repository does not hold is refused as `refused:history-unchecked`, never passed.
 #[test]
@@ -1834,16 +1884,17 @@ fn ship_checks_the_whole_history_and_goes_on_without_a_base() {
     );
     fixture.commit("a5 in progress");
     fixture.write(
-        ".specsync/changes/old/state.json",
-        "{\"id\": \"old\", \"state\": \"verifying\"}\n",
+        ".specsync/archive/changes/2026-11-01-a5/state.json",
+        "{\"id\": \"a5\", \"state\": \"archived\"}\n",
     );
-    fixture.write(
-        ".specsync/archive/changes/2026-11-01-old/state.json",
-        "{\"id\": \"old\", \"state\": \"archived\"}\n",
-    );
-    fixture.commit("merge main, keeping both copies of old");
-    std::fs::remove_dir_all(fixture.root().join(".specsync/changes/old")).unwrap();
-    fixture.commit("drop the duplicate copy of old");
+    fixture.commit("a merge keeps a5 open beside an archive of a5");
+    std::fs::remove_dir_all(
+        fixture
+            .root()
+            .join(".specsync/archive/changes/2026-11-01-a5"),
+    )
+    .unwrap();
+    fixture.commit("drop the archive copy of a5");
     empty_commits(&fixture, 1001);
     let record = format!(".chough/sessions/{}/session.md", fixture.active_id());
     let before = fixture.read(&record);
@@ -2372,7 +2423,7 @@ fn several_untracked_remotes_are_named_to_choose_from() {
 
 /// REQ-cli-059 (#400, corvid-agent's review of #413): a change folder whose tree object
 /// Git cannot read is not an absent folder. With the `.specsync/changes` tree of the
-/// commit that holds a change both open and archived deleted, the ship refuses as
+/// commit that holds the shipping change both open and archived deleted, the ship refuses as
 /// `refused:history-unchecked`, naming that commit, with no ship call; the control,
 /// with nothing deleted, refuses as `refused:corrupt-history`.
 #[cfg(unix)]
@@ -2393,17 +2444,21 @@ fn an_unreadable_change_folder_tree_is_never_read_as_absent() {
         );
         fixture.commit("a5 in progress");
         fixture.write(
-            ".specsync/changes/old/state.json",
-            "{\"id\": \"old\", \"state\": \"verifying\"}\n",
+            ".specsync/archive/changes/2026-11-01-a5/state.json",
+            "{\"id\": \"a5\", \"state\": \"archived\"}\n",
         );
-        fixture.write(
-            ".specsync/archive/changes/2026-11-01-old/state.json",
-            "{\"id\": \"old\", \"state\": \"archived\"}\n",
-        );
-        fixture.commit("merge main, keeping both copies of old");
+        // A file only this commit's .specsync/changes holds, so its tree is its own.
+        fixture.write(".specsync/changes/a5/tasks.md", "# Tasks\n");
+        fixture.commit("a merge keeps a5 open beside an archive of a5");
         let both = head_of(&fixture);
-        std::fs::remove_dir_all(fixture.root().join(".specsync/changes/old")).unwrap();
-        fixture.commit("drop the duplicate copy of old");
+        std::fs::remove_dir_all(
+            fixture
+                .root()
+                .join(".specsync/archive/changes/2026-11-01-a5"),
+        )
+        .unwrap();
+        std::fs::remove_file(fixture.root().join(".specsync/changes/a5/tasks.md")).unwrap();
+        fixture.commit("drop the archive copy of a5");
         if delete {
             let tree = std::process::Command::new("git")
                 .current_dir(fixture.root())
