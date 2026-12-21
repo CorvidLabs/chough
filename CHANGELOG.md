@@ -1730,6 +1730,7 @@ Release steps are in [docs/releasing.md](docs/releasing.md).
 
 See [Known limitations](README.md#known-limitations) in the README.
 
+[0.7.0]: https://github.com/CorvidLabs/chough/releases/tag/v0.7.0
 [0.6.8]: https://github.com/CorvidLabs/chough/releases/tag/v0.6.8
 [0.6.7]: https://github.com/CorvidLabs/chough/releases/tag/v0.6.7
 [0.6.6]: https://github.com/CorvidLabs/chough/releases/tag/v0.6.6
