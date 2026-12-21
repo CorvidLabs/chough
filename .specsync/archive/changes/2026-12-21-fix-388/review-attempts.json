@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "reviews": [
+    {
+      "schema_version": 2,
+      "change_id": "fix-388",
+      "reviewer": "0xLeif",
+      "provenance": {
+        "schema_version": 1,
+        "provider": "github_actions_check",
+        "required_check": "SpecSync scoped review"
+      },
+      "verdict": "pass",
+      "implementation_commit": "647cbc976e93c17fa43cecfa84ff25cc1331a4a6",
+      "contract_digest": "24f653632c792fe72779f02ff86921f952d4a9f0f477f3071a2c745f89c2ed1e",
+      "execution_digest": "011fada1c09ba08a58094fb28fc15fb6078ba5b4a932d8a9d1198a3d4fc8f767",
+      "workspace_digest": "1237643e0e8c265921f82949e884c756a593a249fea7ca8026fd3c363bed0511",
+      "timestamp": 1797891190,
+      "relayed_by": {
+        "decided_by": "0xLeif",
+        "words": "1",
+        "where": "Claude Code session (hc t2gc), 2026-12-21, Leif's reply choosing option 1, \"Accept #388\", to the question whether Chough keeps working without SpecSync (accept #388), after the review request for fix-388 (list 8276398652b6, gate 1)",
+        "recorded_by": "claude-code-t2gc"
+      }
+    }
+  ]
+}

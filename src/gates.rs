@@ -1049,7 +1049,14 @@ fn record(root: &Path, args: RecordArgs) -> Result<()> {
     crate::humans::resolve(root, args.decided_by.as_deref().unwrap_or_default())?;
     // REQ-cli-061: at most one named gate may drive a native step, and it runs first,
     // as the decided human, before any gate is closed.
+    // #388: with no native change able to apply, every gate closes as one that drives
+    // nothing, as `chough checkpoint --close-gate` closes it.
+    let native =
+        crate::checkpoint::native_applies(root, &crate::checkpoint::read_checkpoint(root)?)?;
     let drives = |listed: &Listed| {
+        if !native {
+            return crate::humans::Drives::None;
+        }
         crate::humans::Drives::parse(&listed.drives)
             .unwrap_or_else(|| crate::humans::Drives::default_for(&listed.holds))
     };
@@ -1178,6 +1185,7 @@ fn record(root: &Path, args: RecordArgs) -> Result<()> {
         // text is in the front matter), and the save refreshes the evidence links before
         // it renders, so the dry run mirrors that order exactly.
         crate::checkpoint::apply_gate_close_next_action(
+            root,
             &mut dry,
             &listed.gate,
             &holds,

@@ -121,7 +121,9 @@ or redacting every value before it is written.
 | `guard` | Checks one value for leaks, or redacts it in place under `--redact`, returning how many matches were redacted. |
 | `Drives` | The native step an open gate drives when a human closes it: approve, review or none (REQ-cli-030). |
 | `default_for` | The step a gate drives by default: approve for one held at plan, review for one held at accept, none otherwise. |
-| `Human` | One configured human: display name, aliases and SpecSync actor (REQ-records-008). |
+| `default_with` | The step a new gate drives by default: `default_for` when a native change can apply to the session, and none when the project has no SpecSync configuration or the session records `no_native_change` (#388). |
+| `Human` | One configured human: display name, aliases and an optional SpecSync actor (REQ-records-008). |
+| `native_actor` | The SpecSync actor a native step runs a human as, refused as `refused:specsync-actor-missing` when their entry names none (#388). |
 | `LOCAL_FILE` | `.chough/local/identity.toml`, the project's identity file, which replaces the user file when present. |
 | `USER_FILE` | `chough/identity.toml` under `XDG_CONFIG_HOME` or `~/.config`, the user identity file. |
 | `Step` | A native step run as a human: an approval with its note, or a review with its verdict. |

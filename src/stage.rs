@@ -1490,7 +1490,9 @@ pub(super) fn assess(
         // REQ-cli-030: only a gate holding the current stage waits here; a gate holding
         // a later stage is listed and waits there (#237).
         let review = holding.iter().any(|gate| {
-            crate::session_md::gate(session, gate).drives() == crate::humans::Drives::Review
+            crate::checkpoint::effective_drives(root, session, gate)
+                .unwrap_or_else(|_| crate::session_md::gate(session, gate).drives())
+                == crate::humans::Drives::Review
         });
         Action {
             action: format!(
@@ -1585,7 +1587,9 @@ pub(super) fn assess(
         // #76: at accept the human reviews; an agent never reviews for them.
         let id = session.native_change.as_deref().unwrap_or("<id>");
         let open_review = session.awaiting_human.iter().find(|gate| {
-            crate::session_md::gate(session, gate).drives() == crate::humans::Drives::Review
+            crate::checkpoint::effective_drives(root, session, gate)
+                .unwrap_or_else(|_| crate::session_md::gate(session, gate).drives())
+                == crate::humans::Drives::Review
         });
         // REQ-records-014: while SpecSync's verification counts Chough's records, the
         // gate is committed and the change checked again before the ship.
@@ -1755,13 +1759,21 @@ pub(super) fn assess(
         // workflow skill's Fork section
         // (.agents/skills/chough-workflow/references/plan.md, "## Fork"), with a
         // pointer to it. Advisory only: the action stays the lifecycle move, and no
-        // gate reads or refuses on the question.
+        // gate reads or refuses on the question. #388: a session no native change can
+        // apply to gets the plan step and its Run: line as well.
+        let plain = change_stage_action(
+            session,
+            crate::checkpoint::native_applies(root, session).unwrap_or(true),
+        );
         Action {
-            action: continue_action(current, &session.next_action),
+            action: plain.as_ref().map_or_else(
+                || continue_action(current, &session.next_action),
+                |plain| plain.action.clone(),
+            ),
             reason: format!(
                 "No gate, human decision or blocking bug stops the current stage. Advisory: {FORK_SEAM_QUESTION} If it can, one manager spawns two workers and each reports into the manager's checkout; the Fork section of `.agents/skills/chough-workflow/references/plan.md` is the source of truth, and no gate reads this line."
             ),
-            command: None,
+            command: plain.and_then(|plain| plain.command),
         }
     } else if current == "test" {
         // F7: the checkpoint's own next action is a sentence of its own.
@@ -1852,17 +1864,30 @@ pub(super) fn assess(
                     unrelated.join(", ")
                 )
             };
+            // #388: with no case referenced, the passing observation is what counted.
+            let (passed, because) = if session.references.cases.is_empty() {
+                (
+                    "The checkpoint's latest recorded observation passed",
+                    "The checkpoint's latest recorded observation passed",
+                )
+            } else {
+                (
+                    "Every referenced case's latest run passed",
+                    "Each case the checkpoint references passed on its latest run",
+                )
+            };
             Action {
                 action: format!(
-                    "Continue test: {next}Every referenced case's latest run passed and {aside}, so move to accept with `chough stage advance`."
+                    "Continue test: {next}{passed} and {aside}, so move to accept with `chough stage advance`."
                 ),
-                reason: format!(
-                    "Each case the checkpoint references passed on its latest run, and {aside}."
-                ),
+                reason: format!("{because}, and {aside}."),
                 command: Some("chough stage advance".into()),
             }
         }
-    } else if let Some(action) = change_stage_action(session) {
+    } else if let Some(action) = change_stage_action(
+        session,
+        crate::checkpoint::native_applies(root, session).unwrap_or(true),
+    ) {
         action
     } else {
         Action {
@@ -2079,11 +2104,14 @@ fn log_transition_at(
     // allows; a move to another stage carries it out, so it is replaced with
     // `Continue <stage>` for the stage reached, as a reset replaces its own; so is the
     // `Continue <stage>` an earlier step of a batched advance left for the stage it
-    // leaves. A next action the agent wrote is the agent's, and stays.
+    // leaves. #388: a next action the agent wrote names work in the stage it was written
+    // in, so a forward move (advance or skip) replaces it too; back, iterate and a
+    // side-stage trip keep it.
     if STAGE_KINDS.contains(&kind)
         && from != to
         && (crate::checkpoint::is_gate_close_next_action(&session.next_action)
-            || session.next_action == format!("Continue {from}"))
+            || session.next_action == format!("Continue {from}")
+            || (matches!(kind, "advance" | "skip") && !is_reset_next_action(&session.next_action)))
     {
         session.next_action = format!("Continue {to}");
     }
@@ -2093,6 +2121,12 @@ fn log_transition_at(
 /// Append one transition to the session's history, or to the legacy log.
 fn append_transition(root: &Path, session: &mut Checkpoint, transition: Transition) -> Result<()> {
     crate::history::append(root, session, transition)
+}
+
+/// Whether `next_action` is the one a reset left: Chough's guidance for the whole new
+/// cycle, which forward moves keep until the agent replaces it (#388).
+fn is_reset_next_action(next_action: &str) -> bool {
+    next_action.starts_with("New cycle from ") && next_action.contains(" after reset: ")
 }
 
 /// Transition kinds that end the open stage segment and start the next one.
@@ -2366,8 +2400,13 @@ fn continue_action(stage: &str, next_action: &str) -> String {
 /// human decision that belongs to a person, so a newcomer never strands at
 /// `Continue <stage>` with no Run: line. Intent names the advance once its criteria are
 /// referenced; a session carrying no native change keeps the generic action.
-fn change_stage_action(session: &Checkpoint) -> Option<Action> {
-    session.native_change.as_ref()?;
+fn change_stage_action(session: &Checkpoint, native: bool) -> Option<Action> {
+    // #388: a session no native change can apply to (no SpecSync configuration, or a
+    // recorded `no_native_change`) gets the same stage guidance, without the native steps.
+    let without = session.native_change.is_none();
+    if without && native {
+        return None;
+    }
     let current = session.stage.current.as_str();
     let next = if session.next_action.trim() == format!("Continue {current}") {
         String::new()
@@ -2385,9 +2424,24 @@ fn change_stage_action(session: &Checkpoint) -> Option<Action> {
             "Design changes need human approval of the prototype and companion together before entering plan.",
             "chough stage advance",
         ),
+        "plan" if without => (
+            "When the plan is ready, ask the human to approve it (`chough checkpoint --awaiting-human \"Approve the plan\" --holds plan`), then advance to `build` (`chough stage advance`).",
+            "The human approves the plan before build; drive every stage in order so the trail stays in sync.",
+            "chough stage advance",
+        ),
+        "build" if without => (
+            "Implement within the approved plan, then advance to `test` (`chough stage advance`) and record test evidence there.",
+            "Build ends at `test`; drive every stage in order.",
+            "chough stage advance",
+        ),
         "build" => (
             "Implement within approved scope, record self-driven steps under your own actor, and advance to `test` (`chough stage advance`) before checking or shipping.",
             "Build ends at `test`, not at `check` or `ship`; drive every stage in order.",
+            "chough stage advance",
+        ),
+        "accept" if without => (
+            "Ask the human to review the work (`chough checkpoint --awaiting-human \"Review the work\" --holds accept`), record their decision with `chough checkpoint --close-gate`, then advance to `done` (`chough stage advance`).",
+            "Accept is the human's review of the work; it closes the session at done.",
             "chough stage advance",
         ),
         _ => return None,
@@ -2763,10 +2817,29 @@ pub(super) fn test_coverage(root: &Path, session: &Checkpoint, change: &str) -> 
 /// Whether every case the checkpoint references passed on its latest executed run (F7);
 /// false when it references none.
 fn every_case_passed(session: &Checkpoint, observations: &[evidence::Evidence]) -> bool {
-    !session.references.cases.is_empty()
-        && latest_runs(session, observations)
-            .iter()
-            .all(|(_, latest)| latest.is_some_and(|run| run.outcome == evidence::Outcome::Passed))
+    if session.references.cases.is_empty() {
+        return session.native_change.is_none() && latest_held_passed(session, observations);
+    }
+    latest_runs(session, observations)
+        .iter()
+        .all(|(_, latest)| latest.is_some_and(|run| run.outcome == evidence::Outcome::Passed))
+}
+
+/// With no case referenced and no native change, a passing `chough evidence add` is the
+/// test evidence: the checkpoint's latest run observation, by recorded time, passed
+/// (REQ-cli-038, #388).
+fn latest_held_passed(session: &Checkpoint, observations: &[evidence::Evidence]) -> bool {
+    let held: BTreeSet<&String> = session.observations.iter().collect();
+    observations
+        .iter()
+        .filter(|record| {
+            held.contains(&record.id) || record.aliases.iter().any(|alias| held.contains(alias))
+        })
+        .filter(|record| record.outcome != evidence::Outcome::NotRun)
+        .max_by(|a, b| {
+            (a.observed_at_unix_seconds, &a.id).cmp(&(b.observed_at_unix_seconds, &b.id))
+        })
+        .is_some_and(|record| record.outcome == evidence::Outcome::Passed)
 }
 
 /// The checkpoint's next action as a sentence of its own, ended and followed by a space,

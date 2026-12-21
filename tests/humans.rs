@@ -857,7 +857,8 @@ fn a_stage_move_replaces_the_next_action_a_gate_close_left() {
     );
     fixture.ok(&["stage", "advance", "--json"]);
     assert_eq!(next_action(&fixture), "Continue design");
-    // A next action the agent wrote is the agent's, and a move leaves it.
+    // A next action the agent wrote is for the stage it was written in, and a move
+    // replaces it too (#388).
     fixture.ok(&[
         "checkpoint",
         "--next-action",
@@ -870,7 +871,7 @@ fn a_stage_move_replaces_the_next_action_a_gate_close_left() {
         "--reason",
         "SYNTHETIC: no visuals",
     ]);
-    assert_eq!(next_action(&fixture), "SYNTHETIC: sketch the screen");
+    assert_eq!(next_action(&fixture), "Continue plan");
 }
 
 /// F1 of the fourth round, continued (REQ-cli-021): a batched advance makes several moves
