@@ -36,6 +36,24 @@
       "requirement_ids": [
         "REQ-cli-065"
       ]
+    },
+    {
+      "timestamp": 1797882168,
+      "commit": "90e3803780605a3e6842922e04266cfdcb31ecf1",
+      "contract_digest": "d4d83e5c606a9b99f4b2ec016a08dcd825ebd3ea3a5b7bae3ec2fa1f1b4aad2b",
+      "execution_digest": "01300220b4595898bbd9907799beac1810c6bdec338b2d0f9fb7aebd53769067",
+      "workspace_digest": "bb232bf61f2a38ffe47dbd5126337db7cfc88dcfa2126be789f0084af4a2194a",
+      "passed": true,
+      "commands": [
+        {
+          "command": "specsync check --spec cli",
+          "success": true,
+          "exit_code": 0
+        }
+      ],
+      "requirement_ids": [
+        "REQ-cli-065"
+      ]
     }
   ]
 }
