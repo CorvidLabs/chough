@@ -82,8 +82,9 @@ whether an installed copy is current, edited or outdated.
 
 [integrations/](../integrations/README.md) holds optional, versioned example hc
 templates for Claude Code, Codex, Kimi, Grok and a local agent (REQ-cli-065, LIFE-24).
-The local agent's template is unqualified until #220 qualifies a setup. Chough has no
-runtime dependency on hc, Herdr or Rune.
+The local agent's template is supported since #220 qualified local agents; its
+command is a placeholder for your own local agent. Chough has no runtime dependency on
+hc, Herdr or Rune.
 [integrations/coordination.md](../integrations/coordination.md) is the multi-agent
 coordination guide that goes with them: the coordinator, one worktree and session per
 agent, standalone review and merge commands, and the merge rule.
