@@ -7,10 +7,11 @@
   "title": "Update specsync 6.4.4 install hint assertions in tests",
   "description": "Update specsync 6.4.4 install hint assertions in tests",
   "kind": "operations",
-  "state": "approved",
+  "state": "verifying",
+  "canonical_applied": true,
   "base_commit": "187c542c0fcbc9657921e4a29e4d7fec7e72f1b0",
   "created_at": 1797878563,
-  "updated_at": 1797878737,
+  "updated_at": 1797878777,
   "affected_specs": [],
   "affected_paths": [
     "tests/change.rs",
