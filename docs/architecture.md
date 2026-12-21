@@ -270,6 +270,8 @@ a deterministic 81-byte Algorand MainNet anchor note (`corvid-attest/v1:<sha256>
 and verify signed commit notes in `refs/notes/attest` where any tampered signature
 always exits non-zero.
 
+![Delegated human approvals and commit attestation](diagrams/attest.svg)
+
 ```mermaid
 flowchart LR
     human["Human Wallet (58-char Algorand Ed25519)"] -->|"chough attest approve"| root["Root Capability (corvid-cap/v1)"]
