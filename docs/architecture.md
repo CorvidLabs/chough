@@ -257,3 +257,26 @@ commit. Starting or switching work never moves or rewrites another session's fol
 session. A bare key or alias reads each open session to match its aliases and its
 bare slug. A name that matches none also reads archived stories to see whether it
 is archived. There is no roll-up and no count or age bound on the archive.
+
+## Authenticated approvals and commit attestations (`chough attest`)
+
+Chough's cryptographic provenance layer (`REQ-cli-091`, `REQ-records-018`) uses
+Ed25519 keys with canonical 58-character Algorand addresses
+(`base32(pubkey || sha512_256(pubkey)[28..32])`). Humans can bind an optional
+`pubkey` in `chough/identity.toml`, sign root approvals (`corvid-cap/v1`), and let
+orchestrators narrow capabilities to coordinators and workers without exposing the
+human's private key. Sub-agents verify chains offline in under a millisecond, compute
+a deterministic 81-byte Algorand MainNet anchor note (`corvid-attest/v1:<sha256>`),
+and verify signed commit notes in `refs/notes/attest` where any tampered signature
+always exits non-zero.
+
+```mermaid
+flowchart LR
+    human["Human Wallet (58-char Algorand Ed25519)"] -->|"chough attest approve"| root["Root Capability (corvid-cap/v1)"]
+    root -->|"chough attest delegate (narrowed scope)"| child["Delegated Capability (Orch to Worker)"]
+    child -->|"chough attest verify-chain"| verify["Offline Verification (root, attenuation, TTL, revocations)"]
+    child -->|"chough attest anchor-note"| anchor["81-byte Algorand MainNet Note (corvid-attest/v1)"]
+    commit["Git Commit + refs/notes/attest"] -->|"chough attest sign / verify"| proof["Tamper-Checked Commit Provenance (non-zero on invalid sig)"]
+```
+
+Rendered source: [docs/diagrams/attest.mmd](diagrams/attest.mmd) / [docs/diagrams/attest.svg](diagrams/attest.svg).

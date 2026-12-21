@@ -2507,4 +2507,32 @@ records (REQ-cli-082).
   `waived` or `failed`), `base`, `touched_code`, `sessions`, `changes`, `hi_ids`,
   `missing` and `waiver`.
 
+## Authenticated approvals and commit attestations
+
+`chough attest` (`REQ-cli-091`, `REQ-records-018`) provides offline Ed25519
+cryptographic verification using canonical 58-character Algorand addresses:
+
+- `chough attest keygen --key <path> [--label <name>]` — generates an Ed25519 keypair
+  atomically at mode `0600` on Unix and prints its canonical 58-character Algorand
+  address.
+- `chough attest approve --key <path> --subject <addr> --repo <repo> --quest <id> --action <act>... --path <glob>... --intent <text> [--ttl 3600] [--can-delegate true] [--max-depth 3]`
+  — signs a root `corvid-cap/v1` capability from a human wallet.
+- `chough attest delegate --parent <path> --key <path> --subject <addr> --action <act>... --path <glob>... [--ttl 1800] [--can-delegate false]`
+  — narrows and delegates a child capability to a downstream agent.
+- `chough attest verify-chain --chain <path> --trusted-human <addr> [--repo <repo>] [--action <act>] [--path <path>] [--revoked <addr>]...`
+  — verifies every hop offline (root issuer, Ed25519 signatures, subject chaining,
+  `parent_digest`, path-traversal-safe attenuation, TTL non-extension, `can_delegate`,
+  `max_depth`, canonical Algorand addresses, and revocations).
+- `chough attest anchor-note --chain <path>` — computes the deterministic 81-byte
+  `corvid-attest/v1:<sha256>` commitment ready for a 0-ALGO Algorand MainNet self-tx
+  `note` field (zero private repo data on-chain).
+- `chough attest sign --commit <rev> --key <path> --reviewer <id> [--verdict proceed|review|block] [--confidence 1.0] [--tests-passed] [--human-approved] [--chain-digest <hex>] [--note <text>]`
+  — records an Ed25519-signed commit attestation in `refs/notes/attest`.
+- `chough attest verify [--commit HEAD] [--trusted-signer <addr>]` — verifies
+  `refs/notes/attest` and exits non-zero whenever any signed note fails signature
+  verification, even with no policy file.
+- `chough/identity.toml` (or `.chough/local/identity.toml`) accepts an optional
+  `pubkey = "<58-char Algorand address>"` on each `[[human]]` entry, refusing
+  malformed or non-canonical keys plainly.
+
 See the [walkthrough](walkthrough.md) and [exercises](exercises/feature-bug-loop.md).
