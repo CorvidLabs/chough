@@ -1,0 +1,22 @@
+profile = "chough-testing/1"
+module = "cli"
+
+# GitHub #561: #220 qualified local agents, so the local hc template is supported.
+
+[[case]]
+id = "TC-cli-local-template-supported"
+title = "No integrations doc calls the local hc template unqualified, and the manifest lists every template as supported"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["LIFE-22", "LIFE-24"]
+requirements = ["REQ-cli-065"]
+paths = ["integrations/templates.toml", "integrations/README.md", "integrations/local/hc-template.md", "docs/integrations.md", "tests/integrations.rs"]
+environments = ["local-macos-arm64", "ci-linux"]
+artifacts = ["test-log"]
+expected = ["tests/integrations.rs::no_integration_doc_still_calls_the_local_template_unqualified passes"]
+
+[case.bind]
+adapter = "cargo-test"
+test_target = "integrations"
+test = "no_integration_doc_still_calls_the_local_template_unqualified"

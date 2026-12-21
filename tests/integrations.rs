@@ -223,12 +223,9 @@ fn the_manifest_versions_every_template_with_its_digest() {
         assert_eq!(text(entry, "file"), template_path(host));
         assert_eq!(text(entry, "name"), *name);
         assert_eq!(text(entry, "init_host"), *init_host);
-        let status = if *host == "local" {
-            "unqualified"
-        } else {
-            "supported"
-        };
-        assert_eq!(text(entry, "status"), status, "{host}");
+        // Every template is supported, the local one too since #220 qualified local
+        // agents (#561).
+        assert_eq!(text(entry, "status"), "supported", "{host}");
         let bytes = fs::read(manifest_dir().join(template_path(host))).unwrap();
         let problems = version_problems(host, &listed_versions(entry), &bytes);
         assert!(problems.is_empty(), "{problems:#?}");
@@ -413,4 +410,22 @@ fn the_coordination_guide_covers_the_coordinator_worktrees_review_and_merge_and_
         read("docs/integrations.md").contains("(../integrations/coordination.md)"),
         "docs/integrations.md links the guide"
     );
+}
+
+/// REQ-cli-065 (#561), TC-cli-local-template-supported: with #220 closed, nothing in the
+/// integrations folder or its docs still calls the local template unqualified.
+#[test]
+fn no_integration_doc_still_calls_the_local_template_unqualified() {
+    for path in [
+        "integrations/README.md",
+        "integrations/local/hc-template.md",
+        "integrations/coordination.md",
+        "docs/integrations.md",
+    ] {
+        let text = read(path);
+        assert!(
+            !names_word(&text, "unqualified"),
+            "{path} still calls a template unqualified"
+        );
+    }
 }

@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "reviews": [
+    {
+      "schema_version": 2,
+      "change_id": "fix-561",
+      "reviewer": "0xLeif",
+      "provenance": {
+        "schema_version": 1,
+        "provider": "github_actions_check",
+        "required_check": "SpecSync scoped review"
+      },
+      "verdict": "pass",
+      "implementation_commit": "3bfb089f0bed5c200fe4d46f32f95a2cf9aa0500",
+      "contract_digest": "9e67ced2fe7bfb00a00c2b7fa48bce8422f38cb5fb6ffec87922171e906a77c7",
+      "execution_digest": "ae47068e919c135e95d3d7bd784deb56c39d8ac89779ddeca2fa0cd1dd9c2282",
+      "workspace_digest": "7789a8225b8f07e82f2843af2ff52ce64acb709e0cf5ac50569f85f589ebe02b",
+      "timestamp": 1797887623,
+      "relayed_by": {
+        "decided_by": "0xLeif",
+        "words": "yes continue",
+        "where": "Claude Code session (hc t2gc), 2026-12-21, Leif's reply to the review request naming #561 (local hc template marked supported; list 2d54866d5f42, gate 1)",
+        "recorded_by": "claude-code-t2gc"
+      }
+    }
+  ]
+}

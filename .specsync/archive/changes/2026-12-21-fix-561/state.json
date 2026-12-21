@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "workflow_version": 3,
+  "workflow_origin_version": 2,
+  "id": "fix-561",
+  "slug": "fix-561",
+  "title": "Fix 561",
+  "description": "fix 561",
+  "kind": "documentation",
+  "state": "archived",
+  "canonical_applied": true,
+  "base_commit": "742250018d1737e02c7f746aed4e95dc56e93b69",
+  "created_at": 1797885741,
+  "updated_at": 1797887648,
+  "affected_specs": [
+    "cli"
+  ],
+  "affected_paths": [
+    "integrations/templates.toml",
+    "integrations/README.md",
+    "integrations/local/hc-template.md",
+    "docs/integrations.md",
+    "tests/integrations.rs",
+    "changelog.d/2026-12-21-fix-561.md",
+    ".chough/cases/cli.local-template-supported.cases.toml"
+  ],
+  "no_spec_change": false,
+  "no_spec_change_rationale": null,
+  "acceptance_criteria": [
+    "integrations/templates.toml lists the local template as supported with a new version for its changed description; the integrations README, docs/integrations.md and the template no longer say unqualified until #220; tests/integrations.rs requires every template to be supported (red then green)"
+  ],
+  "selected_artifacts": [
+    "context",
+    "docs",
+    "design",
+    "tasks"
+  ],
+  "dependencies": [],
+  "answers": {
+    "architecture_risk": "no",
+    "constraints": "LIFE-22 (local agents supported once qualified), #220's closure on 2026-12-21; template versions are append-only (REQ-cli-065)",
+    "public_contract": "no"
+  }
+}
