@@ -1,0 +1,12 @@
+{
+  "schema_version": 2,
+  "change_id": "hi-1-0-0-pin",
+  "implementation_commit": "8cbc4f463980bd0633cf71486fb91526d72b63ca",
+  "implementation_tree": "9f4c4b5e3860c2ef2c8c28b49971093ca8af3954",
+  "contract_digest": "1cd2b9496cc0379b54986c2a667248f90b78d4c3d38a599b6111c1e44d62a290",
+  "workspace_digest": "d48e863934f90a0859833061c345828ea1213678e72853598d8bc7a45b836a5e",
+  "closing_digest": "bc99c27d05d108133e39bdae74910bf624622c2352dc14025abb19ec6038de00",
+  "review_digest": "ab39875ed8d05b3ff0f5cdeba69c35422ff7483839a92c54a60d6f7c48da4f7d",
+  "finalization_digest": "86b46c91f88e36785dac21b994d308667d7382c46b88ace74ce3acfc57edb505",
+  "timestamp": 1797890535
+}

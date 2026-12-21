@@ -2602,7 +2602,7 @@ fn versions_agree_across_readme_agents_ci_and_specsync_config() {
         (
             "README.md",
             "HI (human-intent)",
-            "human-intent@0.8.0",
+            "human-intent@1.0.0",
             "human-intent@9.9.9",
         ),
         ("README.md", "SpecSync", "specsync@6.4.4", "specsync@9.9.9"),
@@ -2613,13 +2613,13 @@ fn versions_agree_across_readme_agents_ci_and_specsync_config() {
             "Chough needs Rust 1.88",
             "Chough needs Rust 9.9",
         ),
-        ("AGENTS.md", "HI (human-intent)", "hi 0.8.0", "hi 9.9.9"),
+        ("AGENTS.md", "HI (human-intent)", "hi 1.0.0", "hi 9.9.9"),
         ("AGENTS.md", "SpecSync", "specsync 6.4.4", "specsync 9.9.9"),
         ("AGENTS.md", "Fledge", "fledge 1.8.0", "fledge 9.9.9"),
         (
             ".github/workflows/ci.yml",
             "HI (human-intent)",
-            "--version 0.8.0",
+            "--version 1.0.0",
             "--version 9.9.9",
         ),
         (
@@ -2649,7 +2649,7 @@ fn versions_agree_across_readme_agents_ci_and_specsync_config() {
         (
             "docs/ci.md",
             "HI (human-intent)",
-            "is 0.8.0, installed",
+            "is 1.0.0, installed",
             "is 9.9.9, installed",
         ),
         (
@@ -2668,7 +2668,7 @@ fn versions_agree_across_readme_agents_ci_and_specsync_config() {
         (
             "docs/integrations.md",
             "HI (human-intent)",
-            "CorvidLabs/hi) 0.8.0",
+            "CorvidLabs/hi) 1.0.0",
             "CorvidLabs/hi) 9.9.9",
         ),
         (
@@ -2686,7 +2686,7 @@ fn versions_agree_across_readme_agents_ci_and_specsync_config() {
         (
             ".specsync/config.toml",
             "HI (human-intent)",
-            "HI 0.8.0",
+            "HI 1.0.0",
             "HI 9.9.9",
         ),
         (
@@ -2762,24 +2762,24 @@ fn versions_agree_across_readme_agents_ci_and_specsync_config() {
     // The shape around the pins: README's toolchain command stays one command naming
     // all three tools, decoupled CI jobs do not need archive-gate, the archive shards
     // still need archive-gate, and the MSRV job runs the suite.
-    let toolchain = "cargo install --locked human-intent@0.8.0 fledge@1.8.0 specsync@6.4.4";
+    let toolchain = "cargo install --locked human-intent@1.0.0 fledge@1.8.0 specsync@6.4.4";
     let shapes = [
         (
             0,
             toolchain,
-            "cargo install --locked human-intent@0.8.0 fledge@1.8.0\ncargo install --locked specsync@6.4.4",
+            "cargo install --locked human-intent@1.0.0 fledge@1.8.0\ncargo install --locked specsync@6.4.4",
             "README.md: Install the toolchain is not one cargo install command",
         ),
         (
             0,
             toolchain,
-            "cargo install --locked human-intent@0.8.0 fledge@1.8.0 specsync@6.4.4 && hi --version",
+            "cargo install --locked human-intent@1.0.0 fledge@1.8.0 specsync@6.4.4 && hi --version",
             "README.md: Install the toolchain is not one cargo install command",
         ),
         (
             0,
             toolchain,
-            "cargo install --locked human-intent@0.8.0 fledge@1.8.0 specsync@6.4.4 cargo-nextest@0.9.0",
+            "cargo install --locked human-intent@1.0.0 fledge@1.8.0 specsync@6.4.4 cargo-nextest@0.9.0",
             "README.md: Install the toolchain is not one cargo install command",
         ),
         (
