@@ -1,0 +1,7 @@
+flowchart LR
+    human["Human Root Identity (Algorand Ed25519 + PQ Key)"] -->|"detached sign / hardware wallet"| root["corvid-cap/v2 Root Token (alg: ed25519+ml-dsa-65)"]
+    root -->|"chough attest delegate (narrowed scope + TTL)"| orch["Orchestrator Token (ephemeral hybrid key)"]
+    orch -->|"chough attest delegate (repo + path subset)"| worker["Worker Token (short-lived, <= 24h)"]
+    worker -->|"chough attest verify-chain --policy hybrid"| verify["Offline Verifier (checks BOTH classical + PQ sigs)"]
+    worker -->|"chough attest anchor-note"| anchor["Algorand MainNet Note (corvid-attest/v2:<suite>:<sha256>)"]
+    commit["Git Commit + refs/notes/attest"] -->|"chough attest sign / verify"| proof["Multi-Sig Commit Provenance (Ed25519 + ML-DSA-65)"]
