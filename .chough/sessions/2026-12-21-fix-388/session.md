@@ -21,6 +21,7 @@ cases:
   - TC-cli-forward-move-replaces-the-agents-next-action
   - TC-records-no-native-change-closes-a-scope-gate
   - TC-records-specsync-actor-missing
+  - TC-cli-0093
 design: []
 files: []
 observations:
@@ -45,6 +46,7 @@ observations:
   - 2026-12-21-tc-cli-forward-move-replaces-the-agents-next-action-caf43f
   - 2026-12-21-tc-records-no-native-change-closes-a-scope-gate-1d90ae
   - 2026-12-21-tc-records-specsync-actor-missing-a7fa4f
+  - 2026-12-21-tc-cli-0093
 bugs: []
 blockers: []
 waiting_on_human:
@@ -88,6 +90,7 @@ Chough works without SpecSync: gates drive nothing with no native change, cases 
 - [Ran cargo test --locked --test without_specsync -- --exact a_stage_move_replaces_a_next_action_the_agent_wrote for TC-cli-forward-move-replaces-the-agents-next-action: passed (exit 0, tests run 1).](evidence/2026-12-21-tc-cli-forward-move-replaces-the-agents-next-action-caf43f.md)
 - [Ran cargo test --locked --test without_specsync -- --exact a_scope_gate_opened_before_no_native_change_closes_with_no_native_step for TC-records-no-native-change-closes-a-scope-gate: passed (exit 0, tests run 1).](evidence/2026-12-21-tc-records-no-native-change-closes-a-scope-gate-1d90ae.md)
 - [Ran cargo test --locked --test without_specsync -- --exact a_native_step_as_a_person_without_a_specsync_actor_is_refused for TC-records-specsync-actor-missing: passed (exit 0, tests run 1).](evidence/2026-12-21-tc-records-specsync-actor-missing-a7fa4f.md)
+- [Ran cargo test --locked --test cases -- --exact a_requirement_of_another_module_names_the_cases_file_that_binds_it for TC-cli-0093: passed (exit 0, tests run 1).](evidence/2026-12-21-tc-cli-0093.md)
 
 ## Open threads
 
