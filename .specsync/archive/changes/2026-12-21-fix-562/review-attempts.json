@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "reviews": [
+    {
+      "schema_version": 2,
+      "change_id": "fix-562",
+      "reviewer": "0xLeif",
+      "provenance": {
+        "schema_version": 1,
+        "provider": "github_actions_check",
+        "required_check": "SpecSync scoped review"
+      },
+      "verdict": "pass",
+      "implementation_commit": "f682b5c6701a17586243ca578125671651d86c15",
+      "contract_digest": "c19dff3a7e0cf31d258c184ffe480554592d5ae09c0ef98c4c6a10ed80195475",
+      "execution_digest": "e3cc1f732778dc0e91e66d644bda2267abf1c562186dc63be6bdc01ea627f702",
+      "workspace_digest": "3b29b0c75536db68631c0c3b496b0faec050532abe4b4b6ab498821fc11e3620",
+      "timestamp": 1797886411,
+      "relayed_by": {
+        "decided_by": "0xLeif",
+        "words": "merge #564 and accept #562, keep going",
+        "where": "Claude Code session (hc t2gc), 2026-12-21, Leif's reply to the review request for #562",
+        "recorded_by": "claude-code-t2gc"
+      }
+    }
+  ]
+}

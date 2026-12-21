@@ -1,0 +1,52 @@
+{
+  "timestamp": 1797884883,
+  "commit": "f682b5c6701a17586243ca578125671651d86c15",
+  "contract_digest": "c19dff3a7e0cf31d258c184ffe480554592d5ae09c0ef98c4c6a10ed80195475",
+  "execution_digest": "e3cc1f732778dc0e91e66d644bda2267abf1c562186dc63be6bdc01ea627f702",
+  "workspace_digest": "3b29b0c75536db68631c0c3b496b0faec050532abe4b4b6ab498821fc11e3620",
+  "acceptance_input_digest": "d3d15dbb95a8d14097fbe85ed7d1a02993fb76699089fe81a23c301312c92d56",
+  "acceptance_manifest": {
+    "schema_version": 1,
+    "entries": [
+      {
+        "path": ".chough/cases/records.sweep-working-directory.cases.toml",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "0f7580e5c839bae9762bf9c15a1fa2c4e7b6ace03f9436ffce61f76e939e1357",
+        "entry_digest": "8d2f174dfb32c6be372df00eec457ce7434bc8148b8db6284418a982b065c741",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "changelog.d/2026-12-21-fix-562.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "a10d3dc413e546903164783ecf8632320df6834711ff117e4c2b917443f5f07a",
+        "entry_digest": "c2ff3e59e132945002258dcff7cfc2a6abe08d0bb871eb796b68acab6aec0d42",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "tests/output_safety.rs",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "4ca15f77745fcd95eacb6b211494be3aa8d590aa8965cc44a9344e7fc09683f1",
+        "entry_digest": "205f310cdd8a928a3c82f3c01f343535a82bfe8e3496bd1e3e80e236db20cd7b",
+        "owners": [
+          "@exact:test"
+        ]
+      }
+    ]
+  },
+  "passed": true,
+  "commands": [
+    {
+      "command": "specsync check (no spec in scope)",
+      "success": true,
+      "exit_code": 0
+    }
+  ],
+  "requirement_ids": []
+}
