@@ -1,0 +1,124 @@
+{
+  "approvals": [
+    {
+      "gate": "definition",
+      "actor": "0xLeif",
+      "timestamp": 1797884447,
+      "digest": "750c628a320db764dba1542aacd5cb169153c0c6e2ce9d5e73a2f612e6107494",
+      "note": "relayed=pi chat; decided-by=0xLeif; words=yes approve all of them, keep going; where=Claude Code session (hc t2gc), 2026-12-21, Leif's reply approving the scopes of #388, #434, #561 and the #231 freeze work as proposed; recorded-by=claude-code-t2gc",
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "fix-434",
+        "title": "Fix 434",
+        "description": "fix 434",
+        "kind": "bug_fix",
+        "affected_specs": [
+          "cli",
+          "records"
+        ],
+        "affected_paths": [
+          ".agents/skills/chough-workflow/references/lifecycle.md",
+          ".chough/cases/records.request-for-changes-rule.cases.toml",
+          "changelog.d/2026-12-21-fix-434.md",
+          "skills/chough-workflow/references/lifecycle.md",
+          "src/checkpoint.rs",
+          "src/skill.rs",
+          "tests/fixtures/skill-releases/manifest.json",
+          "tests/humans.rs",
+          "tests/skill_releases.rs"
+        ],
+        "no_spec_change": false,
+        "no_spec_change_rationale": null,
+        "acceptance_criteria": [
+          "chough checkpoint --help says --no-native is for a decision that is neither an approval nor a review and names --verdict block for a request for changes at a review gate; REQ-records-008 says the same; the skill's accept closeout no longer offers --no-native for a block at review (red then green in tests/humans.rs)"
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "no",
+          "constraints": "FLOW-23 (a review is recorded as the human); REQ-cli-021 already names --verdict block; the 1.0 format freeze (#231)",
+          "public_contract": "yes"
+        }
+      },
+      "approved_delta_digests": {
+        "cli": "e7c92e0e08aecf279ba04a6316ce22ad3199ede1f75cb056b88587abf1ba8c98",
+        "records": "0f831c5200cb2a91d8c5bc29ce1967e99c3bca2e8bc17b15824c3e13da79cfc1"
+      },
+      "approved_delta_bases": {
+        "cli: REQUIREMENT REQ-cli-050": "8d420b9eb2a5a4eac9845496368e4724ff376c3a93888319aae20cda4bdd4272",
+        "records: REQUIREMENT REQ-records-008": "30f9c5037cb7d305ada261cbd60344c6b0d29da14094602dbeddbeadc6715ff9"
+      }
+    },
+    {
+      "gate": "definition",
+      "actor": "claude-code-t2gc",
+      "timestamp": 1797885658,
+      "digest": "750c628a320db764dba1542aacd5cb169153c0c6e2ce9d5e73a2f612e6107494",
+      "note": "Re-approved under Leif's words \"yes approve all of them, keep going\" (Claude Code session, hc t2gc, 2026-12-21), which approved #434's scope as proposed; the first approval was recorded as 0xLeif's relayed approval. This re-approval follows a mechanical correction of deltas/cli.md (it had run past REQ-cli-050 into REQ-cli-052), with the same rule and the same scope; Leif did not see the corrected bytes, so it is recorded in the agent's name on his authority. Recorded by claude-code (claude-opus-5-5, hc t2gc).",
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "fix-434",
+        "title": "Fix 434",
+        "description": "fix 434",
+        "kind": "bug_fix",
+        "affected_specs": [
+          "cli",
+          "records"
+        ],
+        "affected_paths": [
+          ".agents/skills/chough-workflow/references/lifecycle.md",
+          ".chough/cases/records.request-for-changes-rule.cases.toml",
+          "changelog.d/2026-12-21-fix-434.md",
+          "skills/chough-workflow/references/lifecycle.md",
+          "src/checkpoint.rs",
+          "src/skill.rs",
+          "tests/fixtures/skill-releases/manifest.json",
+          "tests/humans.rs",
+          "tests/skill_releases.rs"
+        ],
+        "no_spec_change": false,
+        "no_spec_change_rationale": null,
+        "acceptance_criteria": [
+          "chough checkpoint --help says --no-native is for a decision that is neither an approval nor a review and names --verdict block for a request for changes at a review gate; REQ-records-008 says the same; the skill's accept closeout no longer offers --no-native for a block at review (red then green in tests/humans.rs)"
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "no",
+          "constraints": "FLOW-23 (a review is recorded as the human); REQ-cli-021 already names --verdict block; the 1.0 format freeze (#231)",
+          "public_contract": "yes"
+        }
+      },
+      "approved_delta_digests": {
+        "cli": "2632a5d13505756b70fd76054fbc1e71cdbd305cffac7cbd87259d8fdd04030c",
+        "records": "0f831c5200cb2a91d8c5bc29ce1967e99c3bca2e8bc17b15824c3e13da79cfc1"
+      },
+      "approved_delta_bases": {
+        "cli: REQUIREMENT REQ-cli-050": "8d420b9eb2a5a4eac9845496368e4724ff376c3a93888319aae20cda4bdd4272",
+        "records: REQUIREMENT REQ-records-008": "30f9c5037cb7d305ada261cbd60344c6b0d29da14094602dbeddbeadc6715ff9"
+      }
+    },
+    {
+      "gate": "finalization",
+      "actor": "specsync:finalization",
+      "timestamp": 1797887332,
+      "digest": "cbed92cfbb8b4e6c0ec17050d16237905367bcb8e76d5d5a4da1d887822e3c61",
+      "note": "Same-PR finalization closing digest"
+    }
+  ],
+  "reopenings": [],
+  "send_backs": [
+    {
+      "schema_version": 1,
+      "change_id": "fix-434",
+      "actor": "claude-code-t2gc",
+      "reason": "Unwrapped step (DRIVE-21, #511): the approved deltas/cli.md for REQ-cli-050 was malformed (it ran past the requirement into REQ-cli-052, so check found REQ-cli-052 twice and Chough restored the tree). The delta is rebuilt from REQ-cli-050's exact section with the same modification; no scope change.",
+      "timestamp": 1797885656,
+      "from_state": "approved",
+      "to_state": "draft",
+      "cancelled_approvals": 1,
+      "cancelled_review_attempts": 0,
+      "canonical_applied": false
+    }
+  ]
+}

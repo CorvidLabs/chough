@@ -125,8 +125,9 @@ chough change ship <id> --close-gate "Implementation review of <id>" \
 `chough change ship` first records the review as that human with verdict pass, from
 the configured identity, then runs SpecSync's `change ship <id>`, which finalizes,
 then closes the gate with the relay and moves the session to done. A human's block,
-or a request for changes, closes the gate with `chough checkpoint --close-gate …
---verdict block` or `--no-native` instead, and the work goes back to build.
+or a request for changes, is a review with verdict block: it closes the gate with
+`chough checkpoint --close-gate … --verdict block` instead, and the work goes back to
+build. `--no-native` is only for a decision that is neither an approval nor a review.
 
 Only when an applicable standing authority covers acceptance itself, and the human
 does not answer the gate, does the agent record the review in its own name, quoting

@@ -978,7 +978,8 @@ pub(super) struct CheckpointArgs {
     #[arg(long, value_parser = ["pass", "block"], requires = "close_gate", conflicts_with = "no_native")]
     verdict: Option<String>,
     /// Close a gate that drives a native step without running it: the human's decision
-    /// is neither an approval nor a review, such as a request for changes.
+    /// is neither an approval nor a review, such as "change this first" at a scope gate.
+    /// A request for changes at a review gate is a review: use `--verdict block`.
     #[arg(long, requires = "close_gate")]
     no_native: bool,
     /// Run every check a gate close runs, write nothing and run no native step, and

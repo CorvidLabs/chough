@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "workflow_version": 3,
+  "workflow_origin_version": 2,
+  "id": "fix-434",
+  "slug": "fix-434",
+  "title": "Fix 434",
+  "description": "fix 434",
+  "kind": "bug_fix",
+  "state": "accepted",
+  "canonical_applied": true,
+  "base_commit": "0af4a3558677be97c447b514f617cdf0820b3564",
+  "created_at": 1797884352,
+  "updated_at": 1797887332,
+  "affected_specs": [
+    "records",
+    "cli"
+  ],
+  "affected_paths": [
+    "src/checkpoint.rs",
+    "skills/chough-workflow/references/lifecycle.md",
+    ".agents/skills/chough-workflow/references/lifecycle.md",
+    "tests/humans.rs",
+    "changelog.d/2026-12-21-fix-434.md",
+    ".chough/cases/records.request-for-changes-rule.cases.toml",
+    "src/skill.rs",
+    "tests/fixtures/skill-releases/manifest.json",
+    "tests/skill_releases.rs"
+  ],
+  "no_spec_change": false,
+  "no_spec_change_rationale": null,
+  "acceptance_criteria": [
+    "chough checkpoint --help says --no-native is for a decision that is neither an approval nor a review and names --verdict block for a request for changes at a review gate; REQ-records-008 says the same; the skill's accept closeout no longer offers --no-native for a block at review (red then green in tests/humans.rs)"
+  ],
+  "selected_artifacts": [
+    "context",
+    "testing",
+    "tasks",
+    "design",
+    "requirements",
+    "docs"
+  ],
+  "dependencies": [],
+  "answers": {
+    "architecture_risk": "no",
+    "constraints": "FLOW-23 (a review is recorded as the human); REQ-cli-021 already names --verdict block; the 1.0 format freeze (#231)",
+    "public_contract": "yes"
+  }
+}

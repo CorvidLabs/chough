@@ -612,6 +612,13 @@ const KNOWN_PREVIOUS: &[(&str, &str)] = &[
         "references/checkpoint.md",
         "9bb532bfb2ffd1226d65a768e8cea9361fa302dbe19e124a17344714b86e8e76",
     ),
+    // v0.6.6 through v0.8.0 (tag at 0af4a355): the released lifecycle reference, which
+    // offered `--no-native` for a request for changes at review; replaced when the rule
+    // became `--verdict block` (#434), so a pristine 0.8.0 install updates cleanly.
+    (
+        "references/lifecycle.md",
+        "08bd4d3a5e3e8782af56dad1d8f2ecf9eb38ab64dab4598813c90a9bfb6afa10",
+    ),
 ];
 
 /// Host names and project skill directories, matching the CorvidLabs skills installer.
