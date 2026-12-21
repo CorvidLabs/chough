@@ -462,7 +462,8 @@ fn three_hop_delegation_chain_verifies_offline_and_blocks_all_attacks() {
     );
     assert!(!traversal_res.status.success());
     assert!(
-        String::from_utf8_lossy(&traversal_res.stderr).contains("does not authorize path"),
+        String::from_utf8_lossy(&traversal_res.stderr)
+            .contains("does not authorize required --path"),
         "expected path traversal refusal: {}",
         String::from_utf8_lossy(&traversal_res.stderr)
     );

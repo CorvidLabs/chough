@@ -515,7 +515,15 @@ fn load_key(path: &Path) -> Result<(SigningKey, String)> {
     Ok((signing_key, derived))
 }
 
+fn reject_unshowable(field: &str, value: &str) -> Result<()> {
+    if let Some(held) = crate::leaks::unshowable(value) {
+        bail!("refused:leak: {field} holds {held}; nothing was written");
+    }
+    Ok(())
+}
+
 fn cmd_keygen(key_path: &Path, label: &str) -> Result<()> {
+    reject_unshowable("--label", label)?;
     let mut seed = [0u8; 32];
     getrandom::fill(&mut seed).map_err(|e| anyhow!("failed to read OS randomness: {e}"))?;
     let signing_key = SigningKey::from_bytes(&seed);
@@ -631,6 +639,14 @@ fn cmd_approve(
 ) -> Result<()> {
     let _ = algorand_address_to_pubkey(subject)
         .with_context(|| "invalid --subject Algorand address")?;
+    reject_unshowable("--repo", repo)?;
+    reject_unshowable("--quest", quest)?;
+    for a in &actions {
+        reject_unshowable("--action", a)?;
+    }
+    for p in &paths {
+        reject_unshowable("--path", p)?;
+    }
     let (signing_key, issuer) = load_key(key_path)?;
     actions.sort();
     actions.dedup();
@@ -672,6 +688,13 @@ fn cmd_delegate(
 ) -> Result<()> {
     let _ = algorand_address_to_pubkey(subject)
         .with_context(|| "invalid --subject Algorand address")?;
+    reject_unshowable("--note", note)?;
+    for a in &actions {
+        reject_unshowable("--action", a)?;
+    }
+    for p in &paths {
+        reject_unshowable("--path", p)?;
+    }
     let parent_text =
         std::fs::read_to_string(parent_path).with_context(|| "could not read --parent file")?;
     let parent_val: Value = serde_json::from_str(&parent_text)?;
@@ -855,18 +878,18 @@ fn verify_chain(
     if let Some(repo) = required_repo
         && leaf.pointer("/scope/repo").and_then(Value::as_str) != Some(repo)
     {
-        return Err(format!("leaf repo does not match '{repo}'"));
+        return Err("leaf repo does not match required --repo".to_string());
     }
     if let Some(act) = required_action {
         let leaf_actions = str_array(leaf.pointer("/scope/actions"));
         if !leaf_actions.iter().any(|a| a == act) {
-            return Err(format!("leaf does not authorize action '{act}'"));
+            return Err("leaf does not authorize required --action".to_string());
         }
     }
     if let Some(path) = required_path {
         let leaf_paths = str_array(leaf.pointer("/scope/paths"));
         if !leaf_paths.iter().any(|pp| path_covers(pp, path)) {
-            return Err(format!("leaf does not authorize path '{path}'"));
+            return Err("leaf does not authorize required --path".to_string());
         }
     }
 
@@ -949,6 +972,9 @@ fn commit_signable_payload(rec: &CommitAttestationRecord) -> Value {
 }
 
 fn git_rev_parse(root: &Path, rev: &str) -> Result<String> {
+    if let Some(held) = crate::leaks::unshowable(rev) {
+        bail!("refused:leak: --commit holds {held}");
+    }
     let output = Command::new("git")
         .arg("-C")
         .arg(root)
@@ -957,7 +983,7 @@ fn git_rev_parse(root: &Path, rev: &str) -> Result<String> {
         .context("failed to invoke git rev-parse")?;
     if !output.status.success() {
         bail!(
-            "git rev-parse failed for {rev}: {}",
+            "git rev-parse failed: {}",
             String::from_utf8_lossy(&output.stderr).trim()
         );
     }
@@ -978,7 +1004,12 @@ fn cmd_sign(
     note: &str,
 ) -> Result<()> {
     if !matches!(verdict, "proceed" | "review" | "block") {
-        bail!("invalid --verdict '{verdict}': expected proceed, review, or block");
+        bail!("invalid --verdict: expected proceed, review, or block");
+    }
+    reject_unshowable("--reviewer", reviewer)?;
+    reject_unshowable("--note", note)?;
+    if let Some(cd) = &chain_digest {
+        reject_unshowable("--chain-digest", cd)?;
     }
     if !(0.0..=1.0).contains(&confidence) {
         bail!("invalid --confidence {confidence}: expected 0.0..=1.0");
@@ -1102,10 +1133,7 @@ fn cmd_verify(root: &Path, commit_rev: &str, trusted_signer: Option<&str>) -> Re
         violations.push("attestation note is empty".to_string());
     }
     if !matched_trusted {
-        violations.push(format!(
-            "no valid attestation signed by trusted signer {}",
-            trusted_signer.unwrap_or("")
-        ));
+        violations.push("no valid attestation signed by required --trusted-signer".to_string());
     }
 
     let passed = violations.is_empty();
