@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "reviews": [
+    {
+      "schema_version": 2,
+      "change_id": "fix-434",
+      "reviewer": "0xLeif",
+      "provenance": {
+        "schema_version": 1,
+        "provider": "github_actions_check",
+        "required_check": "SpecSync scoped review"
+      },
+      "verdict": "pass",
+      "implementation_commit": "f8651e754a469ef73968a6798cd214532d2ebcc8",
+      "contract_digest": "750c628a320db764dba1542aacd5cb169153c0c6e2ce9d5e73a2f612e6107494",
+      "execution_digest": "bf7452ef2d1f2e42f24a9f19b0d1a7ec53da60f5b2644d231d874384fd1ff90a",
+      "workspace_digest": "e4c604d54954401ba896b984d719878cc0bebc0007a6ef54152aa25978fddd80",
+      "timestamp": 1797887306,
+      "relayed_by": {
+        "decided_by": "0xLeif",
+        "words": "yes continue",
+        "where": "Claude Code session (hc t2gc), 2026-12-21, Leif's reply to the review request naming #434 (one rule for recording a request for changes; list f98c474801d1, gate 1)",
+        "recorded_by": "claude-code-t2gc"
+      }
+    }
+  ]
+}

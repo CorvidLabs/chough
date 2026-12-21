@@ -1176,3 +1176,34 @@ fn gate_record_redact_redacts_in_the_close_it_runs() {
         serde_json::json!([])
     );
 }
+
+/// REQ-records-008, REQ-cli-050 (#434), TC-records-request-for-changes-rule: the
+/// `--no-native` help says it is for a decision that is neither an approval nor a
+/// review, names `--verdict block` for a request for changes at a review gate, and no
+/// longer offers `--no-native` for one.
+#[test]
+fn the_no_native_help_names_verdict_block_for_a_request_for_changes_at_review() {
+    let output = std::process::Command::new(env!("CARGO_BIN_EXE_chough"))
+        .args(["checkpoint", "--help"])
+        .output()
+        .unwrap();
+    assert!(output.status.success());
+    let help = String::from_utf8_lossy(&output.stdout).into_owned();
+    let flat = help.split_whitespace().collect::<Vec<_>>().join(" ");
+    let at = flat
+        .find("--no-native ")
+        .expect("checkpoint --help documents --no-native");
+    let described = &flat[at..flat.len().min(at + 600)];
+    assert!(
+        described.contains("neither an approval nor a review"),
+        "{described}"
+    );
+    assert!(
+        described.contains("--verdict block"),
+        "the --no-native help does not name --verdict block: {described}"
+    );
+    assert!(
+        !described.contains("such as a request for changes"),
+        "the --no-native help still offers it for any request for changes: {described}"
+    );
+}
