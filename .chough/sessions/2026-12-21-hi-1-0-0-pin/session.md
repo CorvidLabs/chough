@@ -5,7 +5,7 @@ aliases: [hi-1-0-0-pin]
 objective: Pin hi 1.0.0 across CI, docs and tests (was 0.8.0) for chough 1.0.0 (#231)
 intent_scope: ""
 modules: []
-stage: accept
+stage: done
 stage_status: active
 iteration: 1
 callers: []
@@ -19,13 +19,9 @@ files: []
 observations: [2026-12-21-tc-cli-0110]
 bugs: []
 blockers: []
-waiting_on_human:
-  - gate: Implementation review of hi-1-0-0-pin
-    holds: accept
-    drives: review
-    opened: 2026-12-21T21:19:49Z
+waiting_on_human: []
 run_consents: []
-next: Read scoped intent and native status, then choose the next action within the authorized scope.
+next: Continue done
 ---
 # Pin hi 1.0.0 across CI, docs and tests (was 0.8.0) for chough 1.0.0 (#231)
 
@@ -36,6 +32,8 @@ Pin hi 1.0.0 across CI, docs and tests (was 0.8.0) for chough 1.0.0 (#231)
 ## Where it stands
 
 ## Decisions and why
+
+- 0xLeif decided "Implementation review of hi-1-0-0-pin": "yes" (Claude Code session (hc t2gc), 2026-12-21, Leif's reply to the review request naming the hi 1.0.0 pin change (pinned hi 0.8.0 to 1.0.0 in CI, docs and tests, and hi 1.0's hi export sentence in hi/AGENTS.md; list 78e79082df4d, gate 1)); recorded by claude-code-t2gc; a relayed claim, not authenticated; ran specsync change review hi-1-0-0-pin as 0xLeif with verdict pass
 
 ## What was verified
 
@@ -85,4 +83,22 @@ Pin hi 1.0.0 across CI, docs and tests (was 0.8.0) for chough 1.0.0 (#231)
   - revision: d15296996917fd65dab6240910ab29665aeb37f2
   - holds: accept
   - drives: review
+  - by: claude-code (hc t2gc)
+- 2026-12-21T22:04:42Z · gate-closed · accept → accept · Implementation review of hi-1-0-0-pin ^t-75a0dd
+  - native_change: hi-1-0-0-pin
+  - revision: 56baad08d8947429f51cb097f2864f650bbd2099
+  - relayed_by:
+    - decided_by: 0xLeif
+    - words: yes
+    - where: Claude Code session (hc t2gc), 2026-12-21, Leif's reply to the review request naming the hi 1.0.0 pin change (pinned hi 0.8.0 to 1.0.0 in CI, docs and tests, and hi 1.0's hi export sentence in hi/AGENTS.md; list 78e79082df4d, gate 1)
+    - recorded_by: claude-code-t2gc
+    - summary_digest: 4d72425e862e14b779e5b1cc41844ca686d6b1cbced0146505aad9770b71f2a1
+    - list: 78e79082df4d
+    - native: specsync change review hi-1-0-0-pin
+    - actor: 0xLeif
+  - by: claude-code (hc t2gc)
+- 2026-12-21T22:04:44Z · advance · accept → done · native:archived ^t-a014ad
+  - native_change: hi-1-0-0-pin
+  - gate: native:archived
+  - revision: 56baad08d8947429f51cb097f2864f650bbd2099
   - by: claude-code (hc t2gc)
