@@ -1,0 +1,12 @@
+{
+  "schema_version": 2,
+  "change_id": "coverage-for-the-0-7-0-release-prep-version-surfaces",
+  "implementation_commit": "ccc74239a2fcacaf3489bde723ab5661945a89df",
+  "implementation_tree": "54a068543a492ff3c6fe0c0d3099f16f45d0b9e8",
+  "contract_digest": "71cce3a5b52a42e8adb12f5734951caf86f2311d4b0add5b71ca36021e58863c",
+  "workspace_digest": "24d4dd06754dc6c3b28e44d9a10e15a8793f8533484ec0497a48c38347bbf619",
+  "closing_digest": "cec2ebe3b637ede10e90cada0696e9c9317b3b58e88341aa20d33194670e0456",
+  "review_digest": "c6a7f3c4bf162661582498cb6eaa91a2ca44110a53fcf35991c9cbd5caab74ef",
+  "finalization_digest": "47476ad0eb89c761b2501506b4291c9430966c5b5dc6dd93a759461429bc65cc",
+  "timestamp": 1797830946
+}

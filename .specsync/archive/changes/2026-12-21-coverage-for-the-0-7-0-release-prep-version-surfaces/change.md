@@ -1,6 +1,6 @@
 ---
 id: coverage-for-the-0-7-0-release-prep-version-surfaces
-state: verifying
+state: archived
 type: documentation
 base_commit: 534fda2717f196e1e63d5660384be5c16a6e903c
 ---

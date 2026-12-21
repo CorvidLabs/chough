@@ -7,11 +7,11 @@
   "title": "Coverage for the 0.7.0 release-prep version surfaces",
   "description": "coverage for the 0.7.0 release-prep version surfaces",
   "kind": "documentation",
-  "state": "verifying",
+  "state": "archived",
   "canonical_applied": true,
   "base_commit": "534fda2717f196e1e63d5660384be5c16a6e903c",
   "created_at": 1797830901,
-  "updated_at": 1797830931,
+  "updated_at": 1797830948,
   "affected_specs": [],
   "affected_paths": [
     "Cargo.toml",
