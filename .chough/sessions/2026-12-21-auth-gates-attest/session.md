@@ -1,0 +1,70 @@
+---
+kind: session
+id: 2026-12-21-auth-gates-attest
+aliases: [auth-gates-attest]
+objective: Build Ed25519 Algorand-native authenticated approvals, delegated capability chains, and tamper-checked commit attestations into chough
+intent_scope: ""
+modules: []
+stage: test
+stage_status: active
+iteration: 1
+callers: []
+native_change: auth-gates-attest
+pr: ""
+criteria: [FLOW-16, FLOW-23]
+requirements: []
+cases: []
+design: []
+files: []
+observations: []
+bugs: []
+blockers: []
+waiting_on_human: []
+run_consents: []
+next: Read scoped intent and native status, then choose the next action within the authorized scope.
+---
+# Build Ed25519 Algorand-native authenticated approvals, delegated capability chains, and tamper-checked commit attestations into chough
+
+## Goal
+
+Build Ed25519 Algorand-native authenticated approvals, delegated capability chains, and tamper-checked commit attestations into chough
+
+## Where it stands
+
+## Decisions and why
+
+## What was verified
+
+## Open threads
+
+## Timeline
+
+- 2026-12-21T16:53:55Z · start · intent → intent · Build Ed25519 Algorand-native authenticated approvals, delegated capability chains, and tamper-checked commit attestations into chough ^t-34a2c8
+  - revision: d7d2e5d6ff2c0d478f37af44da8b793696ef3e52
+  - by: unknown agent (hc t2fs)
+- 2026-12-21T16:53:55Z · advance · intent → design ·  ^t-c3fec2
+  - revision: d7d2e5d6ff2c0d478f37af44da8b793696ef3e52
+  - by: unknown agent (hc t2fs)
+- 2026-12-21T16:53:55Z · skip · design → plan · CLI and cryptographic module only; no visual or UI changes ^t-94f1f3
+  - revision: d7d2e5d6ff2c0d478f37af44da8b793696ef3e52
+  - by: unknown agent (hc t2fs)
+- 2026-12-21T16:57:12Z · direct-native-write · plan → plan · auth-gates-attest's lifecycle records changed outside Chough: state.json changed; state stays draft ^t-29ddc6
+  - native_change: auth-gates-attest
+  - revision: d7d2e5d6ff2c0d478f37af44da8b793696ef3e52
+  - direct_write:
+    - change: auth-gates-attest
+    - files:
+      - state.json: changed
+    - before_state: draft
+    - after_state: draft
+  - by: unknown agent (hc t2fs)
+- 2026-12-21T16:57:12Z · advance · plan → build · native:approved ^t-a0f9f2
+  - native_change: auth-gates-attest
+  - gate: native:approved
+  - revision: d7d2e5d6ff2c0d478f37af44da8b793696ef3e52
+  - by: unknown agent (hc t2fs)
+- 2026-12-21T17:26:01Z · advance · build → test · native:approved ^t-31365c
+  - native_change: auth-gates-attest
+  - gate: native:approved
+  - revision: d7d2e5d6ff2c0d478f37af44da8b793696ef3e52
+  - by: unknown agent (hc t2fs)

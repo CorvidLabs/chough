@@ -4,6 +4,7 @@ version: 133
 status: active
 files:
   - src/main.rs
+  - src/attest.rs
   - src/bugs.rs
   - src/cases.rs
   - src/checkpoint.rs
@@ -26,6 +27,7 @@ files:
   - src/validate.rs
   - src/vault.rs
   - tests/cli.rs
+  - tests/attest.rs
   - tests/bugs.rs
   - tests/cases.rs
   - tests/optional.rs

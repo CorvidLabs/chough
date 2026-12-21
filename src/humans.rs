@@ -67,6 +67,9 @@ pub(crate) struct Human {
     pub(crate) aliases: Vec<String>,
     /// The actor SpecSync records for this human.
     pub(crate) specsync_actor: String,
+    /// Optional 58-character Algorand Ed25519 public key for authenticated gates (REQ-records-017).
+    #[serde(default)]
+    pub(crate) pubkey: Option<String>,
 }
 
 #[derive(Deserialize)]
@@ -114,6 +117,14 @@ fn configured(root: &Path) -> Result<Vec<Human>> {
             bail!(
                 "refused:identity-file-invalid: a [[human]] in {shown} has a blank name or specsync_actor; nothing ran or was written."
             );
+        }
+        if let Some(pubkey) = &human.pubkey {
+            crate::attest::algorand_address_to_pubkey(pubkey).map_err(|error| {
+                anyhow::anyhow!(
+                    "refused:identity-file-invalid: [[human]] \"{}\" in {shown} has an invalid pubkey ({error}); expected a 58-character Algorand Ed25519 address; nothing ran or was written.",
+                    human.name
+                )
+            })?;
         }
     }
     Ok(file.human)
@@ -348,5 +359,33 @@ mod tests {
             invalid.starts_with("refused:identity-file-invalid"),
             "{invalid}"
         );
+    }
+
+    #[test]
+    fn optional_algorand_pubkey_loads_valid_and_refuses_malformed() {
+        let root = tempfile::tempdir().unwrap();
+        std::fs::create_dir_all(root.path().join(".chough/local")).unwrap();
+        let valid_addr = crate::attest::pubkey_to_algorand_address(&[7u8; 32]);
+        std::fs::write(
+            root.path().join(LOCAL_FILE),
+            format!(
+                "[[human]]\nname = \"SYNTHETIC Human\"\nspecsync_actor = \"SYNTHETIC-actor\"\npubkey = \"{valid_addr}\"\n"
+            ),
+        )
+        .unwrap();
+        let human = resolve(root.path(), "SYNTHETIC Human").unwrap();
+        assert_eq!(human.pubkey.as_deref(), Some(valid_addr.as_str()));
+
+        // Malformed pubkey is refused with a plain error naming the key problem
+        std::fs::write(
+            root.path().join(LOCAL_FILE),
+            "[[human]]\nname = \"SYNTHETIC Human\"\nspecsync_actor = \"SYNTHETIC-actor\"\npubkey = \"NOT-A-VALID-ALGORAND-KEY\"\n",
+        )
+        .unwrap();
+        let err = resolve(root.path(), "SYNTHETIC Human")
+            .unwrap_err()
+            .to_string();
+        assert!(err.starts_with("refused:identity-file-invalid"), "{err}");
+        assert!(err.contains("invalid pubkey"), "{err}");
     }
 }

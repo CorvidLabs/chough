@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "attempts": [
+    {
+      "timestamp": 1797873963,
+      "commit": "d7d2e5d6ff2c0d478f37af44da8b793696ef3e52",
+      "contract_digest": "",
+      "workspace_digest": "",
+      "passed": false,
+      "commands": [],
+      "requirement_ids": [],
+      "refusal": "verification cannot start: no requirement evidence for REQ-cli-082, REQ-records-017; add a row for each to the `## Requirement evidence` table in .specsync/changes/auth-gates-attest/testing.md"
+    },
+    {
+      "timestamp": 1797873977,
+      "commit": "d7d2e5d6ff2c0d478f37af44da8b793696ef3e52",
+      "contract_digest": "aeca138f479d5a25d7f69458f427d18b23f7335b4e413f9e2857a0b36973bb86",
+      "execution_digest": "4b6e16b30db3034722cd1e698d24f5fed125a7e5390f2da803301d8a38f25035",
+      "workspace_digest": "a5ce89909d64ab89be73d6a5a0371aa836f9085e7c161bc437dd89ed642958c5",
+      "passed": false,
+      "commands": [
+        {
+          "command": "specsync check --spec cli --spec records",
+          "success": true,
+          "exit_code": 0
+        },
+        {
+          "command": "specsync change check auth-gates-attest (effective contract: cli)",
+          "success": false,
+          "exit_code": 1,
+          "output": "effective contract `cli`: 0/11 exports documented\neffective contract `cli`: Undocumented export 'AttestCommand' from src/attest.rs\neffective contract `cli`: Undocumented export 'CapToken' from src/attest.rs\neffective contract `cli`: Undocumented export 'run' from src/attest.rs\neffective contract `cli`: Undocumented export 'base32_encode' from src/attest.rs\neffective contract `cli`: Undocumented export 'base32_decode' from src/attest.rs\neffective contract `cli`: Undocumented export 'pubkey_to_algorand_address' from src/attest.rs\neffective contract `cli`: Undocumented export 'algorand_address_to_pubkey' from src/attest.rs\neffective contract `cli`: Undocumented export 'canonical_json' from src/attest.rs\neffective contract `cli`: Undocumented export 'sha256_hex' from src/attest.rs\neffective contract `cli`: Undocumented export 'token_digest' from src/attest.rs\neffective contract `cli`: Undocumented export 'verify_chain' from src/attest.rs"
+        }
+      ],
+      "requirement_ids": [
+        "REQ-cli-082",
+        "REQ-records-017"
+      ]
+    },
+    {
+      "timestamp": 1797874039,
+      "commit": "d7d2e5d6ff2c0d478f37af44da8b793696ef3e52",
+      "contract_digest": "aeca138f479d5a25d7f69458f427d18b23f7335b4e413f9e2857a0b36973bb86",
+      "execution_digest": "4b6e16b30db3034722cd1e698d24f5fed125a7e5390f2da803301d8a38f25035",
+      "workspace_digest": "b5d3ec43e3b19d62b0c8d15fd8c2ae9486f0d450b96e7b1394b3f8c7c1906344",
+      "passed": true,
+      "commands": [
+        {
+          "command": "specsync check --spec cli --spec records",
+          "success": true,
+          "exit_code": 0
+        }
+      ],
+      "requirement_ids": [
+        "REQ-cli-082",
+        "REQ-records-017"
+      ]
+    }
+  ]
+}
