@@ -5,7 +5,7 @@ aliases: [fix-434]
 objective: "One rule for recording a request for changes: --verdict block at a review gate, --no-native only for a decision that is neither an approval nor a review; close #434"
 intent_scope: ""
 modules: []
-stage: accept
+stage: done
 stage_status: active
 iteration: 1
 callers: []
@@ -26,13 +26,9 @@ observations:
   - 2026-12-21-tc-records-request-for-changes-rule-ce566a
 bugs: []
 blockers: []
-waiting_on_human:
-  - gate: Implementation review of fix-434
-    holds: accept
-    drives: review
-    opened: 2026-12-21T20:41:36Z
+waiting_on_human: []
 run_consents: []
-next: Read scoped intent and native status, then choose the next action within the authorized scope.
+next: Continue done
 ---
 # One rule for recording a request for changes: --verdict block at a review gate, --no-native only for a decision that is neither an approval nor a review; close #434
 
@@ -43,6 +39,8 @@ One rule for recording a request for changes: --verdict block at a review gate, 
 ## Where it stands
 
 ## Decisions and why
+
+- 0xLeif decided "Implementation review of fix-434": "yes continue" (Claude Code session (hc t2gc), 2026-12-21, Leif's reply to the review request naming #434 (one rule for recording a request for changes; list f98c474801d1, gate 1)); recorded by claude-code-t2gc; a relayed claim, not authenticated; ran specsync change review fix-434 as 0xLeif with verdict pass
 
 ## What was verified
 
@@ -100,4 +98,22 @@ One rule for recording a request for changes: --verdict block at a review gate, 
   - revision: 0af4a3558677be97c447b514f617cdf0820b3564
   - holds: accept
   - drives: review
+  - by: claude-code (hc t2gc)
+- 2026-12-21T21:10:58Z · gate-closed · accept → accept · Implementation review of fix-434 ^t-991eb6
+  - native_change: fix-434
+  - revision: c0e8e84f15f52de7288a70005f4994a8bbdb46da
+  - relayed_by:
+    - decided_by: 0xLeif
+    - words: yes continue
+    - where: Claude Code session (hc t2gc), 2026-12-21, Leif's reply to the review request naming #434 (one rule for recording a request for changes; list f98c474801d1, gate 1)
+    - recorded_by: claude-code-t2gc
+    - summary_digest: fe80a4047b616a61616663e1cca831060f232b8d8bedabefcc86c41ba990cacd
+    - list: f98c474801d1
+    - native: specsync change review fix-434
+    - actor: 0xLeif
+  - by: claude-code (hc t2gc)
+- 2026-12-21T21:11:00Z · advance · accept → done · native:archived ^t-38989e
+  - native_change: fix-434
+  - gate: native:archived
+  - revision: c0e8e84f15f52de7288a70005f4994a8bbdb46da
   - by: claude-code (hc t2gc)
