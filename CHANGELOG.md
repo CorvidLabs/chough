@@ -6,6 +6,16 @@ All notable changes to Chough are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-21
+
+- Taught the archive step to keep session evidence (fix #539, REQ-history-017/REQ-records-017/REQ-cli-089): the directory-form archive carries `evidence/` whole under `.chough/archive/sessions/<id>/`, the held `session.md` is ingested into receipts and removed pre-move, screenshots stay beside their entries inside the moved folder, the move is atomic and self-recording so unrelated auto-commits cannot half-capture it, and `chough doctor --leaks` names every file a past archive left unreferenced, with the session it belonged to. Flat `session.md`-only archives are unchanged.
+- Taught `chough change check` to refuse unrelated uncommitted files (#526) and a refused check to restore the materialized tree (#528), so a refusal never leaves the working tree half-materialized.
+- Audit findings now say whose change they belong to (#531), and passed-through native hints name wrapped steps (#530/#532).
+- Added the requirement-ID registry (REQ-cli-087) and made `chough checkpoint --close-gate` idempotent: a repeated close of an already-closed gate exits 0 with the original actor and time, and a mismatched text is refused with `refused:gate-not-open` (REQ-cli-088) (#543).
+- Relayed approvals now record the passthrough wording — "native approval driven by the gate close as <actor> (relayed: human words quoted above, recorded by <recorder>; a relayed claim, not authenticated)" — instead of reading as a direct approve in the human's name; records written before this release keep their recorded sentences (#544).
+- `chough change new` records the session's native change so the post-answer gate no longer refuses (#529), and the PR labeler reports "no Chough session in this PR" as a `::warning::` instead of exiting silently clean (#524).
+- Version-gated EOF-newline regression guard pinning REQ-cli-057 (#527 follow-up).
+
 ## [0.6.8] - 2026-12-19
 
 - Added three first-run docs, each command and refusal verified against chough 0.6.7 and specsync 6.4.3 in a first-run dogfood: `docs/first-change.md` (the end-to-end walkthrough from `git init` to `chough doctor --fix`, with the order-matters callouts for scaffolding the spec before the change and for check → review → ship with no commits between), `docs/delta-cheatsheet.md` (the copy-paste delta skeleton and the shape rules), and `docs/troubleshooting-first-run.md` (the refusal → cause → fix table, plus the pre-push-hook and no-abandon gotchas); listed them under Try it in the README.

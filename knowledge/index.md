@@ -24,16 +24,16 @@ changes. Changes archived before the journal began are in [.specsync/archive/cha
 
 Newest posts:
 
+- [chough 0.7.0 release prep: version bump, changelog assembly, index rebuild (Leif 'Approve 0.7.0' 21:39:37 MT via t1x6)](journal/2026-12-21-chough-0-7-0-release-prep-version-bump-changelog-assembly.md) (2026-12-21, shipped)
+- [Fix chough #544: when a relayed approval's gate close drives the…](journal/2026-12-20-fix-chough-544-when-a-relayed-approval-s-gate-close-drives-the.md) (2026-12-20, shipped)
+- [Fix #524: labeler must distinguish a PR with no Chough session from…](journal/2026-12-20-fix-524-labeler-must-distinguish-a-pr-with-no-chough-session.md) (2026-12-20, shipped)
+- [Fix chough #529 (Jackdaw process audit wave 1)](journal/2026-12-20-fix-chough-529-jackdaw-process-audit-wave-1.md) (2026-12-20, shipped)
+- [fix-544 ready-blocker waiver: B1 delta-consequence pins + B2 materialization fragments (Leif, relayed)](journal/2026-12-20-fix-544-ready-blocker-waiver-b1-delta-consequence-pins-b2.md) (2026-12-20, learned)
+- [Fix chough #528's Linux-only CI test failure on…](journal/2026-12-20-fix-chough-528-s-linux-only-ci-test-failure-on.md) (2026-12-20, shipped)
+- [Fix 543: requirement-ID registry across open changes + idempotent…](journal/2026-12-20-fix-543-requirement-id-registry-across-open-changes-idempotent.md) (2026-12-20, shipped)
 - [Leif accepts the fix-543 history-fragment finding (waiver)](journal/2026-12-20-leif-accepts-the-fix-543-history-fragment-finding-waiver.md) (2026-12-20, learned)
-- [Prepare Chough 0.6.8 release](journal/2026-12-19-prepare-chough-0-6-8-release.md) (2026-12-19, shipped)
-- [First-run documentation](journal/2026-12-19-first-run-documentation.md) (2026-12-19, shipped)
-- [Teach the workflow skill --move-gate](journal/2026-12-18-teach-the-workflow-skill-move-gate.md) (2026-12-18, shipped)
-- [Implement reusable CI process gate chough ci check](journal/2026-12-18-implement-reusable-ci-process-gate-chough-ci-check.md) (2026-12-18, shipped)
-- [Add branch-aware session pickup in chough next and session resolution](journal/2026-12-18-add-branch-aware-session-pickup-in-chough-next-and-session.md) (2026-12-18, shipped)
-- [Mark gates cleared by --clear-awaiting-human as withdrawn in…](journal/2026-12-18-mark-gates-cleared-by-clear-awaiting-human-as-withdrawn-in.md) (2026-12-18, shipped)
-- [Keep a gate opened while the session lags at intent from trapping it](journal/2026-12-18-keep-a-gate-opened-while-the-session-lags-at-intent-from.md) (2026-12-18, shipped)
-- [Rewrite specsync change answer in change ready fixes](journal/2026-12-18-rewrite-specsync-change-answer-in-change-ready-fixes.md) (2026-12-18, shipped)
-- [Isolate XDG_CONFIG_HOME in change/timing test harnesses and use…](journal/2026-12-18-isolate-xdg-config-home-in-change-timing-test-harnesses-and.md) (2026-12-18, shipped)
+- [Fix chough #532 (Jackdaw process audit wave 1)](journal/2026-12-19-fix-chough-532-jackdaw-process-audit-wave-1.md) (2026-12-19, shipped)
+- [Fix chough #531 (Jackdaw process audit wave 1)](journal/2026-12-19-fix-chough-531-jackdaw-process-audit-wave-1.md) (2026-12-19, shipped)
 
 ## Where things live
 
@@ -46,8 +46,9 @@ Newest posts:
 
 ## Open bugs
 
-9 open bugs, blocking first, then newest.
+10 open bugs, blocking first, then newest.
 
+- [2026-12-20-case-runner-records-linux-only-cases-as-failed-on-macos](../.chough/bugs/2026-12-20-case-runner-records-linux-only-cases-as-failed-on-macos.md) case-runner-records-linux-only-cases-as-failed-on-macos (open)
 - [2026-12-15-verification-commit-ancestry-advisory-missing-from-the-test](../.chough/bugs/2026-12-15-verification-commit-ancestry-advisory-missing-from-the-test.md) Verification commit ancestry advisory missing from the test-evidence gate (open)
 - [2026-12-14-chough-next-is-blind-to-unfolded-inbox-entries-so-a](../.chough/bugs/2026-12-14-chough-next-is-blind-to-unfolded-inbox-entries-so-a.md) chough next is blind to unfolded inbox entries, so a coordinator never learns a second agent reported back (open)
 - [2026-12-14-chough-next-and-specsync-passthrough-output-recommend-raw](../.chough/bugs/2026-12-14-chough-next-and-specsync-passthrough-output-recommend-raw.md) chough next and SpecSync passthrough output recommend raw specsync approve/answer paths without the chough-wrapper reminder, so newcomers miss the human-gate layer (open)
@@ -90,9 +91,9 @@ Lessons that span projects:
 
 Lesson bundles of the newest 3 archived changes:
 
-- [release-prep-0-6-8](../.specsync/archive/changes/2026-12-19-release-prep-0-6-8/lesson-bundle.md), Release-prep-0-6-8
-- [fix-512](../.specsync/archive/changes/2026-12-18-fix-512/lesson-bundle.md), Fix 512
-- [ci-check-process-gate](../.specsync/archive/changes/2026-12-18-ci-check-process-gate/lesson-bundle.md), Ci check process gate
+- [coverage-for-the-fifteenth-delta-consequence-pin-in-tests-records-rs](../.specsync/archive/changes/2026-12-21-coverage-for-the-fifteenth-delta-consequence-pin-in-tests-records-rs/lesson-bundle.md), Coverage for the fifteenth delta-consequence pin in tests-records-rs
+- [fix-539-archive-keeps-session-evidence-and-archives-itself-atomically](../.specsync/archive/changes/2026-12-21-fix-539-archive-keeps-session-evidence-and-archives-itself-atomically/lesson-bundle.md), Fix-539: archive keeps session evidence and archives itself atomically
+- [coverage-for-the-fix-544-delta-consequence-pin-swaps-in-tests-humans-rs](../.specsync/archive/changes/2026-12-20-coverage-for-the-fix-544-delta-consequence-pin-swaps-in-tests-humans-rs/lesson-bundle.md), Coverage for the fix-544 delta-consequence pin swaps in tests/humans.rs
 
 ## Snapshots and briefs
 
