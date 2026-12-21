@@ -1,0 +1,121 @@
+# #530 (DRIVE-21, REQ-cli-076 AC4) and #532 (DISC-1, REQ-cli-078), change
+# fix-530-and-532: passed-through native hints naming the wrapped check/ship/new
+# steps are annotated with their chough commands on every exit, `ship-status` is
+# never labeled as `ship`, ready rewrites check/ship/new in dry-run findings, and
+# the fork advisory prints once per session.
+profile = "chough-testing/1"
+module = "cli"
+
+[[case]]
+id = "TC-cli-hints-and-advisory-annotates-wrapped-steps"
+title = "passed-through hints naming check, ship and new are annotated with the chough commands"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["DRIVE-21"]
+requirements = ["REQ-cli-076"]
+paths = ["src/change.rs", "tests/change.rs"]
+environments = ["local", "local-macos-arm64", "ci-linux"]
+artifacts = ["test-log"]
+expected = ["tests/change.rs::a_passed_through_hint_naming_check_ship_and_new_is_annotated_on_stderr passes"]
+
+[case.bind]
+adapter = "command"
+argv = ["cargo", "test", "--locked", "--test", "change", "--", "--exact", "a_passed_through_hint_naming_check_ship_and_new_is_annotated_on_stderr"]
+expect_output = ["test a_passed_through_hint_naming_check_ship_and_new_is_annotated_on_stderr ... ok", "test result: ok. 1 passed"]
+timeout_seconds = 600
+
+[[case]]
+id = "TC-cli-hints-and-advisory-refused-step-annotated"
+title = "a refused step's re-run hint on stderr is annotated with the chough command"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["DRIVE-21"]
+requirements = ["REQ-cli-076"]
+paths = ["src/change.rs", "tests/change.rs"]
+environments = ["local", "local-macos-arm64", "ci-linux"]
+artifacts = ["test-log"]
+expected = ["tests/change.rs::a_refused_check_annotates_the_rerun_hint_on_stderr passes"]
+
+[case.bind]
+adapter = "command"
+argv = ["cargo", "test", "--locked", "--test", "change", "--", "--exact", "a_refused_check_annotates_the_rerun_hint_on_stderr"]
+expect_output = ["test a_refused_check_annotates_the_rerun_hint_on_stderr ... ok", "test result: ok. 1 passed"]
+timeout_seconds = 600
+
+[[case]]
+id = "TC-cli-hints-and-advisory-ship-status-unannotated"
+title = "a reply naming only the unwrapped ship-status step is annotated with nothing"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["DRIVE-21"]
+requirements = ["REQ-cli-076"]
+paths = ["src/change.rs", "tests/change.rs"]
+environments = ["local", "local-macos-arm64", "ci-linux"]
+artifacts = ["test-log"]
+expected = ["tests/change.rs::a_hint_naming_only_the_unwrapped_ship_status_step_is_annotated_with_nothing passes"]
+
+[case.bind]
+adapter = "command"
+argv = ["cargo", "test", "--locked", "--test", "change", "--", "--exact", "a_hint_naming_only_the_unwrapped_ship_status_step_is_annotated_with_nothing"]
+expect_output = ["test a_hint_naming_only_the_unwrapped_ship_status_step_is_annotated_with_nothing ... ok", "test result: ok. 1 passed"]
+timeout_seconds = 600
+
+[[case]]
+id = "TC-cli-hints-and-advisory-ready-rewrites"
+title = "ready rewrites check, new and ship in dry-run findings and leaves ship-status alone"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["DRIVE-21"]
+requirements = ["REQ-cli-076"]
+paths = ["src/ready.rs", "tests/ready.rs"]
+environments = ["local", "local-macos-arm64", "ci-linux"]
+artifacts = ["test-log"]
+expected = ["tests/ready.rs::ready_rewrites_check_new_and_ship_and_leaves_ship_status_alone passes"]
+
+[case.bind]
+adapter = "command"
+argv = ["cargo", "test", "--locked", "--test", "ready", "--", "--exact", "ready_rewrites_check_new_and_ship_and_leaves_ship_status_alone"]
+expect_output = ["test ready_rewrites_check_new_and_ship_and_leaves_ship_status_alone ... ok", "test result: ok. 1 passed"]
+timeout_seconds = 600
+
+[[case]]
+id = "TC-cli-hints-and-advisory-fork-advisory-once"
+title = "the fork advisory prints on the first plan -> build and not on a later re-advance"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["DISC-1"]
+requirements = ["REQ-cli-078"]
+paths = ["src/stage.rs", "tests/stages.rs"]
+environments = ["local", "local-macos-arm64", "ci-linux"]
+artifacts = ["test-log"]
+expected = ["tests/stages.rs::the_fork_advisory_prints_once_per_session passes"]
+
+[case.bind]
+adapter = "command"
+argv = ["cargo", "test", "--locked", "--test", "stages", "--", "--exact", "the_fork_advisory_prints_once_per_session"]
+expect_output = ["test the_fork_advisory_prints_once_per_session ... ok", "test result: ok. 1 passed"]
+timeout_seconds = 600
+
+[[case]]
+id = "TC-cli-hints-and-advisory-first-plan-to-build"
+title = "the first successful plan -> build prints the worker-report command shape"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["DISC-1"]
+requirements = ["REQ-cli-078"]
+paths = ["src/stage.rs", "tests/stages.rs"]
+environments = ["local", "local-macos-arm64", "ci-linux"]
+artifacts = ["test-log"]
+expected = ["tests/stages.rs::plan_to_build_advance_prints_the_worker_report_command_shape passes"]
+
+[case.bind]
+adapter = "command"
+argv = ["cargo", "test", "--locked", "--test", "stages", "--", "--exact", "plan_to_build_advance_prints_the_worker_report_command_shape"]
+expect_output = ["test plan_to_build_advance_prints_the_worker_report_command_shape ... ok", "test result: ok. 1 passed"]
+timeout_seconds = 600

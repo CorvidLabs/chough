@@ -1,0 +1,51 @@
+{
+  "approvals": [
+    {
+      "gate": "definition",
+      "actor": "antigravity-agent",
+      "timestamp": 1797603692,
+      "digest": "39fc7447077948b1e2aca02a78050cfd8d5bd2b58fc1648702747cd70e20e44d",
+      "note": null,
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "fix-512",
+        "title": "Fix 512",
+        "description": "fix 512",
+        "kind": "feature",
+        "affected_specs": [
+          "cli"
+        ],
+        "affected_paths": [
+          ".agents/skills/chough-workflow/references/checkpoint.md",
+          "changelog.d/2026-12-18-fix-512.md",
+          "skills/chough-workflow/references/checkpoint.md",
+          "src/skill.rs",
+          "tests/fixtures/skill-releases/manifest.json",
+          "tests/skill_releases.rs"
+        ],
+        "no_spec_change": true,
+        "no_spec_change_rationale": "REQ-cli-016 and REQ-cli-081 already specify skill bundle digest tracking and stage lag / --move-gate / --holds behavior; this change updates only the workflow skill reference and its digest pins.",
+        "acceptance_criteria": [
+          "skills/chough-workflow/references/checkpoint.md and .agents/skills/chough-workflow/references/checkpoint.md document explicit --holds (and refused:gate-holds-unstated), --move-gate, and Stage lag:; KNOWN_PREVIOUS records the v0.6.7 checkpoint.md digest; manifest.json and MANIFEST_SHA256 are updated; cargo fmt --check, clippy, and skill_releases/cli/checkpoint tests pass"
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "no",
+          "constraints": "none",
+          "public_contract": "no"
+        }
+      },
+      "approved_delta_digests": {},
+      "approved_delta_bases": {}
+    },
+    {
+      "gate": "finalization",
+      "actor": "specsync:finalization",
+      "timestamp": 1797604041,
+      "digest": "57ab5e9a23fe61e8506cfd88aae36a8f7006fec147c39963dcd4b03091747f1e",
+      "note": "Same-PR finalization closing digest"
+    }
+  ],
+  "reopenings": []
+}

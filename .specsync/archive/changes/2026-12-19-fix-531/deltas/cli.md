@@ -1,0 +1,14 @@
+## Added
+
+### REQUIREMENT REQ-cli-086
+
+Audit attribution. `chough change audit` SHALL run `specsync change audit`, keep SpecSync's own stdout, stderr and exit code unchanged, and append an attribution block that classifies each reported finding by the open change it belongs to: a finding naming an open change other than the session's native change SHALL be labeled with that change's id and a `not yours` marker, and SHALL advise waiting for or asking that change's owner instead of editing it from this session; a finding naming the session's native change SHALL be marked as this session's and SHALL name the chough wrapper command that fixes it; a path-coverage finding SHALL attribute each listed path to the open change that declares that path, and SHALL mark unattributed any path no open change declares. A line that names no open change SHALL stay unattributed rather than be guessed. The verify lane's `audit` task SHALL run `chough change audit` in place of the raw SpecSync command. `chough next` and `chough doctor` SHALL give the same attribution for the same findings when at least one change other than the session's native change is open: `chough next` SHALL then run the audit natively once and report the attribution, and `chough doctor` SHALL report it as an advisory finding that never makes the run exit 1. When no change other than the session's is open, neither command SHALL make the extra native read nor add attribution lines, and their output and exit codes SHALL stay as before. Trace: DRIVE-20, DRIVE-17, CLI-4.
+
+#### Acceptance Criteria
+
+- With an open change `other-work` beside the session's native change, `chough change audit` exits with SpecSync's audit exit code, prints SpecSync's own output unchanged, and labels each `other-work` finding with `other-work` and `not yours`, advising to wait for or ask its owner instead of editing.
+- A finding naming the session's native change is marked as this session's and names the chough wrapper command that fixes it.
+- A path-coverage finding attributes each listed path to the open change that declares it and marks unattributed any path no open change declares.
+- `chough next` and `chough doctor` report the same attribution for findings of other open changes, and `chough doctor`'s finding is advisory and never makes the run exit 1.
+- With no change other than the session's native change open, `chough next`, `chough doctor` and `chough change audit` add no attribution lines and keep their output and exit codes as before.
+- Audit output that names no open change, or that the parser does not recognize, stays unattributed and is never rewritten.

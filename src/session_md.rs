@@ -104,6 +104,26 @@ pub(super) fn new_body(objective: &str) -> String {
     )
 }
 
+/// REQ-records-017 (chough #539): a pending archive move is the session's next action
+/// until it completes or a human reviews it: the review action names the marker and the
+/// moved paths, and never instructs deletion (REQ-history-017's marker, REQ-cli-089).
+pub(super) fn pending_archive_next(id: &str, marker: &str, moved: &[(String, String)]) -> String {
+    let paths: Vec<String> = moved
+        .iter()
+        .map(|(from, to)| format!("{from} -> {to}"))
+        .collect();
+    // A move carries every file of the folder; naming all of them would bury the action,
+    // so the first three are named and the rest counted.
+    let named = if paths.len() > 3 {
+        format!("{}; and {} more", paths[..3].join("; "), paths.len() - 3)
+    } else {
+        paths.join("; ")
+    };
+    format!(
+        "Review the pending archive move for session {id}: {marker} names the move ({named}). Review the moved paths, then commit the move so Git holds it, or restore it by hand, and remove {marker} once reviewed; chough deletes nothing while the move is pending."
+    )
+}
+
 /// Read a session record into its checkpoint, refusing anything that is not one.
 pub(super) fn read(relative: &str, text: &str) -> Result<Checkpoint> {
     let record = crate::markdown::parse(relative, text)?;

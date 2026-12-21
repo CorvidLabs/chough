@@ -225,6 +225,11 @@ fn specsync_output_and_exit_code_pass_through_byte_for_byte() {
     // This stub's stdout holds no change id, so `new` names the placeholder.
     let next_new = "Next: Record this change with `chough checkpoint --native-change <id>`, answer questions with `chough change answer <id> <question> \"<answer>\"`, then run `chough change ready <id>`. For a human scope decision use `chough checkpoint --awaiting-human \"Approve the scope of <id>\" --drives approve`; on an authorized self-driven run, record your own actor.\n";
     let next_answer = "Next: Answer remaining questions with `chough change answer free-shipping <question> \"<answer>\"` or run `chough change ready free-shipping`. For a human scope decision use `chough checkpoint --awaiting-human \"Approve the scope of free-shipping\" --drives approve`; on an authorized self-driven run, record your own actor.\n";
+    // #530 (DRIVE-21): the wrapped-step annotation runs on every exit for check and
+    // status, and on a refused new/answer; this stub's stderr names
+    // `specsync change answer`, so it fires there. approve is a chough-native flow
+    // and is never annotated.
+    let wrapped = "Next: the output above names `specsync change` commands; answer with `chough change answer <id> <question> \"<answer>\"` so the records land in Chough's gates.\n";
     for code in ["0", "1", "3"] {
         fixture.write(".stub-exit", code);
         for (chough, _) in steps() {
@@ -237,6 +242,9 @@ fn specsync_output_and_exit_code_pass_through_byte_for_byte() {
                     "answer" => expected.extend_from_slice(next_answer.as_bytes()),
                     _ => {}
                 }
+            }
+            if !(code == "0" && matches!(chough[1], "new" | "answer")) && chough[1] != "approve" {
+                expected.extend_from_slice(wrapped.as_bytes());
             }
             assert_eq!(output.stderr, expected, "{chough:?} stderr, exit {code}");
             assert_eq!(
@@ -298,6 +306,179 @@ fn change_new_and_answer_print_one_stderr_next_line_on_success() {
     assert_eq!(
         output.stderr,
         b"drafted\nNext: Answer remaining questions with `chough change answer free-shipping <question> \"<answer>\"` or run `chough change ready free-shipping`. For a human scope decision use `chough checkpoint --awaiting-human \"Approve the scope of free-shipping\" --drives approve`; on an authorized self-driven run, record your own actor.\n"
+    );
+}
+
+/// #529: `chough change new` records the change it created as the active session's
+/// native change, folding in `chough checkpoint --native-change <id>`, so the scope
+/// gate's close cannot fail `refused:no-native-change` after the human answered.
+/// Red before the fix: the session records no native change and the Next: line still
+/// names the manual record.
+#[test]
+fn change_new_records_the_created_change_as_the_sessions_native_change() {
+    let fixture = fixture();
+    configured_human(&fixture);
+    fixture.init();
+    fs::write(
+        fixture.root().join(".stub-out"),
+        b"{\"change\":{\"id\":\"free-shipping\"}}\n",
+    )
+    .unwrap();
+    let output = run_env(
+        &fixture,
+        &["change", "new", "Free shipping", "--spec", "shipping"],
+        &[],
+    );
+    assert!(
+        output.status.success(),
+        "{}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    // stdout stays SpecSync's bytes.
+    assert_eq!(output.stdout, b"{\"change\":{\"id\":\"free-shipping\"}}\n");
+    let session = fixture.checkpoint();
+    assert_eq!(
+        session["native_change"], "free-shipping",
+        "the session records the created change: {session}"
+    );
+    let stderr = String::from_utf8_lossy(&output.stderr);
+    assert!(
+        stderr.contains("Recorded this change as the session's native change"),
+        "the Next: line says the session records the change: {stderr}"
+    );
+}
+
+/// #529's real path: after `chough change new` recorded the change, the scope gate
+/// that drives approval closes with the configured human's relay. Before the fix this
+/// close refused `refused:no-native-change` — after the human had already answered.
+#[test]
+fn the_scope_gate_closes_after_change_new_without_a_native_change_refusal() {
+    let fixture = fixture();
+    configured_human(&fixture);
+    fixture.init();
+    fs::write(
+        fixture.root().join(".stub-out"),
+        b"{\"change\":{\"id\":\"free-shipping\"}}\n",
+    )
+    .unwrap();
+    let output = run_env(
+        &fixture,
+        &["change", "new", "Free shipping", "--spec", "shipping"],
+        &[],
+    );
+    assert!(
+        output.status.success(),
+        "{}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    let output = run_env(
+        &fixture,
+        &[
+            "checkpoint",
+            "--awaiting-human",
+            "Approve the scope of free-shipping",
+            "--drives",
+            "approve",
+            "--holds",
+            "plan",
+        ],
+        &[],
+    );
+    assert!(
+        output.status.success(),
+        "{}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    let output = run_env(
+        &fixture,
+        &[
+            "checkpoint",
+            "--close-gate",
+            "Approve the scope of free-shipping",
+            "--decided-by",
+            "SYNTHETIC-human",
+            "--words",
+            "Yes, approved.",
+            "--where",
+            "pi chat SYNTHETIC-session, message 2",
+            "--recorded-by",
+            "probe t9",
+        ],
+        &[],
+    );
+    let stderr = String::from_utf8_lossy(&output.stderr);
+    assert!(
+        output.status.success() && !stderr.contains("refused:no-native-change"),
+        "the gate closes without a native-change refusal: {stderr}"
+    );
+    let session = fixture.checkpoint();
+    assert_eq!(session["native_change"], "free-shipping");
+    let gates = session["awaiting_human"]
+        .as_array()
+        .cloned()
+        .unwrap_or_default();
+    assert!(gates.is_empty(), "the scope gate is closed: {gates:?}");
+}
+
+/// #529: a session that already records a different native change is never silently
+/// rebound: `chough change new` leaves it unchanged, warns on stderr, and still ends
+/// with SpecSync's output and exit code.
+#[test]
+fn change_new_leaves_a_session_that_already_records_another_change() {
+    let fixture = fixture();
+    configured_human(&fixture);
+    fixture.init();
+    // Record an existing change first; the fixture has no SpecSync configuration, so
+    // the checkpoint records the id with its format check alone.
+    fixture.ok(&["checkpoint", "--native-change", "first-change"]);
+    fs::write(
+        fixture.root().join(".stub-out"),
+        b"{\"change\":{\"id\":\"second-change\"}}\n",
+    )
+    .unwrap();
+    let output = run_env(
+        &fixture,
+        &["change", "new", "Second", "--spec", "shipping"],
+        &[],
+    );
+    assert!(output.status.success());
+    assert_eq!(output.stdout, b"{\"change\":{\"id\":\"second-change\"}}\n");
+    let session = fixture.checkpoint();
+    assert_eq!(
+        session["native_change"], "first-change",
+        "the session keeps the change it already recorded: {session}"
+    );
+    let stderr = String::from_utf8_lossy(&output.stderr);
+    assert!(
+        stderr.contains("not recorded"),
+        "stderr warns the created change was not recorded: {stderr}"
+    );
+}
+
+/// #529 folds in `chough checkpoint --native-change`: recording a native change
+/// removes a recorded `no_native_change` reason (REQ-cli-007), so the session never
+/// holds both.
+#[test]
+fn change_new_recording_removes_a_recorded_no_native_change_reason() {
+    let fixture = fixture();
+    fixture.init();
+    fixture.ok(&["checkpoint", "--no-native-change", "Planning only for now"]);
+    fs::write(
+        fixture.root().join(".stub-out"),
+        b"{\"change\":{\"id\":\"free-shipping\"}}\n",
+    )
+    .unwrap();
+    let output = run_env(
+        &fixture,
+        &["change", "new", "Free shipping", "--spec", "shipping"],
+        &[],
+    );
+    assert!(output.status.success());
+    let session = fixture.checkpoint();
+    assert_eq!(session["native_change"], "free-shipping");
+    assert!(
+        session["no_native_change"].is_null(),
+        "the no-native-change reason is removed: {session}"
     );
 }
 
@@ -431,6 +612,70 @@ fn a_native_handoff_naming_specsync_commands_is_annotated_on_stderr() {
         status.stderr.is_empty(),
         "{}",
         String::from_utf8_lossy(&status.stderr)
+    );
+}
+
+/// #530 / DRIVE-21: a passed-through native reply naming the wrapped `check`,
+/// `ship` and `new` steps by their full native prefix is annotated on stderr with
+/// the chough commands, and stdout stays SpecSync's bytes.
+#[test]
+fn a_passed_through_hint_naming_check_ship_and_new_is_annotated_on_stderr() {
+    let fixture = fixture();
+    let body = "{\"summary\":{\"state\":\"approved\",\"next_action\":\"run specsync change check demo-1 --commit if needed, then specsync change ship demo-1, or cover them: specsync change new \\\"add cases\\\"\"}}\n";
+    fixture.write(".stub-out", body);
+    let output = run_env(&fixture, &["change", "check", "demo-1"], &[]);
+    assert!(
+        output.status.success(),
+        "{}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    assert_eq!(output.stdout, body.as_bytes());
+    let stderr = String::from_utf8_lossy(&output.stderr);
+    assert!(stderr.contains("chough change check <id>"), "{stderr}");
+    assert!(
+        stderr.contains("chough change ship <id> --close-gate"),
+        "{stderr}"
+    );
+    assert!(stderr.contains("chough change new"), "{stderr}");
+}
+
+/// #530: a refused step keeps its exit code and SpecSync's bytes, but the re-run
+/// hint on its stderr is annotated with the chough command — the case where #476's
+/// annotation ran on success only and scanned stdout only.
+#[test]
+fn a_refused_check_annotates_the_rerun_hint_on_stderr() {
+    let fixture = fixture();
+    fixture.write(
+        ".stub-err",
+        "error: cannot check; then re-run specsync change check demo-1\n",
+    );
+    fixture.write(".stub-exit", "2\n");
+    let output = run_env(&fixture, &["change", "check", "demo-1"], &[]);
+    assert_eq!(output.status.code(), Some(2));
+    let stderr = String::from_utf8_lossy(&output.stderr);
+    assert!(
+        stderr.contains("re-run specsync change check demo-1"),
+        "{stderr}"
+    );
+    assert!(stderr.contains("chough change check <id>"), "{stderr}");
+}
+
+/// #530: `specsync change ship-status` is an unwrapped step with no chough wrapper;
+/// a reply naming only it is annotated with nothing, and the matcher never labels
+/// it as `ship`.
+#[test]
+fn a_hint_naming_only_the_unwrapped_ship_status_step_is_annotated_with_nothing() {
+    let fixture = fixture();
+    fixture.write(
+        ".stub-out",
+        "{\"summary\":{\"state\":\"approved\",\"next_action\":\"read specsync change ship-status demo-1 before shipping\"}}\n",
+    );
+    let output = run_env(&fixture, &["change", "status", "demo-1"], &[]);
+    assert!(output.status.success());
+    assert!(
+        output.stderr.is_empty(),
+        "{}",
+        String::from_utf8_lossy(&output.stderr)
     );
 }
 
@@ -2709,4 +2954,485 @@ fn change_check_names_the_lag_and_the_gate_to_move() {
         "{stderr}"
     );
     assert!(!String::from_utf8_lossy(&output.stdout).contains("Stage lag"));
+}
+
+/// #526: `chough change check` runs the materialize commit, which carries every tracked
+/// edit in the tree, so it must refuse before SpecSync runs when unrelated uncommitted
+/// files sit in the working tree: name them, give the command, and write or commit
+/// nothing. The issue reproduces a dirtied README.md; an untracked file counts too.
+#[test]
+fn change_check_refuses_unrelated_uncommitted_files_before_specsync_runs() {
+    let fixture = fixture();
+    fixture.write(
+        ".specsync/changes/fix-526/state.json",
+        "{\"affected_paths\":[\"src/input.txt\"],\"affected_specs\":[\"cli\"]}\n",
+    );
+    fixture.write("README.md", "readme\n");
+    fixture.commit("the change's source");
+    // An unrelated tracked edit and an unrelated untracked file, neither declared.
+    fs::write(fixture.root().join("README.md"), "readme\ndirty\n").unwrap();
+    fixture.write("scratch.txt", "scratch\n");
+
+    for args in [
+        vec!["change", "check", "fix-526"],
+        vec!["change", "check", "fix-526", "--no-commit"],
+    ] {
+        let output = run_env(&fixture, &args, &[]);
+        let stderr = String::from_utf8_lossy(&output.stderr).into_owned();
+        assert_eq!(output.status.code(), Some(1), "{args:?}: {stderr}");
+        assert!(stderr.contains("refused:unrelated-uncommitted"), "{stderr}");
+        assert!(stderr.contains("README.md"), "{stderr}");
+        assert!(stderr.contains("scratch.txt"), "{stderr}");
+        assert!(stderr.contains("git stash push -u -- <files>"), "{stderr}");
+        assert!(stderr.contains("chough change check fix-526"), "{stderr}");
+        // SpecSync never ran: no stub artifact and no direct-write baseline, and the
+        // tree is exactly as the agent left it.
+        assert!(!fixture.exists(".stub-argv"), "{args:?} ran SpecSync");
+        assert!(
+            !fixture.exists(".chough/local/native-writes/fix-526.json"),
+            "{args:?} wrote a baseline on the refusal"
+        );
+    }
+    assert_eq!(
+        fs::read_to_string(fixture.root().join("README.md")).unwrap(),
+        "readme\ndirty\n"
+    );
+    assert!(fixture.exists("scratch.txt"));
+}
+
+/// #526: the refusal never blocks the change's own work: when only the change's declared
+/// paths, Chough's records, its own SpecSync workspace and the specs it materializes are
+/// uncommitted, the check runs SpecSync exactly as before.
+#[test]
+fn change_check_runs_specsync_when_only_the_change_s_own_files_are_uncommitted() {
+    let fixture = fixture();
+    let state =
+        "{\"affected_paths\":[\"src/input.txt\",\"tests/\"],\"affected_specs\":[\"cli\"]}\n";
+    fixture.write(".specsync/changes/fix-526/state.json", state);
+    fixture.write(
+        "specs/cli/requirements.md",
+        "### REQ-cli-001\nPreserve files.\n",
+    );
+    fixture.commit("the change's source");
+    // Only the change's own files: a declared edit, a declared new test, the change's
+    // workspace, Chough's records and the materialized spec text.
+    fs::write(
+        fixture.root().join("src/input.txt"),
+        "first version\nedited\n",
+    )
+    .unwrap();
+    fixture.write("tests/new_test.rs", "#[test]\nfn t() {}\n");
+    fixture.write(
+        ".specsync/changes/fix-526/state.json",
+        "{\"affected_paths\":[\"src/input.txt\",\"tests/\"],\"affected_specs\":[\"cli\"],\"state\":\"implementing\"}\n",
+    );
+    fixture.write(
+        ".chough/sessions/2026-12-19-fix-526/session.md",
+        "# session\n",
+    );
+    fs::write(
+        fixture.root().join("specs/cli/requirements.md"),
+        "### REQ-cli-001\nPreserve files.\n\n### REQ-cli-085\nRefuse.\n",
+    )
+    .unwrap();
+
+    let output = run_env(&fixture, &["change", "check", "fix-526"], &[]);
+    assert!(
+        output.status.success(),
+        "{}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    assert_eq!(argv(&fixture), ["change", "check", "fix-526", "--commit"]);
+}
+
+/// A `specsync change check` stand-in that reproduces #528: it writes the
+/// materialized requirement text - ending in the blank line at EOF the
+/// repository's pre-commit hook refuses - the history fragment and the
+/// change's records, stages them all, and tries the materialize commit. The
+/// hook refuses it, so the stand-in reports SpecSync's error and exits 1 with
+/// the half-written state left staged: exactly what Chough must undo.
+const REFUSED_CHECK_STUB: &str = r#"#!/bin/sh
+id="$3"
+printf 'materialized requirement text\n\n' >>specs/cli/requirements.md
+mkdir -p specs/cli/history
+printf '# %s history\n' "$id" >specs/cli/history/"$id".md
+printf '{"state":"verifying","canonical_applied":true}\n' >.specsync/changes/"$id"/state.json
+printf '{"verified":true}\n' >.specsync/changes/"$id"/verification.json
+printf '[{"attempt":1,"result":"refused"}]\n' >.specsync/changes/"$id"/verification-attempts.json
+git add -A
+if ! git -c user.name=Test -c user.email=test@example.invalid -c commit.gpgsign=false commit -m "chore(lifecycle): materialize $id"; then
+  printf 'error: git commit -m chore(lifecycle): materialize %s failed\n' "$id" >&2
+  exit 1
+fi
+exit 0
+"#;
+
+/// A fixture at #528's reproduce point: a Git repository with a change at
+/// draft, its requirement text committed, and a pre-commit hook that refuses
+/// the materialize commit's blank line at EOF.
+fn refused_check_fixture() -> Fixture {
+    let fixture = Fixture::new();
+    fixture.write("bin/specsync", REFUSED_CHECK_STUB);
+    fixture.executable("bin/specsync");
+
+    fixture.write(
+        ".specsync/changes/demo-1/state.json",
+        "{\"state\":\"draft\",\"canonical_applied\":false}\n",
+    );
+    fixture.write(".specsync/changes/demo-1/change.md", "# Demo 1\n");
+    fixture.commit("baseline");
+    // The hook goes in after the init: writing under `.git/` first would make
+    // the fixture skip `git init`.
+    fixture.write(
+        ".git/hooks/pre-commit",
+        "#!/bin/sh\nexec git diff --cached --check\n",
+    );
+    fixture.executable(".git/hooks/pre-commit");
+    fixture
+}
+
+/// `git <args>` in the fixture, returning its standard output.
+fn git_stdout(fixture: &Fixture, args: &[&str]) -> String {
+    let output = std::process::Command::new("git")
+        .current_dir(fixture.root())
+        .args(args)
+        .output()
+        .unwrap();
+    assert!(
+        output.status.success(),
+        "git {args:?}: {}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    String::from_utf8(output.stdout).unwrap()
+}
+
+/// The fixture's `git status --porcelain` output: the tree and the index.
+fn porcelain(fixture: &Fixture) -> String {
+    git_stdout(fixture, &["status", "--porcelain", "-uall"])
+}
+
+/// #528: a check whose materialize commit is refused leaves the tree and the
+/// index exactly as they were - the half-written spec, history fragment and
+/// records unstaged and reverted, and the change's state.json back to its
+/// pre-check bytes - so the change stays retryable, and the note names the
+/// cause's source and the command to run again.
+#[test]
+fn a_refused_materialize_commit_restores_the_tree_and_the_index() {
+    let fixture = refused_check_fixture();
+    let state_before = fixture.read(".specsync/changes/demo-1/state.json");
+    let requirements_before = fixture.read("specs/cli/requirements.md");
+    assert!(!state_before.contains("verifying"));
+
+    let output = run_env(&fixture, &["change", "check", "demo-1"], &[]);
+
+    assert_eq!(output.status.code(), Some(1), "the refusal passes through");
+    let stderr = String::from_utf8_lossy(&output.stderr);
+    assert!(
+        stderr.contains("new blank line at EOF"),
+        "SpecSync's cause passes through: {stderr}"
+    );
+    assert!(
+        stderr.contains("restored the tree and the index"),
+        "the note says what Chough did: {stderr}"
+    );
+    assert!(
+        stderr.contains("chough change check demo-1"),
+        "the note names the command to run again: {stderr}"
+    );
+    assert_eq!(
+        porcelain(&fixture),
+        "",
+        "the tree and the index are exactly as before"
+    );
+    assert_eq!(
+        fixture.read(".specsync/changes/demo-1/state.json"),
+        state_before,
+        "state.json is back to its pre-check bytes"
+    );
+    assert_eq!(
+        fixture.read("specs/cli/requirements.md"),
+        requirements_before,
+        "the materialized requirement text is reverted"
+    );
+    assert!(
+        !fixture.exists("specs/cli/history/demo-1.md"),
+        "the history fragment is gone"
+    );
+    assert!(
+        !fixture.exists(".specsync/changes/demo-1/verification.json"),
+        "the verification record is gone"
+    );
+    assert!(
+        !fixture.exists(".specsync/changes/demo-1/verification-attempts.json"),
+        "the attempt log is gone"
+    );
+}
+
+/// #528: the restore puts the agent's own uncommitted work back exactly - its
+/// dirty bytes, not HEAD's - and leaves the index as it was, with the edit
+/// unstaged and the scratch file untracked.
+#[test]
+fn a_refused_check_keeps_the_agents_own_uncommitted_work() {
+    let fixture = refused_check_fixture();
+    fixture.write(
+        "specs/cli/requirements.md",
+        "### REQ-cli-001\nPreserve files.\nThe agent's own line.\n",
+    );
+    fixture.write("notes/scratch.txt", "draft notes\n");
+    let dirty_before = porcelain(&fixture);
+    assert!(dirty_before.contains(" M specs/cli/requirements.md"));
+    assert!(dirty_before.contains("?? notes/scratch.txt"));
+    let requirements_before = fixture.read("specs/cli/requirements.md");
+
+    let output = run_env(&fixture, &["change", "check", "demo-1"], &[]);
+
+    assert_eq!(output.status.code(), Some(1));
+    assert_eq!(
+        porcelain(&fixture),
+        dirty_before,
+        "the same dirt, unstaged and untracked as before"
+    );
+    assert_eq!(
+        fixture.read("specs/cli/requirements.md"),
+        requirements_before,
+        "the agent's bytes, not HEAD's and not the stub's"
+    );
+    assert_eq!(fixture.read("notes/scratch.txt"), "draft notes\n");
+}
+
+/// #528: a check that commits successfully is left alone: the materialize
+/// commit stands, the tree is clean, and no restore note is printed.
+#[test]
+fn a_committed_check_is_left_alone() {
+    let fixture = refused_check_fixture();
+    // Without the refusing hook, the same stub commits successfully.
+    std::fs::remove_file(fixture.root().join(".git/hooks/pre-commit")).unwrap();
+
+    let output = run_env(&fixture, &["change", "check", "demo-1"], &[]);
+
+    assert_eq!(output.status.code(), Some(0));
+    assert_eq!(porcelain(&fixture), "", "the materialize commit stands");
+    assert!(
+        git_stdout(&fixture, &["log", "--oneline", "--grep=materialize demo-1"])
+            .contains("materialize demo-1")
+    );
+    assert!(
+        fixture
+            .read(".specsync/changes/demo-1/state.json")
+            .contains("verifying")
+    );
+    assert!(
+        !String::from_utf8_lossy(&output.stderr).contains("restored the tree"),
+        "a success prints no restore note"
+    );
+}
+
+/// #528: a check that fails before SpecSync writes anything passes through
+/// exactly as it always did, with no restore note and nothing touched.
+#[test]
+fn a_failed_check_that_wrote_nothing_passes_through_untouched() {
+    let fixture = Fixture::new();
+    fixture.write(
+        "bin/specsync",
+        "#!/bin/sh\necho 'Error: change demo-1 not found' >&2\nexit 1\n",
+    );
+    fixture.executable("bin/specsync");
+    fixture.commit("baseline");
+
+    let output = run_env(&fixture, &["change", "check", "demo-1"], &[]);
+
+    assert_eq!(output.status.code(), Some(1));
+    assert_eq!(output.stderr, b"Error: change demo-1 not found\n");
+    assert_eq!(porcelain(&fixture), "");
+}
+
+/// #528 outside Git: with no repository there is nothing to restore, and the
+/// refusal passes through as it always did.
+#[test]
+fn a_refused_check_outside_git_passes_through() {
+    let fixture = Fixture::new();
+    fixture.write("bin/specsync", REFUSED_CHECK_STUB);
+    fixture.executable("bin/specsync");
+
+    let output = run_env(&fixture, &["change", "check", "demo-1"], &[]);
+
+    assert_eq!(output.status.code(), Some(1));
+    let stderr = String::from_utf8_lossy(&output.stderr);
+    assert!(
+        stderr.contains("materialize demo-1 failed"),
+        "the refusal passes through: {stderr}"
+    );
+    assert!(
+        !stderr.contains("restored the tree"),
+        "no restore is claimed outside Git"
+    );
+}
+
+/// #528 review: a dirty symlink is restored as the link the agent left - its
+/// target back - never as a plain file written through it. The stand-in plays
+/// the tool that follows the link: it replaces the link with a regular file
+/// before staging everything and refusing the commit.
+#[test]
+fn a_refused_check_restores_a_dirty_symlink_as_a_symlink() {
+    let fixture = refused_check_fixture();
+    fixture.write("links/target.txt", "target content\n");
+    std::os::unix::fs::symlink("target.txt", fixture.root().join("links/link.txt")).unwrap();
+    fixture.git(&["add", "links"]);
+    fixture.commit("the symlink");
+    // The agent re-points the link at a new target and keeps that target.
+    std::fs::remove_file(fixture.root().join("links/link.txt")).unwrap();
+    std::os::unix::fs::symlink("elsewhere.txt", fixture.root().join("links/link.txt")).unwrap();
+    fixture.write("links/elsewhere.txt", "elsewhere content\n");
+    // The stand-in follows the link - a regular file where the agent left a
+    // link - then writes the materialized text, stages and fails the commit.
+    fixture.write(
+        "bin/specsync",
+        "#!/bin/sh\nrm links/link.txt\nprintf 'clobbered through the link\\n' >links/link.txt\nprintf 'materialized requirement text\\n\\n' >>specs/cli/requirements.md\ngit add -A\nif ! git -c user.name=Test -c user.email=test@example.invalid -c commit.gpgsign=false commit -m 'materialize demo-1'; then\n  printf 'error: commit failed\\n' >&2\n  exit 1\nfi\nexit 0\n",
+    );
+    fixture.executable("bin/specsync");
+    let dirty_before = porcelain(&fixture);
+    assert!(dirty_before.contains(" M links/link.txt"));
+    assert!(dirty_before.contains("?? links/elsewhere.txt"));
+
+    let output = run_env(&fixture, &["change", "check", "demo-1"], &[]);
+
+    assert_eq!(output.status.code(), Some(1));
+    let target = std::fs::read_link(fixture.root().join("links/link.txt"))
+        .expect("the path is a symlink again, not a plain file");
+    assert_eq!(
+        target,
+        std::path::Path::new("elsewhere.txt"),
+        "the agent's link points back at the target it left"
+    );
+    assert_eq!(
+        fixture.read("links/elsewhere.txt"),
+        "elsewhere content\n",
+        "the link's target is untouched"
+    );
+    assert_eq!(
+        fixture.read("links/target.txt"),
+        "target content\n",
+        "the old target is untouched"
+    );
+    assert_eq!(
+        porcelain(&fixture),
+        dirty_before,
+        "the same dirt as before: the link still points where the agent left it"
+    );
+}
+
+/// #528 review: inside a repository whose state cannot be read - a corrupt
+/// index makes `git status` fail - the refusal is never silent: the note says
+/// the check passed through unprotected and why.
+#[test]
+fn a_refused_check_when_the_repository_state_cannot_be_read_says_it_is_unprotected() {
+    let fixture = refused_check_fixture();
+    // A corrupt index: `git status` fails, while the repository is still
+    // inside Git, so the capture cannot proceed and nothing is restored.
+    std::fs::write(
+        fixture.root().join(".git/index"),
+        b"garbage-garbage-garbage",
+    )
+    .unwrap();
+
+    let output = run_env(&fixture, &["change", "check", "demo-1"], &[]);
+
+    assert_eq!(output.status.code(), Some(1));
+    let stderr = String::from_utf8_lossy(&output.stderr);
+    assert!(
+        stderr.contains("passes through unprotected"),
+        "the refusal is never silent: {stderr}"
+    );
+    assert!(
+        stderr.contains("git status"),
+        "the note names the cause: {stderr}"
+    );
+    assert!(
+        stderr.contains("chough change check demo-1"),
+        "the note names the command to run again: {stderr}"
+    );
+}
+
+/// #528 review: inside a repository whose status output is not valid UTF-8 -
+/// one non-UTF-8 dirty filename - the capture cannot proceed, and the refusal
+/// is never silent: the note says the check passed through unprotected and
+/// why. macOS rejects non-UTF-8 filenames at open(), so this runs on Linux.
+/// The dirty file lives under `.chough/`: #526's unrelated-uncommitted refusal
+/// exempts Chough's records area, so at the repository root the same file
+/// would be refused as unrelated before the capture ever ran.
+#[cfg(target_os = "linux")]
+#[test]
+fn a_refused_check_in_a_repository_with_a_non_utf8_path_says_it_is_unprotected() {
+    use std::os::unix::ffi::OsStrExt;
+    let fixture = refused_check_fixture();
+    // One dirty file whose name is not valid UTF-8, under Chough's records
+    // area, which #526 exempts from its unrelated-uncommitted refusal: the
+    // check proceeds to #528's capture, which fails on the status bytes.
+    let records = fixture.root().join(".chough/tmp");
+    std::fs::create_dir_all(&records).unwrap();
+    let dirty = records.join(std::ffi::OsStr::from_bytes(b"\xff\xfe-not-utf8.txt"));
+    std::fs::write(&dirty, "dirty\n").unwrap();
+
+    let output = run_env(&fixture, &["change", "check", "demo-1"], &[]);
+
+    assert_eq!(output.status.code(), Some(1));
+    let stderr = String::from_utf8_lossy(&output.stderr);
+    assert!(
+        stderr.contains("passes through unprotected"),
+        "the refusal is never silent: {stderr}"
+    );
+    assert!(
+        stderr.contains("not valid UTF-8"),
+        "the note names the cause: {stderr}"
+    );
+    assert!(
+        stderr.contains("chough change check demo-1"),
+        "the note names the command to run again: {stderr}"
+    );
+    // The capture could not proceed, so nothing was restored: the refused
+    // check leaves the agent's dirty file untouched.
+    assert_eq!(
+        std::fs::read(&dirty).ok(),
+        Some(b"dirty\n".to_vec()),
+        "the unprotected refusal leaves the dirty file alone: {stderr}"
+    );
+}
+
+/// #528 t270 low-4: a dirty file that could not be read at capture time - no
+/// read permission, a transient I/O error - is left alone by the restore
+/// instead of being destroyed as "deleted before the step". Skipped when the
+/// test runs as root, for whom mode 000 still reads.
+#[test]
+fn a_refused_check_leaves_an_unreadable_file_alone() {
+    use std::os::unix::fs::PermissionsExt;
+    let fixture = refused_check_fixture();
+    fixture.write("notes/unreadable.txt", "the agent's file\n");
+    let file = fixture.root().join("notes/unreadable.txt");
+    std::fs::set_permissions(&file, std::fs::Permissions::from_mode(0o000)).unwrap();
+    if std::fs::read(&file).is_ok() {
+        // Root reads through mode 000; the case cannot be staged here.
+        std::fs::set_permissions(&file, std::fs::Permissions::from_mode(0o644)).unwrap();
+        return;
+    }
+    let dirty_before = porcelain(&fixture);
+    assert!(dirty_before.contains("?? notes/unreadable.txt"));
+
+    let output = run_env(&fixture, &["change", "check", "demo-1"], &[]);
+
+    assert_eq!(output.status.code(), Some(1));
+    assert!(
+        file.symlink_metadata().is_ok(),
+        "the unreadable file survives the refused check"
+    );
+    std::fs::set_permissions(&file, std::fs::Permissions::from_mode(0o644)).unwrap();
+    assert_eq!(
+        fixture.read("notes/unreadable.txt"),
+        "the agent's file\n",
+        "its bytes are untouched"
+    );
+    assert_eq!(
+        porcelain(&fixture),
+        dirty_before,
+        "the same dirt as before: the file is still untracked"
+    );
 }

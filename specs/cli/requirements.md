@@ -458,14 +458,16 @@ Acceptance Criteria
 
 ### REQ-cli-050
 
-Relayed decision at a human gate. `chough checkpoint --close-gate <gate>` SHALL close the one open awaiting-human gate whose text is exactly `<gate>`, and SHALL require `--decided-by`, `--words`, `--where` and `--recorded-by`: who is said to have decided, their words verbatim, where and when they said it including any relay, and the agent recording it. When the gate drives a native step it SHALL first run that step as the decided human (REQ-records-008), unless `--no-native` records a decision that is neither an approval nor a review; `--verdict pass|block` SHALL be given to close a gate that drives review without `--no-native`. It SHALL keep every other open gate open, append one `gate-closed` timeline entry for that gate carrying the four values (REQ-history-010), and add one decision to the session's Decisions and why `<decided_by> decided "<gate>": "<words>" (<where>); recorded by <recorded_by>; a relayed claim, not authenticated`. Its output SHALL carry the gate, the four values and the sentence `a relayed claim, not authenticated: it records who is said to have decided, not proof that they did`. Each refusal SHALL save nothing and write no transition: `refused:relay-incomplete` when any of the four is missing or blank, naming the missing flags and the complete command; `refused:relay-without-gate` when any of the four is given without `--close-gate`; `refused:gate-not-open` when no open gate has that exact text, naming `chough next`, which lists the open gates; and `refused:relay-too-long` when the decision would exceed 4096 bytes, saying to shorten `--words` or `--where`. `--close-gate` SHALL NOT be combined with `--clear-awaiting-human` or `--awaiting-human`. A relayed decision SHALL write a SpecSync record only through the native step of REQ-records-008, for a gate that drives one, and SHALL NOT itself satisfy or bypass any stage gate: reaching build, test, accept and done keeps reading native state. Every value SHALL pass REQ-records-006 before anything runs. `--clear-awaiting-human` SHALL keep withdrawing every open gate with no relay and no decision. Chough SHALL NOT authenticate any of the four values. Trace: FLOW-16, FLOW-10, FLOW-13, FLOW-3, FLOW-23.
+Relayed decision at a human gate. `chough checkpoint --close-gate <gate>` SHALL close the one open awaiting-human gate whose text is exactly `<gate>`, and SHALL require `--decided-by`, `--words`, `--where` and `--recorded-by`: who is said to have decided, their words verbatim, where and when they said it including any relay, and the agent recording it. When the gate drives a native step it SHALL first run that step as the decided human (REQ-records-008), unless `--no-native` records a decision that is neither an approval nor a review; `--verdict pass|block` SHALL be given to close a gate that drives review without `--no-native`. It SHALL keep every other open gate open, append one `gate-closed` timeline entry for that gate carrying the four values (REQ-history-010), and add one decision to the session's Decisions and why `<decided_by> decided "<gate>": "<words>" (<where>); recorded by <recorded_by>; a relayed claim, not authenticated`. Its output SHALL carry the gate, the four values and the sentence `a relayed claim, not authenticated: it records who is said to have decided, not proof that they did`. Each refusal SHALL save nothing and write no transition: `refused:relay-incomplete` when any of the four is missing or blank, naming the missing flags and the complete command; `refused:relay-without-gate` when any of the four is given without `--close-gate`; `refused:gate-not-open` when no open gate has that exact text and no already-closed gate has it either, naming `chough next`, which lists the open gates; `refused:relay-too-long` when the decision would exceed 4096 bytes, saying to shorten `--words` or `--where`. When an already-closed gate has the exact text, the command SHALL be idempotent per REQ-cli-088: exit 0 with `already closed by <actor> at <time>`, saving nothing and writing no transition. `--close-gate` SHALL NOT be combined with `--clear-awaiting-human` or `--awaiting-human`. A relayed decision SHALL write a SpecSync record only through the native step of REQ-records-008, for a gate that drives one, and SHALL NOT itself satisfy or bypass any stage gate: reaching build, test, accept and done keeps reading native state. Every value SHALL pass REQ-records-006 before anything runs. `--clear-awaiting-human` SHALL keep withdrawing every open gate with no relay and no decision. Chough SHALL NOT authenticate any of the four values. Trace: FLOW-16, FLOW-10, FLOW-13, FLOW-3, FLOW-23.
 
-Acceptance Criteria
+#### Acceptance Criteria
+
 - With gates A and B open, `--close-gate A` with the four values closes only A:
   - B stays open, and advance is still refused with `refused:awaiting-human` naming B;
   - one `gate-closed` timeline entry for A carries the four values byte for byte;
   - the decision appears in `chough next` from a fresh process, and the output carries the boundary sentence.
 - A missing or blank value, a value without `--close-gate`, a gate that is not open and an over-long decision each refuse with the checkpoint and history unchanged, and the command each refusal names then succeeds.
+- Repeating `--close-gate` on an already-closed gate whose text matches exits 0 with `already closed by <actor> at <time>`, and the checkpoint and history are unchanged (REQ-cli-088).
 - With a native change in draft, closing a gate that drives nothing leaves every SpecSync file byte-identical and advance to build is still refused by the native gate; closing its scope gate, which drives approval, runs the approval as the configured human, and the advance then reads native state as usual.
 - `--clear-awaiting-human` still closes every open gate and writes no relay, no decision and no SpecSync record.
 
@@ -544,18 +546,22 @@ Acceptance Criteria
 - Failing-first logs, focused tests, mutation checks and the complete Fledge verification lane are recorded; no test, gate, bound or timeout is weakened.
 ### REQ-cli-057
 
-SpecSync change steps through Chough. `chough change new <description> [--kind <kind>] [--spec <spec>]... [--path <path>]... [--no-spec-change --rationale <why>]` SHALL run `specsync change new <description>` with the same options and `--json`. `chough change answer <id> <question> <answer>` SHALL run `specsync change answer <id> <question> <answer> --json`. `chough change check <id>` SHALL run `specsync change check <id> --commit`, and `chough change check <id> --no-commit` SHALL run `specsync change check <id>` without it, the check the workflow's accept step runs first to materialize requirement text. `chough change status [<id>]` SHALL run `specsync change status [<id>] --json`. Each SHALL run in the project root given by `--root`, with the `specsync` that Chough's native reads use. Before SpecSync runs, each SHALL refuse with exit 1 an id, kind, spec, path or question argument that holds what the leak guard refuses in a written value or a control character (REQ-records-006), naming the argument and what it holds and not showing the value, so SpecSync's own error cannot show it; `--redact` SHALL NOT change this, since SpecSync, not Chough, would write the value. A description, a `--rationale` and an answer, which SpecSync writes into the change's committed records, SHALL be checked before SpecSync runs as REQ-records-006 checks a written value: one holding a leak SHALL refuse with exit 1 as `refused:leak`, naming the argument and the kind and never the value, or under `--redact` SHALL reach SpecSync with each match replaced by `<redacted:<kind>>`, with one line on standard error, before SpecSync's output, saying how many were replaced; one holding a control character SHALL refuse as `refused:control-character` (REQ-records-016), under `--redact` too (#412). Each SHALL pass SpecSync's standard output, standard error and exit code through unchanged, apart from that line, and SHALL write nothing under `.chough/` except the untracked direct-write baseline of REQ-cli-060 under `.chough/local/`. `chough change status` is the exception for standard output: when the JSON reply has a `summary` object and a definition approval in `recorded_claims`, it SHALL add `summary.approval_basis` (`relayed` when that claim has `relayed_by`, otherwise `direct`) and `summary.approval_relayed_by` (the claim's `recorded_by`, or `null` when the approval is direct) and SHALL leave every other byte unchanged (REQ-cli-074). `status` is a read and SHALL keep the native read bound (120 s unless `CHOUGH_NATIVE_TIMEOUT_SECONDS` sets it); past the bound it SHALL refuse with nothing recorded and name the retry with a longer bound. `new`, `answer` and `check` write, and SHALL never be stopped by that bound. Stopping Chough with SIGINT, SIGTERM or SIGHUP SHALL stop the SpecSync process it started (FLOW-14). When `specsync` cannot be started, each SHALL refuse with exit 1 and nothing run, naming the install command from the README's toolchain section and the same step run again.
+SpecSync change steps through Chough. `chough change new <description> [--kind <kind>] [--spec <spec>]... [--path <path>]... [--no-spec-change --rationale <why>]` SHALL run `specsync change new <description>` with the same options and `--json`. `chough change answer <id> <question> <answer>` SHALL run `specsync change answer <id> <question> <answer> --json`. `chough change check <id>` SHALL run `specsync change check <id> --commit`, and `chough change check <id> --no-commit` SHALL run `specsync change check <id>` without it, the check the workflow's accept step runs first to materialize requirement text. `chough change status [<id>]` SHALL run `specsync change status [<id>] --json`. Each SHALL run in the project root given by `--root`, with the `specsync` that Chough's native reads use. Before SpecSync runs, each SHALL refuse with exit 1 an id, kind, spec, path or question argument that holds what the leak guard refuses in a written value or a control character (REQ-records-006), naming the argument and what it holds and not showing the value, so SpecSync's own error cannot show it; `--redact` SHALL NOT change this, since SpecSync, not Chough, would write the value. A description, a `--rationale` and an answer, which SpecSync writes into the change's committed records, SHALL be checked before SpecSync runs as REQ-records-006 checks a written value: one holding a leak SHALL refuse with exit 1 as `refused:leak`, naming the argument and the kind and never the value, or under `--redact` SHALL reach SpecSync with each match replaced by `<redacted:<kind>>`, with one line on standard error, before SpecSync's output, saying how many were replaced; one holding a control character SHALL refuse as `refused:control-character` (REQ-records-016), under `--redact` too (#412). Each SHALL pass SpecSync's standard output, standard error and exit code through unchanged, apart from that line, and SHALL write nothing under `.chough/` except the untracked direct-write baseline of REQ-cli-060 under `.chough/local/` and, for `new` only, the native-change record of this requirement in the active session's checkpoint (#529). When `chough change new` exits 0 and SpecSync's reply reports a change ID in valid form, Chough SHALL record that change as the active session's native change, folding in `chough checkpoint --native-change <id>`: the session's `native_change` takes the ID and any recorded `no_native_change` reason is removed, so a gate that drives approval does not refuse `refused:no-native-change` after the human has answered (#529). The ID comes from SpecSync's own creation reply, so the status read that guards a hand-typed ID is not repeated. The Next: line on standard error then says the session records the change and names the remaining chough-native steps and the human-decision wrapper (REQ-cli-076). When the session already records a different native change, or the record cannot be saved, the session SHALL stay as it was, standard error SHALL warn and name `chough checkpoint --native-change <id>`, and the command SHALL still exit with SpecSync's code; with no open session, or a reply reporting no valid ID, the command SHALL behave as before, its Next: line naming `chough checkpoint --native-change <id>`. `chough change status` is the exception for standard output: when the JSON reply has a `summary` object and a definition approval in `recorded_claims`, it SHALL add `summary.approval_basis` (`relayed` when that claim has `relayed_by`, otherwise `direct`) and `summary.approval_relayed_by` (the claim's `recorded_by`, or `null` when the approval is direct) and SHALL leave every other byte unchanged (REQ-cli-074). `status` is a read and SHALL keep the native read bound (120 s unless `CHOUGH_NATIVE_TIMEOUT_SECONDS` sets it); past the bound it SHALL refuse with nothing recorded and name the retry with a longer bound. `new`, `answer` and `check` write, and SHALL never be stopped by that bound. Stopping Chough with SIGINT, SIGTERM or SIGHUP SHALL stop the SpecSync process it started (FLOW-14). When `specsync` cannot be started, each SHALL refuse with exit 1 and nothing run, naming the install command from the README's toolchain section and the same step run again.
 
-Acceptance Criteria
+#### Acceptance Criteria
+
 - `chough change new --no-spec-change --rationale <why>` passes both options to SpecSync, and `--no-spec-change` without `--rationale` is refused before SpecSync runs, naming the command with `--rationale`.
 - Each of `chough change new`, `answer`, `check` and `status` runs SpecSync with exactly the arguments above, in the `--root` directory, and its standard output, standard error and exit code match SpecSync's byte for byte, including a SpecSync refusal's, apart from the `--redact` count line. `chough change status` also adds `summary.approval_basis` and `summary.approval_relayed_by` when the reply has a definition approval in `recorded_claims`, and leaves every other byte unchanged.
-- No `chough change` command changes a tracked file under `.chough/`; under `.chough/local/` it changes only its change's direct-write baseline (REQ-cli-060).
+- No `chough change` command changes a tracked file under `.chough/`, except that `chough change new` records the change it created as the active session's native change in the session checkpoint (this requirement, #529); under `.chough/local/` it changes only its change's direct-write baseline (REQ-cli-060).
 - `chough change check` completes after the native read bound has passed, while `chough change status` past the bound refuses with nothing recorded, and the retry it names succeeds.
 - When `specsync` cannot be started, each command refuses with exit 1, naming the install command and the step to run again; with SpecSync installed, that step succeeds.
 - A SIGTERM to `chough change check` stops the SpecSync process it started.
 - `chough change check <id> --no-commit` runs `specsync change check <id>` without `--commit`, passes its output and exit code through, and the next stage move records no `direct-native-write` for what it wrote.
 - `chough change new` with a credential sample as its `--path`, `--spec` or `--kind`, and `chough change status` with one as its id, each refuse before SpecSync runs, with and without `--redact`, name the argument and what it holds, and show no part of the sample; an id holding a control character is refused the same way.
 - With each leak kind in a description, a `--rationale` and an answer, `chough change new` and `chough change answer` refuse with exit 1 naming the argument and the kind, SpecSync does not run, and nothing under `.specsync/` changes; with `--redact`, the change's records hold `<redacted:<kind>>` and no matched text, and one line says how many were replaced; a control character in any of them is refused under `--redact` too.
+- With an active session that records no native change, `chough change new` records the created change's ID as the session's `native_change`, removes any recorded `no_native_change` reason, and its Next: line says the session records the change; an approve-driving scope gate then closes with the human's relay and never refuses `refused:no-native-change` (#529).
+- With an active session that records a different native change, `chough change new` leaves the session unchanged, warns on standard error naming both changes and `chough checkpoint --native-change <id>`, and still passes SpecSync's output and exit code through (#529).
+- A SpecSync reply that reports no change ID leaves `chough change new`'s session writes unchanged: no session file changes and the Next: line names `chough checkpoint --native-change <id>` (#529).
 
 ### REQ-cli-058
 
@@ -925,17 +931,20 @@ Chough's own plan-stage output SHALL make the fork pattern discoverable to an ag
 that could use it: when `chough next` reaches the plan stage of any open session
 (whether change-carrying or ungated / `--no-native-change`), the output SHALL include
 the seam question verbatim ("can this slice be cut into a left half and a right half
-with no shared file?") and, on every successful `plan -> build` advance, the exact
-worker-report command shape (`chough --root <manager-clone> inbox add --session
-<manager-key> --from <name> --kind completed --text "<what finished>"`) so a manager
-agent can dispatch without reading the workflow skill. The lines SHALL be advisory
-and SHALL NOT gate any stage advance (DISC-1). Trace: gemini stranger-lens run B
-finding 3 (2026-12-14), PR #445's fork model, pomodoro-weather dogfood run (2026-12-16).
+with no shared file?") and, on the first successful `plan -> build` advance of the
+session, the exact worker-report command shape (`chough --root <manager-clone> inbox
+add --session <manager-key> --from <name> --kind completed --text "<what finished>"`)
+so a manager agent can dispatch without reading the workflow skill. A later re-advance
+into build SHALL NOT print the advisory again: the worker-report advisory is once per
+session, so a session that goes back to plan and advances again does not print it
+twice (#532). The lines SHALL be advisory and SHALL NOT gate any stage advance
+(DISC-1). Trace: gemini stranger-lens run B finding 3 (2026-12-14), PR #445's fork
+model, pomodoro-weather dogfood run (2026-12-16), #532 (2026-12-19).
 
 #### Acceptance Criteria
 
 - AC1: `chough next` at `plan` prints the seam question on both change-carrying and ungated / `--no-native-change` sessions.
-- AC2: Every successful `plan -> build` advance prints the exact `inbox add` command shape on stderr.
+- AC2: The first successful `plan -> build` advance of the session prints the exact `inbox add` command shape on stderr; a later re-advance into build prints nothing.
 - AC3: Advisory only — no gate reads or refuses on these lines.
 
 ### REQ-cli-079
@@ -970,6 +979,112 @@ Stage lag warning. When the session's native change is `approved` or `implementi
 - No command that reports the lag writes the session or runs a native step for it.
 
 ### REQ-cli-082
+
+Reusable CI process gate. `chough ci check` SHALL inspect the Git diff from `merge-base(<base>, HEAD)..HEAD` and verify that pull requests touching product code or configuration carry the repository's process records, without modifying any file. `--base <REF>` SHALL select the base ref, defaulting to the auto-detected default branch (`origin/main`, `main`, `origin/master`, or `master`). Repeatable `--code-path <PREFIX>` SHALL select path prefixes treated as code or configuration; when omitted, `.chough/policy.toml` SHALL be consulted if present, and otherwise paths outside docs-only and process paths (`docs/**`, `*.md`, `knowledge/**`, `changelog.d/**`, `.chough/**`, `.specsync/**`, `hi/**`, `specs/**`) SHALL count as code or configuration. When no code or configuration files changed, `chough ci check` SHALL exit 0 with mode `docs-only`. When code or configuration files changed, it SHALL pass with mode `verified` and exit 0 only when: (a) at least one Chough session file was added or modified (`.chough/sessions/*/session.md` or `.chough/archive/sessions/*.md`), (b) when `.specsync/` exists in the repository, at least one SpecSync change file was added, modified, or archived (`.specsync/changes/**` or `.specsync/archive/changes/**`), and (c) when `hi/` or `INTENT.md` exists in the repository, at least one existing HI criterion ID matching `[A-Z][A-Z0-9_-]*-[0-9]+(\.[a-z0-9]+)*` is cited in the touched session or change files; otherwise it SHALL exit 1 with mode `failed` and list every missing requirement. `--waived-by <ACTOR>` and `--waiver-reason <TEXT>` SHALL provide an explicit escape hatch: both SHALL be non-empty when either is given, reporting the waiver with mode `waived` and exiting 0, and a partial or blank waiver SHALL exit 1. `--json` SHALL emit machine-readable JSON with `passed`, `mode`, `base`, `touched_code`, `sessions`, `changes`, `hi_ids`, `missing`, and `waiver`. Trace: FLOW-18, DRIVE-1.
+
+#### Acceptance Criteria
+
+- A code-only diff without a touched Chough session, SpecSync change, or cited HI criterion ID exits 1 with mode `failed` and names each missing requirement.
+- A docs-only diff exits 0 with mode `docs-only`.
+- A code diff with a touched session (active or archived), a touched SpecSync change (active or archived), and a cited existing HI criterion ID exits 0 with mode `verified`.
+- `--waived-by` with `--waiver-reason` exits 0 with mode `waived` and reports the waiver; supplying only one or a blank value fails with exit 1.
+- `--json` outputs `passed`, `mode`, `base`, `touched_code`, `sessions`, `changes`, `hi_ids`, `missing`, and `waiver`.
+
+### REQ-cli-083
+
+No-session pull request reporting. The optional GitHub stage label template SHALL report a pull request that introduces no Chough session visibly instead of passing silently. When no session stage is chosen and no other reason applies, `tools/chough-label-prs.sh` SHALL set the reason to `no Chough session in this PR`, print `labeled PR #<n>: stage=none (no Chough session in this PR)` and, as REQ-cli-070 requires, exit 0 and apply no stage label. `.github/workflows/chough-labels.yml` SHALL capture the script output and, when it contains `stage=none (no Chough session in this PR)`, SHALL emit the GitHub annotation `::warning::PR #<n> introduced no Chough session — the lifecycle process was skipped or the session files are missing`. The annotation SHALL be a warning and not a failure, so a documentation-only pull request stays green, and the push-to-main relabel loop SHALL capture the output the same way and keep relabeling open pull requests. The existing `stage=none` reasons (multiple distinct stages, a stage outside the main line, a merge base that cannot be determined) SHALL print unchanged, and a pull request that introduces a session SHALL be labeled exactly as REQ-cli-070 describes. The installed `.github/workflows/chough-labels.yml` and `tools/chough-label-prs.sh` SHALL stay byte-identical to the template files (REQ-cli-070). Trace: LIFE-33.
+
+#### Acceptance Criteria
+
+- A pull request that introduces no Chough session makes the script print `labeled PR #<n>: stage=none (no Chough session in this PR)`, exit 0, apply no `chough-stage:*` label, and the workflow shows the `::warning::` annotation without failing the job.
+- A pull request that introduces a session at one main stage is labeled exactly as REQ-cli-070 describes, and the existing `stage=none` reasons print as before with no new annotation.
+- The installed workflow and script stay byte-identical to the `integrations/github/` template files, and the label-sync block, the seven label rows and the `actions/checkout` pin are unchanged.
+### REQ-cli-084
+
+A refused check restores the tree. When `chough change check <id>` exits non-zero after SpecSync started writing - its materialize commit refused by a pre-commit hook, for example - Chough SHALL restore the working tree and the index to their pre-check state before returning that exit code: the index file goes back to its pre-step bytes, every path SpecSync wrote is unstaged and returned to the bytes it held before the step - the agent's own uncommitted work included - and files SpecSync created are removed, so the change's `state.json` returns to its pre-check bytes (`draft` with `canonical_applied: false` for a change that was draft) and the change is retryable cleanly. The refusal SHALL pass SpecSync's standard output, standard error and exit code through unchanged and add one line on standard error, after them, naming the paths restored and the `chough change check` command to run again; a restore that cannot finish SHALL say so on that line and name `git status`. A check that wrote nothing, a check outside Git, and a check that succeeds SHALL pass through exactly as they did, with nothing restored (#528). Trace: FLOW-14.
+
+#### Acceptance Criteria
+
+- With a pre-commit hook that refuses the materialize commit, `chough change check <id>` exits with SpecSync's code, SpecSync's error text passes through, and afterwards `git status --porcelain` is empty, the change's `state.json` holds its pre-check bytes, the materialized requirement text and history fragment are back as they were, and the verification records SpecSync created are gone.
+- An uncommitted edit and an untracked file that predate the check survive it byte for byte, unstaged and untracked as before, and the note names `chough change check <id>` - or `chough change check <id> --no-commit` for a `--no-commit` run - to run again.
+- A check that commits successfully, a check that fails before SpecSync writes anything, and a check outside Git pass through with no restore note and nothing touched.
+### REQ-cli-085
+
+`chough change check <id>` refuses unrelated uncommitted files before SpecSync runs. The materialize commit of `specsync change check <id> --commit` carries the tree's tracked edits, so before SpecSync runs, `chough change check <id>`, with or without `--no-commit`, SHALL refuse with exit 1 as `refused:unrelated-uncommitted` when the working tree holds uncommitted changes outside the change's own files: its declared `affected_paths`, Chough's records under `.chough/`, the change's own SpecSync workspace under `.specsync/changes/<id>/`, and the specs the change materializes under `specs/<module>/`, counting a spec folder that spells `-` as `_` as REQ-cli-005 says. Untracked files count as uncommitted. The refusal SHALL name the uncommitted files, bounded with the total stated, and SHALL give the command that keeps them out, `git stash push`, with `-u` when an untracked file is among them, or committing them first, and the check run again; nothing SHALL be written or committed on that refusal, and no direct-write baseline SHALL be recorded. A change record Chough cannot read, or a tree Git cannot read, SHALL be left to SpecSync's own check to report. (#526)
+
+#### Acceptance Criteria
+
+- With an undeclared tracked file dirtied and an undeclared untracked file present, `chough change check <id>` and `chough change check <id> --no-commit` each refuse with exit 1, naming both files, the stash command and the check to run again; SpecSync does not run, no direct-write baseline exists, and the tree is byte-identical.
+- With only the change's declared paths, `.chough/` records, its own SpecSync workspace and materialized specs uncommitted, the check runs SpecSync exactly as before, passing its output and exit code through unchanged.
+- The status parser reads plain, untracked and rename entries of a `git status --porcelain=v1 -z --untracked-files=all` listing, and the allowed set covers declared paths as files and folders, Chough's records, the change's workspace and materialized specs in either spelling, while another change's workspace, unrelated files and near-name prefixes stay refused.
+
+### REQ-cli-086
+
+Audit attribution. `chough change audit` SHALL run `specsync change audit`, keep SpecSync's own stdout, stderr and exit code unchanged, and append an attribution block that classifies each reported finding by the open change it belongs to: a finding naming an open change other than the session's native change SHALL be labeled with that change's id and a `not yours` marker, and SHALL advise waiting for or asking that change's owner instead of editing it from this session; a finding naming the session's native change SHALL be marked as this session's and SHALL name the chough wrapper command that fixes it; a path-coverage finding SHALL attribute each listed path to the open change that declares that path, and SHALL mark unattributed any path no open change declares. A line that names no open change SHALL stay unattributed rather than be guessed. The verify lane's `audit` task SHALL run `chough change audit` in place of the raw SpecSync command. `chough next` and `chough doctor` SHALL give the same attribution for the same findings when at least one change other than the session's native change is open: `chough next` SHALL then run the audit natively once and report the attribution, and `chough doctor` SHALL report it as an advisory finding that never makes the run exit 1. When no change other than the session's is open, neither command SHALL make the extra native read nor add attribution lines, and their output and exit codes SHALL stay as before. Trace: DRIVE-20, DRIVE-17, CLI-4.
+
+#### Acceptance Criteria
+
+- With an open change `other-work` beside the session's native change, `chough change audit` exits with SpecSync's audit exit code, prints SpecSync's own output unchanged, and labels each `other-work` finding with `other-work` and `not yours`, advising to wait for or ask its owner instead of editing.
+- A finding naming the session's native change is marked as this session's and names the chough wrapper command that fixes it.
+- A path-coverage finding attributes each listed path to the open change that declares it and marks unattributed any path no open change declares.
+- `chough next` and `chough doctor` report the same attribution for findings of other open changes, and `chough doctor`'s finding is advisory and never makes the run exit 1.
+- With no change other than the session's native change open, `chough next`, `chough doctor` and `chough change audit` add no attribution lines and keep their output and exit codes as before.
+- Audit output that names no open change, or that the parser does not recognize, stays unattributed and is never rewritten.
+### REQ-cli-087
+
+Cross-change requirement-ID registry. `chough change ready` SHALL compare each
+new `REQ-<family>-NNN` allocation proposed by the change's own `deltas/*.md`
+against (a) the allocations claimed by every other open change under
+`.specsync/changes/*/deltas/` and (b) the tracked maximum for that family (the
+highest `REQ-<family>-NNN` in canonical specs and git-tracked history
+fragments). On a collision or a non-increasing allocation it SHALL exit
+non-zero and name the conflicting change and the colliding ID, so the author
+renumbers before approval rather than after. Changes that propose no new
+requirement IDs SHALL pass untouched.
+
+#### Acceptance Criteria
+
+- With a second open change claiming the same new REQ id, `chough change ready` exits non-zero and names the conflicting change and the colliding id.
+- A proposed id at or below the tracked family maximum is refused with the maximum named.
+- A delta whose new ids are unique among open changes and above the tracked maximum passes ready unchanged.
+
+### REQ-cli-088
+
+Idempotent batch gate-closing. `chough checkpoint --close-gate` against a gate
+that is already closed
+exits 0 and prints an explicit `already closed by <actor> at <time>` message
+instead of an error or a silent skip, so an orchestrator loop can safely retry
+batch gate-closes across checkouts without distinguishing success from a silent
+skip. It SHALL NOT rewrite the existing decision record, append a new event, or
+name an actor that did not make the decision.
+
+#### Acceptance Criteria
+
+- The repeated close exits 0 and prints `already closed by <actor> at <time>`.
+- The existing decision record is not modified and no new event is appended.
+- A still-open gate closes as today; a mismatched gate ID still errors.
+### REQ-cli-089
+
+The doctor surfaces keep archive integrity visible. `chough doctor --fix` SHALL print one line per path it moves or deletes before performing that move or deletion, and `chough doctor --leaks` SHALL flag every file left unreferenced under `.chough/sessions/` by a past archive (a path that belongs to no open session and is not carried by its session's archive), naming each path and the session it belonged to. `chough next` SHALL route a tree with a pending archive move to reviewing that move — naming the marker or the moved paths and the review action — before any deletion happens, and SHALL NOT instruct deletion while the move is pending. Every refusal SHALL save nothing and name the blocking paths.
+
+#### Acceptance Criteria
+
+- `chough doctor --fix` lists each moved or deleted path, one line each, before acting on it.
+- `chough doctor --leaks` names files a past archive left unreferenced under `.chough/sessions/`, with their session.
+- `chough next` on a pending archive move names the move and the review action and never instructs deletion.
+- Refusals save nothing and name the blocking paths.
+
+### REQ-cli-090
+
+Relayed approval decisions read as passthrough. When a relayed human decision's gate close drives the native step (REQ-cli-071's passthrough), the sentence chough writes into the session's Decisions and why SHALL describe the passthrough — `native approval driven by the gate close as <actor> (relayed: human words quoted above, recorded by <recorder>; a relayed claim, not authenticated)` — and SHALL NOT phrase the write as an agent running an approve command as the human (no `ran specsync change approve ... as <actor>` form). The same wording SHALL be carried by `--json` output. Sessions already recorded keep their existing sentences: records are append-only and are never rewritten.
+
+#### Acceptance Criteria
+
+- Closing a gate whose native step is `specsync change approve` writes the passthrough-phrased sentence with the actor, recorder and the relayed-claim marker, and the words `ran specsync change approve` do not appear in the new sentence.
+- The `--json` session output carries the same sentence.
+- A session recorded before this change is left byte-identical.
+
+### REQ-cli-091
 
 Authenticated approvals, delegated capability chains, and commit attestations (`chough attest`). Chough SHALL provide `chough attest <keygen|approve|delegate|verify-chain|anchor-note|sign|verify>` using Ed25519 keys with 58-character Algorand addresses (`base32(pubkey || sha512_256(pubkey)[28..32])`). `verify-chain` SHALL verify offline that the root issuer matches the trusted human address, every Ed25519 signature is valid, every hop narrows scope (repo, quest, actions, paths, expiry, `can_delegate`, `max_depth`), and no issuer or subject is revoked. `verify` SHALL read `refs/notes/attest` and exit non-zero whenever any signed attestation fails signature verification, even when no policy file is configured. Trace: FLOW-16, FLOW-23.
 

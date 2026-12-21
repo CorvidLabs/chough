@@ -1,0 +1,22 @@
+{
+  "schema_version": 2,
+  "change_id": "coverage-for-the-fifteenth-delta-consequence-pin-in-tests-records-rs",
+  "reviewer": "leif",
+  "provenance": {
+    "schema_version": 1,
+    "provider": "github_actions_check",
+    "required_check": "SpecSync scoped review"
+  },
+  "verdict": "pass",
+  "implementation_commit": "06dd1d7ef7eb099ef99626fb0c742a3955fb0798",
+  "contract_digest": "494b9e9c57d9d3ae44454ea13917c9f910551c15350ec67f55ba51018ddab173",
+  "execution_digest": "0ce5ce9c40a7d646ee6375dd848dbec648a9d39f54183af570b0c92471aecb2e",
+  "workspace_digest": "3647e0ec195c15c8c7b9bf802025fbed5c45ccbc56df2d9319a9e584c473f2ac",
+  "timestamp": 1797826349,
+  "relayed_by": {
+    "decided_by": "leif",
+    "words": "Pass + ship",
+    "where": "pi chat (t1x6 batched interview), 19:58:12 MT, relayed via t1x6 hc message",
+    "recorded_by": "GLM-5.3-Flash-oQ4e-mtp (hc t27g orchestrator; a relayed claim, not authenticated)"
+  }
+}

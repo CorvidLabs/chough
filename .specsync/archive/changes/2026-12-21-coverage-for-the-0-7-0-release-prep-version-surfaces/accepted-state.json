@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "workflow_version": 3,
+  "workflow_origin_version": 2,
+  "id": "coverage-for-the-0-7-0-release-prep-version-surfaces",
+  "slug": "coverage-for-the-0-7-0-release-prep-version-surfaces",
+  "title": "Coverage for the 0.7.0 release-prep version surfaces",
+  "description": "coverage for the 0.7.0 release-prep version surfaces",
+  "kind": "documentation",
+  "state": "accepted",
+  "canonical_applied": true,
+  "base_commit": "534fda2717f196e1e63d5660384be5c16a6e903c",
+  "created_at": 1797830901,
+  "updated_at": 1797830946,
+  "affected_specs": [],
+  "affected_paths": [
+    "Cargo.toml",
+    "Cargo.lock",
+    "CHANGELOG.md"
+  ],
+  "no_spec_change": true,
+  "no_spec_change_rationale": "Release-prep version bump + changelog assembly + index rebuild per Leif's 'Approve 0.7.0' (21:39:37 MT via t1x6 release interview); a no-spec-change coverage change so the audit gate covers the manifest and changelog surfaces. Recorded as a relayed claim.",
+  "acceptance_criteria": [
+    "Cargo.toml/Cargo.lock say 0.7.0, CHANGELOG.md has the dated 0.7.0 section with its release link, and the knowledge index is rebuilt — all release-prep records, no product code."
+  ],
+  "selected_artifacts": [
+    "context",
+    "docs"
+  ],
+  "dependencies": [],
+  "answers": {
+    "architecture_risk": "no",
+    "constraints": "none",
+    "public_contract": "no"
+  }
+}

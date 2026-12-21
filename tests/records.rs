@@ -719,8 +719,10 @@ fn jpeg() -> Vec<u8> {
 /// small key screenshot beside its entry, without its metadata, the entry naming it and
 /// fingerprinting the committed bytes. A 513 KiB file, a GIF, a symlink, a sixth
 /// screenshot and one that takes the session past 2 MiB are each refused with nothing
-/// written, naming the remedies. At finish each screenshot moves beside the story with
-/// identical bytes, the story links it, and a session with none has no folder there.
+/// written, naming the remedies. At finish a session with an evidence folder archives to
+/// the flat story plus the folder moved whole, each screenshot beside its entry under
+/// `archive/sessions/<id>/evidence/` with identical bytes; a session with none flattens
+/// to the story alone with no folder there.
 #[cfg(unix)]
 #[test]
 fn small_key_screenshots_are_committed_beside_the_story() {
@@ -835,8 +837,9 @@ fn small_key_screenshots_are_committed_beside_the_story() {
         "a sixth screenshot wrote something"
     );
 
-    // At finish the screenshots move beside the story, identical, and the story links
-    // them; a session with no screenshot has no folder beside its story.
+    // At finish the directory-form session's screenshots move beside their entries under
+    // the archived folder's evidence/, identical, and the story links them; a session
+    // with no screenshot flattens to the story alone with no folder beside it.
     let pngs: Vec<(String, Vec<u8>)> = bytes_under(
         fixture.root(),
         &format!(".chough/sessions/{session}/evidence"),
@@ -865,7 +868,7 @@ fn small_key_screenshots_are_committed_beside_the_story() {
     let story = fixture.read(&format!(".chough/archive/sessions/{session}.md"));
     for (path, bytes) in &pngs {
         let name = path.rsplit('/').next().unwrap();
-        let moved = format!(".chough/archive/sessions/{session}/{name}");
+        let moved = format!(".chough/archive/sessions/{session}/evidence/{name}");
         assert_eq!(
             &std::fs::read(fixture.root().join(&moved)).unwrap(),
             bytes,

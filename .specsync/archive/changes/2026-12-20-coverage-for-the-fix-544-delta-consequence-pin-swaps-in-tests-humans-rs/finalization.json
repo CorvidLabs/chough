@@ -1,0 +1,12 @@
+{
+  "schema_version": 2,
+  "change_id": "coverage-for-the-fix-544-delta-consequence-pin-swaps-in-tests-humans-rs",
+  "implementation_commit": "ed8f3fe9daa6fdf66868409fd7f08af920adcfd2",
+  "implementation_tree": "001197a83a6f72b9b9240b119cd3eeedd05e6107",
+  "contract_digest": "974cf9de18eb326c0068e6232fd2ae21b773b36f5b7267f7442fae719bfae6b3",
+  "workspace_digest": "9a1178c64df1f40f4d4ce57b8ad5301d5093655db02879896831788409bb1c7f",
+  "closing_digest": "63da635182ce52cc9ba0dfc8ef65a9ad066ab80b0f0392c1119e2b76024e3256",
+  "review_digest": "9e5d4888583e422f104c76161cc466ffbb5519da25cfc313b07aaf2fa87b7ab0",
+  "finalization_digest": "b8ea247e96b00d034d36e31710074bcda1d7a964eef89cfad11b27e581708022",
+  "timestamp": 1797792920
+}

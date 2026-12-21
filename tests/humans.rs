@@ -130,9 +130,11 @@ fn a_scope_gate_runs_the_approval_once_as_the_configured_human() {
         "{calls:?}"
     );
     let step = &closed["relayed_decision"]["native_step"];
+    // REQ-cli-090 (#544): the report names the passthrough the gate close drove,
+    // never an approve command run as the human.
     assert_eq!(
         step["ran"],
-        format!("ran specsync change approve {ID} as SYNTHETIC-actor")
+        "native approval driven by the gate close as SYNTHETIC-actor (relayed: human words quoted above, recorded by SYNTHETIC-agent; a relayed claim, not authenticated)"
     );
     assert_eq!(step["human"], "SYNTHETIC Person");
     assert_eq!(
@@ -141,9 +143,7 @@ fn a_scope_gate_runs_the_approval_once_as_the_configured_human() {
     );
     let decision = decisions(&fixture).pop().unwrap();
     assert!(
-        decision.ends_with(&format!(
-            "; ran specsync change approve {ID} as SYNTHETIC-actor"
-        )),
+        decision.ends_with("; native approval driven by the gate close as SYNTHETIC-actor (relayed: human words quoted above, recorded by SYNTHETIC-agent; a relayed claim, not authenticated)"),
         "{decision}"
     );
 }
@@ -528,7 +528,7 @@ fn gate_record_reports_the_approval_it_ran_and_its_note_names_gate_record() {
     assert_eq!(closed["gate"], SCOPE, "{reply:#}");
     assert_eq!(
         closed["native_step"]["ran"],
-        format!("ran specsync change approve {ID} as SYNTHETIC-actor"),
+        "native approval driven by the gate close as SYNTHETIC-actor (relayed: human words quoted above, recorded by SYNTHETIC-agent; a relayed claim, not authenticated)",
         "{reply:#}"
     );
     assert_eq!(
@@ -813,10 +813,10 @@ fn approving_the_scope_gate_replaces_the_next_action_it_left_stale() {
     ]);
     fixture.ok(&args(&relay(SCOPE, "SYNTHETIC-human")));
     assert_eq!(next_action(&fixture), closed_next(SCOPE, "approved"));
-    // The Timeline keeps the decision itself.
-    assert!(decisions(&fixture).pop().unwrap().ends_with(&format!(
-        "; ran specsync change approve {ID} as SYNTHETIC-actor"
-    )));
+    // The Timeline keeps the decision itself (REQ-cli-090: the passthrough sentence).
+    assert!(decisions(&fixture).pop().unwrap().ends_with(
+        "; native approval driven by the gate close as SYNTHETIC-actor (relayed: human words quoted above, recorded by SYNTHETIC-agent; a relayed claim, not authenticated)"
+    ));
 }
 
 /// F1 of the fourth fresh-eyes round (REQ-cli-021): a gate close's next action names the

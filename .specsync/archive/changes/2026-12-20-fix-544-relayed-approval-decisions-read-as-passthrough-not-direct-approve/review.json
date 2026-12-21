@@ -1,0 +1,22 @@
+{
+  "schema_version": 2,
+  "change_id": "fix-544-relayed-approval-decisions-read-as-passthrough-not-direct-approve",
+  "reviewer": "0xLeif",
+  "provenance": {
+    "schema_version": 1,
+    "provider": "github_actions_check",
+    "required_check": "SpecSync scoped review"
+  },
+  "verdict": "pass",
+  "implementation_commit": "392d30a3ad1bdc0d3f58c7e41a5c6144014b213e",
+  "contract_digest": "82814ad85ad85bc50fcb8256dc7e5f98144abdf60e0becca1c04c55f83abfcc2",
+  "execution_digest": "b1a2abc95a4a0d56d1a0c6a0235a1e0ce17f3ae11f152511a8425b3e9d8b860a",
+  "workspace_digest": "239bf60195b4a479adee09ca2c97ae0ed5ef1feb7345f4b13e0ba58ad651eff9",
+  "timestamp": 1797787739,
+  "relayed_by": {
+    "decided_by": "0xLeif",
+    "words": "Pass + ship (Recommended)",
+    "where": "pi chat 01a289c2-aa70-74fc-b05b-36f1490eb102, 2026-12-20 10:31 America/Denver, t1x6 interview ('fix-544 review — relayed-approval passthrough wording (REQ-cli-090): ship or block?') relayed to session 2026-12-20-fix-544; suite verified independently by t1x6 (151+5+5 green); waived: 4x B2 materializations + 2x TC-cli-*->REQ-records-009 standing #1195 class",
+    "recorded_by": "GLM-5.3-Flash-oQ4e-mtp (glm53-orchestrator, pi)"
+  }
+}

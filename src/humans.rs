@@ -67,7 +67,7 @@ pub(crate) struct Human {
     pub(crate) aliases: Vec<String>,
     /// The actor SpecSync records for this human.
     pub(crate) specsync_actor: String,
-    /// Optional 58-character Algorand Ed25519 public key for authenticated gates (REQ-records-017).
+    /// Optional 58-character Algorand Ed25519 public key for authenticated gates (REQ-records-018).
     #[serde(default)]
     pub(crate) pubkey: Option<String>,
 }

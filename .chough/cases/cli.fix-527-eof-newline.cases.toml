@@ -1,0 +1,26 @@
+profile = "chough-testing/1"
+module = "cli"
+
+# #527 (spec-sync #1181/#1188): the requirements.md that `change check` materializes
+# from an approved ADDED delta ended in a blank line, so the check committed a file
+# that fails `git diff --check`. The root cause is fixed in SpecSync 6.4.4; this case
+# pins the EOF contract against the SpecSync under test — exactly one trailing
+# newline at 6.4.4 and above, the known per-pin blank line below it.
+
+[[case]]
+id = "TC-cli-materialized-requirements-eof-newline-contract"
+title = "The materialized specs/shipping/requirements.md ends with exactly one newline at SpecSync 6.4.4 and above, and the known per-pin blank line below it (#527)"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["DRIVE-20"]
+requirements = ["REQ-cli-057"]
+paths = ["tests/native.rs"]
+environments = ["local-macos-arm64", "ci-linux"]
+artifacts = ["test-log"]
+expected = ["tests/native.rs::the_eof_newline_contract_holds_for_the_specsync_under_test passes"]
+
+[case.bind]
+adapter = "cargo-test"
+test_target = "native"
+test = "the_eof_newline_contract_holds_for_the_specsync_under_test"

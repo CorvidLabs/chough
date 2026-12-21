@@ -605,6 +605,13 @@ const KNOWN_PREVIOUS: &[(&str, &str)] = &[
         "references/stages.md",
         "0ec77336b564de6b8c8a11600399bbdc7ca3678a2458363f6a6f31f8090b3382",
     ),
+    // v0.6.7 (tag at ec225034): the released checkpoint reference, replaced when the
+    // skill added explicit --holds, --move-gate and Stage lag guidance (#512), so a
+    // pristine 0.6.7 install updates cleanly.
+    (
+        "references/checkpoint.md",
+        "9bb532bfb2ffd1226d65a768e8cea9361fa302dbe19e124a17344714b86e8e76",
+    ),
 ];
 
 /// Host names and project skill directories, matching the CorvidLabs skills installer.

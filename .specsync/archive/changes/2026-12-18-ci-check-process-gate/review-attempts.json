@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "reviews": [
+    {
+      "schema_version": 2,
+      "change_id": "ci-check-process-gate",
+      "reviewer": "antigravity-agent",
+      "provenance": {
+        "schema_version": 1,
+        "provider": "github_actions_check",
+        "required_check": "SpecSync scoped review"
+      },
+      "verdict": "pass",
+      "implementation_commit": "ad3d8a7b1749352ed37d213d9f2203d2f14273c3",
+      "contract_digest": "10e211b03973d44488352e78536a74ca626e85ac20d138d7a1f09348073dd0b3",
+      "execution_digest": "1e8beae52582c50429d78120a1ab195944b4f1dd79bc141a434aaf897721a1fb",
+      "workspace_digest": "e82369426e37ca82958b16cd8ffe9011e7fbb4f36c19d87fc467e8eed56a8d2b",
+      "timestamp": 1797603830
+    }
+  ]
+}

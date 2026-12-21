@@ -1,0 +1,147 @@
+{
+  "approvals": [
+    {
+      "gate": "definition",
+      "actor": "0xLeif",
+      "timestamp": 1797699321,
+      "digest": "a72ed803089a06432752f4f308a57d1f458f4adbd24999ebb745625bd2640ace",
+      "note": "Approved by 0xLeif at the Chough gate \"Approve the scope of fix-526-wave1 (chough #526)\": \"I approve whatever you are aligned with on chough and all\" (pi chat 01a289c2-aa70-74fc-b05b-36f1490eb102, message 'I approve whatever you are aligned with on chough and all', 2026-12-18 18:52 America/Denver). Relayed and recorded by GLM-5.3-Flash-oQ4e-mtp (glm53-orchestrator, pi) at 2026-12-19T16:55:19Z through chough checkpoint --close-gate; a relayed claim, not authenticated.",
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "fix-526",
+        "title": "Fix 526",
+        "description": "fix 526",
+        "kind": "bug_fix",
+        "affected_specs": [
+          "cli"
+        ],
+        "affected_paths": [
+          "changelog.d/2026-12-19-fix-526.md",
+          "src/change.rs",
+          "tests/change.rs",
+          "tests/native.rs"
+        ],
+        "no_spec_change": false,
+        "no_spec_change_rationale": null,
+        "acceptance_criteria": [
+          "With an undeclared uncommitted file in the working tree, chough change check <id> refuses with exit 1 as refused:unrelated-uncommitted, names the file and the stash-or-commit command, runs no SpecSync, writes no baseline and leaves the tree untouched; with only the change's own files uncommitted, the check runs SpecSync as before, passing its output and exit code through unchanged (#526)."
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "no",
+          "constraints": "REQ-cli-057: each change step passes SpecSync's output and exit code through unchanged and writes nothing under .chough/ except the direct-write baseline; the preflight refusal runs before SpecSync, so the pass-through is untouched, and nothing is written or committed on it (issue #526 Expected).",
+          "public_contract": "yes"
+        }
+      },
+      "approved_delta_digests": {
+        "cli": "41801122f5a000070357acd76bfbcf62e010cdcf7be5b42e0004aa1509e2023f"
+      },
+      "approved_delta_bases": {},
+      "relayed_by": {
+        "decided_by": "0xLeif",
+        "words": "I approve whatever you are aligned with on chough and all",
+        "where": "pi chat 01a289c2-aa70-74fc-b05b-36f1490eb102, message 'I approve whatever you are aligned with on chough and all', 2026-12-18 18:52 America/Denver",
+        "recorded_by": "GLM-5.3-Flash-oQ4e-mtp (glm53-orchestrator, pi)"
+      }
+    },
+    {
+      "gate": "definition",
+      "actor": "0xLeif",
+      "timestamp": 1797699330,
+      "digest": "a72ed803089a06432752f4f308a57d1f458f4adbd24999ebb745625bd2640ace",
+      "note": null,
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "fix-526",
+        "title": "Fix 526",
+        "description": "fix 526",
+        "kind": "bug_fix",
+        "affected_specs": [
+          "cli"
+        ],
+        "affected_paths": [
+          "changelog.d/2026-12-19-fix-526.md",
+          "src/change.rs",
+          "tests/change.rs",
+          "tests/native.rs"
+        ],
+        "no_spec_change": false,
+        "no_spec_change_rationale": null,
+        "acceptance_criteria": [
+          "With an undeclared uncommitted file in the working tree, chough change check <id> refuses with exit 1 as refused:unrelated-uncommitted, names the file and the stash-or-commit command, runs no SpecSync, writes no baseline and leaves the tree untouched; with only the change's own files uncommitted, the check runs SpecSync as before, passing its output and exit code through unchanged (#526)."
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "no",
+          "constraints": "REQ-cli-057: each change step passes SpecSync's output and exit code through unchanged and writes nothing under .chough/ except the direct-write baseline; the preflight refusal runs before SpecSync, so the pass-through is untouched, and nothing is written or committed on it (issue #526 Expected).",
+          "public_contract": "yes"
+        }
+      },
+      "approved_delta_digests": {
+        "cli": "41801122f5a000070357acd76bfbcf62e010cdcf7be5b42e0004aa1509e2023f"
+      },
+      "approved_delta_bases": {},
+      "relayed_by": {
+        "decided_by": "0xLeif",
+        "words": "I approve whatever you are aligned with on chough and all",
+        "where": "pi chat 01a289c2-aa70-74fc-b05b-36f1490eb102, 2026-12-18 18:52 America/Denver",
+        "recorded_by": "GLM-5.3-Flash-oQ4e-mtp (glm53-orchestrator, pi)"
+      }
+    },
+    {
+      "gate": "definition",
+      "actor": "0xLeif",
+      "timestamp": 1797699837,
+      "digest": "a72ed803089a06432752f4f308a57d1f458f4adbd24999ebb745625bd2640ace",
+      "note": null,
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "fix-526",
+        "title": "Fix 526",
+        "description": "fix 526",
+        "kind": "bug_fix",
+        "affected_specs": [
+          "cli"
+        ],
+        "affected_paths": [
+          "changelog.d/2026-12-19-fix-526.md",
+          "src/change.rs",
+          "tests/change.rs",
+          "tests/native.rs"
+        ],
+        "no_spec_change": false,
+        "no_spec_change_rationale": null,
+        "acceptance_criteria": [
+          "With an undeclared uncommitted file in the working tree, chough change check <id> refuses with exit 1 as refused:unrelated-uncommitted, names the file and the stash-or-commit command, runs no SpecSync, writes no baseline and leaves the tree untouched; with only the change's own files uncommitted, the check runs SpecSync as before, passing its output and exit code through unchanged (#526)."
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "no",
+          "constraints": "REQ-cli-057: each change step passes SpecSync's output and exit code through unchanged and writes nothing under .chough/ except the direct-write baseline; the preflight refusal runs before SpecSync, so the pass-through is untouched, and nothing is written or committed on it (issue #526 Expected).",
+          "public_contract": "yes"
+        }
+      },
+      "approved_delta_digests": {
+        "cli": "a99c6179d34ef3f280f0d66007c4a431be4f25aef04c148473e7f66990764be4"
+      },
+      "approved_delta_bases": {},
+      "relayed_by": {
+        "decided_by": "0xLeif",
+        "words": "I approve whatever you are aligned with on chough and all",
+        "where": "pi chat 01a289c2-aa70-74fc-b05b-36f1490eb102, 2026-12-18 18:52 America/Denver; re-approval after mechanical requirement-ID renumber REQ-cli-083 -> REQ-cli-085 directed by the coordinator to resolve a cross-branch ID collision (083 belongs to fix-524); requirement semantic content unchanged from the originally approved delta",
+        "recorded_by": "GLM-5.3-Flash-oQ4e-mtp (glm53-orchestrator, pi)"
+      }
+    },
+    {
+      "gate": "finalization",
+      "actor": "specsync:finalization",
+      "timestamp": 1797717150,
+      "digest": "908483c80377ea8a515eacc56875463a8fb78e8b83eadeeb5bb00a38e6397934",
+      "note": "Same-PR finalization closing digest"
+    }
+  ],
+  "reopenings": []
+}

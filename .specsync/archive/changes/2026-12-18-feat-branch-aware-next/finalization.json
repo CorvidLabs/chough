@@ -1,0 +1,12 @@
+{
+  "schema_version": 2,
+  "change_id": "feat-branch-aware-next",
+  "implementation_commit": "ab79815b27d50818a6eea9e52068fa7bb8476c97",
+  "implementation_tree": "d1611618fd92dcd9050706357e5306f25142e078",
+  "contract_digest": "b3814d18422bb6f8b8b447286004a037b838be8e6a91177172f2079067679f8a",
+  "workspace_digest": "ecf97e8e1ae3806653778f4203e5dd31b10a7b4073d884b4244cdd2e65c9035c",
+  "closing_digest": "d4eab29904750dac3e70aa4f860f7fc4ec8a5668b597db0ed7e2f1319b857ff5",
+  "review_digest": "b6216d060f69c6e50acb3d48b7b6fbe71056637491777c2ce8824d1827277355",
+  "finalization_digest": "2b3ad8e46623aaea5e056a2d868175f64f11590f049ecec293f413b5303213d4",
+  "timestamp": 1797603767
+}

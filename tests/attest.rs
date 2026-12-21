@@ -435,6 +435,69 @@ fn three_hop_delegation_chain_verifies_offline_and_blocks_all_attacks() {
     );
     assert!(!tamper_res.status.success());
     assert!(String::from_utf8_lossy(&tamper_res.stderr).contains("signature verification failed"));
+
+    // Attack 7: Path traversal (godot/../src/main.rs) must NOT match godot/**
+    let root_only_chain = root.join("root-only.json");
+    std::fs::write(
+        &root_only_chain,
+        serde_json::to_string(&vec![json_stdout(&root_out)]).unwrap(),
+    )
+    .unwrap();
+    let traversal_res = run_chough(
+        root,
+        &[
+            "attest",
+            "verify-chain",
+            "--chain",
+            root_only_chain.to_str().unwrap(),
+            "--trusted-human",
+            &leif_addr,
+            "--action",
+            "write",
+            "--path",
+            "godot/../src/main.rs",
+            "--now",
+            now,
+        ],
+    );
+    assert!(!traversal_res.status.success());
+    assert!(
+        String::from_utf8_lossy(&traversal_res.stderr).contains("does not authorize path"),
+        "expected path traversal refusal: {}",
+        String::from_utf8_lossy(&traversal_res.stderr)
+    );
+
+    // Attack 8: Non-canonical (lowercase) Algorand address is refused
+    let lowercase_subject = coord_addr.to_lowercase();
+    let non_canon = run_chough(
+        root,
+        &[
+            "attest",
+            "approve",
+            "--key",
+            leif_key.to_str().unwrap(),
+            "--subject",
+            &lowercase_subject,
+            "--repo",
+            "CorvidLabs/wyvern",
+            "--quest",
+            "q-25",
+            "--action",
+            "write",
+            "--path",
+            "godot/**",
+            "--intent",
+            "non-canonical test",
+            "--now",
+            now,
+        ],
+    );
+    assert!(!non_canon.status.success());
+    assert!(
+        String::from_utf8_lossy(&non_canon.stderr).contains("non-canonical"),
+        "expected non-canonical error: {}",
+        String::from_utf8_lossy(&non_canon.stderr)
+    );
 }
 
 #[test]

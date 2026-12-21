@@ -24,16 +24,16 @@ changes. Changes archived before the journal began are in [.specsync/archive/cha
 
 Newest posts:
 
-- [Prepare Chough 0.6.7 release](journal/2026-12-18-prepare-chough-0-6-7-release.md) (2026-12-18, shipped)
-- [Name actual write targets on busy refusals](journal/2026-12-18-name-actual-write-targets-on-busy-refusals.md) (2026-12-18, shipped)
-- [Live dogfood UX polish for journal, skill status, and done archive](journal/2026-12-17-live-dogfood-ux-polish-for-journal-skill-status-and-done.md) (2026-12-17, shipped)
-- [Harden v0.6.6 skill upgrade digests](journal/2026-12-17-harden-v0-6-6-skill-upgrade-digests.md) (2026-12-17, shipped)
-- [Validate required-lane pref and surface runnable lane command](journal/2026-12-17-validate-required-lane-pref-and-surface-runnable-lane-command.md) (2026-12-17, shipped)
-- [Give session finish full journal/doctor --fix parity and surface…](journal/2026-12-17-give-session-finish-full-journal-doctor-fix-parity-and-surface.md) (2026-12-17, shipped)
-- [Fall back to session slug when generating journal post titles for…](journal/2026-12-17-fall-back-to-session-slug-when-generating-journal-post-titles.md) (2026-12-17, shipped)
-- [Report empty journal posts](journal/2026-12-17-report-empty-journal-posts.md) (2026-12-17, shipped)
-- [Skip uninspectable symlinked host skill folders and count only…](journal/2026-12-17-skip-uninspectable-symlinked-host-skill-folders-and-count-only.md) (2026-12-17, shipped)
-- [Add chough session finish to archive stranded sessions and withdraw…](journal/2026-12-17-add-chough-session-finish-to-archive-stranded-sessions-and.md) (2026-12-17, shipped)
+- [chough 0.7.0 published: tag v0.7.0 at 1b5a509f, crates.io, GitHub release, isolated install verified (Leif 'Approve 0.7.0' 21:39:37 MT via t1x6)](journal/2026-12-21-chough-0-7-0-published-tag-v0-7-0-at-1b5a509f-crates-io-github.md) (2026-12-21, shipped)
+- [chough 0.7.0 release prep: version bump, changelog assembly, index rebuild (Leif 'Approve 0.7.0' 21:39:37 MT via t1x6)](journal/2026-12-21-chough-0-7-0-release-prep-version-bump-changelog-assembly.md) (2026-12-21, shipped)
+- [Fix chough #544: when a relayed approval's gate close drives the…](journal/2026-12-20-fix-chough-544-when-a-relayed-approval-s-gate-close-drives-the.md) (2026-12-20, shipped)
+- [Fix #524: labeler must distinguish a PR with no Chough session from…](journal/2026-12-20-fix-524-labeler-must-distinguish-a-pr-with-no-chough-session.md) (2026-12-20, shipped)
+- [Fix chough #529 (Jackdaw process audit wave 1)](journal/2026-12-20-fix-chough-529-jackdaw-process-audit-wave-1.md) (2026-12-20, shipped)
+- [fix-544 ready-blocker waiver: B1 delta-consequence pins + B2 materialization fragments (Leif, relayed)](journal/2026-12-20-fix-544-ready-blocker-waiver-b1-delta-consequence-pins-b2.md) (2026-12-20, learned)
+- [Fix chough #528's Linux-only CI test failure on…](journal/2026-12-20-fix-chough-528-s-linux-only-ci-test-failure-on.md) (2026-12-20, shipped)
+- [Fix 543: requirement-ID registry across open changes + idempotent…](journal/2026-12-20-fix-543-requirement-id-registry-across-open-changes-idempotent.md) (2026-12-20, shipped)
+- [Leif accepts the fix-543 history-fragment finding (waiver)](journal/2026-12-20-leif-accepts-the-fix-543-history-fragment-finding-waiver.md) (2026-12-20, learned)
+- [Fix chough #532 (Jackdaw process audit wave 1)](journal/2026-12-19-fix-chough-532-jackdaw-process-audit-wave-1.md) (2026-12-19, shipped)
 
 ## Where things live
 
@@ -46,8 +46,9 @@ Newest posts:
 
 ## Open bugs
 
-9 open bugs, blocking first, then newest.
+10 open bugs, blocking first, then newest.
 
+- [2026-12-20-case-runner-records-linux-only-cases-as-failed-on-macos](../.chough/bugs/2026-12-20-case-runner-records-linux-only-cases-as-failed-on-macos.md) case-runner-records-linux-only-cases-as-failed-on-macos (open)
 - [2026-12-15-verification-commit-ancestry-advisory-missing-from-the-test](../.chough/bugs/2026-12-15-verification-commit-ancestry-advisory-missing-from-the-test.md) Verification commit ancestry advisory missing from the test-evidence gate (open)
 - [2026-12-14-chough-next-is-blind-to-unfolded-inbox-entries-so-a](../.chough/bugs/2026-12-14-chough-next-is-blind-to-unfolded-inbox-entries-so-a.md) chough next is blind to unfolded inbox entries, so a coordinator never learns a second agent reported back (open)
 - [2026-12-14-chough-next-and-specsync-passthrough-output-recommend-raw](../.chough/bugs/2026-12-14-chough-next-and-specsync-passthrough-output-recommend-raw.md) chough next and SpecSync passthrough output recommend raw specsync approve/answer paths without the chough-wrapper reminder, so newcomers miss the human-gate layer (open)
@@ -90,9 +91,9 @@ Lessons that span projects:
 
 Lesson bundles of the newest 3 archived changes:
 
-- [release-prep-0-6-7](../.specsync/archive/changes/2026-12-18-release-prep-0-6-7/lesson-bundle.md), Release-prep-0-6-7
-- [fix-w4-busy-ready-help](../.specsync/archive/changes/2026-12-18-fix-w4-busy-ready-help/lesson-bundle.md), Fix-w4-busy-ready-help
-- [fix-claude-live-ux](../.specsync/archive/changes/2026-12-17-fix-claude-live-ux/lesson-bundle.md), Fix-claude-live-ux
+- [coverage-for-the-0-7-0-release-prep-version-surfaces](../.specsync/archive/changes/2026-12-21-coverage-for-the-0-7-0-release-prep-version-surfaces/lesson-bundle.md), Coverage for the 0.7.0 release-prep version surfaces
+- [coverage-for-the-fifteenth-delta-consequence-pin-in-tests-records-rs](../.specsync/archive/changes/2026-12-21-coverage-for-the-fifteenth-delta-consequence-pin-in-tests-records-rs/lesson-bundle.md), Coverage for the fifteenth delta-consequence pin in tests-records-rs
+- [fix-539-archive-keeps-session-evidence-and-archives-itself-atomically](../.specsync/archive/changes/2026-12-21-fix-539-archive-keeps-session-evidence-and-archives-itself-atomically/lesson-bundle.md), Fix-539: archive keeps session evidence and archives itself atomically
 
 ## Snapshots and briefs
 

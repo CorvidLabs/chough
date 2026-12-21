@@ -6,7 +6,7 @@ module = "records"
 
 [[case]]
 id = "TC-records-approval-as-the-human"
-title = "A gate decision approves or reviews as the configured human; unknown or ambiguous humans are refused before anything runs; the project file overrides the user file; no source names a default human"
+title = "A gate decision approves or reviews as the configured human, and the approval's recorded sentence names the passthrough the gate close drove (REQ-cli-090); unknown or ambiguous humans are refused before anything runs; the project file overrides the user file; no source names a default human"
 status = "active"
 track = "functional"
 method = "automated"

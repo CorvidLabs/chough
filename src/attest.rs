@@ -1,6 +1,6 @@
 //! Algorand-native Ed25519 identities, delegated capability chains (`corvid-cap/v1`),
 //! Algorand MainNet anchor notes, and tamper-checked commit attestations (`refs/notes/attest`)
-//! (REQ-cli-082, REQ-records-017).
+//! (REQ-cli-091, REQ-records-018).
 
 use anyhow::{Context, Result, anyhow, bail};
 use clap::Subcommand;
@@ -357,6 +357,9 @@ pub(super) fn algorand_address_to_pubkey(address: &str) -> Result<[u8; 32]> {
     if decoded[32..36] != expected[28..32] {
         bail!("Algorand address checksum mismatch");
     }
+    if pubkey_to_algorand_address(&pubkey) != address {
+        bail!("non-canonical Algorand address encoding");
+    }
     Ok(pubkey)
 }
 
@@ -530,11 +533,21 @@ fn cmd_keygen(key_path: &Path, label: &str) -> Result<()> {
     }
     let mut serialized = serde_json::to_string_pretty(&key_file)?;
     serialized.push('\n');
-    std::fs::write(key_path, serialized)?;
     #[cfg(unix)]
     {
-        use std::os::unix::fs::PermissionsExt;
-        std::fs::set_permissions(key_path, std::fs::Permissions::from_mode(0o600))?;
+        use std::io::Write as _;
+        use std::os::unix::fs::OpenOptionsExt;
+        let mut file = std::fs::OpenOptions::new()
+            .write(true)
+            .create(true)
+            .truncate(true)
+            .mode(0o600)
+            .open(key_path)?;
+        file.write_all(serialized.as_bytes())?;
+    }
+    #[cfg(not(unix))]
+    {
+        std::fs::write(key_path, serialized)?;
     }
     crate::records::print_json(&json!({
         "version": "corvid-key/v1",
@@ -579,7 +592,18 @@ fn token_digest(token: &CapToken) -> Result<String> {
     Ok(sha256_hex(canonical_json(&val).as_bytes()))
 }
 
+fn is_safe_rel_path(path: &str) -> bool {
+    !path.is_empty()
+        && !path.starts_with('/')
+        && !path.contains('\\')
+        && !path.contains('\0')
+        && path.split('/').all(|seg| seg != "..")
+}
+
 fn path_covers(allowed_pattern: &str, requested_path: &str) -> bool {
+    if !is_safe_rel_path(allowed_pattern) || !is_safe_rel_path(requested_path) {
+        return false;
+    }
     if allowed_pattern == "**" || allowed_pattern == requested_path {
         return true;
     }
@@ -749,6 +773,9 @@ fn verify_chain(
         }
         let issuer = p.get("issuer").and_then(Value::as_str).unwrap_or("");
         let subject = p.get("subject").and_then(Value::as_str).unwrap_or("");
+        if let Err(e) = algorand_address_to_pubkey(subject) {
+            return Err(format!("hop {i}: invalid subject address ({e})"));
+        }
         if revoked.contains(issuer) {
             return Err(format!("hop {i}: issuer {issuer} is revoked"));
         }

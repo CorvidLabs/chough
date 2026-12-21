@@ -1,0 +1,58 @@
+{
+  "approvals": [
+    {
+      "gate": "definition",
+      "actor": "0xLeif",
+      "timestamp": 1797697413,
+      "digest": "9b3fd76d07b76c3169f8350dc01fd437640613044b1d203411be20b2ac905d2c",
+      "note": "Approved by 0xLeif at the Chough gate \"Approve the scope of fix-529-wave1 (chough #529)\": \"I approve whatever you are aligned with on chough and all\" (pi chat 01a289c2-aa70-74fc-b05b-36f1490eb102, message 'I approve whatever you are aligned with on chough and all', 2026-12-18 18:52 America/Denver). Relayed and recorded by GLM-5.3-Flash-oQ4e-mtp (glm53-orchestrator, pi) at 2026-12-19T16:23:31Z through chough checkpoint --close-gate; a relayed claim, not authenticated.",
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "fix-529",
+        "title": "Fix 529",
+        "description": "fix 529",
+        "kind": "bug_fix",
+        "affected_specs": [
+          "cli"
+        ],
+        "affected_paths": [
+          "changelog.d/2026-12-19-fix-529.md",
+          "src/change.rs",
+          "tests/change.rs"
+        ],
+        "no_spec_change": false,
+        "no_spec_change_rationale": null,
+        "acceptance_criteria": [
+          "With an active session that records no native change, a successful chough change new records the created change's id as the session's native_change (removing any no_native_change reason), so an approve-driving scope gate closes with the human's relay and never refuses refused:no-native-change after the human answered. A session that already records a different native change is left byte-identical with a stderr warning. A SpecSync reply reporting no change id leaves the command's behavior unchanged."
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "no",
+          "constraints": "REQ-cli-057's byte-for-byte passthrough of SpecSync's stdout, stderr and exit code; old-input compatibility (a reply without a change id, or no open session, behaves exactly as before); never silently rebind a session that already records a different native change; the REQ-cli-057 text is materialized by SpecSync at check time after approval, never hand-edited.",
+          "public_contract": "yes"
+        }
+      },
+      "approved_delta_digests": {
+        "cli": "f8404d2296e4c327efa16ca51548fd9f50f2018543fcecb47815259386f38f39"
+      },
+      "approved_delta_bases": {
+        "cli: REQUIREMENT REQ-cli-057": "328cd9998aa4abb4f3759fc72f6d7b5078244c6fe8515767ee94e39f9f16a30b"
+      },
+      "relayed_by": {
+        "decided_by": "0xLeif",
+        "words": "I approve whatever you are aligned with on chough and all",
+        "where": "pi chat 01a289c2-aa70-74fc-b05b-36f1490eb102, message 'I approve whatever you are aligned with on chough and all', 2026-12-18 18:52 America/Denver",
+        "recorded_by": "GLM-5.3-Flash-oQ4e-mtp (glm53-orchestrator, pi)"
+      }
+    },
+    {
+      "gate": "finalization",
+      "actor": "specsync:finalization",
+      "timestamp": 1797725317,
+      "digest": "1a7eaf9edec902da60b3690e6e446cd36cdca7d14f9828961780b71aa15078d7",
+      "note": "Same-PR finalization closing digest"
+    }
+  ],
+  "reopenings": []
+}

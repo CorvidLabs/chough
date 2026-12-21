@@ -2517,3 +2517,208 @@ fn doctor_ignores_user_named_tmp_and_treats_overflow_pid_as_alive() {
         );
     }
 }
+
+/// One evidence entry of the active session, as `chough evidence add` writes it.
+fn evidence_entry(fixture: &Fixture, summary: &str) -> String {
+    fixture.ok(&[
+        "evidence",
+        "add",
+        "--criterion",
+        "LIFE-1",
+        "--requirement",
+        "REQ-cli-001",
+        "--contract",
+        "specs/cli/cli.spec.md",
+        "--kind",
+        "human-observation",
+        "--outcome",
+        "passed",
+        "--environment",
+        "local",
+        "--summary",
+        summary,
+    ])["observation"]
+        .as_str()
+        .unwrap()
+        .to_string()
+}
+
+/// REQ-cli-089 (chough #539 C2.3), TC-cli-doctor-fix-lists-moves: `chough doctor --fix`
+/// prints one line per path it deletes before acting on it, so the operator sees every
+/// path before the change happens, not after.
+#[cfg(unix)]
+#[test]
+fn doctor_fix_lists_every_path_it_moves_or_deletes_before_acting() {
+    let fixture = Fixture::new();
+    fixture.stubs();
+    fixture.init();
+    fixture.commit("start");
+    let id = fixture.active_id();
+    let entry = evidence_entry(&fixture, "SYNTHETIC check the finish removes");
+    fixture.commit("a session with one entry");
+    // The entry's bytes before the close ingests and removes it: a leftover a past
+    // archive left in the session folder is written back from these after the close.
+    let entry_bytes = std::fs::read(
+        fixture
+            .root()
+            .join(format!(".chough/sessions/{id}/evidence/{entry}.md")),
+    )
+    .unwrap();
+    fixture.ok(&[
+        "session",
+        "close",
+        &id,
+        "--reason",
+        "SYNTHETIC done elsewhere",
+    ]);
+    fixture.commit("the session closed");
+    // A leftover a past archive left in the session folder: the finish removes it only
+    // after printing its path.
+    let leftover = format!(".chough/sessions/{id}/evidence/{entry}.md");
+    std::fs::create_dir_all(
+        fixture
+            .root()
+            .join(format!(".chough/sessions/{id}/evidence")),
+    )
+    .unwrap();
+    std::fs::write(fixture.root().join(&leftover), &entry_bytes).unwrap();
+    fixture.commit("a leftover, as an earlier release left it");
+
+    let output = fixture.run(&["doctor", "--fix"]);
+    let stderr = String::from_utf8_lossy(&output.stderr).into_owned();
+    let report: Value = serde_json::from_slice(&output.stdout).unwrap();
+    let finding = report["findings"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|finding| finding["kind"] == "unfinished_archive")
+        .unwrap_or_else(|| panic!("{report:#}"))
+        .clone();
+    assert_eq!(finding["status"], "fixed", "{report:#}");
+    // One line per deleted path, printed before the acting: the leftover's path is
+    // named, and the folder goes only after its paths were listed.
+    assert!(
+        stderr.contains(&leftover),
+        "doctor --fix did not name {leftover}: {stderr}"
+    );
+    assert!(!fixture.exists(&leftover), "the leftover survived the fix");
+    assert!(
+        !fixture.exists(&format!(".chough/sessions/{id}")),
+        "the folder survived the fix"
+    );
+}
+
+/// REQ-cli-089 (chough #539 C2.3) and REQ-records-017,
+/// TC-cli-next-pending-archive-review: `chough next` routes a pending archive move to
+/// reviewing it — naming the marker and the moved paths and the review action — and
+/// never instructs deletion while the move is pending.
+#[test]
+fn next_routes_a_pending_archive_move_to_review_before_any_deletion() {
+    // Unrelated staged work: chough cannot make a commit holding exactly the move,
+    // so the archive step writes a pending marker instead of sweeping the staged file
+    // into its own commit.
+    let fixture = Fixture::new();
+    fixture.stubs();
+    fixture.init();
+    fixture.commit("start");
+    let id = fixture.active_id();
+    // A held evidence entry the close ingests and removes, plus a committed record beyond
+    // it: the held entry is ingested, so the note is the file the move carries and the
+    // pending marker must name.
+    evidence_entry(&fixture, "SYNTHETIC check the move must review");
+    let note = format!(".chough/sessions/{id}/notes.md");
+    fixture.write(&note, "SYNTHETIC a note beyond session.md\n");
+    fixture.commit("a session with a note beyond session.md");
+    fixture.write("staged.txt", "SYNTHETIC staged work\n");
+    fixture.git(&["add", "--", "staged.txt"]);
+    fixture.ok(&[
+        "session",
+        "close",
+        &id,
+        "--reason",
+        "SYNTHETIC work landed elsewhere",
+    ]);
+    let marker = format!(".chough/archive/pending-archive-{id}");
+    assert!(
+        fixture.exists(&marker),
+        "the archive step wrote no pending marker"
+    );
+
+    let shown = fixture.ok_text(&["next"]);
+    // The pending move is routed to review, naming the marker and the moved paths.
+    assert!(shown.contains(&marker), "{shown}");
+    assert!(
+        shown.contains(&format!(".chough/archive/sessions/{id}/notes.md")),
+        "{shown}"
+    );
+    assert!(shown.contains("Review the pending archive move"), "{shown}");
+    // It never instructs deletion while the move is pending.
+    assert!(!shown.contains("Finish the archive"), "{shown}");
+    assert!(!shown.contains("git rm"), "{shown}");
+    let view = fixture.ok(&["next", "--json"]);
+    assert_eq!(view["pending_archive"]["session"], id.as_str(), "{view:#}");
+    assert!(
+        !view["pending_archive"]["moved"]
+            .as_array()
+            .unwrap_or_else(|| panic!("{view:#}"))
+            .is_empty(),
+        "{view:#}"
+    );
+}
+
+/// REQ-cli-089 (chough #539 C2), TC-cli-leaks-names-unreferenced: `chough doctor --leaks`
+/// flags every file a past archive left unreferenced under `.chough/sessions/` — a path
+/// that belongs to no open session and is not carried by its session's archive — naming
+/// the path and the session it belonged to.
+#[cfg(unix)]
+#[test]
+fn leaks_names_files_left_unreferenced_under_sessions_by_a_past_archive() {
+    let fixture = Fixture::new();
+    fixture.stubs();
+    fixture.init();
+    fixture.commit("start");
+    let id = fixture.active_id();
+    let entry = evidence_entry(&fixture, "SYNTHETIC check the archive carries");
+    fixture.commit("a session with one entry");
+    fixture.ok(&[
+        "session",
+        "close",
+        &id,
+        "--reason",
+        "SYNTHETIC done elsewhere",
+    ]);
+    fixture.commit("the session closed");
+    // A file a past archive left behind: created under the session folder after the
+    // archive carried everything away. A carried file is not a leak.
+    let stray = format!(".chough/sessions/{id}/evidence/stray.md");
+    fixture.write(&stray, "SYNTHETIC left behind by the archive\n");
+
+    let (code, report) = doctor(&fixture, &["--leaks"]);
+    assert_eq!(code, 1, "{report:#}");
+    let leaked: Vec<&Value> = report["findings"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter(|finding| finding["kind"] == "unreferenced_archive_file")
+        .collect();
+    assert_eq!(leaked.len(), 1, "{report:#}");
+    assert_eq!(leaked[0]["target"], stray.as_str(), "{report:#}");
+    assert!(
+        leaked[0].to_string().contains(&id),
+        "the finding does not name the session it belonged to: {report:#}"
+    );
+    // The carried entry is not named: the archive holds it.
+    assert!(
+        !report["findings"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|finding| {
+                finding["kind"] == "unreferenced_archive_file"
+                    && finding["target"].as_str().is_some_and(|target| {
+                        target.contains(&format!(".chough/sessions/{id}/evidence/{entry}.md"))
+                    })
+            }),
+        "{report:#}"
+    );
+}

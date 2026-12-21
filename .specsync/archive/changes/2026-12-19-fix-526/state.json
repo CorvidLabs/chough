@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "workflow_version": 3,
+  "workflow_origin_version": 2,
+  "id": "fix-526",
+  "slug": "fix-526",
+  "title": "Fix 526",
+  "description": "fix 526",
+  "kind": "bug_fix",
+  "state": "archived",
+  "canonical_applied": true,
+  "base_commit": "26da0a7811c37e471dc0c35dbab2a8f0984d2af6",
+  "created_at": 1797697498,
+  "updated_at": 1797717154,
+  "affected_specs": [
+    "cli"
+  ],
+  "affected_paths": [
+    "src/change.rs",
+    "tests/change.rs",
+    "tests/native.rs",
+    "changelog.d/2026-12-19-fix-526.md"
+  ],
+  "no_spec_change": false,
+  "no_spec_change_rationale": null,
+  "acceptance_criteria": [
+    "With an undeclared uncommitted file in the working tree, chough change check <id> refuses with exit 1 as refused:unrelated-uncommitted, names the file and the stash-or-commit command, runs no SpecSync, writes no baseline and leaves the tree untouched; with only the change's own files uncommitted, the check runs SpecSync as before, passing its output and exit code through unchanged (#526)."
+  ],
+  "selected_artifacts": [
+    "context",
+    "testing",
+    "tasks",
+    "requirements",
+    "docs"
+  ],
+  "dependencies": [],
+  "answers": {
+    "architecture_risk": "no",
+    "constraints": "REQ-cli-057: each change step passes SpecSync's output and exit code through unchanged and writes nothing under .chough/ except the direct-write baseline; the preflight refusal runs before SpecSync, so the pass-through is untouched, and nothing is written or committed on it (issue #526 Expected).",
+    "public_contract": "yes"
+  }
+}

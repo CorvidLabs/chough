@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "reviews": [
+    {
+      "schema_version": 2,
+      "change_id": "fix-528-ci",
+      "reviewer": "0xLeif",
+      "provenance": {
+        "schema_version": 1,
+        "provider": "github_actions_check",
+        "required_check": "SpecSync scoped review"
+      },
+      "verdict": "pass",
+      "implementation_commit": "4264de1f8874237b081df27d4da05b7671d268e7",
+      "contract_digest": "085b06394beef1a1ff2dae7375222b89cfa408c00c31cb66dd01a7d8eb6d5c92",
+      "execution_digest": "f077ec4d2b448ca7124b809b9a91f503a99128eb6c090dca3b18ca5aed564cca",
+      "workspace_digest": "5fcefc76080dc96364dd82ff353750c4fb4f4fc774f4e17ee00c9d861d566449",
+      "timestamp": 1797742145,
+      "relayed_by": {
+        "decided_by": "0xLeif",
+        "words": "Pass + ship (Recommended)",
+        "where": "pi chat 01a289c2-aa70-74fc-b05b-36f1490eb102, 2026-12-19 ~21:55 America/Denver, t1x6 interview ('Chough fix-528-ci (PR #548 blocker) — pass the implementation review and ship?') relayed to session 2026-12-20-fix-528-ci",
+        "recorded_by": "GLM-5.3-Flash-oQ4e-mtp (glm53-orchestrator, pi)"
+      }
+    }
+  ]
+}

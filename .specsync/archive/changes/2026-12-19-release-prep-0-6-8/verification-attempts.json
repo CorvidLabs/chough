@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "attempts": [
+    {
+      "timestamp": 1797642575,
+      "commit": "5b9123c93f56df6f33bf7bb63770c87621fcac29",
+      "contract_digest": "",
+      "workspace_digest": "",
+      "passed": false,
+      "commands": [],
+      "requirement_ids": [],
+      "refusal": "tasks.md contains incomplete tasks: finish the 1 open task in `.specsync/changes/release-prep-0-6-8/tasks.md` (line 17: \"Archive session/change and rebuild 'knowledge/index.md' +\") and mark it `[x]`, then re-run `specsync change check release-prep-0-6-8`"
+    },
+    {
+      "timestamp": 1797642599,
+      "commit": "5b9123c93f56df6f33bf7bb63770c87621fcac29",
+      "contract_digest": "bfb5b30fcf4b6c1e1c8e6ec192abbaacc74f46dd0e419aa4e70c0de39dfa52a8",
+      "execution_digest": "f8eacc3ac00aeaf885bbb1dff5c65c6f9d19c251a94af82b67fe69c048779edc",
+      "workspace_digest": "282a60167604f8dd5353306e71a48e4d71146a915ed13fa5377a4eed08bcecbc",
+      "passed": true,
+      "commands": [
+        {
+          "command": "specsync check (no spec in scope)",
+          "success": true,
+          "exit_code": 0
+        }
+      ],
+      "requirement_ids": []
+    },
+    {
+      "timestamp": 1797642619,
+      "commit": "1184f621a1ae5ac8c49612f28090e2d06e86a226",
+      "contract_digest": "bfb5b30fcf4b6c1e1c8e6ec192abbaacc74f46dd0e419aa4e70c0de39dfa52a8",
+      "execution_digest": "f8eacc3ac00aeaf885bbb1dff5c65c6f9d19c251a94af82b67fe69c048779edc",
+      "workspace_digest": "282a60167604f8dd5353306e71a48e4d71146a915ed13fa5377a4eed08bcecbc",
+      "passed": true,
+      "commands": [
+        {
+          "command": "specsync check (no spec in scope)",
+          "success": true,
+          "exit_code": 0
+        }
+      ],
+      "requirement_ids": []
+    },
+    {
+      "timestamp": 1797642622,
+      "commit": "0bbf2d5f078a1bbe6d2eb048ace86e15256a1caf",
+      "contract_digest": "bfb5b30fcf4b6c1e1c8e6ec192abbaacc74f46dd0e419aa4e70c0de39dfa52a8",
+      "execution_digest": "f8eacc3ac00aeaf885bbb1dff5c65c6f9d19c251a94af82b67fe69c048779edc",
+      "workspace_digest": "282a60167604f8dd5353306e71a48e4d71146a915ed13fa5377a4eed08bcecbc",
+      "passed": true,
+      "commands": [
+        {
+          "command": "specsync check (no spec in scope)",
+          "success": true,
+          "exit_code": 0
+        }
+      ],
+      "requirement_ids": []
+    },
+    {
+      "timestamp": 1797642622,
+      "commit": "01a88d83d463ba40cd0d76a5bea69d50b1dbc67b",
+      "contract_digest": "bfb5b30fcf4b6c1e1c8e6ec192abbaacc74f46dd0e419aa4e70c0de39dfa52a8",
+      "execution_digest": "f8eacc3ac00aeaf885bbb1dff5c65c6f9d19c251a94af82b67fe69c048779edc",
+      "workspace_digest": "282a60167604f8dd5353306e71a48e4d71146a915ed13fa5377a4eed08bcecbc",
+      "acceptance_input_digest": "8ec0ef24900795cf1a3cb27079ee2a9e2d08b925deb982052b48725dead04976",
+      "acceptance_manifest": {
+        "schema_version": 1,
+        "entries": [
+          {
+            "path": "CHANGELOG.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "749a3468898ab2ed79dd14b17bc093cc7d8969bfe84575d59f2c080161eec647",
+            "entry_digest": "b1acd34d1cad8b1918ee743976dca6a1778dec1493f33c2bc375e86d6d105564",
+            "owners": [
+              "@exact:delivery"
+            ]
+          },
+          {
+            "path": "Cargo.lock",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "18fdd698a54b471b72bd53102c396d9b96a6088b31ffa93c8db817873fb2c8e6",
+            "entry_digest": "bfef8e5f5bf2a3d56b8e796e2a653ed7a743dd62d97adb53bc655b5785d63623",
+            "owners": [
+              "@exact:delivery"
+            ]
+          },
+          {
+            "path": "Cargo.toml",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "d5b73059794d895650233480bb85b43708d75167a2cbe0702385af5997353570",
+            "entry_digest": "c674b414b2dce2779fea03a2b1d2009ecaff3356754fc42f08a3a150af2e6477",
+            "owners": [
+              "@exact:delivery"
+            ]
+          },
+          {
+            "path": "changelog.d",
+            "kind": "non_file",
+            "mode": 0,
+            "payload_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "entry_digest": "6f56e328248bbc9dd161aeceecb04275f0a738de67e64ac9014a043d7415d0d3",
+            "owners": [
+              "@exact:delivery"
+            ]
+          },
+          {
+            "path": "knowledge/index.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "13b9af31160273b14ece5901e7da31923fdb1ecc42a8ebb9a8db2dbc4fae7cad",
+            "entry_digest": "901351c67275d3f4a3db513933f2ae902be2ec7a0c92ab9510fe65e7d2efadc3",
+            "owners": [
+              "@exact:delivery"
+            ]
+          },
+          {
+            "path": "knowledge/journal/feed.xml",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "23b605c7121f6a021146075c15a72253f3450572a3f558979b9644c45c8caacc",
+            "entry_digest": "600b12bef58aca17f441e2e131e4c9e67e0cdeff480b690d2676bc2d86b85ad2",
+            "owners": [
+              "@exact:delivery"
+            ]
+          }
+        ]
+      },
+      "passed": true,
+      "commands": [
+        {
+          "command": "specsync check (no spec in scope)",
+          "success": true,
+          "exit_code": 0
+        }
+      ],
+      "requirement_ids": []
+    }
+  ]
+}

@@ -1235,6 +1235,17 @@ pub(super) fn decision_text(
     text
 }
 
+/// The sentence a gate-driven native approval's decision names the step by
+/// (REQ-cli-090, #544): the passthrough the gate close drove (REQ-cli-071), with the
+/// relayed-claim marker adjacent. It never reads as an agent running an approve
+/// command as the human — the form REQ-cli-090 forbids after #544; the mechanism is
+/// untouched.
+fn passthrough_approval(actor: &str, recorder: &str) -> String {
+    format!(
+        "native approval driven by the gate close as {actor} (relayed: human words quoted above, recorded by {recorder}; a relayed claim, not authenticated)"
+    )
+}
+
 /// Check the four relay values for leaks, or redact them under `--redact`, before
 /// anything runs (REQ-cli-050, REQ-records-006); returns how many were redacted.
 pub(super) fn guard_relay(relay: &mut stage::RelayedBy) -> Result<usize> {
@@ -1346,7 +1357,13 @@ pub(super) fn native_step_for(
             relay: relay.into(),
         },
     };
-    let summary = step.summary(&change, &human);
+    // REQ-cli-090 (#544): the approval's sentence describes the passthrough the gate
+    // close drove, never an agent running an approve command as the human; the review's
+    // sentence keeps the step summary.
+    let summary = match &step {
+        Step::Approve { .. } => passthrough_approval(&human.specsync_actor, &relay.recorded_by),
+        Step::Review { .. } => step.summary(&change, &human),
+    };
     Ok((
         Some(NativeStep {
             change,
@@ -1375,11 +1392,52 @@ pub(super) fn run_native_step(root: &Path, native: &NativeStep) -> Result<serde_
     let _ = std::io::stderr().write_all(&ran.stdout);
     let _ = std::io::stderr().write_all(&ran.stderr);
     Ok(json!({
-        "ran": native.step.summary(&native.change, &native.human),
+        // REQ-cli-090 (#544): the report carries the same passthrough sentence the
+        // decision writes.
+        "ran": match &native.step {
+            crate::humans::Step::Approve { relay, .. } => passthrough_approval(
+                &native.human.specsync_actor,
+                &relay.recorded_by,
+            ),
+            other => other.summary(&native.change, &native.human),
+        },
         "human": native.human.name,
         "specsync_actor": native.human.specsync_actor,
         "exit_code": ran.code,
     }))
+}
+
+/// The actor and time of the Timeline's newest `gate-closed` entry whose text is
+/// exactly `gate`, as `already closed by <actor> at <time>` names them (REQ-cli-088,
+/// fix-543). The actor is the relayed decision's decided-by when the close relayed one
+/// — the person who made the decision — else the entry's acting agent, else an unknown
+/// agent; a close never names an actor the record does not carry. The record is only
+/// read: the idempotent close rewrites nothing and appends no event.
+fn closed_gate_record(session: &Checkpoint, gate: &str) -> Option<(String, String)> {
+    let entries = crate::session_md::timeline(session.source.as_ref()?).ok()?;
+    entries
+        .iter()
+        .rev()
+        .find(|entry| {
+            entry.transition.kind == crate::stage::GATE_CLOSED
+                && (entry.transition.gate.as_deref() == Some(gate)
+                    || entry.transition.reason.as_deref() == Some(gate))
+        })
+        .map(|entry| {
+            let actor = entry
+                .transition
+                .relayed_by
+                .as_ref()
+                .and_then(|relay| {
+                    (!relay.decided_by.trim().is_empty()).then(|| relay.decided_by.clone())
+                })
+                .or_else(|| entry.transition.actor.as_ref().map(|actor| actor.display()))
+                .unwrap_or_else(|| "unknown agent".to_string());
+            (
+                actor,
+                crate::session_md::iso_time(entry.transition.at_unix_seconds),
+            )
+        })
 }
 
 /// The gate, relay and decision `--close-gate` records, checked before anything is
@@ -1783,6 +1841,27 @@ impl CheckpointArgs {
 
 pub(super) fn checkpoint_command(root: &Path, args: CheckpointArgs) -> Result<()> {
     let mut session = read_checkpoint(root)?;
+    // REQ-cli-088 (fix-543): a repeated --close-gate whose exact text matches a gate
+    // the Timeline already shows closed exits 0 with the original actor and time,
+    // saving nothing and writing no transition, so an orchestrator loop can retry
+    // batch gate-closes without mistaking a silent skip for a success. A gate still
+    // open, a text no gate holds, or a close missing one of the four relay values
+    // keeps the behavior below unchanged.
+    if let Some(gate) = args.close_gate.as_deref()
+        && [
+            args.decided_by.as_deref(),
+            args.words.as_deref(),
+            args.place.as_deref(),
+            args.recorded_by.as_deref(),
+        ]
+        .iter()
+        .all(|value| value.is_some_and(|value| !value.trim().is_empty()))
+        && !session.awaiting_human.iter().any(|open| open == gate)
+        && let Some((actor, at)) = closed_gate_record(&session, gate)
+    {
+        println!("already closed by {actor} at {at}");
+        return Ok(());
+    }
     // REQ-cli-032: references the list would gain past its bound are refused before
     // anything runs or is written; one it already holds adds nothing.
     let gained: std::collections::BTreeSet<&String> = args

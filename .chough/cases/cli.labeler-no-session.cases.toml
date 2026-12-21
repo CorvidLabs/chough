@@ -1,0 +1,76 @@
+profile = "chough-testing/1"
+module = "cli"
+
+# LIFE-33: a pull request that introduces no Chough session is visibly reported (REQ-cli-083).
+
+[[case]]
+id = "TC-cli-no-session-pr-reports-reason"
+title = "A pull request that introduces no Chough session prints the no-session reason and exits 0"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["LIFE-33"]
+requirements = ["REQ-cli-083"]
+paths = [
+  "integrations/github/chough-label-prs.sh",
+  "tools/chough-label-prs.sh",
+  ".github/workflows/chough-labels.yml",
+  "integrations/github/chough-labels.yml",
+]
+environments = ["local-macos-arm64", "ci-linux"]
+artifacts = ["test-log"]
+expected = [
+  "a scratch fixture with no session files makes tools/chough-label-prs.sh print 'labeled PR #7: stage=none (no Chough session in this PR)' and exit 0",
+]
+
+[case.bind]
+adapter = "command"
+argv = ["bash", "-c", "set -euo pipefail\nt=\"$(mktemp -d)\"\ntrap \"rm -rf $t\" EXIT\ngit -C \"$t\" init -q -b main\ngit -C \"$t\" -c user.name=fixture -c user.email=none commit -q --allow-empty -m base\nif out=\"$(tools/chough-label-prs.sh 7 \"$t\" 2>/dev/null)\"; then rc=0; else rc=$?; fi\nprintf \"%s\\n\" \"$out\"\nprintf \"exit=%s\\n\" \"$rc\"\n[[ \"$rc\" == 0 ]]\n[[ \"$out\" == *\"stage=none (no Chough session in this PR)\"* ]]"]
+expect_output = ["labeled PR #7: stage=none (no Chough session in this PR)", "exit=0"]
+timeout_seconds = 120
+
+[[case]]
+id = "TC-cli-labeler-existing-stage-behavior-unchanged"
+title = "A pull request that introduces sessions is labeled exactly as before and the existing stage=none reasons print unchanged"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["LIFE-33"]
+requirements = ["REQ-cli-083"]
+paths = [
+  "integrations/github/chough-label-prs.sh",
+  "tools/chough-label-prs.sh",
+  "tests/github_labels.rs",
+]
+environments = ["local-macos-arm64", "ci-linux"]
+artifacts = ["test-log"]
+expected = ["tests/github_labels.rs::the_script_labels_one_main_stage_and_refuses_anything_else passes"]
+
+[case.bind]
+adapter = "cargo-test"
+test_target = "github_labels"
+test = "the_script_labels_one_main_stage_and_refuses_anything_else"
+
+[[case]]
+id = "TC-cli-labeler-installed-copies-stay-identical"
+title = "The installed workflow and script stay byte-identical to the template files with the label rows and checkout pin unchanged"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["LIFE-33"]
+requirements = ["REQ-cli-083"]
+paths = [
+  "integrations/github/chough-label-prs.sh",
+  "tools/chough-label-prs.sh",
+  ".github/workflows/chough-labels.yml",
+  "integrations/github/chough-labels.yml",
+  "tests/github_labels.rs",
+]
+environments = ["local-macos-arm64", "ci-linux"]
+artifacts = ["test-log"]
+expected = ["tests/github_labels.rs::the_template_follows_the_main_stages_and_chough_runs_that_copy passes"]
+
+[case.bind]
+adapter = "cargo-test"
+test_target = "github_labels"
+test = "the_template_follows_the_main_stages_and_chough_runs_that_copy"

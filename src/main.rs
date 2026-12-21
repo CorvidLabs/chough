@@ -23,6 +23,7 @@ mod bugs;
 mod cases;
 mod change;
 mod checkpoint;
+mod ci;
 mod context;
 mod direct_writes;
 mod doctor;
@@ -119,7 +120,8 @@ enum Commands {
         #[arg(long)]
         json: bool,
     },
-    /// The focused next action within 16384 bytes, from one native status read; text by
+    /// The focused next action within 16384 bytes, from one native status read,
+    /// plus one audit read when another change is open on the base; text by
     /// default. `chough status` is the full view.
     Next {
         /// Show only observations recorded in this environment, for example `local`.
@@ -228,7 +230,7 @@ enum Commands {
         command: gates::GateCommand,
     },
     /// Algorand Ed25519 keypairs, delegated human approvals (`corvid-cap/v1`), and
-    /// tamper-checked commit attestations in `refs/notes/attest` (REQ-cli-082).
+    /// tamper-checked commit attestations in `refs/notes/attest` (REQ-cli-091).
     Attest {
         #[command(subcommand)]
         command: attest::AttestCommand,
@@ -236,6 +238,12 @@ enum Commands {
     /// Find the Chough debt that stops a fresh worktree from entering Chough; `--fix`
     /// fixes it, and decision fixes also need `--reason` (DRIVE-17).
     Doctor(Box<doctor::DoctorArgs>),
+    /// Reusable CI process gates (`check` verifies session, SpecSync change, and HI
+    /// criterion coverage on code/config diffs, REQ-cli-082).
+    Ci {
+        #[command(subcommand)]
+        command: ci::CiCommand,
+    },
 }
 
 /// The command line, parsed. A usage error is printed as the argument parser words it,
@@ -355,6 +363,7 @@ fn run() -> Result<()> {
             ..
         } => true,
         Commands::Checkpoint(args) => args.only_shows(),
+        Commands::Ci { .. } => true,
         _ => false,
     } {
         checkpoint::reads_only();
@@ -381,6 +390,7 @@ fn run() -> Result<()> {
                 | Commands::Skill { .. }
                 | Commands::Doctor(_)
                 | Commands::Attest { .. }
+                | Commands::Ci { .. }
                 | Commands::Inbox {
                     command: sessions::InboxCommand::Add { .. }
                 }
@@ -532,6 +542,11 @@ fn run() -> Result<()> {
         Commands::Attest { command } => attest::run(&root, command)?,
         Commands::Doctor(args) => {
             if doctor::run(&root, *args)? {
+                std::process::exit(1);
+            }
+        }
+        Commands::Ci { command } => {
+            if ci::run(&root, command)? {
                 std::process::exit(1);
             }
         }
@@ -1387,22 +1402,61 @@ fn archive_finish(root: &Path) -> Option<Value> {
     }))
 }
 
+/// REQ-records-017 (chough #539): the pending archive move `next` routes to review, or
+/// null when none waits. A marker whose move is committed at HEAD is completed and its
+/// marker removed on the read (REQ-history-017).
+fn pending_archive_view(root: &Path) -> Value {
+    pending_archive_value(&sessions::pending_archives(root).unwrap_or_default())
+}
+
+/// The first pending move as the views print it, with the count of the others.
+fn pending_archive_value(pending: &[sessions::PendingArchive]) -> Value {
+    let Some(first) = pending.first() else {
+        return Value::Null;
+    };
+    json!({
+        "session": first.id,
+        "marker": first.marker,
+        "story": first.story,
+        "moved": first
+            .moved
+            .iter()
+            .map(|(from, to)| json!({"from": from, "to": to}))
+            .collect::<Vec<_>>(),
+        "others": pending.len() - 1,
+        "action": first.next_action(),
+    })
+}
+
 fn no_open_session(root: &Path, as_json: bool) -> String {
     // REQ-cli-016 (#361): the skill nudge shows with no session open too.
     let scan = skill::known_outdated(root);
     let skill_outdated = scan.outdated.len();
     let host_updates = scan.host_updates();
-    let action = match archive_finish(root) {
-        Some(finish) => json!({
-            "action": finish["action"],
-            "reason": finish["reason"],
-            "command": finish["command"],
+    // REQ-records-017 (chough #539): a pending archive move is routed to review before
+    // any deletion instruction; while one waits, nothing is told to delete.
+    let pending = sessions::pending_archives(root).unwrap_or_default();
+    let action = match pending.first() {
+        Some(first) => json!({
+            "action": first.next_action(),
+            "reason": format!(
+                "The archive of session {} moved its files but could not commit the move; {} names the move and its paths, and the pending state clears only when the move completes or a human reviews it.",
+                first.id, first.marker
+            ),
+            "command": format!("cat {}", first.marker),
         }),
-        None => json!({
-            "action": "Start the next piece of work in a new session.",
-            "reason": "There is no open session, the normal state after the move into done archives one.",
-            "command": NEW_SESSION,
-        }),
+        None => match archive_finish(root) {
+            Some(finish) => json!({
+                "action": finish["action"],
+                "reason": finish["reason"],
+                "command": finish["command"],
+            }),
+            None => json!({
+                "action": "Start the next piece of work in a new session.",
+                "reason": "There is no open session, the normal state after the move into done archives one.",
+                "command": NEW_SESSION,
+            }),
+        },
     };
     if as_json {
         return format!(
@@ -1412,6 +1466,7 @@ fn no_open_session(root: &Path, as_json: bool) -> String {
                     "session": null,
                     "skill_outdated": skill_outdated,
                     "skill_update": host_updates,
+                    "pending_archive": pending_archive_value(&pending),
                     "next_valid_action": action,
                 })
                 .to_string()
@@ -1526,10 +1581,14 @@ fn next(root: &Path, environment: Option<&str>, as_json: bool) -> Result<String>
         .collect();
 
     let empty = vec![];
+    // REQ-cli-086 (#531): the audit read happens only when another change is
+    // open on the base; a failure to run it degrades to no attribution, never
+    // a failed next.
+    let audit_attribution = change::audit_report(root, change.as_deref()).ok().flatten();
     let modules = match session {
         Session::V2(checkpoint) => &checkpoint.modules,
     };
-    let view = json!({
+    let mut view = json!({
         "schema_version": 1,
         "view": "next",
         "objective": cut(session.objective()),
@@ -1550,6 +1609,9 @@ fn next(root: &Path, environment: Option<&str>, as_json: bool) -> Result<String>
             "action": finish["action"],
             "command": finish["command"],
         })),
+        // REQ-records-017 (chough #539): a pending archive move routes to review, naming
+        // the marker and the moved paths, before any deletion.
+        "pending_archive": pending_archive_view(root),
         "native_check": native_check::view(root, change.as_deref(), summary)?,
         // REQ-cli-081 (#506): the stage behind the native change, from the status read
         // already made.
@@ -1560,6 +1622,13 @@ fn next(root: &Path, environment: Option<&str>, as_json: bool) -> Result<String>
         },
         "direct_writes": direct_writes::view(root, change.as_deref()),
         "native": native,
+        // REQ-cli-086 (#531): audit-finding attribution when another change is
+        // open on the base; null otherwise, with no extra native read.
+        "audit_attribution": audit_attribution.map(|report| json!({
+            "session_change": report.session_change,
+            "others": report.others,
+            "lines": report.lines,
+        })),
         // REQ-cli-021 (#351): why the session needs no native change, once it said so.
         "no_native_change": checkpoint.and_then(|checkpoint| checkpoint.no_native_change.clone()),
         // REQ-cli-007 (#353): the session's pull request, when it has one.
@@ -1614,6 +1683,12 @@ fn next(root: &Path, environment: Option<&str>, as_json: bool) -> Result<String>
         "full_view": "chough status",
         "truncated": false,
     });
+    if let Some((session_id, branch)) = sessions::picked_from_branch(root) {
+        view["session_branch"] = json!({
+            "session": session_id,
+            "branch": cut(&branch),
+        });
+    }
     let phase = std::time::Instant::now();
     let output = if as_json {
         fit(view, |view| {
@@ -1659,6 +1734,13 @@ fn next_text(view: &Value) -> String {
         other => other.to_string(),
     };
     let mut lines = vec![format!("Objective: {}", text(&view["objective"]))];
+    if let Some(picked) = view.get("session_branch").filter(|value| value.is_object()) {
+        lines.push(format!(
+            "Session: {} (from branch {})",
+            text(&picked["session"]),
+            text(&picked["branch"])
+        ));
+    }
     // REQ-cli-007 (#353): the session's pull request, when it has one.
     if let Some(pr) = view["pr"].as_str() {
         lines.push(format!("PR: {pr}"));
@@ -1684,8 +1766,16 @@ fn next_text(view: &Value) -> String {
             .unwrap_or_default();
         lines.extend(host_update_line(&updates));
     }
-    // REQ-cli-021 (#371): finishing an archive comes first, on one line.
-    if let Some(action) = view["unfinished_archive"]["action"].as_str() {
+    // REQ-records-017 (chough #539): reviewing a pending archive move comes before any
+    // deletion instruction, and while one waits no deletion is instructed.
+    if let Some(action) = view["pending_archive"]["action"].as_str() {
+        lines.push(format!("Review: {action}"));
+    }
+    // REQ-cli-021 (#371): finishing an archive comes first, on one line — unless a
+    // pending archive move waits, which routes to review instead (REQ-records-017).
+    if view["pending_archive"].is_null()
+        && let Some(action) = view["unfinished_archive"]["action"].as_str()
+    {
         let others = view["unfinished_archive"]["others"].as_u64().unwrap_or(0);
         // The count goes before `Run:`, so what follows `Run:` is the command alone.
         let more = if others > 0 {
@@ -1764,6 +1854,15 @@ fn next_text(view: &Value) -> String {
     lines.extend(native_check::lines(&view["native_check"]));
     if view["stage_lag"]["note"].is_string() {
         lines.push(format!("Stage lag: {}", text(&view["stage_lag"]["note"])));
+    }
+    // REQ-cli-086 (#531): whose audit finding each one is, when another change
+    // is open on the base; no lines otherwise.
+    if let Some(entries) = view["audit_attribution"]["lines"].as_array() {
+        for entry in entries {
+            if let Some(entry) = entry.as_str() {
+                lines.push(entry.to_string());
+            }
+        }
     }
     let action = &view["next_valid_action"];
     if let Ok(actor) = serde_json::from_value::<actor::Actor>(view["last_actor"].clone()) {

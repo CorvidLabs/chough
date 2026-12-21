@@ -1,0 +1,22 @@
+{
+  "schema_version": 2,
+  "change_id": "fix-539-archive-keeps-session-evidence-and-archives-itself-atomically",
+  "reviewer": "leif",
+  "provenance": {
+    "schema_version": 1,
+    "provider": "github_actions_check",
+    "required_check": "SpecSync scoped review"
+  },
+  "verdict": "pass",
+  "implementation_commit": "b675f5847721f90457c84a082afec7275ab11ba5",
+  "contract_digest": "8ac889992a60f960dcaf16d2877feabba6d9c5f7398992b4b7076eb33b23105b",
+  "execution_digest": "98fca00d6c5078b73d8bb4d46b0003151ca3a8ea6bd519da3b17008edea2f3f2",
+  "workspace_digest": "3647e0ec195c15c8c7b9bf802025fbed5c45ccbc56df2d9319a9e584c473f2ac",
+  "timestamp": 1797825225,
+  "relayed_by": {
+    "decided_by": "leif",
+    "words": "Pass + ship",
+    "where": "pi chat (t1x6 batched interview), 19:58:12 MT, toolResult 2026-12-21T02:58:12.056Z, relayed via t1x6 hc message",
+    "recorded_by": "GLM-5.3-Flash-oQ4e-mtp (hc t27g orchestrator; a relayed claim, not authenticated)"
+  }
+}

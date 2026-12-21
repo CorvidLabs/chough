@@ -24,17 +24,39 @@ use std::fs;
 use std::path::{Path, PathBuf};
 use std::sync::{Mutex, PoisonError};
 
-/// The session each project root resolved to in this process. A command resolves its
-/// session once, so a `session use` in another process partway through cannot
-/// redirect its save into a different session's file.
-static PINNED: Mutex<Option<HashMap<PathBuf, String>>> = Mutex::new(None);
+/// The session each project root resolved to in this process, together with the branch
+/// name when it was picked up automatically from the current git branch. A command
+/// resolves its session once, so a `session use` in another process partway through
+/// cannot redirect its save into a different session's file.
+#[derive(Clone)]
+struct PinnedSession {
+    relative: String,
+    branch: Option<String>,
+}
+
+static PINNED: Mutex<Option<HashMap<PathBuf, PinnedSession>>> = Mutex::new(None);
 
 fn pinned(root: &Path) -> Option<String> {
     PINNED
         .lock()
         .unwrap_or_else(PoisonError::into_inner)
         .as_ref()
-        .and_then(|map| map.get(root).cloned())
+        .and_then(|map| map.get(root).map(|entry| entry.relative.clone()))
+}
+
+/// If this process resolved the active session for `root` from the current git branch
+/// (with no pointer and no `--session`/`CHOUGH_SESSION`), returns `(session_id, branch)`.
+pub(super) fn picked_from_branch(root: &Path) -> Option<(String, String)> {
+    PINNED
+        .lock()
+        .unwrap_or_else(PoisonError::into_inner)
+        .as_ref()
+        .and_then(|map| {
+            let entry = map.get(root)?;
+            let branch = entry.branch.as_ref()?;
+            let id = id_of(&entry.relative)?;
+            Some((id, branch.clone()))
+        })
 }
 
 /// Forgets this process's resolved session for `root`, as a fresh process would start.
@@ -49,11 +71,21 @@ pub(super) fn unpin(root: &Path) {
 }
 
 pub(super) fn pin(root: &Path, relative: &str) {
+    pin_with_branch(root, relative, None);
+}
+
+fn pin_with_branch(root: &Path, relative: &str, branch: Option<String>) {
     PINNED
         .lock()
         .unwrap_or_else(PoisonError::into_inner)
         .get_or_insert_with(HashMap::new)
-        .insert(root.to_path_buf(), relative.to_string());
+        .insert(
+            root.to_path_buf(),
+            PinnedSession {
+                relative: relative.to_string(),
+                branch,
+            },
+        );
 }
 
 pub(super) const DIR: &str = ".chough/sessions";
@@ -427,8 +459,18 @@ pub(super) fn none_open(root: &Path) -> Result<bool> {
         && open_ids(root)?.is_empty())
 }
 
+struct Resolved {
+    id: String,
+    branch: Option<String>,
+}
+
 /// The active session's ID, or a refusal naming the next command.
 fn active(root: &Path) -> Result<String> {
+    resolve_active(root).map(|resolved| resolved.id)
+}
+
+/// Resolve the active session's ID and whether it was picked up from the current branch.
+fn resolve_active(root: &Path) -> Result<Resolved> {
     if let Some(id) = pointed(root)? {
         if local_path(root, &archive_file(&id))?.is_file() {
             bail!(
@@ -438,7 +480,7 @@ fn active(root: &Path) -> Result<String> {
         // A record that is there but is not a regular file is a session that cannot be
         // read, not a missing one: its reader refuses it with the recovery (#262).
         if local_path(root, &session_file(&id))?.exists() {
-            return Ok(id);
+            return Ok(Resolved { id, branch: None });
         }
         bail!(
             "the active session {id} does not exist; run `chough session use <id>` or `chough session new <key>`"
@@ -446,7 +488,10 @@ fn active(root: &Path) -> Result<String> {
     }
     let open = open_ids(root)?;
     if let [id] = open.as_slice() {
-        return Ok(id.clone());
+        return Ok(Resolved {
+            id: id.clone(),
+            branch: None,
+        });
     }
     // A finished session does not count toward several open ones (DRIVE-16); an
     // unreadable one does, so it is never skipped silently.
@@ -457,13 +502,22 @@ fn active(root: &Path) -> Result<String> {
         })
         .collect();
     match unfinished.as_slice() {
-        [id] => Ok((*id).clone()),
+        [id] => Ok(Resolved {
+            id: (*id).clone(),
+            branch: None,
+        }),
         [] if open.is_empty() => bail!("no open session; run `chough session new <key>`"),
         [] => bail!(
             "no unfinished open session (finished: {}); run `chough session new <key>`",
             open.join(", ")
         ),
         _ => {
+            if let Some((id, branch)) = branch_session(root, &unfinished) {
+                return Ok(Resolved {
+                    id,
+                    branch: Some(branch),
+                });
+            }
             // A bounded list: a checkout can keep dozens of stale sessions (#474).
             const SHOWN: usize = 5;
             let mut names = unfinished
@@ -483,6 +537,140 @@ fn active(root: &Path) -> Result<String> {
                 unfinished.len()
             )
         }
+    }
+}
+
+fn git_out(root: &Path, args: &[&str]) -> Option<Vec<u8>> {
+    let output = std::process::Command::new("git")
+        .arg("-C")
+        .arg(root)
+        .args(args)
+        .output()
+        .ok()?;
+    output.status.success().then_some(output.stdout)
+}
+
+fn git_line(root: &Path, args: &[&str]) -> Option<String> {
+    let text = String::from_utf8_lossy(&git_out(root, args)?)
+        .trim()
+        .to_string();
+    (!text.is_empty()).then_some(text)
+}
+
+fn has_commit(root: &Path, rev: &str) -> bool {
+    git_out(root, &["cat-file", "-e", &format!("{rev}^{{commit}}")]).is_some()
+}
+
+/// The default branch ref and its short branch name: `origin/HEAD` -> `origin/main` ->
+/// `origin/master` -> `main` -> `master`.
+fn default_branch_ref(root: &Path) -> Option<(String, String)> {
+    if let Some(target) = git_line(root, &["symbolic-ref", "-q", "refs/remotes/origin/HEAD"])
+        && has_commit(root, &target)
+    {
+        let short = target
+            .strip_prefix("refs/remotes/origin/")
+            .unwrap_or(&target)
+            .to_string();
+        return Some((target, short));
+    }
+    for (reference, short) in [
+        ("refs/remotes/origin/main", "main"),
+        ("refs/remotes/origin/master", "master"),
+        ("refs/heads/main", "main"),
+        ("refs/heads/master", "master"),
+    ] {
+        if has_commit(root, reference) {
+            return Some((reference.to_string(), short.to_string()));
+        }
+    }
+    None
+}
+
+fn session_id_from_path(path: &str) -> Option<&str> {
+    let rest = path.strip_prefix(".chough/sessions/")?;
+    let id = rest.split('/').next()?;
+    valid_change_id(id).then_some(id)
+}
+
+/// When on a non-default git branch, find the unique candidate session touched in
+/// `merge-base..HEAD` or in uncommitted working-tree paths under `.chough/sessions/`.
+/// Returns `None` outside a git repo, on the default branch, or when 0 or >1 match.
+fn branch_session(root: &Path, candidates: &[&String]) -> Option<(String, String)> {
+    let (default_ref, default_short) = default_branch_ref(root)?;
+    let on = git_line(root, &["symbolic-ref", "-q", "--short", "HEAD"]);
+    let upstream = git_line(
+        root,
+        &["rev-parse", "-q", "--symbolic-full-name", "@{upstream}"],
+    );
+    if on.as_deref() == Some(default_short.as_str())
+        || upstream.as_deref() == Some(default_ref.as_str())
+    {
+        return None;
+    }
+    if on.is_none()
+        && git_line(root, &["rev-parse", "HEAD"]) == git_line(root, &["rev-parse", &default_ref])
+    {
+        return None;
+    }
+    let merge_base = git_line(root, &["merge-base", "HEAD", &default_ref])?;
+
+    let mut touched = std::collections::BTreeSet::new();
+    if let Some(diff) = git_out(
+        root,
+        &[
+            "diff",
+            "--name-only",
+            "-z",
+            &format!("{merge_base}..HEAD"),
+            "--",
+            DIR,
+        ],
+    ) {
+        for raw in diff.split(|byte| *byte == 0) {
+            if raw.is_empty() {
+                continue;
+            }
+            let path = String::from_utf8_lossy(raw);
+            if let Some(id) = session_id_from_path(&path) {
+                touched.insert(id.to_string());
+            }
+        }
+    }
+    if let Some(status) = git_out(
+        root,
+        &[
+            "status",
+            "--porcelain=v1",
+            "-z",
+            "--untracked-files=all",
+            "--",
+            DIR,
+        ],
+    ) {
+        let mut entries = status.split(|byte| *byte == 0);
+        while let Some(entry) = entries.next() {
+            if entry.len() < 4 {
+                continue;
+            }
+            let (x, y) = (entry[0], entry[1]);
+            let path = String::from_utf8_lossy(&entry[3..]);
+            if let Some(id) = session_id_from_path(&path) {
+                touched.insert(id.to_string());
+            }
+            if matches!(x, b'R' | b'C') || matches!(y, b'R' | b'C') {
+                let _ = entries.next();
+            }
+        }
+    }
+
+    let matched: Vec<&String> = candidates
+        .iter()
+        .copied()
+        .filter(|id| touched.contains(id.as_str()))
+        .collect();
+    match matched.as_slice() {
+        [id] => Some(((*id).clone(), on.unwrap_or_else(|| "HEAD".to_string()))),
+        _ => None,
     }
 }
 
@@ -511,8 +699,9 @@ pub(super) fn checkpoint_path(root: &Path) -> Result<String> {
         }
         return Ok(relative);
     }
-    let relative = session_file(&active(root)?);
-    pin(root, &relative);
+    let resolved = resolve_active(root)?;
+    let relative = session_file(&resolved.id);
+    pin_with_branch(root, &relative, resolved.branch);
     Ok(relative)
 }
 
@@ -986,26 +1175,89 @@ fn archive_self(root: &Path, session: &Checkpoint, from: &str) -> Result<serde_j
     let report = archive(root, &id, session, "done")?;
     // The rest of this command reads its checkpoint where it now is.
     pin(root, &report.story);
-    Ok(json!({"status": "archived", "id": id, "story": report.story, "kept": report.kept}))
+    Ok(json!({
+        "status": "archived",
+        "id": id,
+        "story": report.story,
+        "kept": report.kept,
+        "moved": moved_paths(&report.moved),
+        "pending": report.pending,
+    }))
+}
+
+/// REQ-history-017: the directory-form move's paths, as the reports print them.
+fn moved_paths(moved: &[(String, String)]) -> Vec<serde_json::Value> {
+    moved
+        .iter()
+        .map(|(from, to)| json!({"from": from, "to": to}))
+        .collect()
 }
 
 /// What archiving a session wrote and left.
 struct Archived {
     story: String,
+    /// The files the archive step kept rather than removed: the entries the story does
+    /// not hold (#488) and every file HEAD does not hold (REQ-records-012), each at its
+    /// path in the session folder — the moved ones rest at their `moved` path.
     kept: Vec<String>,
+    /// REQ-history-017: each path the directory-form move carried, from its session
+    /// folder to the archive.
+    moved: Vec<(String, String)>,
+    /// REQ-history-017: the pending marker's path when the move could not be committed.
+    pending: Option<String>,
 }
 
 /// Archive open session `id`, whose checkpoint is `session`, with `outcome` (`done` or
-/// `closed-without-done`): write its story by create-new and read it back, then remove
-/// the session folder file by file, each only when its exact bytes are committed at
-/// HEAD (REQ-records-012); anything else stays and is reported, and `chough doctor
-/// --fix` removes it after the commit. Clears the pointer when it names `id`.
+/// `closed-without-done`): write its story by create-new and read it back, then — per
+/// REQ-history-017 (chough #539 C1, as reconciled) — carry or flatten the session folder.
+/// A directory holding only `session.md` flattens to the story file as today, each file
+/// removed only when its exact bytes are committed at HEAD (REQ-records-012). A directory
+/// holding any other regular file keeps the flat story and then: every evidence entry the
+/// story's receipts hold is ingested into it and, with its bytes committed at HEAD
+/// (REQ-records-012), its file removed before anything moves; the rest of the directory
+/// that HEAD holds moves whole to `.chough/archive/sessions/<id>/`, every record carried
+/// byte-for-byte at its relative path — a screenshot stays beside the entry it belongs to
+/// under the moved folder, never beside the story — one line per moved path; and the #488
+/// keep rules apply: the unheld entries and every file HEAD does not hold are kept and
+/// reported, nothing dropped. The step records itself in its own commit or a pending
+/// marker (chough #539 C2.1). A refusal saves nothing and names the blocking paths.
+/// Clears the pointer when it names `id`.
 fn archive(root: &Path, id: &str, session: &Checkpoint, outcome: &str) -> Result<Archived> {
     let story = archive_file(id);
     ensure!(
         !local_path(root, &story)?.exists(),
         "{story} already exists; archiving never replaces a file"
     );
+    // REQ-history-017 (chough #539 C1): map the session directory before anything is
+    // written, so a refusal saves nothing and names the blocking paths.
+    let folder = format!("{DIR}/{id}");
+    let session_file = format!("{folder}/session.md");
+    let mut files = vec![];
+    collect_files(root, &folder, &mut files)?;
+    let others: Vec<String> = files
+        .iter()
+        .filter(|file| file.as_str() != session_file)
+        .cloned()
+        .collect();
+    if !others.is_empty() {
+        let target = format!("{ARCHIVE}/{id}");
+        ensure!(
+            !local_path(root, &target)?.exists(),
+            "refused: {target} already exists; archiving never replaces a folder; nothing was saved"
+        );
+        let mut unsupported = vec![];
+        for file in &files {
+            let metadata = fs::symlink_metadata(local_path(root, file)?)?;
+            if !metadata.is_file() {
+                unsupported.push(file.clone());
+            }
+        }
+        ensure!(
+            unsupported.is_empty(),
+            "refused: unsupported archive shape; nothing was saved: {}",
+            unsupported.join(", ")
+        );
+    }
     // Render with the session's evidence links, as every save does, so each entry's
     // line links its file and becomes its receipt line below, never a bare ID beside it.
     let mut linked = session.clone();
@@ -1083,33 +1335,448 @@ fn archive(root: &Path, id: &str, session: &Checkpoint, outcome: &str) -> Result
     }
     text.push_str(&format!("\nClosed {date}: {outcome}.\n"));
     text.push_str(&crate::markdown::receipts_section(receipts)?);
+    // REQ-history-017 (chough #539 C1): the shape decides what becomes of the session's
+    // own folder. Only a directory holding nothing but `session.md` flattens to the story
+    // file; any other regular file carries the whole directory into the archive.
+    if others.is_empty() {
+        ensure!(
+            write_new_bounded(root, &story, &text, RecordKind::Story.bound())?,
+            "{story} already exists; archiving never replaces a file"
+        );
+        let written = read_bounded_record(&local_path(root, &story)?, RecordKind::Story.bound())?;
+        ensure!(
+            written == text,
+            "{story} did not read back as written; nothing was removed"
+        );
+        // REQ-records-006: under `--redact`, the count of what the story's write replaced,
+        // once the story is written, as `session close` over a stored leak needs.
+        if crate::leaks::redacting() && redacted > 0 {
+            eprintln!(
+                "chough: redacted {redacted} value(s) in the archived story {story} (--redact)"
+            );
+        }
+        let mut kept = crate::evidence::move_screenshots_at_finish(root, id)?;
+        let unheld = unheld_files(root, id)?;
+        // A screenshot that is not committed yet is kept by both steps; list it once.
+        for file in remove_committed_except(root, &folder, &unheld)? {
+            if !kept.contains(&file) {
+                kept.push(file);
+            }
+        }
+        if pointed(root).ok().flatten().as_deref() == Some(id) {
+            let _ = fs::remove_file(local_path(root, POINTER)?);
+        }
+        unpin(root);
+        return Ok(Archived {
+            story,
+            kept,
+            moved: vec![],
+            pending: None,
+        });
+    }
+    // The directory form (the reconciled REQ-history-017): the story is written flat
+    // below; every evidence entry the story's receipts hold is ingested into it and,
+    // with its bytes committed at HEAD (REQ-records-012), its file removed before
+    // anything moves; the rest of the directory that HEAD holds moves whole to the
+    // archive — one line per moved path, a screenshot staying beside the entry it
+    // belongs to under the moved folder — and the #488 keep rules apply: the unheld
+    // entries and every file HEAD does not hold are kept and reported, nothing dropped.
+    // The step then records itself: its own commit holding exactly the move and the
+    // ingested removals, or a pending marker when committing is not possible
+    // (REQ-history-017, chough #539 C2.1).
     ensure!(
         write_new_bounded(root, &story, &text, RecordKind::Story.bound())?,
         "{story} already exists; archiving never replaces a file"
     );
     let written = read_bounded_record(&local_path(root, &story)?, RecordKind::Story.bound())?;
-    ensure!(
-        written == text,
-        "{story} did not read back as written; nothing was removed"
-    );
-    // REQ-records-006: under `--redact`, the count of what the story's write replaced,
-    // once the story is written, as `session close` over a stored leak needs.
+    if written != text {
+        let _ = fs::remove_file(local_path(root, &story)?);
+        bail!("{story} did not read back as written; nothing was moved");
+    }
+    // REQ-records-006: under `--redact`, the count of what the story's write replaced.
     if crate::leaks::redacting() && redacted > 0 {
         eprintln!("chough: redacted {redacted} value(s) in the archived story {story} (--redact)");
     }
-    let mut kept = crate::evidence::move_screenshots_at_finish(root, id)?;
+    // The story's receipts hold every readable top-level entry; what they do not hold —
+    // an entry that cannot be read, or one they no longer match — is unheld and kept
+    // (#488, REQ-history-012).
     let unheld = unheld_files(root, id)?;
-    // A screenshot that is not committed yet is kept by both steps; list it once.
-    for file in remove_committed_except(root, &format!("{DIR}/{id}"), &unheld)? {
-        if !kept.contains(&file) {
-            kept.push(file);
+    let evidence_prefix = format!("{folder}/evidence/");
+    let mut removed = vec![];
+    for file in &files {
+        let Some(name) = file.strip_prefix(&evidence_prefix) else {
+            continue;
+        };
+        if name.contains('/') || !name.ends_with(".md") || os_metadata(file) {
+            continue;
         }
+        // Held: its receipt is one the story holds. Removed only with its bytes
+        // committed at HEAD (REQ-records-012); an uncommitted held entry is kept and
+        // stays in the folder, reported (#488).
+        if unheld.contains(file) || !committed_at_head(root, file) {
+            continue;
+        }
+        eprintln!("chough: deleted {file}");
+        fs::remove_file(local_path(root, file)?).with_context(|| format!("removing {file}"))?;
+        removed.push(file.clone());
     }
+    let target = format!("{ARCHIVE}/{id}");
+    let mut moved: Vec<(String, String)> = vec![];
+    for file in &files {
+        if removed.contains(file) {
+            continue;
+        }
+        // REQ-records-012: a file whose bytes HEAD does not hold never leaves its
+        // folder — it stays and is reported kept below; only what HEAD holds moves.
+        if !committed_at_head(root, file) {
+            continue;
+        }
+        let relative = file
+            .strip_prefix(&format!("{folder}/"))
+            .unwrap_or(file.as_str());
+        let to = format!("{target}/{relative}");
+        if let Err(error) = move_into_archive(root, file, &to) {
+            // The step is atomic or it saves nothing: a move that fails part-way is
+            // rolled back — the moved paths renamed home, the ingested entries
+            // restored from HEAD, the story and the target folder removed.
+            for (from, to) in moved.iter().rev() {
+                if let (Ok(from), Ok(to)) = (local_path(root, from), local_path(root, to)) {
+                    let _ = fs::rename(to, from);
+                }
+            }
+            restore_committed(root, &removed);
+            if let Ok(target) = local_path(root, &target) {
+                let _ = fs::remove_dir_all(target);
+            }
+            if let Ok(story) = local_path(root, &story) {
+                let _ = fs::remove_file(story);
+            }
+            return Err(error.context(format!(
+                "moving {file} into the archive; the move was rolled back and nothing was saved"
+            )));
+        }
+        eprintln!("chough: moved {file} -> {to}");
+        moved.push((file.clone(), to));
+    }
+    remove_empty_dirs(&local_path(root, &folder)?);
+    // The #488 keep rules, reported: the unheld entries and every file HEAD does not
+    // hold are kept — the moved ones at their `moved` path, the rest in place — each
+    // listed once, and nothing is dropped. A file that moved was committed at HEAD by
+    // construction, so only the unheld moved files and the files that stayed (HEAD
+    // holds nothing of them) are kept.
+    let mut kept: Vec<String> = files
+        .iter()
+        .filter(|file| {
+            !removed.contains(file)
+                && (unheld.contains(file) || !moved.iter().any(|(from, _)| from == file.as_str()))
+        })
+        .cloned()
+        .collect();
+    kept.sort();
+    kept.dedup();
+    let pending = match self_record(root, id, &story, &moved, &removed) {
+        Ok(()) => None,
+        // A pending marker names a move that could not be committed, so a review sees it
+        // before any deletion. Where nothing moved and nothing was removed — the story is
+        // the only record and the folder was left in place — there is no pending move to
+        // review, so no marker is written: the story simply goes uncommitted where no
+        // repository exists to commit it (REQ-history-017; the marker names the move).
+        Err(_) if moved.is_empty() && removed.is_empty() => None,
+        Err(_) => {
+            let marker = pending_marker_file(id);
+            write_pending_marker(root, id, &story, &moved)?;
+            Some(marker)
+        }
+    };
     if pointed(root).ok().flatten().as_deref() == Some(id) {
         let _ = fs::remove_file(local_path(root, POINTER)?);
     }
     unpin(root);
-    Ok(Archived { story, kept })
+    Ok(Archived {
+        story,
+        kept,
+        moved,
+        pending,
+    })
+}
+
+/// Restore the files the archive step removed from HEAD, best-effort, when a move that
+/// followed the removals fails: each was committed at HEAD, so Git holds its bytes
+/// (REQ-records-012; the step is atomic or it saves nothing).
+fn restore_committed(root: &Path, removed: &[String]) {
+    if removed.is_empty() {
+        return;
+    }
+    let mut command = std::process::Command::new("git");
+    command
+        .arg("-C")
+        .arg(root)
+        .arg("checkout")
+        .arg("HEAD")
+        .arg("--")
+        .args(removed);
+    let _ = crate::records::run_owned(&mut command, None);
+}
+
+/// Move one file of a session directory into the archive directory, creating the parent
+/// folders it needs (REQ-history-017).
+fn move_into_archive(root: &Path, from: &str, to: &str) -> Result<()> {
+    let target = local_path(root, to)?;
+    if let Some(parent) = target.parent() {
+        fs::create_dir_all(parent)?;
+    }
+    fs::rename(local_path(root, from)?, target)?;
+    Ok(())
+}
+
+/// REQ-history-017 (chough #539 C2.1): the archive step records itself — chough's own
+/// single commit staging exactly the move, the story, the moved paths and the ingested
+/// removals, and never an unrelated dirty file. Returns `Err` when committing is not
+/// possible — no repository of this project, an index holding other changes, a Git that
+/// refuses — and the caller writes the pending marker instead.
+fn self_record(
+    root: &Path,
+    id: &str,
+    story: &str,
+    moved: &[(String, String)],
+    removed: &[String],
+) -> Result<()> {
+    let git = |arguments: &[&str]| {
+        let mut command = std::process::Command::new("git");
+        command.arg("-C").arg(root).args(arguments);
+        crate::records::run_owned(&mut command, None)
+    };
+    // The commit holds exactly the move only where this project is the repository itself;
+    // a walk-up to another repository is not this one's.
+    let toplevel = git(&["rev-parse", "--show-toplevel"])?;
+    ensure!(
+        toplevel.status.success()
+            && Path::new(String::from_utf8_lossy(&toplevel.stdout).trim())
+                .canonicalize()
+                .ok()
+                .as_ref()
+                == Some(&root.canonicalize()?)
+    );
+    // An index holding other staged changes cannot take a commit of exactly the move.
+    ensure!(
+        git(&["diff", "--cached", "--quiet"])?.status.success(),
+        "the index holds other staged changes; chough never sweeps them into its commit"
+    );
+    let mut paths = vec![story.to_string()];
+    for (from, to) in moved {
+        paths.push(to.clone());
+        if tracked_by_git(root, from) {
+            paths.push(from.clone());
+        }
+    }
+    // The ingested removals are part of the move's record: each file's bytes live in
+    // HEAD and in the story now, and the commit stages its deletion.
+    paths.extend(removed.iter().cloned());
+    let added = {
+        let mut command = std::process::Command::new("git");
+        command
+            .arg("-C")
+            .arg(root)
+            .arg("add")
+            .arg("--")
+            .args(&paths);
+        crate::records::run_owned(&mut command, None)?
+    };
+    ensure!(added.status.success(), "`git add` refused the moved paths");
+    // `--no-renames` keeps the move visible as the two paths it is: with rename
+    // detection Git reports only the destination, and the check would never match.
+    let staged = git(&["diff", "--cached", "--name-only", "--no-renames", "-z"])?;
+    ensure!(
+        staged.status.success(),
+        "Git could not report the staged paths"
+    );
+    let staged: std::collections::BTreeSet<String> = String::from_utf8_lossy(&staged.stdout)
+        .split('\0')
+        .filter(|name| !name.is_empty())
+        .map(str::to_string)
+        .collect();
+    let required: std::collections::BTreeSet<String> = paths.iter().cloned().collect();
+    if staged != required {
+        // A path Git ignores never entered the commit; nothing is committed and the
+        // pending marker names the move for review.
+        let _ = run_reset(root, &paths);
+        bail!("the index does not hold exactly the move; nothing was committed");
+    }
+    let message = format!("Archive the {id} session.");
+    let committed = {
+        let mut command = std::process::Command::new("git");
+        command
+            .arg("-C")
+            .arg(root)
+            .args([
+                "-c",
+                "user.name=chough",
+                "-c",
+                "user.email=chough@localhost",
+                "-c",
+                "commit.gpgsign=false",
+            ])
+            .args(["commit", "-q", "-m"])
+            .arg(&message);
+        crate::records::run_owned(&mut command, None)?
+    };
+    if !committed.status.success() {
+        let _ = run_reset(root, &paths);
+        bail!("`git commit` refused the move; nothing was committed");
+    }
+    Ok(())
+}
+
+/// Unstage `paths` from the index, best-effort: a commit that did not happen leaves the
+/// move for the pending marker, not for the index (REQ-history-017).
+fn run_reset(root: &Path, paths: &[String]) -> std::io::Result<std::process::Output> {
+    let mut command = std::process::Command::new("git");
+    command
+        .arg("-C")
+        .arg(root)
+        .arg("reset")
+        .arg("-q")
+        .arg("--")
+        .args(paths);
+    crate::records::run_owned(&mut command, None)
+}
+
+/// Where a pending archive marker sits when chough cannot commit a move (REQ-history-017).
+const PENDING_DIR: &str = ".chough/archive";
+
+/// The pending marker's project-relative path for session `id`.
+fn pending_marker_file(id: &str) -> String {
+    format!("{PENDING_DIR}/pending-archive-{id}")
+}
+
+/// Write the pending marker for a move chough could not commit: it names the story and
+/// every moved path, so `chough next` can route the operator to review (REQ-records-017).
+fn write_pending_marker(
+    root: &Path,
+    id: &str,
+    story: &str,
+    moved: &[(String, String)],
+) -> Result<()> {
+    let marker = pending_marker_file(id);
+    let value = json!({
+        "schema_version": 1,
+        "kind": "pending-archive",
+        "session": id,
+        "story": story,
+        "created": crate::identity::utc_date(now()?),
+        "moved": moved
+            .iter()
+            .map(|(from, to)| json!({"from": from, "to": to}))
+            .collect::<Vec<_>>(),
+    });
+    let path = local_path(root, &marker)?;
+    if let Some(parent) = path.parent() {
+        fs::create_dir_all(parent)?;
+    }
+    fs::write(path, format!("{}\n", value)).with_context(|| format!("writing {marker}"))?;
+    Ok(())
+}
+
+/// A session whose archive move is pending: the marker and the move it names
+/// (REQ-history-017, REQ-records-017).
+pub(super) struct PendingArchive {
+    /// The marker's project-relative path.
+    pub marker: String,
+    /// The session's ID.
+    pub id: String,
+    /// The story the move wrote beside it.
+    pub story: String,
+    /// Each moved path, from its session folder to the archive.
+    pub moved: Vec<(String, String)>,
+}
+
+impl PendingArchive {
+    /// REQ-records-017: the review action this pending move reports as the session's
+    /// next action, naming the marker and the moved paths, until the move completes or
+    /// a human reviews it.
+    pub(super) fn next_action(&self) -> String {
+        crate::session_md::pending_archive_next(&self.id, &self.marker, &self.moved)
+    }
+}
+
+/// The paths Git holds at HEAD, for the pending-move completion check; `None` when Git
+/// cannot read HEAD.
+fn head_paths(root: &Path) -> Option<std::collections::BTreeSet<String>> {
+    let mut command = std::process::Command::new("git");
+    command
+        .arg("-C")
+        .arg(root)
+        .args(["ls-tree", "-r", "--name-only", "HEAD"]);
+    let output = crate::records::run_owned(&mut command, None).ok()?;
+    if !output.status.success() {
+        return None;
+    }
+    Some(
+        String::from_utf8_lossy(&output.stdout)
+            .lines()
+            .map(str::to_string)
+            .collect(),
+    )
+}
+
+/// The sessions with a pending archive move, by session ID (REQ-records-017): a marker
+/// whose move is now committed at HEAD — the story and every moved path held there, and
+/// no moved path left in the session folder — is completed; its marker is removed and it
+/// is not reported. A marker that cannot be checked stays pending.
+pub(super) fn pending_archives(root: &Path) -> Result<Vec<PendingArchive>> {
+    let mut out = vec![];
+    let Ok(entries) = fs::read_dir(local_path(root, PENDING_DIR)?) else {
+        return Ok(out);
+    };
+    let mut names: Vec<String> = entries
+        .flatten()
+        .filter_map(|entry| entry.file_name().into_string().ok())
+        .filter(|name| name.starts_with("pending-archive-"))
+        .collect();
+    names.sort();
+    let head = head_paths(root);
+    for name in names {
+        let id = name
+            .strip_prefix("pending-archive-")
+            .unwrap_or_default()
+            .to_string();
+        let marker = format!("{PENDING_DIR}/{name}");
+        let Ok(text) = fs::read_to_string(local_path(root, &marker)?) else {
+            continue;
+        };
+        let Ok(value) = serde_json::from_str::<serde_json::Value>(&text) else {
+            continue;
+        };
+        let story = value["story"].as_str().unwrap_or_default().to_string();
+        let moved: Vec<(String, String)> = value["moved"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .filter_map(|item| {
+                Some((
+                    item["from"].as_str()?.to_string(),
+                    item["to"].as_str()?.to_string(),
+                ))
+            })
+            .collect();
+        // Completed: Git holds the move as the archive step left it.
+        if let Some(head) = &head
+            && head.contains(&story)
+            && moved
+                .iter()
+                .all(|(from, to)| !head.contains(from) && head.contains(to))
+        {
+            let _ = fs::remove_file(local_path(root, &marker)?);
+            continue;
+        }
+        out.push(PendingArchive {
+            marker,
+            id,
+            story,
+            moved,
+        });
+    }
+    Ok(out)
 }
 
 /// The story's What was verified lines (REQ-history-006, REQ-records-013): one per
@@ -1672,6 +2339,8 @@ pub(super) fn finish_session(root: &Path, key: Option<&str>) -> Result<serde_jso
         "finished": id,
         "archived": report.story,
         "kept": report.kept,
+        "moved": moved_paths(&report.moved),
+        "pending": report.pending,
         "withdrawn_gates": withdrawn,
         "journal_post": post,
         "librarian_index": index,
@@ -1729,7 +2398,8 @@ fn missed_stages(current: &str) -> String {
 /// Remove each file under `folder` whose exact bytes are committed at HEAD, keeping each
 /// file `keep` names, and removing macOS metadata whether committed or not, since it
 /// holds no work and would keep the folder forever (REQ-records-012, REQ-history-012,
-/// #377). Then remove the folders left empty and return the files kept.
+/// #377). Each removed path is printed, one line, before the removal (REQ-cli-089).
+/// Then remove the folders left empty and return the files kept.
 fn remove_committed_except(root: &Path, folder: &str, keep: &[String]) -> Result<Vec<String>> {
     let mut files = vec![];
     collect_files(root, folder, &mut files)?;
@@ -1738,6 +2408,7 @@ fn remove_committed_except(root: &Path, folder: &str, keep: &[String]) -> Result
         if keep.contains(&file) {
             kept.push(file);
         } else if os_metadata(&file) || committed_at_head(root, &file) {
+            eprintln!("chough: deleted {file}");
             fs::remove_file(local_path(root, &file)?)
                 .with_context(|| format!("removing {file}"))?;
         } else {
@@ -1748,7 +2419,7 @@ fn remove_committed_except(root: &Path, folder: &str, keep: &[String]) -> Result
     Ok(kept)
 }
 
-fn collect_files(root: &Path, relative: &str, files: &mut Vec<String>) -> Result<()> {
+pub(super) fn collect_files(root: &Path, relative: &str, files: &mut Vec<String>) -> Result<()> {
     let Ok(entries) = fs::read_dir(local_path(root, relative)?) else {
         return Ok(());
     };
@@ -1870,6 +2541,8 @@ pub(super) fn close_session(root: &Path, key: &str, reason: &str) -> Result<serd
         "closed": id,
         "archived": report.story,
         "kept": report.kept,
+        "moved": moved_paths(&report.moved),
+        "pending": report.pending,
         "reason": reason.trim(),
         "withdrawn_gates": withdrawn,
         "journal_post": post,

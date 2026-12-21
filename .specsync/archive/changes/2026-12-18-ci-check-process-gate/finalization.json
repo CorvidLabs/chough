@@ -1,0 +1,12 @@
+{
+  "schema_version": 2,
+  "change_id": "ci-check-process-gate",
+  "implementation_commit": "ad3d8a7b1749352ed37d213d9f2203d2f14273c3",
+  "implementation_tree": "8f62ef44a79adedda6e9b9d53e27520284de6620",
+  "contract_digest": "10e211b03973d44488352e78536a74ca626e85ac20d138d7a1f09348073dd0b3",
+  "workspace_digest": "e82369426e37ca82958b16cd8ffe9011e7fbb4f36c19d87fc467e8eed56a8d2b",
+  "closing_digest": "114b22cc0c29ea846710a8cd9504381c9606d109001f25d8fe8c226c4df8a96a",
+  "review_digest": "5325885fc5aca9f93989e82a5e69572dbf2f92670b01822f0d213f73f8f78478",
+  "finalization_digest": "e70dc40d79e834f1436eff49b3764827c30d98616c88a97c4b56eed40e473677",
+  "timestamp": 1797603892
+}

@@ -1,0 +1,59 @@
+{
+  "approvals": [
+    {
+      "gate": "definition",
+      "actor": "0xLeif",
+      "timestamp": 1797643547,
+      "digest": "72166aceef03fa2d0b3b369f8fae1d60dd072373e1b4a7a973854acdbf7b3bbe",
+      "note": "Approved by 0xLeif at the Chough gate \"Approve the scope of fix-524-labeler-no-session\": \"ok i approve all\" (pi chat 01a289c2-aa70-74fc-b05b-36f1490eb102, message 'ok i approve all', 2026-12-18 18:23 America/Denver). Relayed and recorded by GLM-5.3-Flash-oQ4e-mtp (glm53-orchestrator, pi) at 2026-12-19T01:25:46Z through chough checkpoint --close-gate; a relayed claim, not authenticated.",
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "fix-524-labeler-no-session",
+        "title": "Fix-524-labeler-no-session",
+        "description": "fix-524-labeler-no-session",
+        "kind": "bug_fix",
+        "affected_specs": [
+          "cli"
+        ],
+        "affected_paths": [
+          ".chough/cases/cli.labeler-no-session.cases.toml",
+          ".github/workflows/chough-labels.yml",
+          "changelog.d/2026-12-19-fix-524-labeler-no-session.md",
+          "integrations/github/chough-label-prs.sh",
+          "integrations/github/chough-labels.yml",
+          "tools/chough-label-prs.sh"
+        ],
+        "no_spec_change": false,
+        "no_spec_change_rationale": null,
+        "acceptance_criteria": [
+          "A pull request that introduces no Chough session makes tools/chough-label-prs.sh print 'labeled PR #N: stage=none (no Chough session in this PR)' and exit 0, and the workflow shows a ::warning:: annotation that the pull request introduced no Chough session while the job stays green. A pull request that introduces sessions is labeled exactly as before, and the existing stage=none reasons (multiple distinct stages, a stage outside the main line, an undeterminable merge-base) print unchanged. The installed workflow and script stay byte-identical to the integrations/github/ template."
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "no",
+          "constraints": "The two script copies and the two workflow copies stay byte-identical (REQ-cli-070, enforced by tests/github_labels.rs). The existing tests assert stdout.contains('stage=none'), so the new message keeps that substring. The annotation is a ::warning:: and must not fail the job: documentation-only pull requests stay green. The label-sync block, the seven label rows and the actions/checkout pin stay unchanged. tasks.md lists human gates as plain text, no unchecked boxes.",
+          "public_contract": "no"
+        }
+      },
+      "approved_delta_digests": {
+        "cli": "91ea6b9d34059e93fdc90f89d956b986449535a6e089245f323ae9a7389bcf5e"
+      },
+      "approved_delta_bases": {},
+      "relayed_by": {
+        "decided_by": "0xLeif",
+        "words": "ok i approve all",
+        "where": "pi chat 01a289c2-aa70-74fc-b05b-36f1490eb102, message 'ok i approve all', 2026-12-18 18:23 America/Denver",
+        "recorded_by": "GLM-5.3-Flash-oQ4e-mtp (glm53-orchestrator, pi)"
+      }
+    },
+    {
+      "gate": "finalization",
+      "actor": "specsync:finalization",
+      "timestamp": 1797725015,
+      "digest": "45972d1adf4749d31d08195045cccc502ba034111df70810457bf77e85221cc8",
+      "note": "Same-PR finalization closing digest"
+    }
+  ],
+  "reopenings": []
+}

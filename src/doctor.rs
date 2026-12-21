@@ -67,6 +67,8 @@ enum Kind {
     EphemeralTmpPath,
     EmptyJournalPost,
     StaleTemp,
+    AuditAttribution,
+    UnreferencedArchiveFile,
 }
 
 impl Kind {
@@ -98,6 +100,8 @@ impl Kind {
             Self::EphemeralTmpPath => "ephemeral_tmp_path",
             Self::EmptyJournalPost => "empty_journal_post",
             Self::StaleTemp => "stale_temp",
+            Self::AuditAttribution => "audit_attribution",
+            Self::UnreferencedArchiveFile => "unreferenced_archive_file",
         }
     }
 }
@@ -1706,6 +1710,70 @@ fn merge_driver_outdated(root: &Path) -> Option<Finding> {
     None
 }
 
+/// REQ-cli-089 (chough #539 C2): every file left unreferenced under `.chough/sessions/`
+/// by a past archive — a path that belongs to no open session and is not carried by its
+/// session's archive — named with the session it belonged to.
+fn unreferenced_archive_findings(root: &Path) -> Result<Vec<Finding>> {
+    let mut found = vec![];
+    let open = sessions::open_ids(root).unwrap_or_default();
+    let mut ids: Vec<String> = vec![];
+    if let Ok(entries) = std::fs::read_dir(local_path(root, sessions::DIR)?) {
+        for entry in entries.flatten() {
+            let Ok(name) = entry.file_name().into_string() else {
+                continue;
+            };
+            if local_path(root, &format!("{}/{}", sessions::DIR, name))
+                .is_ok_and(|path| path.is_dir())
+            {
+                ids.push(name);
+            }
+        }
+    }
+    ids.sort();
+    for id in ids {
+        if open.contains(&id) {
+            continue;
+        }
+        // A past archive: the story or the archive directory must exist for a folder to
+        // have been left behind by one.
+        let story = sessions::archive_file(&id);
+        let carried = format!(".chough/archive/sessions/{id}");
+        let archived = local_path(root, &story).is_ok_and(|path| path.is_file())
+            || local_path(root, &carried).is_ok_and(|path| path.is_dir());
+        if !archived {
+            continue;
+        }
+        let folder = format!("{}/{}", sessions::DIR, id);
+        let mut files = vec![];
+        sessions::collect_files(root, &folder, &mut files)?;
+        for file in files {
+            let Some(relative) = file.strip_prefix(&format!("{folder}/")) else {
+                continue;
+            };
+            let to = format!("{carried}/{relative}");
+            if local_path(root, &to).is_ok_and(|path| path.exists()) {
+                continue;
+            }
+            // The session's own `session.md` is the story's source: the archive wrote
+            // the story from it and keeps it in place only until its commit
+            // (REQ-records-012), so it is not left unreferenced by the archive.
+            if relative == "session.md" && local_path(root, &story).is_ok_and(|path| path.is_file())
+            {
+                continue;
+            }
+            found.push(Finding::new(
+                Kind::UnreferencedArchiveFile,
+                &file,
+                format!(
+                    "left unreferenced by the archive of session {id}: review it, then carry it into {carried} or drop it in a reviewed commit"
+                ),
+                false,
+            ));
+        }
+    }
+    Ok(found)
+}
+
 /// The findings the verify lane's `leaks` step fails on: `leak` and `oversize`.
 fn leak_and_oversize(root: &Path) -> Result<Vec<Finding>> {
     let files = tracked(root)?;
@@ -1728,6 +1796,7 @@ fn findings(root: &Path, args: &DoctorArgs) -> Result<Vec<Finding>> {
         found.extend(timeline_findings(root));
         found.extend(alias_findings(root));
         found.extend(relayed_approval_findings(root));
+        found.extend(audit_attribution_findings(root)?);
         found.extend(placeholder_objective_findings(root));
         found.extend(ephemeral_tmp_path_findings(root));
     }
@@ -1924,6 +1993,52 @@ fn relayed_approval_findings(root: &Path) -> Vec<Finding> {
     }
     finding.detail = Some(detail);
     vec![finding]
+}
+
+/// REQ-cli-086 (#531): advisory finding for audit findings that belong to
+/// another open change on the base: each with its owner, the `not yours` marker
+/// and the wait-or-ask advice, so a reviewer waits for or asks that change's
+/// owner instead of editing it from this session. It never makes doctor exit 1,
+/// and makes no native read when no other change is open.
+fn audit_attribution_findings(root: &Path) -> Result<Vec<Finding>> {
+    let session_change = crate::checkpoint::read_session(root)
+        .ok()
+        .and_then(|session| session.to_value().ok())
+        .and_then(|value| value["native_change"].as_str().map(str::to_string));
+    let Ok(Some(report)) = crate::change::audit_report(root, session_change.as_deref()) else {
+        return Ok(vec![]);
+    };
+    if report.findings.is_empty() {
+        return Ok(vec![]);
+    }
+    let mut finding = Finding::new(
+        Kind::AuditAttribution,
+        ".specsync/changes",
+        "none: wait for or ask the owner of each named change; the finding changes no record, as the other advisory findings do".to_string(),
+        false,
+    );
+    finding.advisory = true;
+    // The lines are bounded so doctor stays compact on a long audit; `count`
+    // stays the exact total and `omitted` says how many the list leaves out.
+    const LINE_LIMIT: usize = 20;
+    let count = report.lines.len();
+    let lines: Vec<_> = report
+        .lines
+        .iter()
+        .take(LINE_LIMIT)
+        .map(|line| json!(line))
+        .collect();
+    let mut detail = json!({
+        "session_change": report.session_change,
+        "others": report.others,
+        "count": count,
+        "lines": lines,
+    });
+    if count > LINE_LIMIT {
+        detail["omitted"] = json!(count - LINE_LIMIT);
+    }
+    finding.detail = Some(detail);
+    Ok(vec![finding])
 }
 
 /// REQ-cli-079: advisory finding for each open session whose objective is still the default
@@ -2442,7 +2557,9 @@ fn apply(root: &Path, finding: &Finding, _args: &DoctorArgs, reason: Option<&str
         | Kind::RelayedApprovals
         | Kind::PlaceholderObjective
         | Kind::EphemeralTmpPath
-        | Kind::EmptyJournalPost => {
+        | Kind::EmptyJournalPost
+        | Kind::AuditAttribution
+        | Kind::UnreferencedArchiveFile => {
             bail!("{} has no fix", finding.kind.name())
         }
         Kind::Leak => {
@@ -2699,7 +2816,10 @@ pub(super) fn run(root: &Path, args: DoctorArgs) -> Result<bool> {
         "report"
     };
     if args.leaks {
-        let found = leak_and_oversize(root)?;
+        let mut found = leak_and_oversize(root)?;
+        // REQ-cli-089 (chough #539 C2): the archive-integrity check rides `--leaks`,
+        // beside the secret and oversize scans the verify lane already fails on.
+        found.extend(unreferenced_archive_findings(root)?);
         print_json(&json!({
             "schema_version": 1,
             "mode": "leaks",

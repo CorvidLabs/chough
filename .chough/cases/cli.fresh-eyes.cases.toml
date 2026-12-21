@@ -96,12 +96,12 @@ test = "a_new_project_path_and_the_delta_format_are_documented"
 
 [[case]]
 id = "TC-cli-gate-record-reports-the-approval-it-ran"
-title = "gate record on a gate that drives approval reports the native step each close ran, and the approval note names chough gate record"
+title = "gate record on a gate that drives approval reports the passthrough each close ran, and the approval note names chough gate record"
 status = "active"
 track = "functional"
 method = "automated"
 criteria = ["FLOW-19", "FLOW-20"]
-requirements = ["REQ-cli-061"]
+requirements = ["REQ-cli-061", "REQ-cli-090"]
 paths = ["src/humans.rs", "src/gates.rs", "tests/humans.rs"]
 environments = ["local-macos-arm64", "ci-linux"]
 artifacts = ["test-log"]
@@ -241,44 +241,6 @@ test_target = "humans"
 test = "a_close_that_runs_no_native_step_says_why"
 
 # The second fresh-eyes round on 0.6.0 (2026-11-12), Leif's yes at 19:43Z.
-
-[[case]]
-id = "TC-cli-migrate-preview-with-nothing-to-migrate"
-title = "On a tree with no 0.5.x record, chough migrate says there is nothing to migrate, gives no plan digest and writes nothing, and the apply still reports nothing to do"
-status = "retired"
-notes = "Retired: it links REQ-records-009, which the cli companion does not hold; TC-records-migrate-preview-with-nothing-to-migrate replaces it."
-track = "functional"
-method = "automated"
-criteria = ["DRIVE-27", "LIFE-20"]
-requirements = ["REQ-records-009"]
-paths = ["src/migrate.rs", "tests/migrate.rs"]
-environments = ["local-macos-arm64", "ci-linux"]
-artifacts = ["test-log"]
-expected = ["tests/migrate.rs::a_preview_with_no_0_5_x_record_says_nothing_to_migrate_and_gives_no_digest passes"]
-
-[case.bind]
-adapter = "cargo-test"
-test_target = "migrate"
-test = "a_preview_with_no_0_5_x_record_says_nothing_to_migrate_and_gives_no_digest"
-
-[[case]]
-id = "TC-cli-migration-receipt-has-one-follow-up-heading"
-title = "A migration receipt with two follow-ups has one Follow-up heading holding both"
-status = "retired"
-notes = "Retired: it links REQ-records-009, which the cli companion does not hold; TC-records-migration-receipt-has-one-follow-up-heading replaces it."
-track = "functional"
-method = "automated"
-criteria = ["DRIVE-27", "LIFE-20"]
-requirements = ["REQ-records-009"]
-paths = ["src/migrate.rs", "tests/migrate.rs"]
-environments = ["local-macos-arm64", "ci-linux"]
-artifacts = ["test-log"]
-expected = ["tests/migrate.rs::a_receipt_has_one_follow_up_heading_for_every_follow_up passes"]
-
-[case.bind]
-adapter = "cargo-test"
-test_target = "migrate"
-test = "a_receipt_has_one_follow_up_heading_for_every_follow_up"
 
 [[case]]
 id = "TC-cli-executed-case-run-provenance"
