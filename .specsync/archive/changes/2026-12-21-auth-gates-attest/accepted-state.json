@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
-  "workflow_version": 2,
+  "workflow_version": 3,
   "workflow_origin_version": 2,
   "id": "auth-gates-attest",
   "slug": "auth-gates-attest",
   "title": "Auth-gates-attest",
   "description": "auth-gates-attest",
   "kind": "feature",
-  "state": "verifying",
+  "state": "accepted",
   "canonical_applied": true,
   "base_commit": "d7d2e5d6ff2c0d478f37af44da8b793696ef3e52",
   "created_at": 1797872058,
-  "updated_at": 1797874254,
+  "updated_at": 1797874534,
   "affected_specs": [
     "records",
     "cli"

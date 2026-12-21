@@ -1,0 +1,22 @@
+{
+  "schema_version": 2,
+  "change_id": "auth-gates-attest",
+  "reviewer": "0xLeif",
+  "provenance": {
+    "schema_version": 1,
+    "provider": "github_actions_check",
+    "required_check": "SpecSync scoped review"
+  },
+  "verdict": "pass",
+  "implementation_commit": "71d576e960d080e7ffcce1acd1cd5ec94822fa41",
+  "contract_digest": "aeca138f479d5a25d7f69458f427d18b23f7335b4e413f9e2857a0b36973bb86",
+  "execution_digest": "4b6e16b30db3034722cd1e698d24f5fed125a7e5390f2da803301d8a38f25035",
+  "workspace_digest": "b27e2cbea113f10f96a84b66a283a8364cd7d2fbd5acdc618ca3aa21647d6d09",
+  "timestamp": 1797874512,
+  "relayed_by": {
+    "decided_by": "0xLeif",
+    "words": "I approve keep going and make sure you test, dogfood, and are 95% confident",
+    "where": "Antigravity CLI session 2026-12-21",
+    "recorded_by": "antigravity-lead"
+  }
+}
