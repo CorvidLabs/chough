@@ -11,7 +11,7 @@
   "canonical_applied": true,
   "base_commit": "eb52849fc22fdad22ec267337d31672e86d4deb3",
   "created_at": 1797826280,
-  "updated_at": 1797826342,
+  "updated_at": 1797826345,
   "affected_specs": [
     "records"
   ],
