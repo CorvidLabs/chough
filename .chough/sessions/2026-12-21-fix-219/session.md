@@ -20,6 +20,7 @@ observations:
   - 2026-12-21-tc-cli-coordination-guide
   - 2026-12-21-tc-cli-coordination-guide-58d921
   - 2026-12-21-tc-cli-coordination-guide-eddb72
+  - 2026-12-21-tc-cli-coordination-guide-f56f30
 bugs: []
 blockers: []
 waiting_on_human:
@@ -47,6 +48,7 @@ Ship integrations/coordination.md, the multi-agent coordination guide of LIFE-24
 - [Ran cargo test --locked --test integrations -- --exact the_coordination_guide_covers_the_coordinator_worktrees_review_and_merge_and_is_linked for TC-cli-coordination-guide: failed (exit 101, tests run 1).](evidence/2026-12-21-tc-cli-coordination-guide.md)
 - [Ran cargo test --locked --test integrations -- --exact the_coordination_guide_covers_the_coordinator_worktrees_review_and_merge_and_is_linked for TC-cli-coordination-guide: passed (exit 0, tests run 1).](evidence/2026-12-21-tc-cli-coordination-guide-58d921.md)
 - [Ran cargo test --locked --test integrations -- --exact the_coordination_guide_covers_the_coordinator_worktrees_review_and_merge_and_is_linked for TC-cli-coordination-guide: passed (exit 0, tests run 1).](evidence/2026-12-21-tc-cli-coordination-guide-eddb72.md)
+- [Ran cargo test --locked --test integrations -- --exact the_coordination_guide_covers_the_coordinator_worktrees_review_and_merge_and_is_linked for TC-cli-coordination-guide: passed (exit 0, tests run 1).](evidence/2026-12-21-tc-cli-coordination-guide-f56f30.md)
 
 ## Open threads
 
