@@ -183,7 +183,7 @@ fn steps() -> Vec<(Vec<&'static str>, Vec<&'static str>)> {
                 "--actor",
                 "SYNTHETIC-actor",
                 "--note",
-                "relayed=pi chat; decided-by=SYNTHETIC-human; words=Yes, approved.; where=pi chat SYNTHETIC-session, message 2; recorded-by=probe t9",
+                "relayed=yes; decided-by=SYNTHETIC-human; words=Yes, approved.; where=pi chat SYNTHETIC-session, message 2; recorded-by=probe t9",
             ],
         ),
     ]
@@ -2644,7 +2644,7 @@ fn approve_runs_specsync_with_the_relay_in_the_note() {
             "--actor",
             "SYNTHETIC-actor",
             "--note",
-            "relayed=pi chat; decided-by=SYNTHETIC-human; words=Yes, approved.; where=pi chat SYNTHETIC-session, message 2; recorded-by=probe t9; note=quest q-14-1"
+            "relayed=yes; decided-by=SYNTHETIC-human; words=Yes, approved.; where=pi chat SYNTHETIC-session, message 2; recorded-by=probe t9; note=quest q-14-1"
         ]
     );
     assert_eq!(
@@ -2685,11 +2685,71 @@ fn approve_defaults_the_recorder_to_the_chough_version() {
     assert_eq!(
         note,
         &format!(
-            "relayed=pi chat; decided-by=SYNTHETIC-human; words=Yes.; where=pi chat SYNTHETIC-session, message 2; recorded-by=chough {}",
+            "relayed=yes; decided-by=SYNTHETIC-human; words=Yes.; where=pi chat SYNTHETIC-session, message 2; recorded-by=chough {}",
             env!("CARGO_PKG_VERSION")
         )
     );
     assert!(!note.contains("note="), "no --note given: {note}");
+}
+
+/// REQ-cli-071 (#575): `--via <channel>` sets `relayed=<channel>`, and a blank `--via`
+/// refuses as `refused:incomplete-relay` before SpecSync runs.
+#[test]
+fn approve_records_custom_via_channel_and_refuses_blank_via() {
+    let fixture = fixture();
+    configured_human(&fixture);
+    let output = run_env(
+        &fixture,
+        &[
+            "change",
+            "approve",
+            "free-shipping",
+            "--actor",
+            "SYNTHETIC-human",
+            "--words",
+            "Yes.",
+            "--where",
+            "claude code session 42, message 3",
+            "--via",
+            "claude code",
+        ],
+        &[],
+    );
+    assert!(
+        output.status.success(),
+        "{}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    let argv = argv(&fixture);
+    let note = argv.last().unwrap();
+    assert!(
+        note.starts_with("relayed=claude code; decided-by=SYNTHETIC-human;"),
+        "expected custom --via channel, got: {note}"
+    );
+
+    let blank = run_env(
+        &fixture,
+        &[
+            "change",
+            "approve",
+            "free-shipping",
+            "--actor",
+            "SYNTHETIC-human",
+            "--words",
+            "Yes.",
+            "--where",
+            "claude code session 42, message 3",
+            "--via",
+            "   ",
+        ],
+        &[],
+    );
+    assert!(!blank.status.success());
+    let stderr = String::from_utf8_lossy(&blank.stderr);
+    assert!(
+        stderr.contains("refused:incomplete-relay") && stderr.contains("--via"),
+        "expected blank --via refusal, got: {stderr}"
+    );
 }
 
 /// REQ-cli-071: an approval without the approver, their words or the citation is

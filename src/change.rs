@@ -131,6 +131,9 @@ pub(super) struct ApproveArgs {
     /// The agent recording the decision; `chough <version>` when omitted.
     #[arg(long)]
     recorded_by: Option<String>,
+    /// Channel that relayed the decision (e.g. `claude code`, `pi chat`); `yes` when omitted (#575).
+    #[arg(long)]
+    via: Option<String>,
     /// An extra note appended to the relay note.
     #[arg(long)]
     note: Option<String>,
@@ -1812,6 +1815,7 @@ fn approve(root: &Path, args: ApproveArgs) -> Result<i32> {
         words,
         place,
         recorded_by,
+        via,
         note,
     } = args;
     // REQ-cli-057 (G1, #367): an argument SpecSync would echo back is checked
@@ -1837,6 +1841,9 @@ fn approve(root: &Path, args: ApproveArgs) -> Result<i32> {
     {
         missing.push("--recorded-by");
     }
+    if via.as_deref().is_some_and(|value| value.trim().is_empty()) {
+        missing.push("--via");
+    }
     if !missing.is_empty() {
         bail!(
             "refused:incomplete-relay: the relay for {id_shown} needs who decided, their words, where they said them and the recording agent; {} {} missing or blank, so nothing ran.\nRun `chough change approve {id_shown} --actor \"<name>\" --words \"<their words>\" --where \"<citation>\" [--recorded-by \"<agent>\"].",
@@ -1854,7 +1861,15 @@ fn approve(root: &Path, args: ApproveArgs) -> Result<i32> {
     let place = place.unwrap_or_default();
     let spoken_actor = actor.clone();
     let mut redacted = guard_text("actor", &mut actor)?;
-    let mut note = relay_note(&actor, &words, &place, &recorded_by, note.as_deref());
+    let relayed = via.as_deref().unwrap_or("yes");
+    let mut note = relay_note(
+        relayed,
+        &actor,
+        &words,
+        &place,
+        &recorded_by,
+        note.as_deref(),
+    );
     redacted += guard_text("note", &mut note)?;
     say_redacted(redacted);
     // #475: one identity rule for both. A relay names a configured human as every gate
@@ -1909,6 +1924,7 @@ fn say_lag(root: &Path, change: &str) {
 /// note, in order, so SpecSync's approval record keeps who decided, their words,
 /// the citation and the recording agent together.
 fn relay_note(
+    via: &str,
     actor: &str,
     words: &str,
     place: &str,
@@ -1916,7 +1932,7 @@ fn relay_note(
     note: Option<&str>,
 ) -> String {
     let mut fields = vec![
-        "relayed=pi chat".to_string(),
+        format!("relayed={via}"),
         format!("decided-by={actor}"),
         format!("words={words}"),
         format!("where={place}"),
