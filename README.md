@@ -262,8 +262,24 @@ without SpecSync configured, or with SDD disabled, is not gated.
 | `journal add` | Write one short dated post in `knowledge/journal/` that links the records; the move into done and `session close` write one too |
 | `timing` | Read-only report of how long stages, tests, bug fixes and human gates took, as elapsed wall-clock time with history ranges that are estimates, not targets |
 
-This table documents 0.6.2. Every command writes records in the format 0.6.0
+This table documents 0.8.0. Every command writes records in the format 0.6.0
 introduced, which a Chough 0.5.x binary cannot read.
+
+## Cryptographic approvals and commit attestation (`chough attest`)
+
+When an orchestrator hands work to sub-agents, relayed text alone cannot prove what a
+human approved. `chough attest` adds an offline Ed25519 capability chain using canonical
+58-character Algorand addresses (`REQ-cli-091`, `REQ-records-018`): a human signs a root
+approval (`corvid-cap/v1`), orchestrators delegate narrowed scopes to workers without
+holding the human's private key, sub-agents verify the chain offline in milliseconds,
+and commits carry tamper-checked `refs/notes/attest` signatures plus deterministic
+81-byte Algorand MainNet anchor notes (`corvid-attest/v1`).
+
+![Delegated human approvals and commit attestation](docs/diagrams/attest.svg)
+
+See [Architecture](docs/architecture.md#authenticated-approvals-and-commit-attestations-chough-attest)
+and the [CLI reference](docs/cli.md#authenticated-approvals-and-commit-attestations) for the full command set and key
+format.
 
 ## Record identities and compatibility
 

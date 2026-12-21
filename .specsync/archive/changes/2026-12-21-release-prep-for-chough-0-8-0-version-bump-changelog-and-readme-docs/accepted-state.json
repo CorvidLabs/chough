@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "workflow_version": 3,
+  "workflow_origin_version": 2,
+  "id": "release-prep-for-chough-0-8-0-version-bump-changelog-and-readme-docs",
+  "slug": "release-prep-for-chough-0-8-0-version-bump-changelog-and-readme-docs",
+  "title": "Release prep for chough 0.8.0 version bump changelog and README docs",
+  "description": "Release prep for chough 0.8.0 version bump changelog and README docs",
+  "kind": "operations",
+  "state": "accepted",
+  "canonical_applied": true,
+  "base_commit": "e1737c9428fccc54961b94cd10cbfbb7aea6538e",
+  "created_at": 1797879823,
+  "updated_at": 1797880006,
+  "affected_specs": [],
+  "affected_paths": [
+    "Cargo.toml",
+    "Cargo.lock",
+    "CHANGELOG.md",
+    "README.md",
+    "docs/architecture.md",
+    "docs/ci.md",
+    "docs/verification.md",
+    "knowledge/index.md",
+    "knowledge/journal/feed.xml"
+  ],
+  "no_spec_change": true,
+  "no_spec_change_rationale": "Version bump to 0.8.0, changelog assembly, knowledge index rebuild, and README/docs attest diagram polish; no contract behavior changes.",
+  "acceptance_criteria": [
+    "Cargo.toml and Cargo.lock are at 0.8.0, CHANGELOG.md has 0.8.0, README.md documents chough attest with its Mermaid SVG, and tests/docs + tests/package + release-check pass"
+  ],
+  "selected_artifacts": [
+    "context",
+    "plan",
+    "testing",
+    "design",
+    "tasks"
+  ],
+  "dependencies": [],
+  "answers": {
+    "architecture_risk": "no",
+    "public_contract": "no"
+  }
+}

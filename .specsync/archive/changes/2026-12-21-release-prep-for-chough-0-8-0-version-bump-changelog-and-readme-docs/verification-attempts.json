@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "attempts": [
+    {
+      "timestamp": 1797879895,
+      "commit": "6a53eeed4f8b994c181b01e0bd160cccded31be1",
+      "contract_digest": "d5c429b59b88e70cda2b0df6673c2729a2e4154f04d70320851cd2123d97c6a9",
+      "execution_digest": "b34c365a31a6cd6702b380a26770db9d568a194ca16dd36e379c889413550e93",
+      "workspace_digest": "a0a744b79c1de1175284adeb09be8c8da5a161a99d42fd11882f807804d8c417",
+      "passed": true,
+      "commands": [
+        {
+          "command": "specsync check (no spec in scope)",
+          "success": true,
+          "exit_code": 0
+        }
+      ],
+      "requirement_ids": []
+    },
+    {
+      "timestamp": 1797879903,
+      "commit": "007d07526e494af30d357ade7903eb903dd86816",
+      "contract_digest": "d5c429b59b88e70cda2b0df6673c2729a2e4154f04d70320851cd2123d97c6a9",
+      "execution_digest": "b34c365a31a6cd6702b380a26770db9d568a194ca16dd36e379c889413550e93",
+      "workspace_digest": "a0a744b79c1de1175284adeb09be8c8da5a161a99d42fd11882f807804d8c417",
+      "passed": true,
+      "commands": [
+        {
+          "command": "specsync check (no spec in scope)",
+          "success": true,
+          "exit_code": 0
+        }
+      ],
+      "requirement_ids": []
+    },
+    {
+      "timestamp": 1797879903,
+      "commit": "d891a24fb38bc36f1eb6b568c3858aaaeb2dc8bd",
+      "contract_digest": "d5c429b59b88e70cda2b0df6673c2729a2e4154f04d70320851cd2123d97c6a9",
+      "execution_digest": "b34c365a31a6cd6702b380a26770db9d568a194ca16dd36e379c889413550e93",
+      "workspace_digest": "a0a744b79c1de1175284adeb09be8c8da5a161a99d42fd11882f807804d8c417",
+      "acceptance_input_digest": "0a2b049379cfac52b34039606f7d5fc4260e834f994e98610f592c7821b8f38f",
+      "acceptance_manifest": {
+        "schema_version": 1,
+        "entries": [
+          {
+            "path": "CHANGELOG.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "2da2d42e24bd7761d573509617c80cd66a6f9e52e9d91a34348daef61a4dfcaa",
+            "entry_digest": "ecc2cd7bdbfc3d4ef48649d28f7d03316ddd8f19118bd5a677491fe531eac275",
+            "owners": [
+              "@exact:delivery"
+            ]
+          },
+          {
+            "path": "Cargo.lock",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "87619e3566e18fff3bf790b78bb2a2833bb88ca3149d199c6188837a2e548512",
+            "entry_digest": "16afc24f952e77cee822044ce43d381d9de047f2ecbbae7ee067838ade266cae",
+            "owners": [
+              "@exact:delivery"
+            ]
+          },
+          {
+            "path": "Cargo.toml",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "8442247d875e0236840c26208351ceadc7b2be5bc24311a3e527da3942c50cd2",
+            "entry_digest": "70afa276a34af9dcc01ecd7610f306c4eed0d50c60f4dd57f269b6fa55200500",
+            "owners": [
+              "@exact:delivery"
+            ]
+          },
+          {
+            "path": "README.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "9512a3ef98f3a3fbee84ba1d6e6b310174de1afdc363d370933d00cec4e16c1b",
+            "entry_digest": "9ff4375bcaf622d460a7835da8524f0872bb2c6ca1dd61b21a6bdc23876d0208",
+            "owners": [
+              "@exact:delivery"
+            ]
+          },
+          {
+            "path": "docs/architecture.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "e139fb60e129006eea2765c824cf3cd078f02f45a9238138ef56c5c0476985ba",
+            "entry_digest": "01a5409c4d5ae0451a488d3b1aa6ef298a095172972a5c73f37684043eb603ca",
+            "owners": [
+              "@exact:delivery"
+            ]
+          },
+          {
+            "path": "docs/ci.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "c3a70e8d5344b98ad5726ab5ae0e0ccf2e719d7588cc9674d7e7f19d72962b9a",
+            "entry_digest": "e451c91380ca6a16f87d8010e59648acf723da2534a7e30cf46b531062524b79",
+            "owners": [
+              "@exact:delivery"
+            ]
+          },
+          {
+            "path": "docs/verification.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "7dd4d1078f56ccb0c24b33b8d582f1f31ff084141e46127d6016ac757c5a1c1e",
+            "entry_digest": "60faf0d555bf30f0652372a9df4e6b223de24d4cd810d454840eb5ff9d09c1eb",
+            "owners": [
+              "@exact:delivery"
+            ]
+          },
+          {
+            "path": "knowledge/index.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "cb8a50f7d1f77a00845fb9061fa08a616c6e6f7ff52aa4870cde5ce8b4c5eab0",
+            "entry_digest": "f8b6d8b4c49c600dfbbc5a3dfb0f0d74b6ebdc99b28d524f7d91265e8898de16",
+            "owners": [
+              "@exact:delivery"
+            ]
+          },
+          {
+            "path": "knowledge/journal/feed.xml",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "f4b215a35bd5ac4397e0c75f031d272c48fc88b497b1eb78fcafeac6a6fa38f9",
+            "entry_digest": "334805faef90abc11663d430347de313240bfb470cb47c14591a31261cd3104a",
+            "owners": [
+              "@exact:delivery"
+            ]
+          }
+        ]
+      },
+      "passed": true,
+      "commands": [
+        {
+          "command": "specsync check (no spec in scope)",
+          "success": true,
+          "exit_code": 0
+        }
+      ],
+      "requirement_ids": []
+    }
+  ]
+}

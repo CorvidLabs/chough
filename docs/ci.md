@@ -75,8 +75,8 @@ check, the version and protocol checks, authenticates every archive sorted by ID
 and walks the trusted base followed by `git rev-list --reverse base..HEAD` (#105).
 It refuses any change in them that was omitted instead of archived, and prints
 `walked R of T PR revision(s); A of B archive(s) authenticated` as its coverage.
-With SpecSync 6.4.4's check speedup (v6.4.3+), one job completes well within budget.
-across runners and not skipped (DRIVE-10). Locally the default `--shard 1/1` does all
+With SpecSync 6.4.4's check speedup (v6.4.3+), one job completes well within budget
+without skipping any check (DRIVE-10). Locally the default `--shard 1/1` does all
 of it in one run, with unchanged output.
 
 `authenticated-history` is a native structural provenance result. It does not

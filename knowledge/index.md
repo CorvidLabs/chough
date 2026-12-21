@@ -24,16 +24,16 @@ changes. Changes archived before the journal began are in [.specsync/archive/cha
 
 Newest posts:
 
+- [release prep 0 8 0](journal/2026-12-21-release-prep-0-8-0.md) (2026-12-21, shipped)
+- [ci specsync 6 4 4 test pins](journal/2026-12-21-ci-specsync-6-4-4-test-pins.md) (2026-12-21, shipped)
+- [Pin SpecSync 6.4.4 across CI/docs/pins and collapse SpecSync Archive…](journal/2026-12-21-pin-specsync-6-4-4-across-ci-docs-pins-and-collapse-specsync.md) (2026-12-21, shipped)
+- [Build Ed25519 Algorand-native authenticated approvals](journal/2026-12-21-build-ed25519-algorand-native-authenticated-approvals.md) (2026-12-21, shipped)
 - [chough 0.7.0 published: tag v0.7.0 at 1b5a509f, crates.io, GitHub release, isolated install verified (Leif 'Approve 0.7.0' 21:39:37 MT via t1x6)](journal/2026-12-21-chough-0-7-0-published-tag-v0-7-0-at-1b5a509f-crates-io-github.md) (2026-12-21, shipped)
 - [chough 0.7.0 release prep: version bump, changelog assembly, index rebuild (Leif 'Approve 0.7.0' 21:39:37 MT via t1x6)](journal/2026-12-21-chough-0-7-0-release-prep-version-bump-changelog-assembly.md) (2026-12-21, shipped)
 - [Fix chough #544: when a relayed approval's gate close drives the…](journal/2026-12-20-fix-chough-544-when-a-relayed-approval-s-gate-close-drives-the.md) (2026-12-20, shipped)
 - [Fix #524: labeler must distinguish a PR with no Chough session from…](journal/2026-12-20-fix-524-labeler-must-distinguish-a-pr-with-no-chough-session.md) (2026-12-20, shipped)
 - [Fix chough #529 (Jackdaw process audit wave 1)](journal/2026-12-20-fix-chough-529-jackdaw-process-audit-wave-1.md) (2026-12-20, shipped)
 - [fix-544 ready-blocker waiver: B1 delta-consequence pins + B2 materialization fragments (Leif, relayed)](journal/2026-12-20-fix-544-ready-blocker-waiver-b1-delta-consequence-pins-b2.md) (2026-12-20, learned)
-- [Fix chough #528's Linux-only CI test failure on…](journal/2026-12-20-fix-chough-528-s-linux-only-ci-test-failure-on.md) (2026-12-20, shipped)
-- [Fix 543: requirement-ID registry across open changes + idempotent…](journal/2026-12-20-fix-543-requirement-id-registry-across-open-changes-idempotent.md) (2026-12-20, shipped)
-- [Leif accepts the fix-543 history-fragment finding (waiver)](journal/2026-12-20-leif-accepts-the-fix-543-history-fragment-finding-waiver.md) (2026-12-20, learned)
-- [Fix chough #532 (Jackdaw process audit wave 1)](journal/2026-12-19-fix-chough-532-jackdaw-process-audit-wave-1.md) (2026-12-19, shipped)
 
 ## Where things live
 
@@ -91,9 +91,9 @@ Lessons that span projects:
 
 Lesson bundles of the newest 3 archived changes:
 
-- [coverage-for-the-0-7-0-release-prep-version-surfaces](../.specsync/archive/changes/2026-12-21-coverage-for-the-0-7-0-release-prep-version-surfaces/lesson-bundle.md), Coverage for the 0.7.0 release-prep version surfaces
-- [coverage-for-the-fifteenth-delta-consequence-pin-in-tests-records-rs](../.specsync/archive/changes/2026-12-21-coverage-for-the-fifteenth-delta-consequence-pin-in-tests-records-rs/lesson-bundle.md), Coverage for the fifteenth delta-consequence pin in tests-records-rs
-- [fix-539-archive-keeps-session-evidence-and-archives-itself-atomically](../.specsync/archive/changes/2026-12-21-fix-539-archive-keeps-session-evidence-and-archives-itself-atomically/lesson-bundle.md), Fix-539: archive keeps session evidence and archives itself atomically
+- [release-prep-for-chough-0-8-0-version-bump-changelog-and-readme-docs](../.specsync/archive/changes/2026-12-21-release-prep-for-chough-0-8-0-version-bump-changelog-and-readme-docs/lesson-bundle.md), Release prep for chough 0.8.0 version bump changelog and README docs
+- [update-specsync-6-4-4-install-hint-assertions-in-tests](../.specsync/archive/changes/2026-12-21-update-specsync-6-4-4-install-hint-assertions-in-tests/lesson-bundle.md), Update specsync 6.4.4 install hint assertions in tests
+- [ci-specsync-6-4-4-single-shard](../.specsync/archive/changes/2026-12-21-ci-specsync-6-4-4-single-shard/lesson-bundle.md), Ci-specsync-6-4-4-single-shard
 
 ## Snapshots and briefs
 
