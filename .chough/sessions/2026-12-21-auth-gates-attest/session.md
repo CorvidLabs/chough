@@ -5,7 +5,7 @@ aliases: [auth-gates-attest]
 objective: Build Ed25519 Algorand-native authenticated approvals, delegated capability chains, and tamper-checked commit attestations into chough
 intent_scope: ""
 modules: []
-stage: test
+stage: accept
 stage_status: active
 iteration: 1
 callers: []
@@ -19,7 +19,11 @@ files: []
 observations: []
 bugs: []
 blockers: []
-waiting_on_human: []
+waiting_on_human:
+  - gate: Review auth-gates-attest implementation (REQ-cli-082, REQ-records-017)
+    holds: accept
+    drives: review
+    opened: 2026-12-21T17:30:44Z
 run_consents: []
 next: Read scoped intent and native status, then choose the next action within the authorized scope.
 ---
@@ -67,4 +71,15 @@ Build Ed25519 Algorand-native authenticated approvals, delegated capability chai
   - native_change: auth-gates-attest
   - gate: native:approved
   - revision: d7d2e5d6ff2c0d478f37af44da8b793696ef3e52
+  - by: unknown agent (hc t2fs)
+- 2026-12-21T17:30:44Z · advance · test → accept · native:verifying ^t-2d6f31
+  - native_change: auth-gates-attest
+  - gate: native:verifying
+  - revision: caeee064dc73c31d793430a729cc4b61bdd80c25
+  - by: unknown agent (hc t2fs)
+- 2026-12-21T17:30:44Z · gate-opened · accept → accept · Review auth-gates-attest implementation (REQ-cli-082, REQ-records-017) ^t-229b6f
+  - native_change: auth-gates-attest
+  - revision: caeee064dc73c31d793430a729cc4b61bdd80c25
+  - holds: accept
+  - drives: review
   - by: unknown agent (hc t2fs)
