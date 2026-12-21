@@ -75,9 +75,9 @@ Keep Algorand's 58-char address as the human-friendly classical anchor, and intr
 ### 4.2 `identity.toml` Extension (`[[human]]`)
 ```toml
 [[human]]
-name = "0xLeif"
-aliases = ["Leif"]
-specsync_actor = "0xLeif"
+name = "<display name>"
+aliases = ["<alias>"]
+specsync_actor = "<specsync actor>"
 pubkey = "ALGO58CHARADDRESS..."                    # v1 classical Algorand Ed25519
 pq_alg = "ml-dsa-65"                               # optional: ml-dsa-65 | falcon-512
 pq_pubkey = "base64:..."                           # optional: PQ public key
