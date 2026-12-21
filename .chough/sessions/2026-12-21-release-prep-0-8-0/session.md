@@ -5,7 +5,7 @@ aliases: [release-prep-0-8-0]
 objective: Describe the current objective before beginning work.
 intent_scope: ""
 modules: []
-stage: accept
+stage: done
 stage_status: active
 iteration: 1
 callers: []
@@ -19,13 +19,9 @@ files: []
 observations: []
 bugs: []
 blockers: []
-waiting_on_human:
-  - gate: Review release-prep-for-chough-0-8-0-version-bump-changelog-and-readme-docs
-    holds: accept
-    drives: review
-    opened: 2026-12-21T19:04:52Z
+waiting_on_human: []
 run_consents: []
-next: Read scoped intent and native status, then choose the next action within the authorized scope.
+next: Continue done
 ---
 # Describe the current objective before beginning work.
 
@@ -36,6 +32,8 @@ Describe the current objective before beginning work.
 ## Where it stands
 
 ## Decisions and why
+
+- 0xLeif decided "Review release-prep-for-chough-0-8-0-version-bump-changelog-and-readme-docs": "ok continue and get the README updated too and get all this merged and then let's do a release" (Antigravity CLI session 2026-12-21); recorded by antigravity-lead; a relayed claim, not authenticated; ran specsync change review release-prep-for-chough-0-8-0-version-bump-changelog-and-readme-docs as 0xLeif with verdict pass
 
 ## What was verified
 
@@ -72,4 +70,22 @@ Describe the current objective before beginning work.
   - revision: e1737c9428fccc54961b94cd10cbfbb7aea6538e
   - holds: accept
   - drives: review
+  - by: unknown agent (hc t2fs)
+- 2026-12-21T19:08:56Z · gate-closed · accept → accept · Review release-prep-for-chough-0-8-0-version-bump-changelog-and-readme-docs ^t-0d827a
+  - native_change: release-prep-for-chough-0-8-0-version-bump-changelog-and-readme-docs
+  - revision: 41dfbef4b438a5d5583f36fd507420c81e467d70
+  - relayed_by:
+    - decided_by: 0xLeif
+    - words: ok continue and get the README updated too and get all this merged and then let's do a release
+    - where: Antigravity CLI session 2026-12-21
+    - recorded_by: antigravity-lead
+    - summary_digest: 6f89cb6f3894e5b9e8375f9a86e03c75cd3ff7cc759b5377196d1287ff729d2d
+    - list: 70338686a336
+    - native: specsync change review release-prep-for-chough-0-8-0-version-bump-changelog-and-readme-docs
+    - actor: 0xLeif
+  - by: unknown agent (hc t2fs)
+- 2026-12-21T19:08:58Z · advance · accept → done · native:archived ^t-f32177
+  - native_change: release-prep-for-chough-0-8-0-version-bump-changelog-and-readme-docs
+  - gate: native:archived
+  - revision: 41dfbef4b438a5d5583f36fd507420c81e467d70
   - by: unknown agent (hc t2fs)
