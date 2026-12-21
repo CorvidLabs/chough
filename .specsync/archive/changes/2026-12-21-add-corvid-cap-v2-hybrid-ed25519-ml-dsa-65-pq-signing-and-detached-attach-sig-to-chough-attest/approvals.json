@@ -44,6 +44,13 @@
         "cli": "ac6512f722e7f56bd4bcb181c0f4785af8afe82a0b2457e16a88400cd7381f22"
       },
       "approved_delta_bases": {}
+    },
+    {
+      "gate": "finalization",
+      "actor": "specsync:finalization",
+      "timestamp": 1797890629,
+      "digest": "f6549b8f49a5a5609c354971219b530c56c03f5d400aa9235a5f81a4d0bab0df",
+      "note": "Same-PR finalization closing digest"
     }
   ],
   "reopenings": []
