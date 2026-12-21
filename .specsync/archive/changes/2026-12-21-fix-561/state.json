@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
-  "workflow_version": 2,
+  "workflow_version": 3,
   "workflow_origin_version": 2,
   "id": "fix-561",
   "slug": "fix-561",
   "title": "Fix 561",
   "description": "fix 561",
   "kind": "documentation",
-  "state": "verifying",
+  "state": "archived",
   "canonical_applied": true,
   "base_commit": "742250018d1737e02c7f746aed4e95dc56e93b69",
   "created_at": 1797885741,
-  "updated_at": 1797887004,
+  "updated_at": 1797887648,
   "affected_specs": [
     "cli"
   ],
