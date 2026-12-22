@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "workflow_version": 3,
+  "workflow_origin_version": 2,
+  "id": "release-prep-for-chough-0-9-1",
+  "slug": "release-prep-for-chough-0-9-1",
+  "title": "Release prep for chough 0.9.1",
+  "description": "Release prep for chough 0.9.1",
+  "kind": "operations",
+  "state": "approved",
+  "base_commit": "59191b5bc02657d3a322fe2e113485d27ef7a201",
+  "created_at": 1797976124,
+  "updated_at": 1797976155,
+  "affected_specs": [
+    "cli"
+  ],
+  "affected_paths": [
+    "Cargo.toml",
+    "Cargo.lock",
+    "CHANGELOG.md",
+    "README.md",
+    "changelog.d",
+    "knowledge"
+  ],
+  "no_spec_change": true,
+  "no_spec_change_rationale": "Release version bump and changelog assembly for chough 0.9.1; no contract change",
+  "acceptance_criteria": [
+    "Cargo.toml, Cargo.lock, README.md and CHANGELOG.md read 0.9.1, every changelog fragment is assembled, and the changelog, package and docs tests pass"
+  ],
+  "selected_artifacts": [
+    "context",
+    "plan",
+    "testing",
+    "design",
+    "tasks"
+  ],
+  "dependencies": [],
+  "answers": {
+    "architecture_risk": "no",
+    "constraints": "docs/releasing.md: tagging, publishing and the GitHub release are separate human decisions",
+    "public_contract": "no"
+  }
+}

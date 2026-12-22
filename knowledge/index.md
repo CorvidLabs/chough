@@ -24,16 +24,16 @@ changes. Changes archived before the journal began are in [.specsync/archive/cha
 
 Newest posts:
 
+- [Read file names Git would quote as they are on disk](journal/2026-12-22-read-file-names-git-would-quote-as-they-are-on-disk.md) (2026-12-22, shipped)
+- [CI refuses a pull request that still carries an unfinished Chough…](journal/2026-12-22-ci-refuses-a-pull-request-that-still-carries-an-unfinished.md) (2026-12-22, shipped)
+- [Cut chough 0.7.0](journal/2026-12-22-cut-chough-0-7-0.md) (2026-12-22, closed)
+- [Fix chough #539: archiving a session must not silently drop…](journal/2026-12-22-fix-chough-539-archiving-a-session-must-not-silently-drop.md) (2026-12-22, shipped)
+- [Pin SpecSync 6.6.0 across CI](journal/2026-12-22-pin-specsync-6-6-0-across-ci.md) (2026-12-22, shipped)
+- [Chough's commands work in a project that sits in a subfolder of its…](journal/2026-12-22-chough-s-commands-work-in-a-project-that-sits-in-a-subfolder.md) (2026-12-22, shipped)
 - [chough 0.9.0 published: tag v0.9.0 at a41a356e, crates.io, GitHub release, isolated install verified](journal/2026-12-22-chough-0-9-0-published-tag-v0-9-0-at-a41a356e-crates-io-github.md) (2026-12-22, shipped)
 - [fix 573 issuer kid](journal/2026-12-21-fix-573-issuer-kid.md) (2026-12-21, shipped)
 - [attest keygen refuses a key path inside a repository or over an…](journal/2026-12-21-attest-keygen-refuses-a-key-path-inside-a-repository-or-over.md) (2026-12-21, shipped)
 - [Chough works without SpecSync](journal/2026-12-21-chough-works-without-specsync.md) (2026-12-21, shipped)
-- [attest v2 pq agility](journal/2026-12-21-attest-v2-pq-agility.md) (2026-12-21, shipped)
-- [Pin hi 1.0.0 across CI](journal/2026-12-21-pin-hi-1-0-0-across-ci.md) (2026-12-21, shipped)
-- [Mark the local hc template supported now that #220 qualified local…](journal/2026-12-21-mark-the-local-hc-template-supported-now-that-220-qualified.md) (2026-12-21, shipped)
-- [One rule for recording a request for changes](journal/2026-12-21-one-rule-for-recording-a-request-for-changes.md) (2026-12-21, shipped)
-- [Keep cargo test from writing into the repository root](journal/2026-12-21-keep-cargo-test-from-writing-into-the-repository-root.md) (2026-12-21, shipped)
-- [Narrow change ship's corrupt-history check to the shipping change's…](journal/2026-12-21-narrow-change-ship-s-corrupt-history-check-to-the-shipping.md) (2026-12-21, shipped)
 
 ## Where things live
 
@@ -91,9 +91,9 @@ Lessons that span projects:
 
 Lesson bundles of the newest 3 archived changes:
 
-- [release-prep-for-chough-0-9-0](../.specsync/archive/changes/2026-12-22-release-prep-for-chough-0-9-0/lesson-bundle.md), Release prep for chough 0.9.0
-- [harden-encrypted-key-version-downgrade-checks-and-codeql-kdf-init-570](../.specsync/archive/changes/2026-12-21-harden-encrypted-key-version-downgrade-checks-and-codeql-kdf-init-570/lesson-bundle.md), Harden encrypted key version/downgrade checks and CodeQL KDF init (#570)
-- [authenticate-gate-decisions-with-attest-chain-and-require-signed-571](../.specsync/archive/changes/2026-12-21-authenticate-gate-decisions-with-attest-chain-and-require-signed-571/lesson-bundle.md), Authenticate gate decisions with --attest-chain and require_signed (#571)
+- [non-ascii-git-paths](../.specsync/archive/changes/2026-12-22-non-ascii-git-paths/lesson-bundle.md), Non ascii git paths
+- [no-open-chough-sessions](../.specsync/archive/changes/2026-12-22-no-open-chough-sessions/lesson-bundle.md), No-open-chough-sessions
+- [pin-specsync-6-6-0](../.specsync/archive/changes/2026-12-22-pin-specsync-6-6-0/lesson-bundle.md), Pin-specsync-6-6-0
 
 ## Snapshots and briefs
 

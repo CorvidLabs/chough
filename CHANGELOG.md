@@ -6,6 +6,13 @@ All notable changes to Chough are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.9.1] - 2026-12-22
+
+- In a project that sits in a subfolder of its Git repository, `chough change ship`, `change check`, `change ready`, `gate list`, `next`, `migrate` and `doctor` now read Git's paths from the project. Before, ship always refused as `history-unchecked`, check refused for the change's own files, `doctor --fix` never finished an archive, and a rewritten Timeline was not reported (REQ-cli-093, REQ-history-018, REQ-records-019, DRIVE-18, #584).
+- CI, docs, install hints and tests pin SpecSync 6.6.0, up from 6.4.4. The walkthrough and workflow skill say that SpecSync refuses a declared path that does not exist yet, so a new file is declared by its folder.
+- File names with accents, spaces or quotes are read as they are on disk. Before, a gate summary counted a record with such a name as product work, evidence in a project in a subfolder could be recorded as clean while such a file had uncommitted edits, and a committed archive move that held one stayed pending. A gate summary now shows a renamed file as `old => new`, with both paths in full (REQ-cli-094, REQ-history-019, DRIVE-18).
+- CI's `Archive` job refuses a pull request that still tracks a folder under `.chough/sessions/`.
+
 ## [0.9.0] - 2026-12-21
 
 - Added post-quantum hybrid signing (`ed25519+ml-dsa-65` via pure-Rust FIPS 204 `ml-dsa 0.1.3`), algorithm-agile `corvid-cap/v2` capability envelopes, detached hardware-wallet signing (`chough attest approve --prepare` + `chough attest attach-sig`), `--policy classical|hybrid` downgrade protection, `.chough/trust/revocations.json` auto-loading, 84-byte `corvid-attest/v2:h1:<sha256>` anchor notes, hybrid commit attestations, and `docs/attest-pq-rfc.md` (`REQ-cli-092`, #569, #573).
@@ -1749,6 +1756,7 @@ Release steps are in [docs/releasing.md](docs/releasing.md).
 
 See [Known limitations](README.md#known-limitations) in the README.
 
+[0.9.1]: https://github.com/CorvidLabs/chough/releases/tag/v0.9.1
 [0.9.0]: https://github.com/CorvidLabs/chough/releases/tag/v0.9.0
 [0.8.0]: https://github.com/CorvidLabs/chough/releases/tag/v0.8.0
 [0.7.0]: https://github.com/CorvidLabs/chough/releases/tag/v0.7.0
