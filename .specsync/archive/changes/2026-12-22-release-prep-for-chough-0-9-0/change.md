@@ -1,6 +1,6 @@
 ---
 id: release-prep-for-chough-0-9-0
-state: verifying
+state: archived
 type: operations
 base_commit: d99764e13fe803c576b84d11e44dea8a9661837d
 ---
