@@ -5,7 +5,7 @@ aliases: [release-0-9-1]
 objective: Prepare Chough 0.9.1
 intent_scope: ""
 modules: [cli]
-stage: build
+stage: test
 stage_status: active
 iteration: 1
 callers: []
@@ -21,7 +21,7 @@ bugs: []
 blockers: []
 waiting_on_human: []
 run_consents: []
-next: Continue build
+next: Continue test
 ---
 # Prepare Chough 0.9.1
 
@@ -72,4 +72,9 @@ Prepare Chough 0.9.1
   - native_change: release-prep-for-chough-0-9-1
   - gate: native:approved
   - revision: 59191b5bc02657d3a322fe2e113485d27ef7a201
+  - by: claude-code (hc t2ht)
+- 2026-12-22T21:49:17Z · advance · build → test · native:approved ^t-5fc33d
+  - native_change: release-prep-for-chough-0-9-1
+  - gate: native:approved
+  - revision: 3be187138611fa63cca2f4bdbdd6ad37cabc8fd1
   - by: claude-code (hc t2ht)
