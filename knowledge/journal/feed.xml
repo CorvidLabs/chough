@@ -2,9 +2,16 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
 <title>Project journal</title>
 <id>urn:chough:journal</id>
-<updated>2026-12-22T22:04:02Z</updated>
+<updated>2026-12-22T22:22:03Z</updated>
 <author><name>Chough</name></author>
 <link rel="self" href="feed.xml"/>
+  <entry>
+<title>chough 0.9.1 published: tag v0.9.1 at 42694024, crates.io, GitHub release, clean install checked</title>
+<id>urn:chough:journal:2026-12-22-chough-0-9-1-published-tag-v0-9-1-at-42694024-crates-io-github</id>
+<updated>2026-12-22T22:22:03Z</updated>
+<link href="2026-12-22-chough-0-9-1-published-tag-v0-9-1-at-42694024-crates-io-github.md"/>
+<category term="shipped"/>
+</entry>
   <entry>
 <title>Prepare Chough 0.9.1</title>
 <id>urn:chough:journal:2026-12-22-prepare-chough-0-9-1</id>
@@ -136,13 +143,6 @@
 <id>urn:chough:journal:2026-12-21-release-prep-0-8-0</id>
 <updated>2026-12-21T19:08:58Z</updated>
 <link href="2026-12-21-release-prep-0-8-0.md"/>
-<category term="shipped"/>
-</entry>
-  <entry>
-<title>ci specsync 6 4 4 test pins</title>
-<id>urn:chough:journal:2026-12-21-ci-specsync-6-4-4-test-pins</id>
-<updated>2026-12-21T18:50:56Z</updated>
-<link href="2026-12-21-ci-specsync-6-4-4-test-pins.md"/>
 <category term="shipped"/>
 </entry>
 </feed>
