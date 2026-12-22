@@ -19,6 +19,25 @@
         "REQ-cli-094",
         "REQ-history-019"
       ]
+    },
+    {
+      "timestamp": 1797975028,
+      "commit": "89d3ab4202f0e7869bc2076b13c053937f87d0b2",
+      "contract_digest": "ff04305ba5201878f2f06e226b28b9a12842a0d34b7324398f086207bdfb002e",
+      "execution_digest": "517ed1f71934572ce87393f5ed5ad181259785210ba38fa57912b7fac9c0f6ad",
+      "workspace_digest": "e585faa3e387534aa777cd1d1677ef1c31f31e5e28af65f37207515e0e92f01f",
+      "passed": true,
+      "commands": [
+        {
+          "command": "specsync check --spec cli --spec history",
+          "success": true,
+          "exit_code": 0
+        }
+      ],
+      "requirement_ids": [
+        "REQ-cli-094",
+        "REQ-history-019"
+      ]
     }
   ]
 }
