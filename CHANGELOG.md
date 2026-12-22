@@ -6,6 +6,19 @@ All notable changes to Chough are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-21
+
+- Added post-quantum hybrid signing (`ed25519+ml-dsa-65` via pure-Rust FIPS 204 `ml-dsa 0.1.3`), algorithm-agile `corvid-cap/v2` capability envelopes, detached hardware-wallet signing (`chough attest approve --prepare` + `chough attest attach-sig`), `--policy classical|hybrid` downgrade protection, `.chough/trust/revocations.json` auto-loading, 84-byte `corvid-attest/v2:h1:<sha256>` anchor notes, hybrid commit attestations, and `docs/attest-pq-rfc.md` (`REQ-cli-092`, #569, #573).
+- Added passphrase-encrypted local key storage (`chough attest keygen --encrypt` with Argon2id + ChaCha20-Poly1305 AEAD, zero plaintext seed on disk, `/dev/tty` + `CHOUGH_KEY_PASSPHRASE` unlock, `refused:key-locked`, `refused:key-decrypt-failed`, `refused:key-malformed`, `refused:key-downgrade`) and Algorand `MX`-prefixed external wallet signature support (`chough attest attach-sig --alg ed25519-mx`) (#570, #578).
+- Connected `chough attest` capability chains to gate closes (`chough checkpoint --close-gate --attest-chain` and `chough gate record --attest-chain`), recording `authenticated via <version> (chain <short-digest>)` when verified against `identity.toml` `pubkey`, and added opt-in `require_signed = true` on `[[human]]` entries (`refused:missing-pubkey`, `refused:invalid-attestation`, `refused:signature-required`) (#571, #581).
+- `chough attest keygen` no longer overwrites an existing key file (`refused:key-exists`) or writes a key inside a Git worktree (`refused:key-in-repository`), where one `git add` would commit it; a key file's `seed_hex` counts as a private-key leak in every record; and `docs/cli.md` says where the key lives, who can read it, never to fund its address, and that the attest formats are experimental before 1.0 (#568, #576).
+- Added optional `--via <channel>` to `chough change approve` and changed the default from hard-coded `relayed=pi chat` to `relayed=yes` (#575, #577).
+- Chough works in a project without SpecSync, and in a session that records `--no-native-change` (#388): a gate drives nothing by default and closes as the human's decision instead of refusing with `refused:no-native-change`; a `[[human]]` needs no `specsync_actor` until a gate close runs a native step as them (`refused:specsync-actor-missing`); a case may link no requirement, and a passing `chough evidence add` counts as test evidence at test; `chough next` shows a `Run:` line at plan, build and accept; and a forward stage move replaces a next action written for the stage it leaves, while `stage back` keeps it.
+- Added `integrations/coordination.md`, the optional multi-agent coordination guide, linked from `integrations/README.md` and `docs/integrations.md` (`REQ-cli-065`, LIFE-24, #219), and updated the local agent `hc` template to `supported` (template version 4, #561).
+- `chough change ship`'s corrupt-history check now refuses only when a commit between the change's base and HEAD holds the shipping change itself both open and archived (`REQ-cli-059`, #411).
+- Unified request-for-changes recording across REQ-records-008, REQ-cli-050, `--no-native` help, and the workflow skill's accept closeout (#434), and fixed `tests/output_safety.rs` working-directory isolation (#562).
+- Pinned the HI toolchain to `hi 1.0.0` (crate `human-intent`, D-023, #572) and simplified the CI archive job name to `SpecSync Archive` without the single-item matrix suffix (#579).
+
 ## [0.8.0] - 2026-12-21
 
 - Added `chough attest` (`keygen`, `approve`, `delegate`, `verify-chain`, `anchor-note`, `sign`, `verify`) with canonical 58-character Algorand Ed25519 addresses, offline `corvid-cap/v1` delegation chain verification, deterministic 81-byte Algorand MainNet anchor notes (`corvid-attest/v1`), and tamper-checked `refs/notes/attest` commit attestations (`REQ-cli-091`, `REQ-records-018`) (#558).
@@ -1736,6 +1749,7 @@ Release steps are in [docs/releasing.md](docs/releasing.md).
 
 See [Known limitations](README.md#known-limitations) in the README.
 
+[0.9.0]: https://github.com/CorvidLabs/chough/releases/tag/v0.9.0
 [0.8.0]: https://github.com/CorvidLabs/chough/releases/tag/v0.8.0
 [0.7.0]: https://github.com/CorvidLabs/chough/releases/tag/v0.7.0
 [0.6.8]: https://github.com/CorvidLabs/chough/releases/tag/v0.6.8

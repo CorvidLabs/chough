@@ -262,7 +262,7 @@ without SpecSync configured, or with SDD disabled, is not gated.
 | `journal add` | Write one short dated post in `knowledge/journal/` that links the records; the move into done and `session close` write one too |
 | `timing` | Read-only report of how long stages, tests, bug fixes and human gates took, as elapsed wall-clock time with history ranges that are estimates, not targets |
 
-This table documents 0.8.0. Every command writes records in the format 0.6.0
+This table documents 0.9.0. Every command writes records in the format 0.6.0
 introduced, which a Chough 0.5.x binary cannot read.
 
 ## Cryptographic approvals and commit attestation (`chough attest`)

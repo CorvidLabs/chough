@@ -1,0 +1,12 @@
+{
+  "schema_version": 2,
+  "change_id": "release-prep-for-chough-0-9-0",
+  "implementation_commit": "247a1ef09ef067763fe247f5f6593278d4149917",
+  "implementation_tree": "28f7007d92392eb3901c69fb742a878f1b70a54f",
+  "contract_digest": "ea227fd30fc636275ca48df4d750ac85090cd18c5345903c090a42cf578a8c6b",
+  "workspace_digest": "d61501ce241a773a4c46f398377ced90fd9ddc5e00f7892861cfbdfc68f628bc",
+  "closing_digest": "cafbafffcc7ac917c42ff0a9400d0056657daf5632f0ca05d7dd605db555e7d5",
+  "review_digest": "42e0e18c7583638cce9e1309689153e599a4f9464f4daa8a78d11db3bf77f602",
+  "finalization_digest": "2fef682ae8a521794544e54e6da2e31c0c26db0b644b903671566f6e9243f2db",
+  "timestamp": 1797899559
+}

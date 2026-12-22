@@ -2,9 +2,79 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
 <title>Project journal</title>
 <id>urn:chough:journal</id>
-<updated>2026-12-21T19:08:58Z</updated>
+<updated>2026-12-21T22:24:36Z</updated>
 <author><name>Chough</name></author>
 <link rel="self" href="feed.xml"/>
+  <entry>
+<title>fix 573 issuer kid</title>
+<id>urn:chough:journal:2026-12-21-fix-573-issuer-kid</id>
+<updated>2026-12-21T22:24:36Z</updated>
+<link href="2026-12-21-fix-573-issuer-kid.md"/>
+<category term="shipped"/>
+</entry>
+  <entry>
+<title>attest keygen refuses a key path inside a repository or over an…</title>
+<id>urn:chough:journal:2026-12-21-attest-keygen-refuses-a-key-path-inside-a-repository-or-over</id>
+<updated>2026-12-21T22:21:46Z</updated>
+<link href="2026-12-21-attest-keygen-refuses-a-key-path-inside-a-repository-or-over.md"/>
+<category term="shipped"/>
+</entry>
+  <entry>
+<title>Chough works without SpecSync</title>
+<id>urn:chough:journal:2026-12-21-chough-works-without-specsync</id>
+<updated>2026-12-21T22:16:54Z</updated>
+<link href="2026-12-21-chough-works-without-specsync.md"/>
+<category term="shipped"/>
+</entry>
+  <entry>
+<title>attest v2 pq agility</title>
+<id>urn:chough:journal:2026-12-21-attest-v2-pq-agility</id>
+<updated>2026-12-21T22:06:08Z</updated>
+<link href="2026-12-21-attest-v2-pq-agility.md"/>
+<category term="shipped"/>
+</entry>
+  <entry>
+<title>Pin hi 1.0.0 across CI</title>
+<id>urn:chough:journal:2026-12-21-pin-hi-1-0-0-across-ci</id>
+<updated>2026-12-21T22:04:45Z</updated>
+<link href="2026-12-21-pin-hi-1-0-0-across-ci.md"/>
+<category term="shipped"/>
+</entry>
+  <entry>
+<title>Mark the local hc template supported now that #220 qualified local…</title>
+<id>urn:chough:journal:2026-12-21-mark-the-local-hc-template-supported-now-that-220-qualified</id>
+<updated>2026-12-21T21:15:58Z</updated>
+<link href="2026-12-21-mark-the-local-hc-template-supported-now-that-220-qualified.md"/>
+<category term="shipped"/>
+</entry>
+  <entry>
+<title>One rule for recording a request for changes</title>
+<id>urn:chough:journal:2026-12-21-one-rule-for-recording-a-request-for-changes</id>
+<updated>2026-12-21T21:11:01Z</updated>
+<link href="2026-12-21-one-rule-for-recording-a-request-for-changes.md"/>
+<category term="shipped"/>
+</entry>
+  <entry>
+<title>Keep cargo test from writing into the repository root</title>
+<id>urn:chough:journal:2026-12-21-keep-cargo-test-from-writing-into-the-repository-root</id>
+<updated>2026-12-21T20:56:14Z</updated>
+<link href="2026-12-21-keep-cargo-test-from-writing-into-the-repository-root.md"/>
+<category term="shipped"/>
+</entry>
+  <entry>
+<title>Narrow change ship&apos;s corrupt-history check to the shipping change&apos;s…</title>
+<id>urn:chough:journal:2026-12-21-narrow-change-ship-s-corrupt-history-check-to-the-shipping</id>
+<updated>2026-12-21T20:26:16Z</updated>
+<link href="2026-12-21-narrow-change-ship-s-corrupt-history-check-to-the-shipping.md"/>
+<category term="shipped"/>
+</entry>
+  <entry>
+<title>Ship integrations/coordination.md</title>
+<id>urn:chough:journal:2026-12-21-ship-integrations-coordination-md</id>
+<updated>2026-12-21T20:12:54Z</updated>
+<link href="2026-12-21-ship-integrations-coordination-md.md"/>
+<category term="shipped"/>
+</entry>
   <entry>
 <title>release prep 0 8 0</title>
 <id>urn:chough:journal:2026-12-21-release-prep-0-8-0</id>
@@ -74,75 +144,5 @@
 <updated>2026-12-20T16:08:30Z</updated>
 <link href="2026-12-20-fix-544-ready-blocker-waiver-b1-delta-consequence-pins-b2.md"/>
 <category term="learned"/>
-</entry>
-  <entry>
-<title>Fix chough #528&apos;s Linux-only CI test failure on…</title>
-<id>urn:chough:journal:2026-12-20-fix-chough-528-s-linux-only-ci-test-failure-on</id>
-<updated>2026-12-20T04:50:58Z</updated>
-<link href="2026-12-20-fix-chough-528-s-linux-only-ci-test-failure-on.md"/>
-<category term="shipped"/>
-</entry>
-  <entry>
-<title>Fix 543: requirement-ID registry across open changes + idempotent…</title>
-<id>urn:chough:journal:2026-12-20-fix-543-requirement-id-registry-across-open-changes-idempotent</id>
-<updated>2026-12-20T03:00:22Z</updated>
-<link href="2026-12-20-fix-543-requirement-id-registry-across-open-changes-idempotent.md"/>
-<category term="shipped"/>
-</entry>
-  <entry>
-<title>Leif accepts the fix-543 history-fragment finding (waiver)</title>
-<id>urn:chough:journal:2026-12-20-leif-accepts-the-fix-543-history-fragment-finding-waiver</id>
-<updated>2026-12-20T01:53:45Z</updated>
-<link href="2026-12-20-leif-accepts-the-fix-543-history-fragment-finding-waiver.md"/>
-<category term="learned"/>
-</entry>
-  <entry>
-<title>Fix chough #532 (Jackdaw process audit wave 1)</title>
-<id>urn:chough:journal:2026-12-19-fix-chough-532-jackdaw-process-audit-wave-1</id>
-<updated>2026-12-19T22:19:21Z</updated>
-<link href="2026-12-19-fix-chough-532-jackdaw-process-audit-wave-1.md"/>
-<category term="shipped"/>
-</entry>
-  <entry>
-<title>Fix chough #531 (Jackdaw process audit wave 1)</title>
-<id>urn:chough:journal:2026-12-19-fix-chough-531-jackdaw-process-audit-wave-1</id>
-<updated>2026-12-19T22:16:50Z</updated>
-<link href="2026-12-19-fix-chough-531-jackdaw-process-audit-wave-1.md"/>
-<category term="shipped"/>
-</entry>
-  <entry>
-<title>Fix chough #530 (Jackdaw process audit wave 1)</title>
-<id>urn:chough:journal:2026-12-19-fix-chough-530-jackdaw-process-audit-wave-1</id>
-<updated>2026-12-19T22:13:21Z</updated>
-<link href="2026-12-19-fix-chough-530-jackdaw-process-audit-wave-1.md"/>
-<category term="shipped"/>
-</entry>
-  <entry>
-<title>Fix chough #528 (Jackdaw process audit wave 1)</title>
-<id>urn:chough:journal:2026-12-19-fix-chough-528-jackdaw-process-audit-wave-1</id>
-<updated>2026-12-19T22:00:33Z</updated>
-<link href="2026-12-19-fix-chough-528-jackdaw-process-audit-wave-1.md"/>
-<category term="shipped"/>
-</entry>
-  <entry>
-<title>Fix chough #526 (Jackdaw process audit wave 1)</title>
-<id>urn:chough:journal:2026-12-19-fix-chough-526-jackdaw-process-audit-wave-1</id>
-<updated>2026-12-19T21:54:07Z</updated>
-<link href="2026-12-19-fix-chough-526-jackdaw-process-audit-wave-1.md"/>
-<category term="shipped"/>
-</entry>
-  <entry>
-<title>Prepare Chough 0.6.8 release</title>
-<id>urn:chough:journal:2026-12-19-prepare-chough-0-6-8-release</id>
-<updated>2026-12-19T01:13:46Z</updated>
-<link href="2026-12-19-prepare-chough-0-6-8-release.md"/>
-<category term="shipped"/>
-</entry>
-  <entry>
-<title>First-run documentation</title>
-<id>urn:chough:journal:2026-12-19-first-run-documentation</id>
-<updated>2026-12-19T00:33:31Z</updated>
-<link href="2026-12-19-first-run-documentation.md"/>
-<category term="shipped"/>
 </entry>
 </feed>
