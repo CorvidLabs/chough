@@ -1,0 +1,51 @@
+{
+  "approvals": [
+    {
+      "gate": "definition",
+      "actor": "0xLeif",
+      "timestamp": 1797899523,
+      "digest": "ea227fd30fc636275ca48df4d750ac85090cd18c5345903c090a42cf578a8c6b",
+      "note": "relayed=antigravity; decided-by=0xLeif; words=ok need to tag 0.9.0 go; where=Antigravity chat 2026-12-21; recorded-by=antigravity-lead",
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "release-prep-for-chough-0-9-0",
+        "title": "Release prep for chough 0.9.0",
+        "description": "Release prep for chough 0.9.0",
+        "kind": "operations",
+        "affected_specs": [
+          "cli"
+        ],
+        "affected_paths": [
+          "CHANGELOG.md",
+          "Cargo.lock",
+          "Cargo.toml",
+          "README.md",
+          "changelog.d/2026-12-21-attest-v2-pq-agility.md",
+          "changelog.d/2026-12-21-fix-219.md",
+          "changelog.d/2026-12-21-fix-388.md",
+          "changelog.d/2026-12-21-fix-411.md",
+          "changelog.d/2026-12-21-fix-434.md",
+          "changelog.d/2026-12-21-fix-561.md",
+          "changelog.d/2026-12-21-fix-562.md",
+          "changelog.d/2026-12-21-fix-568.md",
+          "changelog.d/2026-12-21-hi-1-0-0-pin.md"
+        ],
+        "no_spec_change": true,
+        "no_spec_change_rationale": "Release version bump and changelog assembly for chough 0.9.0; no contract change",
+        "acceptance_criteria": [
+          "Cargo.toml, Cargo.lock, README.md, and CHANGELOG.md read 0.9.0 with all changelog.d fragments assembled and all tests green"
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "no",
+          "constraints": "none",
+          "public_contract": "no"
+        }
+      },
+      "approved_delta_digests": {},
+      "approved_delta_bases": {}
+    }
+  ],
+  "reopenings": []
+}
