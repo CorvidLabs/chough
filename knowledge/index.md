@@ -24,6 +24,7 @@ changes. Changes archived before the journal began are in [.specsync/archive/cha
 
 Newest posts:
 
+- [Prepare Chough 0.9.1](journal/2026-12-22-prepare-chough-0-9-1.md) (2026-12-22, shipped)
 - [Read file names Git would quote as they are on disk](journal/2026-12-22-read-file-names-git-would-quote-as-they-are-on-disk.md) (2026-12-22, shipped)
 - [CI refuses a pull request that still carries an unfinished Chough…](journal/2026-12-22-ci-refuses-a-pull-request-that-still-carries-an-unfinished.md) (2026-12-22, shipped)
 - [Cut chough 0.7.0](journal/2026-12-22-cut-chough-0-7-0.md) (2026-12-22, closed)
@@ -33,7 +34,6 @@ Newest posts:
 - [chough 0.9.0 published: tag v0.9.0 at a41a356e, crates.io, GitHub release, isolated install verified](journal/2026-12-22-chough-0-9-0-published-tag-v0-9-0-at-a41a356e-crates-io-github.md) (2026-12-22, shipped)
 - [fix 573 issuer kid](journal/2026-12-21-fix-573-issuer-kid.md) (2026-12-21, shipped)
 - [attest keygen refuses a key path inside a repository or over an…](journal/2026-12-21-attest-keygen-refuses-a-key-path-inside-a-repository-or-over.md) (2026-12-21, shipped)
-- [Chough works without SpecSync](journal/2026-12-21-chough-works-without-specsync.md) (2026-12-21, shipped)
 
 ## Where things live
 
@@ -91,9 +91,9 @@ Lessons that span projects:
 
 Lesson bundles of the newest 3 archived changes:
 
+- [release-prep-for-chough-0-9-1](../.specsync/archive/changes/2026-12-22-release-prep-for-chough-0-9-1/lesson-bundle.md), Release prep for chough 0.9.1
 - [non-ascii-git-paths](../.specsync/archive/changes/2026-12-22-non-ascii-git-paths/lesson-bundle.md), Non ascii git paths
 - [no-open-chough-sessions](../.specsync/archive/changes/2026-12-22-no-open-chough-sessions/lesson-bundle.md), No-open-chough-sessions
-- [pin-specsync-6-6-0](../.specsync/archive/changes/2026-12-22-pin-specsync-6-6-0/lesson-bundle.md), Pin-specsync-6-6-0
 
 ## Snapshots and briefs
 
