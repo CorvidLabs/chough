@@ -1,0 +1,12 @@
+{
+  "schema_version": 2,
+  "change_id": "non-ascii-git-paths",
+  "implementation_commit": "b165f857e71ccc4c368ce37abe4b9747c0d19217",
+  "implementation_tree": "2f0e00bb91d556b447f560d01a6c93e0567093d8",
+  "contract_digest": "ff04305ba5201878f2f06e226b28b9a12842a0d34b7324398f086207bdfb002e",
+  "workspace_digest": "e585faa3e387534aa777cd1d1677ef1c31f31e5e28af65f37207515e0e92f01f",
+  "closing_digest": "2a56145e9bcd132bf367596d3a381164280e7d473caf056b850ecfb299cb6dbd",
+  "review_digest": "030698f0cd2e9bc6da286f6fb0efd8cda11c17974291dbe913037c52590fdec1",
+  "finalization_digest": "58d51527eba1fb937b344d41be13179f53bdfb41e01cd3d95152e1c3392daad2",
+  "timestamp": 1797975612
+}

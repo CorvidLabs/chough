@@ -601,6 +601,40 @@ fn gate_summary_leaves_records_out_in_a_subdirectory() {
     common::in_a_subdirectory(gate_summary_counts_only_the_changes_own_files);
 }
 
+/// REQ-cli-094: a summary names a file as it is on disk, whatever its name holds, and
+/// leaves a record out by its real path. Git quotes such a name in its plain output.
+#[test]
+fn gate_summary_reads_file_names_git_would_quote() {
+    let fixture = project(&[SCOPE]);
+    fixture.write("src/moved from.txt", "one\ntwo\nthree\nfour\n");
+    fixture.commit("the product so far, on main");
+    fixture.git(&["checkout", "-q", "-B", "main"]);
+    fixture.git(&["checkout", "-q", "-b", "feature"]);
+    fixture.write("src/café.txt", "one line\n");
+    fixture.write("src/tab\there.txt", "one line\n");
+    fixture.write("knowledge/journal/2026-11-11-señal.md", "a post\n");
+    fixture.git(&["mv", "src/moved from.txt", "src/moved to.txt"]);
+    fixture.commit("the change");
+    let listed = list(&fixture);
+    let summary = listed["gates"][0]["summary"].as_str().unwrap();
+    assert!(
+        summary.contains("What changed: 3 files, +2 −0 since "),
+        "{summary}"
+    );
+    assert!(summary.contains("  src/café.txt +1 −0"), "{summary}");
+    assert!(
+        summary.contains("  src/moved from.txt => src/moved to.txt +0 −0"),
+        "{summary}"
+    );
+    assert!(!summary.contains("journal"), "{summary}");
+}
+
+/// REQ-cli-094: the same names are read the same in a subdirectory.
+#[test]
+fn gate_summary_reads_quoted_file_names_in_a_subdirectory() {
+    common::in_a_subdirectory(gate_summary_reads_file_names_git_would_quote);
+}
+
 /// D2 (REQ-cli-061): a second change on one branch counts from its own recorded base
 /// commit, so the first change's work, archived earlier on the same branch, is not
 /// counted again.

@@ -1914,19 +1914,40 @@ pub(super) fn snapshot(root: &Path) -> Result<Snapshot> {
     crate::records::trace_phase("snapshot.hash", phase);
     let phase = Instant::now();
     let dirty_output = if prefix.is_empty() {
-        git(root, &["status", "--porcelain", "--untracked-files=all"])?
+        git(
+            root,
+            &[
+                "status",
+                "--porcelain",
+                "-z",
+                "--no-renames",
+                "--untracked-files=all",
+            ],
+        )?
     } else {
         git(
             root,
-            &["status", "--porcelain", "--untracked-files=all", "--", "."],
+            &[
+                "status",
+                "--porcelain",
+                "-z",
+                "--no-renames",
+                "--untracked-files=all",
+                "--",
+                ".",
+            ],
         )?
     };
     // Porcelain paths are relative to the repository root; strip the project's prefix.
-    let dirty = String::from_utf8(dirty_output.stdout)?.lines().any(|line| {
-        line.get(3..)
-            .and_then(|name| name.strip_prefix(prefix.as_str()))
-            .is_some_and(|name| !in_library(name) && fingerprint_key(name) != Key::Skip)
-    });
+    // `-z` keeps a name with a space or an accent as it is on disk.
+    let dirty = String::from_utf8(dirty_output.stdout)?
+        .split('\0')
+        .any(|entry| {
+            entry
+                .get(3..)
+                .and_then(|name| name.strip_prefix(prefix.as_str()))
+                .is_some_and(|name| !in_library(name) && fingerprint_key(name) != Key::Skip)
+        });
     crate::records::trace_phase("snapshot.git-status", phase);
     Ok(Snapshot {
         revision,

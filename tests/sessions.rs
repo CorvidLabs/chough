@@ -4007,3 +4007,29 @@ fn the_archive_step_records_itself_in_its_own_commit_or_pending_marker() {
         "the pending move left the note behind"
     );
 }
+
+/// REQ-history-019: a pending move is completed once Git holds every moved path, also
+/// one whose name Git quotes in its plain output.
+#[cfg(unix)]
+#[test]
+fn a_pending_move_of_a_file_git_would_quote_completes_once_committed() {
+    let fixture = Fixture::new();
+    fixture.stubs();
+    fixture.init();
+    fixture.commit("start");
+    let id = fixture.active_id();
+    fixture.write(
+        &format!(".chough/sessions/{id}/señal.md"),
+        "SYNTHETIC a note\n",
+    );
+    fixture.commit("a session with a note");
+    fixture.write("unrelated.txt", "SYNTHETIC unrelated staged work\n");
+    fixture.git(&["add", "--", "unrelated.txt"]);
+    fixture.ok(&["session", "close", &id, "--reason", "SYNTHETIC done"]);
+    let marker = format!(".chough/archive/pending-archive-{id}");
+    assert!(fixture.exists(&marker), "the move is not pending");
+    fixture.commit("the move, committed by hand");
+    fixture.ok(&["session", "list"]);
+    fixture.ok(&["next", "--json"]);
+    assert!(!fixture.exists(&marker), "the committed move stays pending");
+}

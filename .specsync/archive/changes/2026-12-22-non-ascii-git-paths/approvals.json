@@ -1,0 +1,63 @@
+{
+  "approvals": [
+    {
+      "gate": "definition",
+      "actor": "0xLeif",
+      "timestamp": 1797974995,
+      "digest": "ff04305ba5201878f2f06e226b28b9a12842a0d34b7324398f086207bdfb002e",
+      "note": "Approved by 0xLeif at the Chough gate \"Approve the scope of non-ascii-git-paths\": \"fix the small follow-ups in aviary, chough and jackdaw\" (Claude Code chat, 2026-12-22; asking for a list of follow-ups that included \"Chough: check whether files with non-English names are misread in subfolder projects.\"). Relayed and recorded by claude-code-t2ht at 2026-12-22T21:29:51Z through chough checkpoint --close-gate; a relayed claim, not authenticated.",
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "non-ascii-git-paths",
+        "title": "Non ascii git paths",
+        "description": "non ascii git paths",
+        "kind": "bug_fix",
+        "affected_specs": [
+          "cli",
+          "history"
+        ],
+        "affected_paths": [
+          ".chough/cases",
+          "changelog.d",
+          "src/evidence.rs",
+          "src/gates.rs",
+          "src/sessions.rs",
+          "tests/gates.rs",
+          "tests/sessions.rs",
+          "tests/subdirectory.rs"
+        ],
+        "no_spec_change": false,
+        "no_spec_change_rationale": null,
+        "acceptance_criteria": [
+          "A gate summary, the evidence snapshot and the pending archive check read a file name as it is on disk, and the regression test for each fails without the fix"
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "no",
+          "constraints": "AGENTS.md: keep changes small, preserve existing files, own only assigned files",
+          "public_contract": "yes"
+        }
+      },
+      "approved_delta_digests": {
+        "cli": "59aa70bf539a593a67862e138dfcac9860db69868d60513c4ad3a2ad0ffc2043",
+        "history": "a316e2e57d638a07890ce44a16256dd4b548a8902261ae38cd48f00dfd99ccba"
+      },
+      "approved_delta_bases": {},
+      "relayed_by": {
+        "decided_by": "0xLeif",
+        "words": "fix the small follow-ups in aviary, chough and jackdaw",
+        "where": "Claude Code chat, 2026-12-22; asking for a list of follow-ups that included \"Chough: check whether files with non-English names are misread in subfolder projects.\"",
+        "recorded_by": "claude-code-t2ht"
+      }
+    },
+    {
+      "gate": "finalization",
+      "actor": "specsync:finalization",
+      "timestamp": 1797975612,
+      "digest": "2a56145e9bcd132bf367596d3a381164280e7d473caf056b850ecfb299cb6dbd",
+      "note": "Same-PR finalization closing digest"
+    }
+  ],
+  "reopenings": []
+}

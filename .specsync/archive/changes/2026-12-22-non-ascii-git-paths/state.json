@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "workflow_version": 3,
+  "workflow_origin_version": 2,
+  "id": "non-ascii-git-paths",
+  "slug": "non-ascii-git-paths",
+  "title": "Non ascii git paths",
+  "description": "non ascii git paths",
+  "kind": "bug_fix",
+  "state": "archived",
+  "canonical_applied": true,
+  "base_commit": "b67577051a54decb454618674819768c9aa6d931",
+  "created_at": 1797974917,
+  "updated_at": 1797975617,
+  "affected_specs": [
+    "cli",
+    "history"
+  ],
+  "affected_paths": [
+    "src/gates.rs",
+    "src/evidence.rs",
+    "src/sessions.rs",
+    "tests/gates.rs",
+    "tests/subdirectory.rs",
+    "tests/sessions.rs",
+    ".chough/cases",
+    "changelog.d"
+  ],
+  "no_spec_change": false,
+  "no_spec_change_rationale": null,
+  "acceptance_criteria": [
+    "A gate summary, the evidence snapshot and the pending archive check read a file name as it is on disk, and the regression test for each fails without the fix"
+  ],
+  "selected_artifacts": [
+    "context",
+    "testing",
+    "tasks",
+    "design",
+    "requirements",
+    "docs"
+  ],
+  "dependencies": [],
+  "answers": {
+    "architecture_risk": "no",
+    "constraints": "AGENTS.md: keep changes small, preserve existing files, own only assigned files",
+    "public_contract": "yes"
+  }
+}
