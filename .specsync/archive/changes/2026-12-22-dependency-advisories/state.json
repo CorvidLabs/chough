@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "workflow_version": 3,
+  "workflow_origin_version": 2,
+  "id": "dependency-advisories",
+  "slug": "dependency-advisories",
+  "title": "Dependency advisories",
+  "description": "dependency advisories",
+  "kind": "bug_fix",
+  "state": "archived",
+  "canonical_applied": true,
+  "base_commit": "426940244aabf3481e3c8846cf9165ba888505de",
+  "created_at": 1797978360,
+  "updated_at": 1797978820,
+  "affected_specs": [
+    "cli"
+  ],
+  "affected_paths": [
+    "Cargo.lock",
+    "fledge.toml",
+    "docs/releasing.md",
+    "tests/package.rs",
+    "changelog.d",
+    ".cargo"
+  ],
+  "no_spec_change": true,
+  "no_spec_change_rationale": "A lock file update and one more step in the release task; no contract or behavior of the chough command changes",
+  "acceptance_criteria": [
+    "cargo audit --deny yanked passes with only the documented exception, the release check runs it, and all tests pass"
+  ],
+  "selected_artifacts": [
+    "context",
+    "testing",
+    "tasks",
+    "design"
+  ],
+  "dependencies": [],
+  "answers": {
+    "architecture_risk": "no",
+    "constraints": "AGENTS.md: keep changes small, preserve existing files, own only assigned files",
+    "public_contract": "no"
+  }
+}

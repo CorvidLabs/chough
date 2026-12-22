@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "reviews": [
+    {
+      "schema_version": 2,
+      "change_id": "dependency-advisories",
+      "reviewer": "0xLeif",
+      "provenance": {
+        "schema_version": 1,
+        "provider": "github_actions_check",
+        "required_check": "SpecSync scoped review"
+      },
+      "verdict": "pass",
+      "implementation_commit": "d1b7d27b3e70b570abb6a647a059e470bb3b561d",
+      "contract_digest": "efcd9491f8c9604279af8e87777baf0b8e43b595285d39eda781038bae7cf97e",
+      "execution_digest": "024eb0ef4181e3f9b3019b1144250bd659eec8b7d2f1771114b98af7f765868c",
+      "workspace_digest": "602a181240660dba26001fe80492616fb0106f4f66e46fda800d3f8ab65d8f68",
+      "timestamp": 1797978797,
+      "relayed_by": {
+        "decided_by": "0xLeif",
+        "words": "yes, I approve #592",
+        "where": "Claude Code chat, 2026-12-22; answering \"Do you approve the implementation of the Chough dependency update in #592, so I can record your review, archive it, push that and mark the PR ready to merge?\"",
+        "recorded_by": "claude-code-t2ht"
+      }
+    }
+  ]
+}

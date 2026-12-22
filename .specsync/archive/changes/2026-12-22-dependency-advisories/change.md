@@ -1,6 +1,6 @@
 ---
 id: dependency-advisories
-state: verifying
+state: archived
 type: bug_fix
 base_commit: 426940244aabf3481e3c8846cf9165ba888505de
 ---

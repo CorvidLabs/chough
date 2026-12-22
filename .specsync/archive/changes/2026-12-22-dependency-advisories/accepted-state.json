@@ -7,11 +7,11 @@
   "title": "Dependency advisories",
   "description": "dependency advisories",
   "kind": "bug_fix",
-  "state": "verifying",
+  "state": "accepted",
   "canonical_applied": true,
   "base_commit": "426940244aabf3481e3c8846cf9165ba888505de",
   "created_at": 1797978360,
-  "updated_at": 1797978740,
+  "updated_at": 1797978817,
   "affected_specs": [
     "cli"
   ],

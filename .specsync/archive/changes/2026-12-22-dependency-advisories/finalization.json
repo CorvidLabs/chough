@@ -1,0 +1,12 @@
+{
+  "schema_version": 2,
+  "change_id": "dependency-advisories",
+  "implementation_commit": "d1b7d27b3e70b570abb6a647a059e470bb3b561d",
+  "implementation_tree": "d11747a7657f847054ffacbcdbd3a594e50c3b86",
+  "contract_digest": "efcd9491f8c9604279af8e87777baf0b8e43b595285d39eda781038bae7cf97e",
+  "workspace_digest": "602a181240660dba26001fe80492616fb0106f4f66e46fda800d3f8ab65d8f68",
+  "closing_digest": "263593b3d2f8e6dfe93ed5a86f56f57243965d05540b9406fe0b5c0082fc4a61",
+  "review_digest": "decade07238d0da3fc74536526e885ae03a5d7422ddaca64a2cef5ddc03d776e",
+  "finalization_digest": "33bd63accf047c6e00ac04140b2b7bf70ae62b52ac1ba517ea12a235ebd2fa31",
+  "timestamp": 1797978817
+}

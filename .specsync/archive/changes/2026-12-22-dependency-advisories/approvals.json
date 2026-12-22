@@ -44,6 +44,13 @@
         "where": "Claude Code chat, 2026-12-22; answering \"May I push the one-line fix to SpecSync #1211, and prepare a Chough PR that updates serde and serde_json and adds a cargo audit step to the release checks?\"",
         "recorded_by": "claude-code-t2ht"
       }
+    },
+    {
+      "gate": "finalization",
+      "actor": "specsync:finalization",
+      "timestamp": 1797978816,
+      "digest": "263593b3d2f8e6dfe93ed5a86f56f57243965d05540b9406fe0b5c0082fc4a61",
+      "note": "Same-PR finalization closing digest"
     }
   ],
   "reopenings": []
