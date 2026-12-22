@@ -12,6 +12,7 @@ All notable changes to Chough are recorded here. The format follows
 - CI, docs, install hints and tests pin SpecSync 6.6.0, up from 6.4.4. The walkthrough and workflow skill say that SpecSync refuses a declared path that does not exist yet, so a new file is declared by its folder.
 - File names with accents, spaces or quotes are read as they are on disk. Before, a gate summary counted a record with such a name as product work, evidence in a project in a subfolder could be recorded as clean while such a file had uncommitted edits, and a committed archive move that held one stayed pending. A gate summary now shows a renamed file as `old => new`, with both paths in full (REQ-cli-094, REQ-history-019, DRIVE-18).
 - CI's `Archive` job refuses a pull request that still tracks a folder under `.chough/sessions/`.
+- The README and docs cover hybrid and passphrase-protected attest keys, authenticated gate decisions and projects in a subfolder. Both attest diagrams are redrawn, and the CLI reference no longer says every key file is unencrypted.
 
 ## [0.9.0] - 2026-12-21
 
