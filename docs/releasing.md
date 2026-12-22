@@ -7,6 +7,11 @@ changes `knowledge/index.md` or `knowledge/journal/feed.xml`, the check fails be
 `--check` and names them: commit them and run it again, so the merge commit, and the
 version commit tagged in step 5, hold the rebuilt index. A green run means HEAD holds it.
 
+It then runs `cargo audit --deny yanked`, which fails when `Cargo.lock` holds a package
+with a security advisory or a yanked version. Update that package, or, when Chough cannot
+be affected, add the advisory with its reason to [.cargo/audit.toml](../.cargo/audit.toml).
+Install the tool once with `cargo install cargo-audit --locked`.
+
 The steps below are for a human after the release preparation change merges. Nothing in
 Chough or its CI runs them, and each is a separate decision (see the optional release
 stage in [the skill](../skills/chough-workflow/references/release.md)). Use the

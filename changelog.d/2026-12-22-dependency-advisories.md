@@ -1,0 +1,1 @@
+- `serde` 1.0.230 and `serde_json` 1.0.157 replace a yanked version and one with three security advisories (RUSTSEC-2026-0649, RUSTSEC-2026-0650 and RUSTSEC-2026-0659), none of which Chough 0.9.1 could reach. `fledge run release-check` now runs `cargo audit --deny yanked`, so a release stops on such a dependency.
