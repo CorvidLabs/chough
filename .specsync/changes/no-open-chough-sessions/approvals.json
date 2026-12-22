@@ -1,0 +1,52 @@
+{
+  "approvals": [
+    {
+      "gate": "definition",
+      "actor": "0xLeif",
+      "timestamp": 1797973605,
+      "digest": "9c22ba83de603b2dde3a0446eb54a9044dfdc9c828b3dad88ebd9d5c1ab6c1b1",
+      "note": "Approved by 0xLeif at the Chough gate \"Approve the scope of no-open-chough-sessions\": \"yes and yes\" (Claude Code session 2026-12-22, answering: do you agree with that sentence, and want me to build the check in both repos and open PRs for your review?). Relayed and recorded by claude-code at 2026-12-22T21:06:43Z through chough checkpoint --close-gate; a relayed claim, not authenticated.",
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "no-open-chough-sessions",
+        "title": "No-open-chough-sessions",
+        "description": "no-open-chough-sessions",
+        "kind": "operations",
+        "affected_specs": [],
+        "affected_paths": [
+          ".github/scripts/chough-sessions.sh",
+          ".github/scripts/test-chough-sessions.sh",
+          ".github/workflows/ci.yml",
+          "INTENT.md",
+          "changelog.d/2026-12-22-no-open-chough-sessions.md",
+          "docs/ci.md",
+          "fledge.toml",
+          "hi/drive.md"
+        ],
+        "no_spec_change": true,
+        "no_spec_change_rationale": "Repository CI only: a script, its test and one job step. No Chough command or requirement changes.",
+        "acceptance_criteria": [
+          "Archive fails on a tip that tracks any file inside a folder under .chough/sessions/, and names each session and the command that finishes it.",
+          "Archive passes when no such folder is tracked.",
+          "The check fails when Git cannot list the files."
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "no",
+          "constraints": "none",
+          "public_contract": "no"
+        }
+      },
+      "approved_delta_digests": {},
+      "approved_delta_bases": {},
+      "relayed_by": {
+        "decided_by": "0xLeif",
+        "words": "yes and yes",
+        "where": "Claude Code session 2026-12-22, answering: do you agree with that sentence, and want me to build the check in both repos and open PRs for your review?",
+        "recorded_by": "claude-code"
+      }
+    }
+  ],
+  "reopenings": []
+}
