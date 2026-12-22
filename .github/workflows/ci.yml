@@ -104,14 +104,10 @@ jobs:
   archive:
     # Authentication of every archive and the walk of every PR revision run on a single
     # shard with SpecSync 6.4.4 (7x check speedup from v6.4.3+ makes 4 shards unnecessary).
-    name: SpecSync Archive (${{ matrix.shard }}/1)
+    name: SpecSync Archive
     needs: archive-gate
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    strategy:
-      fail-fast: false
-      matrix:
-        shard: [1]
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
@@ -130,7 +126,7 @@ jobs:
           # A scheduled run has neither a pull request base nor a previous commit, so it
           # takes its own commit as the trusted base (REQ-cli-064).
           ARCHIVE_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before || github.sha }}
-        run: python3 .github/scripts/check-specsync-archive.py --base "$ARCHIVE_BASE_SHA" --shard "${{ matrix.shard }}/1"
+        run: python3 .github/scripts/check-specsync-archive.py --base "$ARCHIVE_BASE_SHA" --shard "1/1"
 
   # The host-matrix harness's self-test (REQ-cli-066): the scripted stand-in host, with
   # no model and no secrets, on both supported platforms (FLOW-21). Real agent hosts

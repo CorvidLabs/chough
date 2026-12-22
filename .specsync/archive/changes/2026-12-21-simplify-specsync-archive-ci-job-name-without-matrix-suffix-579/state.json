@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "workflow_version": 2,
+  "workflow_origin_version": 2,
+  "id": "simplify-specsync-archive-ci-job-name-without-matrix-suffix-579",
+  "slug": "simplify-specsync-archive-ci-job-name-without-matrix-suffix-579",
+  "title": "Simplify SpecSync Archive CI job name without matrix suffix (#579)",
+  "description": "Simplify SpecSync Archive CI job name without matrix suffix (#579)",
+  "kind": "operations",
+  "state": "archived",
+  "canonical_applied": true,
+  "base_commit": "f4c56cf47edd3c883e44369e405e5f8709d49e39",
+  "created_at": 1797895723,
+  "updated_at": 1797895969,
+  "affected_specs": [
+    "cli"
+  ],
+  "affected_paths": [
+    ".github/workflows/ci.yml",
+    "tests/package.rs",
+    "docs/ci.md"
+  ],
+  "no_spec_change": true,
+  "no_spec_change_rationale": "CI workflow job name cleanup only; no CLI contract change",
+  "acceptance_criteria": [
+    "CI job is named SpecSync Archive without matrix suffix and package/docs tests pass"
+  ],
+  "selected_artifacts": [
+    "context",
+    "plan",
+    "testing"
+  ],
+  "dependencies": [],
+  "answers": {
+    "architecture_risk": "no",
+    "constraints": "none",
+    "public_contract": "no"
+  }
+}

@@ -69,7 +69,7 @@ Source/lifecycle hashes and Git status must remain unchanged by inspection. Late
 legitimate source or unrelated commits do not stale an authenticated historical
 archive; old behavioral evidence is not re-run against current HEAD.
 
-Hosted CI runs the inspector as a single job, `SpecSync Archive (1/1)`, with the
+Hosted CI runs the inspector as a single job, `SpecSync Archive`, with the
 unchanged 10-minute limit (`--shard 1/1`). It runs the audit, the active-roster
 check, the version and protocol checks, authenticates every archive sorted by ID,
 and walks the trusted base followed by `git rev-list --reverse base..HEAD` (#105).
@@ -171,7 +171,7 @@ requiring these exact contexts:
 - `MSRV / 1.88.0`
 - `Fledge / HI / SpecSync`
 - `CI gate fixtures`
-- `SpecSync Archive (1/1)`
+- `SpecSync Archive`
 
 A CI job and an enforced merge rule are separate. On 2026-10-31 the compact main
 branch response reported `protected: true` with empty required-check context and

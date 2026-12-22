@@ -1,0 +1,12 @@
+{
+  "schema_version": 2,
+  "change_id": "simplify-specsync-archive-ci-job-name-without-matrix-suffix-579",
+  "implementation_commit": "5a944c1663bd8b50491db4240734cf58248aae06",
+  "implementation_tree": "c456d7c97c787d1e0e4c002670a1b157c9d134e9",
+  "contract_digest": "5be8ec0c4f54ce8c784b976e5909d8f77fec8b468181083413d62868aca81dc7",
+  "workspace_digest": "887411418f93ec80e5b25ac97b8547e00ffc1ba6849042cae8bf09fef9777287",
+  "closing_digest": "6c7c3b0c659c86f959cfaf0c60e3bfd3e69b1018921c5c12d4717c74d748da07",
+  "review_digest": "cdf649596da5eb07a7665af59783745917fc0cfc00e8bc20e5d12bfdb43aec9c",
+  "finalization_digest": "017d46c9ea363cbfdcec6aa2cfb60cb86a3672aadfb6e42c86e6a19225d0b858",
+  "timestamp": 1797895965
+}

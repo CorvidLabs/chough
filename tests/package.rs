@@ -2796,8 +2796,8 @@ fn versions_agree_across_readme_agents_ci_and_specsync_config() {
         ),
         (
             2,
-            "    name: SpecSync Archive (${{ matrix.shard }}/1)\n    needs: archive-gate",
-            "    name: SpecSync Archive (${{ matrix.shard }}/1)",
+            "    name: SpecSync Archive\n    needs: archive-gate",
+            "    name: SpecSync Archive",
             ".github/workflows/ci.yml archive job: does not need archive-gate",
         ),
         (
