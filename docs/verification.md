@@ -11,6 +11,9 @@ re-rendered them for FLOW-18: `stages` draws skip from design to plan and names 
 unlinked failure at test to accept, `lifecycle` closes the review gate with
 `--close-gate`, and `ownership` says the librarian is on by default. `context.svg` came
 out byte-identical, and the PNG previews of the other three were opened and inspected.
+On 2026-12-22 `render.mjs` rendered the two `attest` diagrams with Mermaid 11.17.2 and
+Playwright 1.64.1, replacing hand-drawn SVGs that had no arrowheads. Both PNG previews
+were opened and inspected; the other four diagrams were not changed.
 `tests/docs.rs` now fails when a source's labels are missing from its SVG or a page's
 Mermaid block differs from its source.
 
@@ -20,7 +23,8 @@ Mermaid block differs from its source.
 | [stages.mmd](diagrams/stages.mmd) | [stages.svg](diagrams/stages.svg) | 870 × 1276 | Main path top to bottom with labelled gates; skip only on design to plan; back edges dotted; release only from done; side stages and the checkpoint tied to "any stage"; every edge label sits on its own edge with an opaque background, and no edge crosses another edge's label (re-rendered 2026-11-06) |
 | [lifecycle.mmd](diagrams/lifecycle.mmd) | [lifecycle.svg](diagrams/lifecycle.svg) | 489 × 1643 | Human review before `review`, `ship` and archive; push and hosted CI only after the archive and done move (re-rendered 2026-11-05 for #122); the review gate closed with `--close-gate`, the flag on one line (re-rendered 2026-11-06); changes requested loop back; release dotted and conditional |
 | [context.mmd](diagrams/context.mmd) | [context.svg](diagrams/context.svg) | 1180 × 636 | Inputs reach the packet; limits feed it explicitly; native status joins at chough next |
-| [attest.mmd](diagrams/attest.mmd) | [attest.svg](diagrams/attest.svg) | 1120 × 340 | Human wallet to root and delegated `corvid-cap/v1` capabilities, offline verification, 81-byte Algorand anchor note, and tamper-checked `refs/notes/attest` commit provenance |
+| [attest.mmd](diagrams/attest.mmd) | [attest.svg](diagrams/attest.svg) | 1552 × 315 | Key or wallet to root and delegated capabilities, offline verification, the anchor note, an authenticated gate decision, and commit provenance; every arrow has a head and every label sits on its own edge (re-rendered 2026-12-22) |
+| [attest-v2.mmd](diagrams/attest-v2.mmd) | [attest-v2.svg](diagrams/attest-v2.svg) | 1552 × 199 | The hybrid design of the [RFC](attest-pq-rfc.md), human root to orchestrator to worker, with every label readable (re-rendered 2026-12-22) |
 
 Two problems were found and fixed before this record. The first `stages` render was
 1552 × 179, with crowded labels near `done` and an unconnected checkpoint node, so it

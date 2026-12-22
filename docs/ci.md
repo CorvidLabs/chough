@@ -7,8 +7,9 @@ previous commit, so the `SpecSync Archive` jobs take its own commit as their tru
 base.
 
 The CI workflow runs `Archive` as a standalone required merge gate: if a pull request
-has any open SpecSync change under `.specsync/changes/`, `Archive` fails and `SpecSync
-Archive` shards wait behind it until the change is archived. Independently of `Archive`,
+has any open SpecSync change under `.specsync/changes/` or any session folder under
+`.chough/sessions/`, `Archive` fails and `SpecSync Archive` waits behind it until the
+change is archived and the session finished. Independently of `Archive`,
 CI runs product tests and release builds on Ubuntu and macOS, MSRV checks, formatting,
 Clippy, HI, strict 100% SpecSync structural coverage, `Host matrix self-test`, and
 `CI gate fixtures` so reviewers see real test and build results while a PR is at
