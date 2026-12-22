@@ -19,7 +19,11 @@ files: []
 observations: [2026-12-22-test-chough-sessions-sh-passed-the-script-failed-on-main]
 bugs: []
 blockers: []
-waiting_on_human: []
+waiting_on_human:
+  - gate: Review no-open-chough-sessions
+    holds: accept
+    drives: review
+    opened: 2026-12-22T21:16:28Z
 run_consents: []
 next: Continue accept
 ---
@@ -83,4 +87,10 @@ CI refuses a pull request that still carries an unfinished Chough session
   - native_change: no-open-chough-sessions
   - gate: native:approved
   - revision: 4c352d6d9bfd95c36bedcb09dbf8504d259c128e
+  - by: claude-code (hc t2hr)
+- 2026-12-22T21:16:28Z · gate-opened · accept → accept · Review no-open-chough-sessions ^t-ebae53
+  - native_change: no-open-chough-sessions
+  - revision: 802dd6f6d72e59220d86ce3b35585bb0f9f09cd3
+  - holds: accept
+  - drives: review
   - by: claude-code (hc t2hr)

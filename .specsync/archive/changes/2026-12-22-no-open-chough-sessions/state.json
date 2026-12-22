@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "workflow_version": 3,
+  "workflow_origin_version": 2,
+  "id": "no-open-chough-sessions",
+  "slug": "no-open-chough-sessions",
+  "title": "No-open-chough-sessions",
+  "description": "no-open-chough-sessions",
+  "kind": "operations",
+  "state": "archived",
+  "canonical_applied": true,
+  "base_commit": "4c352d6d9bfd95c36bedcb09dbf8504d259c128e",
+  "created_at": 1797973574,
+  "updated_at": 1797974220,
+  "affected_specs": [],
+  "affected_paths": [
+    ".github/workflows/ci.yml",
+    "INTENT.md",
+    "docs/ci.md",
+    "fledge.toml",
+    "hi/drive.md",
+    ".github/scripts/chough-sessions.sh",
+    ".github/scripts/test-chough-sessions.sh",
+    "changelog.d/2026-12-22-no-open-chough-sessions.md"
+  ],
+  "no_spec_change": true,
+  "no_spec_change_rationale": "Repository CI only: a script, its test and one job step. No Chough command or requirement changes.",
+  "acceptance_criteria": [
+    "Archive fails on a tip that tracks any file inside a folder under .chough/sessions/, and names each session and the command that finishes it.",
+    "Archive passes when no such folder is tracked.",
+    "The check fails when Git cannot list the files."
+  ],
+  "selected_artifacts": [
+    "context",
+    "plan",
+    "testing",
+    "design",
+    "tasks"
+  ],
+  "dependencies": [],
+  "answers": {
+    "architecture_risk": "no",
+    "constraints": "none",
+    "public_contract": "no"
+  }
+}

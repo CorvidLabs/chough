@@ -1,6 +1,6 @@
 ---
 id: no-open-chough-sessions
-state: verifying
+state: archived
 type: operations
 base_commit: 4c352d6d9bfd95c36bedcb09dbf8504d259c128e
 ---

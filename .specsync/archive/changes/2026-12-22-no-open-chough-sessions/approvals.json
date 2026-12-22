@@ -46,6 +46,13 @@
         "where": "Claude Code session 2026-12-22, answering: do you agree with that sentence, and want me to build the check in both repos and open PRs for your review?",
         "recorded_by": "claude-code"
       }
+    },
+    {
+      "gate": "finalization",
+      "actor": "specsync:finalization",
+      "timestamp": 1797974216,
+      "digest": "0a4de2efb198d10caf408a2704a91a7005d5a0db77c5fec41484928a8ba4fcde",
+      "note": "Same-PR finalization closing digest"
     }
   ],
   "reopenings": []
