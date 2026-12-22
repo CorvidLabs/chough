@@ -5,7 +5,7 @@ aliases: [dependency-advisories]
 objective: Update serde and stop a release on a dependency advisory
 intent_scope: ""
 modules: [cli]
-stage: build
+stage: test
 stage_status: active
 iteration: 1
 callers: []
@@ -21,7 +21,7 @@ bugs: []
 blockers: []
 waiting_on_human: []
 run_consents: []
-next: Continue build
+next: Continue test
 ---
 # Update serde and stop a release on a dependency advisory
 
@@ -72,4 +72,9 @@ Update serde and stop a release on a dependency advisory
   - native_change: dependency-advisories
   - gate: native:approved
   - revision: 426940244aabf3481e3c8846cf9165ba888505de
+  - by: claude-code (hc t2ht)
+- 2026-12-22T22:26:22Z · advance · build → test · native:approved ^t-47116a
+  - native_change: dependency-advisories
+  - gate: native:approved
+  - revision: dbeed703bba936a2d832e05d02f2da42bfd333b0
   - by: claude-code (hc t2ht)
