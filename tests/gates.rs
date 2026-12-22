@@ -595,6 +595,12 @@ fn gate_summary_counts_only_the_changes_own_files() {
     assert!(!summary.contains("lib/merged-"), "{summary}");
 }
 
+/// REQ-cli-093 (#584): the summary leaves the same records out in a subdirectory.
+#[test]
+fn gate_summary_leaves_records_out_in_a_subdirectory() {
+    common::in_a_subdirectory(gate_summary_counts_only_the_changes_own_files);
+}
+
 /// D2 (REQ-cli-061): a second change on one branch counts from its own recorded base
 /// commit, so the first change's work, archived earlier on the same branch, is not
 /// counted again.

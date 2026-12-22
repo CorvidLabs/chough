@@ -2266,6 +2266,12 @@ fn an_edited_committed_receipt_is_refused_until_committed_or_restored() {
     );
 }
 
+/// REQ-records-019 (#584): an edited committed receipt is refused in a subdirectory too.
+#[test]
+fn an_edited_committed_receipt_is_refused_in_a_subdirectory() {
+    common::in_a_subdirectory(an_edited_committed_receipt_is_refused_until_committed_or_restored);
+}
+
 /// #370 (guard): a receipt Git has never held is this migration's own, left by an apply
 /// stopped once it was written; the preview plans nothing as already migrated and the
 /// next apply completes as an uninterrupted one. Once that receipt is committed with the

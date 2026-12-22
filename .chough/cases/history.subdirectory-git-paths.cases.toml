@@ -1,0 +1,22 @@
+profile = "chough-testing/1"
+module = "history"
+
+# #584: a project in a subdirectory of its Git repository (DRIVE-18).
+
+[[case]]
+id = "TC-history-archive-finish-in-a-subdirectory"
+title = "doctor finishes a committed archive in a subdirectory"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["DRIVE-18"]
+requirements = ["REQ-history-018"]
+paths = ["src/sessions.rs", "tests/doctor.rs"]
+environments = ["local-macos-arm64", "ci-linux"]
+artifacts = ["test-log"]
+expected = ["tests/doctor.rs::doctor_finishes_an_archive_in_a_subdirectory passes"]
+
+[case.bind]
+adapter = "cargo-test"
+test_target = "doctor"
+test = "doctor_finishes_an_archive_in_a_subdirectory"

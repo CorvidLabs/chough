@@ -3179,7 +3179,7 @@ fn committed_at_head(root: &Path, relative: &str) -> bool {
     };
     // The blob as Git stores it at HEAD, compared byte for byte.
     let show = std::process::Command::new("git")
-        .args(["show", &format!("HEAD:{relative}")])
+        .args(["show", &format!("HEAD:./{relative}")])
         .current_dir(root)
         .output();
     match show {

@@ -1255,7 +1255,7 @@ fn held_by_git(root: &Path, relative: &str) -> bool {
         std::process::Command::new("git").arg("-C").arg(root).args([
             "cat-file",
             "-e",
-            &format!("HEAD:{relative}"),
+            &format!("HEAD:./{relative}"),
         ]),
         None,
     )

@@ -664,6 +664,12 @@ fn a_file_changed_only_in_a_merge_resolution_is_named() {
     );
 }
 
+/// REQ-cli-093 (#584): a merge resolution's own file is named in a subdirectory too.
+#[test]
+fn a_merge_resolution_is_named_in_a_subdirectory() {
+    common::in_a_subdirectory(a_file_changed_only_in_a_merge_resolution_is_named);
+}
+
 /// REQ-cli-067, REQ-records-006: an id that is not a valid change id is not shown as
 /// typed, since it can hold anything; a valid one that names no change is.
 #[test]
@@ -766,6 +772,13 @@ fn after_a_rebase_onto_main_only_the_change_s_own_files_are_named() {
             OWN_FIX,
         )],
     );
+}
+
+/// REQ-cli-093 (#584): in a subdirectory, committed files are read from the project too:
+/// a declared path covers its files, and one outside them is named from the project.
+#[test]
+fn ready_reads_declared_paths_in_a_subdirectory() {
+    common::in_a_subdirectory(after_a_rebase_onto_main_only_the_change_s_own_files_are_named);
 }
 
 /// #406: on a branch that squash-merged the default branch, a file whose content at HEAD

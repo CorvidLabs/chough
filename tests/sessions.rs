@@ -3759,6 +3759,12 @@ fn feature_branch_picks_up_its_unique_open_session_without_a_pointer() {
     assert_eq!(list["active"], beta, "{list:#}");
 }
 
+/// REQ-cli-093 (#584): the branch's own session is found in a subdirectory.
+#[test]
+fn feature_branch_picks_up_its_session_in_a_subdirectory() {
+    common::in_a_subdirectory(feature_branch_picks_up_its_unique_open_session_without_a_pointer);
+}
+
 /// REQ-cli-037 (CorvidLabs/jackdaw#368): when a feature branch touches two open
 /// sessions and there is no active pointer, Chough never guesses and refuses with
 /// every way on.

@@ -1762,6 +1762,12 @@ fn ship_refuses_a_history_with_a_change_both_open_and_archived() {
     assert_eq!(fixture.read(&record), before);
 }
 
+/// REQ-cli-093 (#584): a corrupt history is still refused in a subdirectory.
+#[test]
+fn ship_refuses_a_corrupt_history_in_a_subdirectory() {
+    common::in_a_subdirectory(ship_refuses_a_history_with_a_change_both_open_and_archived);
+}
+
 /// #333 review: SpecSync counts a change kept both ways only by its two `state.json`
 /// files, so a leftover `tasks.md` under an archive folder of the shipping change, as a
 /// modify/delete conflict can keep, is no corrupt history and the ship runs.
@@ -1809,6 +1815,13 @@ fn ship_runs_with_a_leftover_file_of_an_archived_change() {
     assert!(!said.contains("refused:corrupt-history"), "{said}");
     assert!(output.status.success(), "the ship did not run: {said}");
     assert_eq!(ship_calls(&fixture), ["change", "ship", SHIP_ID], "{said}");
+}
+
+/// REQ-cli-093 (#584): the ship runs in a project in a subdirectory too, where it
+/// always refused as `refused:history-unchecked`.
+#[test]
+fn ship_runs_in_a_subdirectory() {
+    common::in_a_subdirectory(ship_runs_with_a_leftover_file_of_an_archived_change);
 }
 
 /// REQ-cli-059 (#411), TC-cli-ship-ignores-another-changes-corrupt-history: a stacked
@@ -3113,6 +3126,52 @@ fn change_check_refuses_unrelated_uncommitted_files_before_specsync_runs() {
         "readme\ndirty\n"
     );
     assert!(fixture.exists("scratch.txt"));
+}
+
+/// REQ-cli-093 (#584): in a project in a subdirectory, `chough change check` takes the
+/// change's own files and Chough's records as its own, names a project file from the
+/// project, and still refuses for an uncommitted file elsewhere in the repository, which
+/// the materialize commit would carry, naming it by a path that works from the project.
+#[test]
+fn change_check_reads_its_own_files_in_a_subdirectory() {
+    common::in_a_subdirectory(|| {
+        let fixture = fixture();
+        fixture.write(
+            ".specsync/changes/fix-584/state.json",
+            "{\"affected_paths\":[\"src/input.txt\"],\"affected_specs\":[\"cli\"]}\n",
+        );
+        fixture.write("README.md", "readme\n");
+        fixture.write("../elsewhere.txt", "outside the project\n");
+        fixture.git(&["init"]);
+        fixture.git(&["add", ".."]);
+        fixture.commit("the change's source");
+
+        fixture.write("src/input.txt", "the change's own edit\n");
+        fixture.write("specs/cli/requirements.md", "### REQ-cli-001\nEdited.\n");
+        fixture.write(".chough/sessions/2026-12-22-fix/session.md", "record\n");
+        let check = ["change", "check", "fix-584", "--no-commit"];
+        let output = run_env(&fixture, &check, &[]);
+        let stderr = String::from_utf8_lossy(&output.stderr).into_owned();
+        assert!(
+            !stderr.contains("refused:unrelated-uncommitted"),
+            "{stderr}"
+        );
+        assert!(
+            fixture.exists(".stub-argv"),
+            "SpecSync did not run: {stderr}"
+        );
+
+        fs::remove_file(fixture.root().join(".stub-argv")).unwrap();
+        fixture.write("README.md", "an unrelated edit\n");
+        fixture.write("../elsewhere.txt", "an edit outside the project\n");
+        let output = run_env(&fixture, &check, &[]);
+        let stderr = String::from_utf8_lossy(&output.stderr).into_owned();
+        assert!(stderr.contains("refused:unrelated-uncommitted"), "{stderr}");
+        assert!(stderr.contains("\n  README.md"), "{stderr}");
+        assert!(stderr.contains("\n  ../elsewhere.txt"), "{stderr}");
+        assert!(!stderr.contains("src/input.txt"), "{stderr}");
+        assert!(!fixture.exists(".stub-argv"), "SpecSync ran");
+    });
 }
 
 /// #526: the refusal never blocks the change's own work: when only the change's declared

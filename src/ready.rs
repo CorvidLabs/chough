@@ -358,7 +358,6 @@ fn recover_base(
     item: &Item,
     recorded: &str,
 ) -> Option<(String, String)> {
-    let prefix = repo_prefix(root)?;
     let limit = HISTORY_LIMIT.to_string();
     let log = git(
         root,
@@ -374,7 +373,7 @@ fn recover_base(
         .map(str::trim)
         .filter(|line| !line.is_empty())
     {
-        let object = format!("{commit}:{prefix}{relative}");
+        let object = format!("{commit}:./{relative}");
         let show = git(root, &["show", object.as_str()]).ok()?;
         if !show.status.success() {
             continue;
@@ -393,18 +392,6 @@ fn recover_base(
         }
     }
     None
-}
-
-fn repo_prefix(root: &Path) -> Option<String> {
-    let output = git(root, &["rev-parse", "--show-prefix"]).ok()?;
-    if !output.status.success() {
-        return None;
-    }
-    Some(
-        String::from_utf8_lossy(&output.stdout)
-            .trim()
-            .replace('\\', "/"),
-    )
 }
 
 fn specsync_findings(root: &Path, change: &Change) -> Vec<Finding> {
@@ -1207,9 +1194,10 @@ fn default_branch(root: &Path) -> Option<String> {
     None
 }
 
-/// Each path in `rev`'s tree with its blob.
+/// Each of the project's paths in `rev`'s tree with its blob; in a project in a
+/// subdirectory Git lists only its own files, named from it (REQ-cli-093).
 fn blobs(root: &Path, rev: &str) -> Option<BTreeMap<String, String>> {
-    let out = git_out(root, &["ls-tree", "-r", "-z", "--full-tree", rev])?;
+    let out = git_out(root, &["ls-tree", "-r", "-z", rev])?;
     Some(
         out.split(|byte| *byte == 0)
             .filter_map(|entry| {
@@ -1278,8 +1266,16 @@ fn changed_files(root: &Path, base: &str) -> Result<Listing, Unlisted> {
                 fix: "chough change status".into(),
             })
     };
-    // What differs from the base now, committed or not.
-    let differs = run(&["diff", "--name-only", "-z", "--no-renames", &base])?;
+    // What differs from the base now, committed or not. `--relative` keeps to the
+    // project's own files, named from it, as the declared paths are (REQ-cli-093).
+    let differs = run(&[
+        "diff",
+        "--relative",
+        "--name-only",
+        "-z",
+        "--no-renames",
+        &base,
+    ])?;
     // #363: only the change's own work counts. A file that a merge from another branch
     // brought in differs from the base too, but no commit of this branch's own line
     // touched it, so it is left out; a file changed and not committed yet is the
@@ -1298,7 +1294,20 @@ fn changed_files(root: &Path, base: &str) -> Result<Listing, Unlisted> {
         "--format=",
         &range,
     ])?;
-    let uncommitted = run(&["diff", "--name-only", "-z", "--no-renames", "HEAD"])?;
+    // Git's combined diff takes no `--relative`: it names every file from the top level.
+    let prefix = crate::records::repository_prefix(root);
+    let own: BTreeSet<String> = own
+        .iter()
+        .map(|path| crate::records::from_project(&prefix, path))
+        .collect();
+    let uncommitted = run(&[
+        "diff",
+        "--relative",
+        "--name-only",
+        "-z",
+        "--no-renames",
+        "HEAD",
+    ])?;
     let untracked = run(&["ls-files", "-z", "--others", "--exclude-standard"])?;
     // #406: a committed file whose content at HEAD is the default branch's, at its tip or
     // at HEAD's merge base with it, came from a rebase onto it or a squash merge of it,

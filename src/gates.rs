@@ -339,11 +339,12 @@ fn tests(root: &Path, session: &Value) -> (usize, usize, usize, Vec<String>) {
 /// rest of `.specsync/changes/` is left out (tester2's finding on #428).
 fn uncommitted_work(root: &Path, counts: impl Fn(&str) -> bool) -> bool {
     let tracked = git(root, &["diff", "--name-only", "HEAD"]).unwrap_or_default();
+    let prefix = records::repository_prefix(root);
     tracked
         .lines()
         .map(String::from)
         .chain(untracked(root).into_iter().map(|(_, _, path)| path))
-        .any(|path| !path.is_empty() && counts(&path))
+        .any(|path| !path.is_empty() && counts(&records::from_project(&prefix, &path)))
 }
 
 /// The diff link: a GitHub compare URL when `origin` is on GitHub, else the command.
@@ -731,6 +732,7 @@ pub(super) fn summary(root: &Path, session: &Value, gate: &str) -> String {
             // before they are committed: tracked files against the base, and each untracked
             // file, not ignored, as all insertions.
             let numstat = git(root, &["diff", "--numstat", base]).unwrap_or_default();
+            let prefix = records::repository_prefix(root);
             let mut files: Vec<(u64, u64, String)> = numstat
                 .lines()
                 .filter_map(|line| {
@@ -740,6 +742,11 @@ pub(super) fn summary(root: &Path, session: &Value, gate: &str) -> String {
                     Some((added, deleted, parts.next()?.to_string()))
                 })
                 .chain(untracked(root))
+                // Both list paths from the work tree's top; the rules and the summary
+                // name them from the project (REQ-cli-093).
+                .map(|(added, deleted, path)| {
+                    (added, deleted, records::from_project(&prefix, &path))
+                })
                 .filter(|(_, _, path)| {
                     is_definition(path)
                         || !left_out

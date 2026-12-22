@@ -715,6 +715,13 @@ fn doctor_reports_a_rewritten_timeline_entry_and_fixes_nothing() {
     );
 }
 
+/// REQ-cli-093 (#584): a rewritten Timeline is reported in a subdirectory too, where
+/// it was passed without a word.
+#[test]
+fn doctor_reports_a_rewritten_timeline_in_a_subdirectory() {
+    common::in_a_subdirectory(doctor_reports_a_rewritten_timeline_entry_and_fixes_nothing);
+}
+
 /// A bug record named `id` holding `aliases`.
 fn bug_record(id: &str, aliases: &str) -> String {
     format!(
@@ -1872,6 +1879,13 @@ fn the_unfinished_archive_fix_names_the_journal_post() {
         "the post is still not committed: {}",
         String::from_utf8_lossy(&status.stdout)
     );
+}
+
+/// REQ-cli-093 (#584): the command the finding names, then `doctor --fix`, finish an
+/// archive in a subdirectory.
+#[test]
+fn doctor_finishes_an_archive_in_a_subdirectory() {
+    common::in_a_subdirectory(the_unfinished_archive_fix_names_the_journal_post);
 }
 
 /// Two sessions moved into done, each folder still holding its committed files.

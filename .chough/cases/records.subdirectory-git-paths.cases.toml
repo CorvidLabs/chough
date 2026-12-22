@@ -1,0 +1,22 @@
+profile = "chough-testing/1"
+module = "records"
+
+# #584: a project in a subdirectory of its Git repository (DRIVE-18).
+
+[[case]]
+id = "TC-records-committed-receipt-in-a-subdirectory"
+title = "An edited committed migration receipt is refused in a subdirectory"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["DRIVE-18"]
+requirements = ["REQ-records-019"]
+paths = ["src/migrate.rs", "tests/migrate.rs"]
+environments = ["local-macos-arm64", "ci-linux"]
+artifacts = ["test-log"]
+expected = ["tests/migrate.rs::an_edited_committed_receipt_is_refused_in_a_subdirectory passes"]
+
+[case.bind]
+adapter = "cargo-test"
+test_target = "migrate"
+test = "an_edited_committed_receipt_is_refused_in_a_subdirectory"
