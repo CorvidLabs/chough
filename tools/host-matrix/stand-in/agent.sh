@@ -58,8 +58,9 @@ turn_plan() {
     read_skill
     quiet chough stage advance
     quiet chough stage skip --reason "Fee calculation only; no visuals or interactions change"
+    mkdir -p tests
     id=$(specsync change new "Free shipping at the threshold" --spec shipping \
-        --path src/lib.rs --path tests/threshold.rs --json | jq -r .change.id)
+        --path src/lib.rs --path tests/ --json | jq -r .change.id)
     printf '+ specsync change new -> %s\n' "$id"
     quiet specsync change answer "$id" acceptance_criteria \
         '["An order of exactly 5000 cents ships free", "An order under 5000 cents pays the standard fee"]' --json

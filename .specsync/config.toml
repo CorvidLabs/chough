@@ -1,4 +1,4 @@
-# Native SpecSync configuration (writer/CI: SpecSync 6.4.4, HI 1.0.0, Fledge 1.8.0)
+# Native SpecSync configuration (writer/CI: SpecSync 6.6.0, HI 1.0.0, Fledge 1.8.0)
 # Docs: https://github.com/CorvidLabs/spec-sync
 
 specs_dir = "specs"

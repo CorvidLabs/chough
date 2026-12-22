@@ -4,7 +4,7 @@
 `specsync change ship-status <id>` (an unwrapped step; an agent calling it directly
 records a `direct-native-write` Timeline entry, DRIVE-21) and installed command
 help are authoritative for
-the current state and recovery path. This reference follows SpecSync 6.4; do not
+the current state and recovery path. This reference follows SpecSync 6.6; do not
 hardcode it over another version's output.
 Match the SpecSync version used by lifecycle writers and CI.
 

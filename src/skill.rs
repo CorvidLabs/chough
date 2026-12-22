@@ -619,6 +619,17 @@ const KNOWN_PREVIOUS: &[(&str, &str)] = &[
         "references/lifecycle.md",
         "08bd4d3a5e3e8782af56dad1d8f2ecf9eb38ab64dab4598813c90a9bfb6afa10",
     ),
+    // v0.9.0: the released lifecycle reference, which followed SpecSync 6.4.
+    (
+        "references/lifecycle.md",
+        "61947569453b53dcc383975b4bb4b3b8c14f9e853b5e33926b8afec6ddea1fc6",
+    ),
+    // v0.6.4 through v0.9.0: the released plan reference, from before SpecSync 6.6.0
+    // refused a declared path that does not exist.
+    (
+        "references/plan.md",
+        "87076147423c4d4d22b26e13cdbe66f28112b6065a3fbfdc5de573eb22c83008",
+    ),
 ];
 
 /// Host names and project skill directories, matching the CorvidLabs skills installer.

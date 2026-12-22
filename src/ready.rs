@@ -16,7 +16,7 @@ use std::path::{Path, PathBuf};
 use std::process::{Command, Output};
 
 const SPECSYNC: &str = "specsync";
-const INSTALL: &str = "cargo install --locked specsync@6.4.4";
+const INSTALL: &str = "cargo install --locked specsync@6.6.0";
 const DELTA_DOMAIN: &[u8] = b"specsync.approved-delta.v1";
 const BASE_DOMAIN: &[u8] = b"specsync.approved-delta-base.v1";
 const HISTORY_LIMIT: usize = 200;

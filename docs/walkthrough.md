@@ -72,7 +72,7 @@ hi --version; specsync --version; fledge --version
 ```
 
 Use the same SpecSync version for every lifecycle writer and CI (this repository uses
-6.4.4). In the project:
+6.6.0). In the project:
 
 ```sh
 chough init --objective "Free shipping from fifty dollars" \
@@ -111,6 +111,7 @@ authority covers its concrete scope. When that authority is missing, it presents
 the decision and records the pending gate as shown here:
 
 ```sh
+mkdir -p tests              # SpecSync 6.6.0 refuses a path that does not exist yet
 chough change new "Free shipping at the threshold" --spec shipping --path src/lib.rs --path tests/
 chough checkpoint --native-change free-shipping-at-the-threshold \
   --awaiting-human "Scope approval of free-shipping-at-the-threshold"

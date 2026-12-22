@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "reviews": [
+    {
+      "schema_version": 2,
+      "change_id": "pin-specsync-6-6-0",
+      "reviewer": "0xLeif",
+      "provenance": {
+        "schema_version": 1,
+        "provider": "github_actions_check",
+        "required_check": "SpecSync scoped review"
+      },
+      "verdict": "pass",
+      "implementation_commit": "84adb6b4b8f01e1b1e1ac0e60da6f4a2974d22e7",
+      "contract_digest": "6a373ea86ffc1967ae89ad7d764f69f2ca3b1c5d98f7b00d7855d7e2c5ba9d15",
+      "execution_digest": "d6ff0f334005f69a5016d595d7fe509c08310c083ee8ec93607d3525b7915b44",
+      "workspace_digest": "841a78d23fd50447718a09cc67ec848cda22ba8f34db7d5da693ade1ce45f8b9",
+      "timestamp": 1797972136,
+      "relayed_by": {
+        "decided_by": "0xLeif",
+        "words": "yes",
+        "where": "Claude Code session 2026-12-22, answering: do you approve the review of Chough PR #586 as 0xLeif, and want me to archive the change, push it, mark the PR ready, and merge it into main when CI is green?",
+        "recorded_by": "claude-code"
+      }
+    }
+  ]
+}

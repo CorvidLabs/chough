@@ -1085,6 +1085,7 @@ git config user.name "Chough test"; git config user.email test@example.invalid; 
 specsync change adopt --json >/dev/null
 git add -A; git commit -qm seed
 id=free-shipping-at-the-threshold
+mkdir -p tests
 specsync change new "Free shipping at the threshold" --spec shipping --path src/lib.rs --path tests/ --json >/dev/null
 specsync change answer $id acceptance_criteria '["An order of exactly 5000 cents ships free"]' --json >/dev/null
 specsync change answer $id public_contract yes --json >/dev/null
