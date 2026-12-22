@@ -2,8 +2,9 @@
 //! Isolated project fixtures shared by the workflow integration tests.
 
 use serde_json::Value;
+use std::cell::Cell;
 use std::fs;
-use std::path::Path;
+use std::path::{Path, PathBuf};
 use std::process::{Command, Output};
 use tempfile::TempDir;
 
@@ -21,7 +22,21 @@ pub(super) const ACTOR_VARIABLES: [&str; 5] = [
     "HC_TERMINAL_ID",
 ];
 
-pub(super) struct Fixture(TempDir);
+/// A project in a temporary folder: the folder, and the project's root, which is the folder
+/// itself or, under [`in_a_subdirectory`], `app/` in it.
+pub(super) struct Fixture(TempDir, PathBuf);
+
+thread_local! {
+    static SUBDIRECTORY: Cell<bool> = const { Cell::new(false) };
+}
+
+/// Run `test` with every project it makes in `app/` of its Git repository (REQ-cli-093),
+/// so a test written for a project at the top level proves the same in a subdirectory.
+pub(super) fn in_a_subdirectory(test: fn()) {
+    SUBDIRECTORY.set(true);
+    test();
+    SUBDIRECTORY.set(false);
+}
 
 /// The slug Chough names a session by: lowercase letters and digits, other runs as `-`.
 pub(super) fn slug(source: &str) -> String {
@@ -94,7 +109,13 @@ pub(super) fn alive(pid: &str) -> bool {
 
 impl Fixture {
     pub(super) fn new() -> Self {
-        let fixture = Self(tempfile::tempdir().unwrap());
+        let folder = tempfile::tempdir().unwrap();
+        let mut root = folder.path().to_path_buf();
+        if SUBDIRECTORY.get() {
+            root.push("app");
+            fs::create_dir(&root).unwrap();
+        }
+        let fixture = Self(folder, root);
         fixture.write("AGENTS.md", "Project instructions\n");
         fixture.write("INTENT.md", "A user wants a reliable product.\n");
         fixture.write("specs/cli/cli.spec.md", "# CLI contract\n");
@@ -107,7 +128,7 @@ impl Fixture {
     }
 
     pub(super) fn root(&self) -> &Path {
-        self.0.path()
+        &self.1
     }
 
     pub(super) fn write(&self, name: &str, content: &str) {
@@ -365,8 +386,13 @@ impl Fixture {
     }
 
     pub(super) fn git(&self, args: &[&str]) {
+        // The repository is always the temporary folder itself.
+        let at = match args.first() {
+            Some(&"init") => self.0.path(),
+            _ => self.root(),
+        };
         let output = Command::new("git")
-            .current_dir(self.root())
+            .current_dir(at)
             .args([
                 "-c",
                 "user.name=Test",
@@ -388,7 +414,7 @@ impl Fixture {
     }
 
     pub(super) fn commit(&self, message: &str) {
-        if !self.exists(".git") {
+        if !self.0.path().join(".git").exists() {
             self.git(&["init"]);
         }
         self.git(&["add", "."]);

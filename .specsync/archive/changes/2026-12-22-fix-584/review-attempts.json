@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "reviews": [
+    {
+      "schema_version": 2,
+      "change_id": "fix-584",
+      "reviewer": "0xLeif",
+      "provenance": {
+        "schema_version": 1,
+        "provider": "github_actions_check",
+        "required_check": "SpecSync scoped review"
+      },
+      "verdict": "pass",
+      "implementation_commit": "2380883fd299d7bad215d5b0c680439d8b3a5a31",
+      "contract_digest": "b49e740aea82a91472e65f04ae1fefe74679e518918c07984658174c6154eeb0",
+      "execution_digest": "ab6ae78184171542fd82d19808028a59b09330a7dedaf0166274ac94aaf2ccf6",
+      "workspace_digest": "c28e8a9421afadc17fe13b2b05c28451350046fe24f57a5467faae0ee7bb99e9",
+      "timestamp": 1797971195,
+      "relayed_by": {
+        "decided_by": "0xLeif",
+        "words": "Yes",
+        "where": "Claude Code chat, 2026-12-22; answering \"Do you approve the implementation of the Chough fix for #584, and may I push that branch and the bird-game animals branch and open a draft PR for each?\"",
+        "recorded_by": "claude-code-t2ht"
+      }
+    }
+  ]
+}

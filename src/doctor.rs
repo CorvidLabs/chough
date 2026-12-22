@@ -660,7 +660,7 @@ fn timeline_findings(root: &Path) -> Vec<Finding> {
         let Some(text) = tracked_text(root, &working) else {
             continue;
         };
-        let Some(head) = git(root, &["show", &format!("HEAD:{path}")]) else {
+        let Some(head) = git(root, &["show", &format!("HEAD:./{path}")]) else {
             continue;
         };
         let head = timeline_entries(&path, &String::from_utf8_lossy(&head));
@@ -685,7 +685,7 @@ fn timeline_findings(root: &Path) -> Vec<Finding> {
         let mut finding = Finding::new(
             Kind::TimelineRewritten,
             &working,
-            format!("none: restore the Timeline entries from `git show HEAD:{path}` by hand"),
+            format!("none: restore the Timeline entries from `git show HEAD:./{path}` by hand"),
             false,
         );
         finding.blocked = Some(

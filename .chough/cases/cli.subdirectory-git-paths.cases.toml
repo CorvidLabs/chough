@@ -1,0 +1,148 @@
+profile = "chough-testing/1"
+module = "cli"
+
+# #584: a project in a subdirectory of its Git repository (DRIVE-18).
+
+[[case]]
+id = "TC-cli-ship-in-a-subdirectory"
+title = "change ship runs in a project in a subdirectory of its repository"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["DRIVE-18"]
+requirements = ["REQ-cli-093"]
+paths = ["src/change.rs", "tests/change.rs"]
+environments = ["local-macos-arm64", "ci-linux"]
+artifacts = ["test-log"]
+expected = ["tests/change.rs::ship_runs_in_a_subdirectory passes"]
+
+[case.bind]
+adapter = "cargo-test"
+test_target = "change"
+test = "ship_runs_in_a_subdirectory"
+
+[[case]]
+id = "TC-cli-corrupt-history-in-a-subdirectory"
+title = "change ship still refuses a corrupt history in a subdirectory"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["DRIVE-18"]
+requirements = ["REQ-cli-093"]
+paths = ["src/change.rs", "tests/change.rs"]
+environments = ["local-macos-arm64", "ci-linux"]
+artifacts = ["test-log"]
+expected = ["tests/change.rs::ship_refuses_a_corrupt_history_in_a_subdirectory passes"]
+
+[case.bind]
+adapter = "cargo-test"
+test_target = "change"
+test = "ship_refuses_a_corrupt_history_in_a_subdirectory"
+
+[[case]]
+id = "TC-cli-check-in-a-subdirectory"
+title = "change check takes the change's own files as its own in a subdirectory and refuses for a file outside the project"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["DRIVE-18"]
+requirements = ["REQ-cli-093"]
+paths = ["src/change.rs", "tests/change.rs"]
+environments = ["local-macos-arm64", "ci-linux"]
+artifacts = ["test-log"]
+expected = ["tests/change.rs::change_check_reads_its_own_files_in_a_subdirectory passes"]
+
+[case.bind]
+adapter = "cargo-test"
+test_target = "change"
+test = "change_check_reads_its_own_files_in_a_subdirectory"
+
+[[case]]
+id = "TC-cli-ready-in-a-subdirectory"
+title = "change ready reads declared paths from the project in a subdirectory"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["DRIVE-18"]
+requirements = ["REQ-cli-093"]
+paths = ["src/ready.rs", "tests/ready.rs"]
+environments = ["local-macos-arm64", "ci-linux"]
+artifacts = ["test-log"]
+expected = ["tests/ready.rs::ready_reads_declared_paths_in_a_subdirectory passes"]
+
+[case.bind]
+adapter = "cargo-test"
+test_target = "ready"
+test = "ready_reads_declared_paths_in_a_subdirectory"
+
+[[case]]
+id = "TC-cli-gate-summary-in-a-subdirectory"
+title = "The gate summary leaves records out in a subdirectory"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["DRIVE-18"]
+requirements = ["REQ-cli-093"]
+paths = ["src/gates.rs", "tests/gates.rs"]
+environments = ["local-macos-arm64", "ci-linux"]
+artifacts = ["test-log"]
+expected = ["tests/gates.rs::gate_summary_leaves_records_out_in_a_subdirectory passes"]
+
+[case.bind]
+adapter = "cargo-test"
+test_target = "gates"
+test = "gate_summary_leaves_records_out_in_a_subdirectory"
+
+[[case]]
+id = "TC-cli-rewritten-timeline-in-a-subdirectory"
+title = "doctor reports a rewritten Timeline in a subdirectory"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["DRIVE-18"]
+requirements = ["REQ-cli-093"]
+paths = ["src/doctor.rs", "tests/doctor.rs"]
+environments = ["local-macos-arm64", "ci-linux"]
+artifacts = ["test-log"]
+expected = ["tests/doctor.rs::doctor_reports_a_rewritten_timeline_in_a_subdirectory passes"]
+
+[case.bind]
+adapter = "cargo-test"
+test_target = "doctor"
+test = "doctor_reports_a_rewritten_timeline_in_a_subdirectory"
+
+[[case]]
+id = "TC-cli-branch-session-in-a-subdirectory"
+title = "next finds the session the branch touched in a subdirectory"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["DRIVE-18"]
+requirements = ["REQ-cli-093"]
+paths = ["src/sessions.rs", "tests/sessions.rs"]
+environments = ["local-macos-arm64", "ci-linux"]
+artifacts = ["test-log"]
+expected = ["tests/sessions.rs::feature_branch_picks_up_its_session_in_a_subdirectory passes"]
+
+[case.bind]
+adapter = "cargo-test"
+test_target = "sessions"
+test = "feature_branch_picks_up_its_session_in_a_subdirectory"
+
+[[case]]
+id = "TC-cli-merge-resolution-in-a-subdirectory"
+title = "change ready names a merge resolution's own file in a subdirectory"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["DRIVE-18"]
+requirements = ["REQ-cli-093"]
+paths = ["src/ready.rs", "tests/ready.rs"]
+environments = ["local-macos-arm64", "ci-linux"]
+artifacts = ["test-log"]
+expected = ["tests/ready.rs::a_merge_resolution_is_named_in_a_subdirectory passes"]
+
+[case.bind]
+adapter = "cargo-test"
+test_target = "ready"
+test = "a_merge_resolution_is_named_in_a_subdirectory"

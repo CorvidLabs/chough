@@ -1614,6 +1614,35 @@ pub(super) fn stop_if_noted() {
     interrupt::stop_if_noted();
 }
 
+/// The project's place in its repository as Git gives it: `app/` for a project in
+/// `app/`, empty at the top level or outside a repository (REQ-cli-093).
+pub(super) fn repository_prefix(root: &Path) -> String {
+    let mut command = Command::new("git");
+    command
+        .arg("-C")
+        .arg(root)
+        .args(["rev-parse", "--show-prefix"]);
+    run_owned(&mut command, None)
+        .ok()
+        .filter(|output| output.status.success())
+        .map(|output| {
+            String::from_utf8_lossy(&output.stdout)
+                .trim_end_matches(['\n', '\r'])
+                .to_string()
+        })
+        .unwrap_or_default()
+}
+
+/// `path`, which Git named from the repository's top level, as the project names it: a
+/// project file from the project, and a file outside it through `../`, so it is never
+/// taken for one of the project's and still works in a command run there (REQ-cli-093).
+pub(super) fn from_project(prefix: &str, path: &str) -> String {
+    match path.strip_prefix(prefix) {
+        Some(own) => own.to_string(),
+        None => format!("{}{path}", "../".repeat(prefix.matches('/').count())),
+    }
+}
+
 /// Run one of Chough's own commands (git) like `Command::output`, with stdin closed
 /// unless the caller set it, but under the stop watch: on Unix it leads its own
 /// process group, and a stop signal stops that group and ends Chough by the signal

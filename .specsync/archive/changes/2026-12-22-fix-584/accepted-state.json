@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "workflow_version": 3,
+  "workflow_origin_version": 2,
+  "id": "fix-584",
+  "slug": "fix-584",
+  "title": "Fix 584",
+  "description": "fix 584",
+  "kind": "bug_fix",
+  "state": "accepted",
+  "canonical_applied": true,
+  "base_commit": "3f1fd90d511562f29aa47f6496c876b604a4a586",
+  "created_at": 1797969086,
+  "updated_at": 1797971227,
+  "affected_specs": [
+    "cli",
+    "history",
+    "records"
+  ],
+  "affected_paths": [
+    "src/records.rs",
+    "src/change.rs",
+    "src/ready.rs",
+    "src/doctor.rs",
+    "src/sessions.rs",
+    "src/evidence.rs",
+    "src/migrate.rs",
+    "src/native.rs",
+    "src/gates.rs",
+    "tests/common/mod.rs",
+    "tests/change.rs",
+    "tests/ready.rs",
+    "tests/doctor.rs",
+    "tests/sessions.rs",
+    "tests/gates.rs",
+    "tests/migrate.rs",
+    ".chough/cases/cli.subdirectory-git-paths.cases.toml",
+    ".chough/cases/history.subdirectory-git-paths.cases.toml",
+    ".chough/cases/records.subdirectory-git-paths.cases.toml",
+    "changelog.d/2026-12-22-fix-584.md"
+  ],
+  "no_spec_change": false,
+  "no_spec_change_rationale": null,
+  "acceptance_criteria": [
+    "In a project in a subdirectory of its Git repository, change ship, change check, change ready, gate list, doctor and next decide as they do at the top level, and the regression tests for each fail without the fix."
+  ],
+  "selected_artifacts": [
+    "context",
+    "testing",
+    "tasks",
+    "design",
+    "requirements",
+    "docs"
+  ],
+  "dependencies": [],
+  "answers": {
+    "architecture_risk": "no",
+    "constraints": "AGENTS.md: keep changes small, preserve existing files, own only assigned files",
+    "public_contract": "yes"
+  }
+}

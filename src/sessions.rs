@@ -619,6 +619,7 @@ fn branch_session(root: &Path, candidates: &[&String]) -> Option<(String, String
         root,
         &[
             "diff",
+            "--relative",
             "--name-only",
             "-z",
             &format!("{merge_base}..HEAD"),
@@ -647,13 +648,14 @@ fn branch_session(root: &Path, candidates: &[&String]) -> Option<(String, String
             DIR,
         ],
     ) {
+        let prefix = crate::records::repository_prefix(root);
         let mut entries = status.split(|byte| *byte == 0);
         while let Some(entry) = entries.next() {
             if entry.len() < 4 {
                 continue;
             }
             let (x, y) = (entry[0], entry[1]);
-            let path = String::from_utf8_lossy(&entry[3..]);
+            let path = crate::records::from_project(&prefix, &String::from_utf8_lossy(&entry[3..]));
             if let Some(id) = session_id_from_path(&path) {
                 touched.insert(id.to_string());
             }
@@ -2141,16 +2143,17 @@ pub(super) fn archive_to_commit(root: &Path, id: &str) -> Option<Vec<String>> {
     // copy gives its source in the field after it.
     let listed = String::from_utf8_lossy(&output.stdout).into_owned();
     let mut fields = listed.split('\0').filter(|field| !field.is_empty());
+    let prefix = crate::records::repository_prefix(root);
     let mut changed = vec![];
     while let Some(field) = fields.next() {
         let (Some(status), Some(path)) = (field.get(..2), field.get(3..)) else {
             continue;
         };
-        changed.push(path.to_string());
+        changed.push(crate::records::from_project(&prefix, path));
         if (status.contains('R') || status.contains('C'))
             && let Some(source) = fields.next()
         {
-            changed.push(source.to_string());
+            changed.push(crate::records::from_project(&prefix, source));
         }
     }
     let mut paths = vec![];
@@ -2472,7 +2475,7 @@ pub(super) fn committed_at_head(root: &Path, relative: &str) -> bool {
         "rev-parse",
         "--verify",
         "--quiet",
-        &format!("HEAD:{relative}"),
+        &format!("HEAD:./{relative}"),
     ]) else {
         return false;
     };

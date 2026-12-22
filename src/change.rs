@@ -943,8 +943,10 @@ fn refuse_unrelated_uncommitted(root: &Path, id: &str) -> Result<()> {
         return Ok(());
     }
     let status = String::from_utf8_lossy(&output.stdout);
+    let prefix = records::repository_prefix(root);
     let unrelated: Vec<(String, bool)> = uncommitted_files(&status)
         .into_iter()
+        .map(|(path, untracked)| (records::from_project(&prefix, &path), untracked))
         .filter(|(path, _)| !uncommitted_allowed(path, id, &declared, &specs))
         .collect();
     if unrelated.is_empty() {
@@ -2498,10 +2500,12 @@ fn refuse_corrupt_history(root: &Path, id: &str) -> Result<()> {
     let commits = String::from_utf8_lossy(&listed.stdout).into_owned();
     // One streaming call gives each commit's two folder trees and its root tree, so
     // commits that leave both folders as they were cost no further Git call.
+    // `./` names each folder from the project, which may be in a subdirectory of its
+    // repository (REQ-cli-093).
     let mut asked = String::new();
     for commit in commits.lines() {
         asked.push_str(&format!(
-            "{commit}:.specsync/changes\n{commit}:.specsync/archive/changes\n{commit}^{{tree}}\n"
+            "{commit}:./.specsync/changes\n{commit}:./.specsync/archive/changes\n{commit}^{{tree}}\n"
         ));
     }
     let trees = records::run_owned(
