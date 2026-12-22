@@ -19,7 +19,11 @@ files: []
 observations: [2026-12-22-cargo-nextest-run-locked-with-specsync-6-6-0-1223-passed-0]
 bugs: []
 blockers: []
-waiting_on_human: []
+waiting_on_human:
+  - gate: Review pin-specsync-6-6-0
+    holds: accept
+    drives: review
+    opened: 2026-12-22T20:42:03Z
 run_consents: []
 next: Continue accept
 ---
@@ -83,4 +87,10 @@ Pin SpecSync 6.6.0 across CI, docs, install hints and tests
   - native_change: pin-specsync-6-6-0
   - gate: native:approved
   - revision: 3f1fd90d511562f29aa47f6496c876b604a4a586
+  - by: claude-code (hc t2hr)
+- 2026-12-22T20:42:02Z · gate-opened · accept → accept · Review pin-specsync-6-6-0 ^t-64af30
+  - native_change: pin-specsync-6-6-0
+  - revision: 84adb6b4b8f01e1b1e1ac0e60da6f4a2974d22e7
+  - holds: accept
+  - drives: review
   - by: claude-code (hc t2hr)

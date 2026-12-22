@@ -1,6 +1,6 @@
 ---
 id: pin-specsync-6-6-0
-state: verifying
+state: archived
 type: operations
 base_commit: 3f1fd90d511562f29aa47f6496c876b604a4a586
 ---
