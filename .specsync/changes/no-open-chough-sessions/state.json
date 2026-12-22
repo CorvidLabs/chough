@@ -7,10 +7,11 @@
   "title": "No-open-chough-sessions",
   "description": "no-open-chough-sessions",
   "kind": "operations",
-  "state": "approved",
+  "state": "verifying",
+  "canonical_applied": true,
   "base_commit": "4c352d6d9bfd95c36bedcb09dbf8504d259c128e",
   "created_at": 1797973574,
-  "updated_at": 1797973605,
+  "updated_at": 1797973612,
   "affected_specs": [],
   "affected_paths": [
     ".github/workflows/ci.yml",
