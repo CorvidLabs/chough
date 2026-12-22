@@ -1,0 +1,58 @@
+profile = "chough-testing/1"
+module = "cli"
+
+# File names Git quotes in its plain output (DRIVE-18).
+
+[[case]]
+id = "TC-cli-gate-summary-file-names"
+title = "a gate summary reads file names Git would quote"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["DRIVE-18"]
+requirements = ["REQ-cli-094"]
+paths = ["src/gates.rs", "tests/gates.rs"]
+environments = ["local-macos-arm64", "ci-linux"]
+artifacts = ["test-log"]
+expected = ["tests/gates.rs::gate_summary_reads_file_names_git_would_quote passes"]
+
+[case.bind]
+adapter = "cargo-test"
+test_target = "gates"
+test = "gate_summary_reads_file_names_git_would_quote"
+
+[[case]]
+id = "TC-cli-gate-summary-file-names-in-a-subdirectory"
+title = "a gate summary reads quoted file names in a subdirectory"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["DRIVE-18"]
+requirements = ["REQ-cli-094"]
+paths = ["src/gates.rs", "tests/gates.rs"]
+environments = ["local-macos-arm64", "ci-linux"]
+artifacts = ["test-log"]
+expected = ["tests/gates.rs::gate_summary_reads_quoted_file_names_in_a_subdirectory passes"]
+
+[case.bind]
+adapter = "cargo-test"
+test_target = "gates"
+test = "gate_summary_reads_quoted_file_names_in_a_subdirectory"
+
+[[case]]
+id = "TC-cli-snapshot-file-names-in-a-subdirectory"
+title = "an edit to a file Git would quote makes a subdirectory snapshot dirty"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["DRIVE-18"]
+requirements = ["REQ-cli-094"]
+paths = ["src/evidence.rs", "tests/subdirectory.rs"]
+environments = ["local-macos-arm64", "ci-linux"]
+artifacts = ["test-log"]
+expected = ["tests/subdirectory.rs::a_subdirectory_snapshot_sees_edits_to_files_git_would_quote passes"]
+
+[case.bind]
+adapter = "cargo-test"
+test_target = "subdirectory"
+test = "a_subdirectory_snapshot_sees_edits_to_files_git_would_quote"

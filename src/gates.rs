@@ -338,13 +338,43 @@ fn tests(root: &Path, session: &Value) -> (usize, usize, usize, Vec<String>) {
 /// (#389). At a gate that drives approval the change's own definition counts, though the
 /// rest of `.specsync/changes/` is left out (tester2's finding on #428).
 fn uncommitted_work(root: &Path, counts: impl Fn(&str) -> bool) -> bool {
-    let tracked = git(root, &["diff", "--name-only", "HEAD"]).unwrap_or_default();
+    let tracked = git_untrimmed(root, &["diff", "--name-only", "-z", "HEAD"]).unwrap_or_default();
     let prefix = records::repository_prefix(root);
     tracked
-        .lines()
+        .split('\0')
         .map(String::from)
         .chain(untracked(root).into_iter().map(|(_, _, path)| path))
         .any(|path| !path.is_empty() && counts(&records::from_project(&prefix, &path)))
+}
+
+/// Each file of `git diff --numstat -z`, with its insertions and deletions, named from the
+/// project. `-z` keeps every name as it is on disk; a renamed file has an empty name, then
+/// its old and new names as two more fields, and is named `old => new`.
+fn changed_lines(numstat: &str, prefix: &str) -> Vec<(u64, u64, String)> {
+    let mut fields = numstat.split('\0');
+    let mut files = vec![];
+    while let Some(field) = fields.next() {
+        let mut parts = field.splitn(3, '\t');
+        let (Some(added), Some(deleted), Some(path)) = (parts.next(), parts.next(), parts.next())
+        else {
+            continue;
+        };
+        let name = |path: &str| records::from_project(prefix, path);
+        let path = if path.is_empty() {
+            let (Some(old), Some(new)) = (fields.next(), fields.next()) else {
+                break;
+            };
+            format!("{} => {}", name(old), name(new))
+        } else {
+            name(path)
+        };
+        files.push((
+            added.parse().unwrap_or(0),
+            deleted.parse().unwrap_or(0),
+            path,
+        ));
+    }
+    files
 }
 
 /// The diff link: a GitHub compare URL when `origin` is on GitHub, else the command.
@@ -731,22 +761,16 @@ pub(super) fn summary(root: &Path, session: &Value, gate: &str) -> String {
             // F2 (REQ-cli-061): counted in the working tree, so a change's own files count
             // before they are committed: tracked files against the base, and each untracked
             // file, not ignored, as all insertions.
-            let numstat = git(root, &["diff", "--numstat", base]).unwrap_or_default();
+            let numstat =
+                git_untrimmed(root, &["diff", "--numstat", "-z", base]).unwrap_or_default();
             let prefix = records::repository_prefix(root);
-            let mut files: Vec<(u64, u64, String)> = numstat
-                .lines()
-                .filter_map(|line| {
-                    let mut parts = line.splitn(3, '\t');
-                    let added = parts.next()?.parse().unwrap_or(0);
-                    let deleted = parts.next()?.parse().unwrap_or(0);
-                    Some((added, deleted, parts.next()?.to_string()))
-                })
-                .chain(untracked(root))
-                // Both list paths from the work tree's top; the rules and the summary
-                // name them from the project (REQ-cli-093).
-                .map(|(added, deleted, path)| {
+            // Both list paths from the work tree's top; the rules and the summary name
+            // them from the project (REQ-cli-093).
+            let mut files: Vec<(u64, u64, String)> = changed_lines(&numstat, &prefix)
+                .into_iter()
+                .chain(untracked(root).into_iter().map(|(added, deleted, path)| {
                     (added, deleted, records::from_project(&prefix, &path))
-                })
+                }))
                 .filter(|(_, _, path)| {
                     is_definition(path)
                         || !left_out

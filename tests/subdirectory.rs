@@ -201,6 +201,23 @@ fn a_subdirectory_snapshot_covers_only_the_project() {
     assert_ne!(inside["content"], clean["content"], "{inside:#}");
 }
 
+/// REQ-cli-094: an edit makes the project dirty whatever the file's name holds. Git quotes
+/// a name with a space or an accent in its plain output, which then matched no project file.
+#[cfg(unix)]
+#[test]
+fn a_subdirectory_snapshot_sees_edits_to_files_git_would_quote() {
+    for name in ["app/src/café.txt", "app/src/two words.txt"] {
+        let repo = repository();
+        repo.write(name, "first\n");
+        repo.commit("a file whose name Git quotes");
+        let clean = ok(&repo, &["status"])["snapshot"].clone();
+        assert_eq!(clean["dirty"], false, "{name}: {clean:#}");
+        repo.write(name, "second\n");
+        let edited = ok(&repo, &["status"])["snapshot"].clone();
+        assert_eq!(edited["dirty"], true, "{name}: {edited:#}");
+    }
+}
+
 /// DRIVE-18: the same project has the same content fingerprint at the repository root
 /// and in a subdirectory, so moving the snapshot's scope changes nothing at the root.
 #[cfg(unix)]

@@ -1708,14 +1708,15 @@ fn head_paths(root: &Path) -> Option<std::collections::BTreeSet<String>> {
     command
         .arg("-C")
         .arg(root)
-        .args(["ls-tree", "-r", "--name-only", "HEAD"]);
+        .args(["ls-tree", "-r", "-z", "--name-only", "HEAD"]);
     let output = crate::records::run_owned(&mut command, None).ok()?;
     if !output.status.success() {
         return None;
     }
     Some(
         String::from_utf8_lossy(&output.stdout)
-            .lines()
+            .split('\0')
+            .filter(|path| !path.is_empty())
             .map(str::to_string)
             .collect(),
     )

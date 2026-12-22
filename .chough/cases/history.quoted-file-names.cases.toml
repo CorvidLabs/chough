@@ -1,0 +1,22 @@
+profile = "chough-testing/1"
+module = "history"
+
+# File names Git quotes in its plain output (DRIVE-18).
+
+[[case]]
+id = "TC-history-pending-move-file-names"
+title = "a committed move of a file Git would quote is complete"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["DRIVE-18"]
+requirements = ["REQ-history-019"]
+paths = ["src/sessions.rs", "tests/sessions.rs"]
+environments = ["local-macos-arm64", "ci-linux"]
+artifacts = ["test-log"]
+expected = ["tests/sessions.rs::a_pending_move_of_a_file_git_would_quote_completes_once_committed passes"]
+
+[case.bind]
+adapter = "cargo-test"
+test_target = "sessions"
+test = "a_pending_move_of_a_file_git_would_quote_completes_once_committed"
