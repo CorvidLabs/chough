@@ -36,6 +36,8 @@ skill-chough-first = "bash scripts/check-skill-chough-first.sh"
 host-matrix = "cargo build --locked --quiet && CHOUGH=\"$PWD/target/debug/chough\" sh tools/host-matrix/run.sh"
 host-matrix-selftest = "cargo build --locked --quiet && CHOUGH=\"$PWD/target/debug/chough\" sh tools/host-matrix/selftest.sh"
 ci-archive-fixtures = "python3 .github/scripts/test-specsync-archive.py"
+# The Archive job refuses a pull request that still tracks a session folder (DRIVE-30).
+ci-session-fixtures = "sh .github/scripts/test-chough-sessions.sh"
 # The 1.0 flake window (REQ-cli-062): reads CI history, flake issues and bug records,
 # writes nothing, prints a receipt. Needs gh with read access to the repository.
 flake-window = "python3 .github/scripts/flake-window.py"

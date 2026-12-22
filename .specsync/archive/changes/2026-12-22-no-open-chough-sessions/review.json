@@ -1,0 +1,22 @@
+{
+  "schema_version": 2,
+  "change_id": "no-open-chough-sessions",
+  "reviewer": "0xLeif",
+  "provenance": {
+    "schema_version": 1,
+    "provider": "github_actions_check",
+    "required_check": "SpecSync scoped review"
+  },
+  "verdict": "pass",
+  "implementation_commit": "802dd6f6d72e59220d86ce3b35585bb0f9f09cd3",
+  "contract_digest": "9c22ba83de603b2dde3a0446eb54a9044dfdc9c828b3dad88ebd9d5c1ab6c1b1",
+  "execution_digest": "dbd5ea7462acb30faf50eed3f6321efab838b50bec6e4a8577676ccf6f41e620",
+  "workspace_digest": "58328fd44a600a4524c99ba185dbb5c6906ddf27d70f56313926bf1b54b5e83c",
+  "timestamp": 1797974195,
+  "relayed_by": {
+    "decided_by": "0xLeif",
+    "words": "yes",
+    "where": "Claude Code session 2026-12-22, answering: do you approve the review of Chough PR #588 as 0xLeif, and want me to archive the change, push it, mark the PR ready, and merge it into main when CI is green?",
+    "recorded_by": "claude-code"
+  }
+}
