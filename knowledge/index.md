@@ -24,6 +24,7 @@ changes. Changes archived before the journal began are in [.specsync/archive/cha
 
 Newest posts:
 
+- [chough 0.9.0 published: tag v0.9.0 at a41a356e, crates.io, GitHub release, isolated install verified](journal/2026-12-22-chough-0-9-0-published-tag-v0-9-0-at-a41a356e-crates-io-github.md) (2026-12-22, shipped)
 - [fix 573 issuer kid](journal/2026-12-21-fix-573-issuer-kid.md) (2026-12-21, shipped)
 - [attest keygen refuses a key path inside a repository or over an…](journal/2026-12-21-attest-keygen-refuses-a-key-path-inside-a-repository-or-over.md) (2026-12-21, shipped)
 - [Chough works without SpecSync](journal/2026-12-21-chough-works-without-specsync.md) (2026-12-21, shipped)
@@ -33,7 +34,6 @@ Newest posts:
 - [One rule for recording a request for changes](journal/2026-12-21-one-rule-for-recording-a-request-for-changes.md) (2026-12-21, shipped)
 - [Keep cargo test from writing into the repository root](journal/2026-12-21-keep-cargo-test-from-writing-into-the-repository-root.md) (2026-12-21, shipped)
 - [Narrow change ship's corrupt-history check to the shipping change's…](journal/2026-12-21-narrow-change-ship-s-corrupt-history-check-to-the-shipping.md) (2026-12-21, shipped)
-- [Ship integrations/coordination.md](journal/2026-12-21-ship-integrations-coordination-md.md) (2026-12-21, shipped)
 
 ## Where things live
 

@@ -2,9 +2,16 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
 <title>Project journal</title>
 <id>urn:chough:journal</id>
-<updated>2026-12-21T22:24:36Z</updated>
+<updated>2026-12-22T01:12:42Z</updated>
 <author><name>Chough</name></author>
 <link rel="self" href="feed.xml"/>
+  <entry>
+<title>chough 0.9.0 published: tag v0.9.0 at a41a356e, crates.io, GitHub release, isolated install verified</title>
+<id>urn:chough:journal:2026-12-22-chough-0-9-0-published-tag-v0-9-0-at-a41a356e-crates-io-github</id>
+<updated>2026-12-22T01:12:42Z</updated>
+<link href="2026-12-22-chough-0-9-0-published-tag-v0-9-0-at-a41a356e-crates-io-github.md"/>
+<category term="shipped"/>
+</entry>
   <entry>
 <title>fix 573 issuer kid</title>
 <id>urn:chough:journal:2026-12-21-fix-573-issuer-kid</id>
@@ -137,12 +144,5 @@
 <updated>2026-12-20T16:48:48Z</updated>
 <link href="2026-12-20-fix-chough-529-jackdaw-process-audit-wave-1.md"/>
 <category term="shipped"/>
-</entry>
-  <entry>
-<title>fix-544 ready-blocker waiver: B1 delta-consequence pins + B2 materialization fragments (Leif, relayed)</title>
-<id>urn:chough:journal:2026-12-20-fix-544-ready-blocker-waiver-b1-delta-consequence-pins-b2</id>
-<updated>2026-12-20T16:08:30Z</updated>
-<link href="2026-12-20-fix-544-ready-blocker-waiver-b1-delta-consequence-pins-b2.md"/>
-<category term="learned"/>
 </entry>
 </feed>
