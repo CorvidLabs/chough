@@ -1,0 +1,22 @@
+{
+  "schema_version": 2,
+  "change_id": "release-prep-for-chough-0-9-1",
+  "reviewer": "0xLeif",
+  "provenance": {
+    "schema_version": 1,
+    "provider": "github_actions_check",
+    "required_check": "SpecSync scoped review"
+  },
+  "verdict": "pass",
+  "implementation_commit": "7cfd1518c9758f4ca0f518ecf189d54f6a406b2f",
+  "contract_digest": "1054cd318d31513e3f59278c0ab4bfb05e411071640f18ae7bdf4b89fef5d266",
+  "execution_digest": "0c28e4377bb348858cce59c78b60835692af23257e0ab7151c96aa54b8baa530",
+  "workspace_digest": "afb758b9d2dadb506b76a30fa4e66bdc11f92b48ff6f2ec1e540dc7187ac7da4",
+  "timestamp": 1797976874,
+  "relayed_by": {
+    "decided_by": "0xLeif",
+    "words": "yes I approve all, push the docs branches and open PRs",
+    "where": "Claude Code chat, 2026-12-22; answering \"Do you approve the Chough 0.9.1 release PR and the scope and content of the SpecSync docs update, so I can record both approvals, archive both changes and mark the Chough PR ready to merge, and may I push the Aviary, Jackdaw and SpecSync docs branches and open a PR for each?\"",
+    "recorded_by": "claude-code-t2ht"
+  }
+}

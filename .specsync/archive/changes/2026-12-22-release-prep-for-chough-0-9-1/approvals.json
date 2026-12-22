@@ -44,6 +44,13 @@
         "where": "Claude Code chat, 2026-12-22; answering a plan whose step 2 was \"open the 0.9.1 PR with the version bump, changelog and release checks\", after asking \"can we start doing a chough release?\"",
         "recorded_by": "claude-code-t2ht"
       }
+    },
+    {
+      "gate": "finalization",
+      "actor": "specsync:finalization",
+      "timestamp": 1797976896,
+      "digest": "8946b7ae24647343bae77e8e8067df8b5b7d455bba4d88880e15592411231eff",
+      "note": "Same-PR finalization closing digest"
     }
   ],
   "reopenings": []

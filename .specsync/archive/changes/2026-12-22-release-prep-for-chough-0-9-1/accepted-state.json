@@ -7,11 +7,11 @@
   "title": "Release prep for chough 0.9.1",
   "description": "Release prep for chough 0.9.1",
   "kind": "operations",
-  "state": "verifying",
+  "state": "accepted",
   "canonical_applied": true,
   "base_commit": "59191b5bc02657d3a322fe2e113485d27ef7a201",
   "created_at": 1797976124,
-  "updated_at": 1797976477,
+  "updated_at": 1797976896,
   "affected_specs": [
     "cli"
   ],
