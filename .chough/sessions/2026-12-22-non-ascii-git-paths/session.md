@@ -5,7 +5,7 @@ aliases: [non-ascii-git-paths]
 objective: Read file names Git would quote as they are on disk
 intent_scope: ""
 modules: [cli, records]
-stage: accept
+stage: done
 stage_status: active
 iteration: 1
 callers: []
@@ -19,13 +19,9 @@ files: []
 observations: []
 bugs: []
 blockers: []
-waiting_on_human:
-  - gate: Implementation review of non-ascii-git-paths
-    holds: accept
-    drives: review
-    opened: 2026-12-22T21:31:29Z
+waiting_on_human: []
 run_consents: []
-next: Continue accept
+next: Continue done
 ---
 # Read file names Git would quote as they are on disk
 
@@ -38,6 +34,7 @@ Read file names Git would quote as they are on disk
 ## Decisions and why
 
 - 0xLeif decided "Approve the scope of non-ascii-git-paths": "fix the small follow-ups in aviary, chough and jackdaw" (Claude Code chat, 2026-12-22; asking for a list of follow-ups that included "Chough: check whether files with non-English names are misread in subfolder projects."); recorded by claude-code-t2ht; a relayed claim, not authenticated; native approval driven by the gate close as 0xLeif (relayed: human words quoted above, recorded by claude-code-t2ht; a relayed claim, not authenticated)
+- 0xLeif decided "Implementation review of non-ascii-git-paths": "yes" (Claude Code chat, 2026-12-22; answering "Do you approve the implementation of the Chough file-name fix and the Jackdaw Blender script fix, and may I push all three follow-up branches and open a PR for each once their checks pass, then prepare the Chough release as 0.9.1?"); recorded by claude-code-t2ht; a relayed claim, not authenticated; ran specsync change review non-ascii-git-paths as 0xLeif with verdict pass
 
 ## What was verified
 
@@ -92,4 +89,20 @@ Read file names Git would quote as they are on disk
   - revision: bc0524ea42ff5ad6c2a0e72a1c95989843bb3fde
   - holds: accept
   - drives: review
+  - by: claude-code (hc t2ht)
+- 2026-12-22T21:42:13Z · gate-closed · accept → accept · Implementation review of non-ascii-git-paths ^t-94b3c9
+  - native_change: non-ascii-git-paths
+  - revision: 9adf069745521cdef95ead4396b21cf6ab33bf08
+  - relayed_by:
+    - decided_by: 0xLeif
+    - words: yes
+    - where: Claude Code chat, 2026-12-22; answering "Do you approve the implementation of the Chough file-name fix and the Jackdaw Blender script fix, and may I push all three follow-up branches and open a PR for each once their checks pass, then prepare the Chough release as 0.9.1?"
+    - recorded_by: claude-code-t2ht
+    - native: specsync change review non-ascii-git-paths
+    - actor: 0xLeif
+  - by: claude-code (hc t2ht)
+- 2026-12-22T21:42:15Z · advance · accept → done · native:archived ^t-47d9ae
+  - native_change: non-ascii-git-paths
+  - gate: native:archived
+  - revision: 9adf069745521cdef95ead4396b21cf6ab33bf08
   - by: claude-code (hc t2ht)
