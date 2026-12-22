@@ -5,7 +5,7 @@ aliases: [no-open-chough-sessions]
 objective: CI refuses a pull request that still carries an unfinished Chough session
 intent_scope: ""
 modules: []
-stage: accept
+stage: done
 stage_status: active
 iteration: 1
 callers: []
@@ -19,13 +19,9 @@ files: []
 observations: [2026-12-22-test-chough-sessions-sh-passed-the-script-failed-on-main]
 bugs: []
 blockers: []
-waiting_on_human:
-  - gate: Review no-open-chough-sessions
-    holds: accept
-    drives: review
-    opened: 2026-12-22T21:16:28Z
+waiting_on_human: []
 run_consents: []
-next: Continue accept
+next: Continue done
 ---
 # CI refuses a pull request that still carries an unfinished Chough session
 
@@ -38,6 +34,7 @@ CI refuses a pull request that still carries an unfinished Chough session
 ## Decisions and why
 
 - 0xLeif decided "Approve the scope of no-open-chough-sessions": "yes and yes" (Claude Code session 2026-12-22, answering: do you agree with that sentence, and want me to build the check in both repos and open PRs for your review?); recorded by claude-code; a relayed claim, not authenticated; native approval driven by the gate close as 0xLeif (relayed: human words quoted above, recorded by claude-code; a relayed claim, not authenticated)
+- 0xLeif decided "Review no-open-chough-sessions": "yes" (Claude Code session 2026-12-22, answering: do you approve the review of Chough PR #588 as 0xLeif, and want me to archive the change, push it, mark the PR ready, and merge it into main when CI is green?); recorded by claude-code; a relayed claim, not authenticated; ran specsync change review no-open-chough-sessions as 0xLeif with verdict pass
 
 ## What was verified
 
@@ -93,4 +90,20 @@ CI refuses a pull request that still carries an unfinished Chough session
   - revision: 802dd6f6d72e59220d86ce3b35585bb0f9f09cd3
   - holds: accept
   - drives: review
+  - by: claude-code (hc t2hr)
+- 2026-12-22T21:18:55Z · gate-closed · accept → accept · Review no-open-chough-sessions ^t-933b7e
+  - native_change: no-open-chough-sessions
+  - revision: 0393865c523e2bbde69a3c4cfc2fea12db17bfd1
+  - relayed_by:
+    - decided_by: 0xLeif
+    - words: yes
+    - where: Claude Code session 2026-12-22, answering: do you approve the review of Chough PR #588 as 0xLeif, and want me to archive the change, push it, mark the PR ready, and merge it into main when CI is green?
+    - recorded_by: claude-code
+    - native: specsync change review no-open-chough-sessions
+    - actor: 0xLeif
+  - by: claude-code (hc t2hr)
+- 2026-12-22T21:18:57Z · advance · accept → done · native:archived ^t-08f916
+  - native_change: no-open-chough-sessions
+  - gate: native:archived
+  - revision: 0393865c523e2bbde69a3c4cfc2fea12db17bfd1
   - by: claude-code (hc t2hr)
