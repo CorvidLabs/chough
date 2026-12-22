@@ -24,7 +24,7 @@ Mermaid block differs from its source.
 | [lifecycle.mmd](diagrams/lifecycle.mmd) | [lifecycle.svg](diagrams/lifecycle.svg) | 489 × 1643 | Human review before `review`, `ship` and archive; push and hosted CI only after the archive and done move (re-rendered 2026-11-05 for #122); the review gate closed with `--close-gate`, the flag on one line (re-rendered 2026-11-06); changes requested loop back; release dotted and conditional |
 | [context.mmd](diagrams/context.mmd) | [context.svg](diagrams/context.svg) | 1180 × 636 | Inputs reach the packet; limits feed it explicitly; native status joins at chough next |
 | [attest.mmd](diagrams/attest.mmd) | [attest.svg](diagrams/attest.svg) | 1552 × 315 | Key or wallet to root and delegated capabilities, offline verification, the anchor note, an authenticated gate decision, and commit provenance; every arrow has a head and every label sits on its own edge (re-rendered 2026-12-22) |
-| [attest-v2.mmd](diagrams/attest-v2.mmd) | [attest-v2.svg](diagrams/attest-v2.svg) | 1552 × 199 | The hybrid design of the [RFC](attest-pq-rfc.md), human root to orchestrator to worker, with every label readable (re-rendered 2026-12-22) |
+| [attest-v2.mmd](diagrams/attest-v2.mmd) | [attest-v2.svg](diagrams/attest-v2.svg) | 1552 × 204 | The hybrid design of the [RFC](attest-pq-rfc.md), human root to orchestrator to worker, with every label readable (re-rendered 2026-12-22) |
 
 Two problems were found and fixed before this record. The first `stages` render was
 1552 × 179, with crowded labels near `done` and an unconnected checkpoint node, so it
