@@ -5,7 +5,7 @@ aliases: [non-ascii-git-paths]
 objective: Read file names Git would quote as they are on disk
 intent_scope: ""
 modules: [cli, records]
-stage: test
+stage: accept
 stage_status: active
 iteration: 1
 callers: []
@@ -19,9 +19,13 @@ files: []
 observations: []
 bugs: []
 blockers: []
-waiting_on_human: []
+waiting_on_human:
+  - gate: Implementation review of non-ascii-git-paths
+    holds: accept
+    drives: review
+    opened: 2026-12-22T21:31:29Z
 run_consents: []
-next: Continue test
+next: Continue accept
 ---
 # Read file names Git would quote as they are on disk
 
@@ -77,4 +81,15 @@ Read file names Git would quote as they are on disk
   - native_change: non-ascii-git-paths
   - gate: native:approved
   - revision: 9ce69b168ff8086e3db72497b9eee9b9b9879638
+  - by: claude-code (hc t2ht)
+- 2026-12-22T21:31:28Z · advance · test → accept · native:verifying ^t-cd670c
+  - native_change: non-ascii-git-paths
+  - gate: native:verifying
+  - revision: bc0524ea42ff5ad6c2a0e72a1c95989843bb3fde
+  - by: claude-code (hc t2ht)
+- 2026-12-22T21:31:29Z · gate-opened · accept → accept · Implementation review of non-ascii-git-paths ^t-cb028e
+  - native_change: non-ascii-git-paths
+  - revision: bc0524ea42ff5ad6c2a0e72a1c95989843bb3fde
+  - holds: accept
+  - drives: review
   - by: claude-code (hc t2ht)
