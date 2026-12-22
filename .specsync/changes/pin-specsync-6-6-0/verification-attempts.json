@@ -16,6 +16,22 @@
         }
       ],
       "requirement_ids": []
+    },
+    {
+      "timestamp": 1797971595,
+      "commit": "cde12318910ba68f51075ec01df5084fcaf610d6",
+      "contract_digest": "6a373ea86ffc1967ae89ad7d764f69f2ca3b1c5d98f7b00d7855d7e2c5ba9d15",
+      "execution_digest": "d6ff0f334005f69a5016d595d7fe509c08310c083ee8ec93607d3525b7915b44",
+      "workspace_digest": "841a78d23fd50447718a09cc67ec848cda22ba8f34db7d5da693ade1ce45f8b9",
+      "passed": true,
+      "commands": [
+        {
+          "command": "specsync check --spec cli",
+          "success": true,
+          "exit_code": 0
+        }
+      ],
+      "requirement_ids": []
     }
   ]
 }
