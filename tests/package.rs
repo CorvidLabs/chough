@@ -2456,6 +2456,10 @@ fn no_ci_or_verify_lane_step_runs_the_knowledge_check_and_the_release_task_rebui
             && release.find(committed) < release.find(check),
         "the release task must fail on an uncommitted rebuild before it checks: {release}"
     );
+    assert!(
+        release.contains("cargo audit --deny yanked"),
+        "the release task must check the dependencies for advisories and yanked versions: {release}"
+    );
     for lane in ["ci", "verify"] {
         let section = fledge
             .split(&format!("[lanes.{lane}]"))
