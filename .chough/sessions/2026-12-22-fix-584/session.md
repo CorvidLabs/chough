@@ -5,7 +5,7 @@ aliases: [fix-584]
 objective: Chough's commands work in a project that sits in a subfolder of its Git repository (#584)
 intent_scope: ""
 modules: []
-stage: test
+stage: accept
 stage_status: active
 iteration: 1
 callers: []
@@ -19,9 +19,13 @@ files: []
 observations: []
 bugs: []
 blockers: []
-waiting_on_human: []
+waiting_on_human:
+  - gate: Implementation review of fix-584
+    holds: accept
+    drives: review
+    opened: 2026-12-22T20:16:24Z
 run_consents: []
-next: Continue test
+next: Continue accept
 ---
 # Chough's commands work in a project that sits in a subfolder of its Git repository (#584)
 
@@ -72,4 +76,15 @@ Chough's commands work in a project that sits in a subfolder of its Git reposito
   - native_change: fix-584
   - gate: native:approved
   - revision: 3f1fd90d511562f29aa47f6496c876b604a4a586
+  - by: claude-code (hc t2ht)
+- 2026-12-22T20:16:24Z · advance · test → accept · native:verifying ^t-40557f
+  - native_change: fix-584
+  - gate: native:verifying
+  - revision: 5ec77a2937c40d6724654f3b25437e43bcc5e20e
+  - by: claude-code (hc t2ht)
+- 2026-12-22T20:16:24Z · gate-opened · accept → accept · Implementation review of fix-584 ^t-9284b9
+  - native_change: fix-584
+  - revision: 5ec77a2937c40d6724654f3b25437e43bcc5e20e
+  - holds: accept
+  - drives: review
   - by: claude-code (hc t2ht)
