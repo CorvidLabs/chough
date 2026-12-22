@@ -1,0 +1,12 @@
+{
+  "schema_version": 2,
+  "change_id": "no-open-chough-sessions",
+  "implementation_commit": "802dd6f6d72e59220d86ce3b35585bb0f9f09cd3",
+  "implementation_tree": "6bbeb300371445a9ecf35d17fd4e508870814bbd",
+  "contract_digest": "9c22ba83de603b2dde3a0446eb54a9044dfdc9c828b3dad88ebd9d5c1ab6c1b1",
+  "workspace_digest": "58328fd44a600a4524c99ba185dbb5c6906ddf27d70f56313926bf1b54b5e83c",
+  "closing_digest": "0a4de2efb198d10caf408a2704a91a7005d5a0db77c5fec41484928a8ba4fcde",
+  "review_digest": "7b245d1b54f13ab3cb729b6fe7e5969f149f1ea79b1af661b5c14151b5a046cd",
+  "finalization_digest": "7cc3ab2bb1f5721acc30f8fd210ff7365e3bfe9e7e6932d9515b4e58ba90f43f",
+  "timestamp": 1797974216
+}

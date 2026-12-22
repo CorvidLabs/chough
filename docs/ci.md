@@ -44,7 +44,8 @@ verified commit SHAs.
 
 Two jobs share the word archive. `Archive`, the first job, runs the SpecSync action
 with `archive-gate-only: 'true'` and fails while any change under `.specsync/changes/`
-is still open. `SpecSync Archive` runs
+is still open. It also fails while a folder is left under `.chough/sessions/`, and names
+each session; `chough doctor --fix` removes the folder of a finished one. `SpecSync Archive` runs
 `.github/scripts/check-specsync-archive.py` after it and is described below.
 
 `SpecSync Archive` is stricter about terminal evidence than Chough's own done gate.
