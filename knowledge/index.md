@@ -24,6 +24,7 @@ changes. Changes archived before the journal began are in [.specsync/archive/cha
 
 Newest posts:
 
+- [chough 0.9.1 published: tag v0.9.1 at 42694024, crates.io, GitHub release, clean install checked](journal/2026-12-22-chough-0-9-1-published-tag-v0-9-1-at-42694024-crates-io-github.md) (2026-12-22, shipped)
 - [Prepare Chough 0.9.1](journal/2026-12-22-prepare-chough-0-9-1.md) (2026-12-22, shipped)
 - [Read file names Git would quote as they are on disk](journal/2026-12-22-read-file-names-git-would-quote-as-they-are-on-disk.md) (2026-12-22, shipped)
 - [CI refuses a pull request that still carries an unfinished Chough…](journal/2026-12-22-ci-refuses-a-pull-request-that-still-carries-an-unfinished.md) (2026-12-22, shipped)
@@ -33,7 +34,6 @@ Newest posts:
 - [Chough's commands work in a project that sits in a subfolder of its…](journal/2026-12-22-chough-s-commands-work-in-a-project-that-sits-in-a-subfolder.md) (2026-12-22, shipped)
 - [chough 0.9.0 published: tag v0.9.0 at a41a356e, crates.io, GitHub release, isolated install verified](journal/2026-12-22-chough-0-9-0-published-tag-v0-9-0-at-a41a356e-crates-io-github.md) (2026-12-22, shipped)
 - [fix 573 issuer kid](journal/2026-12-21-fix-573-issuer-kid.md) (2026-12-21, shipped)
-- [attest keygen refuses a key path inside a repository or over an…](journal/2026-12-21-attest-keygen-refuses-a-key-path-inside-a-repository-or-over.md) (2026-12-21, shipped)
 
 ## Where things live
 
