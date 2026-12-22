@@ -1118,3 +1118,4 @@ Authenticated approvals, delegated capability chains, and commit attestations (`
 - `chough attest approve --prepare` + `chough attest attach-sig` verifies detached signatures before attaching and refuses invalid signatures.
 - `.chough/trust/revocations.json` revocations are enforced automatically by `chough attest verify-chain`.
 - `chough attest anchor-note` emits an 84-byte `corvid-attest/v2:h1:<sha256>` commitment for hybrid v2 chains while keeping 81-byte `corvid-attest/v1:<sha256>` for v1 chains.
+- #570: `chough attest keygen --encrypt` writes an Argon2id + ChaCha20-Poly1305 encrypted `corvid-key/v2` file with no plaintext `seed_hex` or `pq_seed_hex` on disk; unlocking requires a valid passphrase (wrong passphrase exits non-zero with `refused:key-decrypt-failed`), and `attach-sig --alg ed25519-mx` verifies Algorand `MX`-prefixed external wallet signatures for `verify-chain`.

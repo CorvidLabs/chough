@@ -1148,3 +1148,397 @@ fn a_key_seed_is_refused_as_a_leak_and_redacted_under_redact() {
         "{kept}"
     );
 }
+
+/// REQ-cli-092 (#570): `--encrypt` stores private seeds encrypted with Argon2id +
+/// ChaCha20-Poly1305 (no plaintext `seed_hex` or `pq_seed_hex` on disk), refuses wrong
+/// passphrases, and supports both Ed25519 and hybrid `ed25519+ml-dsa-65` keys.
+#[test]
+fn encrypted_keys_hide_seeds_at_rest_and_verify_with_correct_passphrase() {
+    let dir = TempDir::new().unwrap();
+    let root = dir.path();
+    let enc_key = root.join("human-enc.json");
+    let orch_key = root.join("orch.json");
+    let orch_addr = keygen(root, &orch_key, "agent:orch");
+
+    let keygen_out = Command::new(env!("CARGO_BIN_EXE_chough"))
+        .current_dir(root)
+        .env("CHOUGH_KEY_PASSPHRASE", "correct-horse-battery-staple")
+        .args([
+            "attest",
+            "keygen",
+            "--key",
+            enc_key.to_str().unwrap(),
+            "--label",
+            "human:encrypted",
+            "--alg",
+            "ed25519+ml-dsa-65",
+            "--encrypt",
+        ])
+        .output()
+        .unwrap();
+    assert!(
+        keygen_out.status.success(),
+        "encrypted keygen failed: {}",
+        String::from_utf8_lossy(&keygen_out.stderr)
+    );
+    let gen_json = json_stdout(&keygen_out);
+    assert_eq!(gen_json["encrypted"], true);
+    let human_addr = gen_json["address"].as_str().unwrap().to_string();
+
+    // Confirm zero plaintext seed material on disk.
+    let on_disk = std::fs::read_to_string(&enc_key).unwrap();
+    assert!(
+        !on_disk.contains("seed_hex") && !on_disk.contains("pq_seed_hex"),
+        "encrypted key file must not contain plaintext seed fields: {on_disk}"
+    );
+    assert!(on_disk.contains("\"kdf\": \"argon2id\""));
+    assert!(on_disk.contains("\"cipher\": \"chacha20-poly1305\""));
+
+    // Wrong passphrase must fail with refused:key-decrypt-failed.
+    let bad = Command::new(env!("CARGO_BIN_EXE_chough"))
+        .current_dir(root)
+        .env("CHOUGH_KEY_PASSPHRASE", "wrong-passphrase")
+        .args([
+            "attest",
+            "approve",
+            "--key",
+            enc_key.to_str().unwrap(),
+            "--subject",
+            &orch_addr,
+            "--repo",
+            "CorvidLabs/chough",
+            "--quest",
+            "q-570",
+            "--action",
+            "read",
+            "--path",
+            "src/**",
+            "--intent",
+            "Test encrypted key",
+        ])
+        .output()
+        .unwrap();
+    assert!(!bad.status.success());
+    assert!(
+        String::from_utf8_lossy(&bad.stderr).contains("refused:key-decrypt-failed"),
+        "expected decrypt refusal, got: {}",
+        String::from_utf8_lossy(&bad.stderr)
+    );
+
+    // Correct passphrase signs a hybrid corvid-cap/v2 token that verifies under --policy hybrid.
+    let ok = Command::new(env!("CARGO_BIN_EXE_chough"))
+        .current_dir(root)
+        .env("CHOUGH_KEY_PASSPHRASE", "correct-horse-battery-staple")
+        .args([
+            "attest",
+            "approve",
+            "--key",
+            enc_key.to_str().unwrap(),
+            "--subject",
+            &orch_addr,
+            "--repo",
+            "CorvidLabs/chough",
+            "--quest",
+            "q-570",
+            "--action",
+            "read",
+            "--path",
+            "src/**",
+            "--intent",
+            "Test encrypted key",
+            "--now",
+            "1800000000",
+        ])
+        .output()
+        .unwrap();
+    assert!(
+        ok.status.success(),
+        "approve with encrypted key failed: {}",
+        String::from_utf8_lossy(&ok.stderr)
+    );
+    let tok = json_stdout(&ok);
+    let chain_path = root.join("chain-enc.json");
+    std::fs::write(
+        &chain_path,
+        serde_json::to_string_pretty(&serde_json::json!([tok])).unwrap(),
+    )
+    .unwrap();
+    let verify = run_chough(
+        root,
+        &[
+            "attest",
+            "verify-chain",
+            "--chain",
+            chain_path.to_str().unwrap(),
+            "--trusted-human",
+            &human_addr,
+            "--policy",
+            "hybrid",
+            "--repo",
+            "CorvidLabs/chough",
+            "--action",
+            "read",
+            "--path",
+            "src/attest.rs",
+            "--now",
+            "1800000100",
+        ],
+    );
+    assert!(
+        verify.status.success(),
+        "verify-chain on encrypted hybrid key failed: {}",
+        String::from_utf8_lossy(&verify.stderr)
+    );
+
+    // Encrypted classical Ed25519 key keeps version `corvid-key/v1` with `encryption` block.
+    let enc_ed_key = root.join("human-enc-ed.json");
+    let gen_ed = Command::new(env!("CARGO_BIN_EXE_chough"))
+        .current_dir(root)
+        .env("CHOUGH_KEY_PASSPHRASE", "ed-passphrase")
+        .args([
+            "attest",
+            "keygen",
+            "--key",
+            enc_ed_key.to_str().unwrap(),
+            "--alg",
+            "ed25519",
+            "--encrypt",
+        ])
+        .output()
+        .unwrap();
+    assert!(gen_ed.status.success());
+    assert_eq!(json_stdout(&gen_ed)["version"], "corvid-key/v1");
+
+    // Mixing plaintext seed_hex with encryption block is refused.
+    let mut mixed: serde_json::Value =
+        serde_json::from_str(&std::fs::read_to_string(&enc_key).unwrap()).unwrap();
+    mixed["seed_hex"] = serde_json::json!("00".repeat(32));
+    let mixed_path = root.join("mixed.json");
+    std::fs::write(&mixed_path, serde_json::to_string_pretty(&mixed).unwrap()).unwrap();
+    let res_mixed = Command::new(env!("CARGO_BIN_EXE_chough"))
+        .current_dir(root)
+        .env("CHOUGH_KEY_PASSPHRASE", "correct-horse-battery-staple")
+        .args([
+            "attest",
+            "approve",
+            "--key",
+            mixed_path.to_str().unwrap(),
+            "--subject",
+            &orch_addr,
+            "--repo",
+            "CorvidLabs/chough",
+            "--quest",
+            "q-570",
+            "--action",
+            "read",
+            "--path",
+            "src/**",
+            "--intent",
+            "Should refuse mixed key",
+        ])
+        .output()
+        .unwrap();
+    assert!(!res_mixed.status.success());
+    assert!(
+        String::from_utf8_lossy(&res_mixed.stderr).contains("refused:key-malformed"),
+        "expected refused:key-malformed, got: {}",
+        String::from_utf8_lossy(&res_mixed.stderr)
+    );
+
+    // Stripping encryption from a hybrid corvid-key/v2 and pasting a classical seed_hex is refused.
+    let mut downgraded: serde_json::Value =
+        serde_json::from_str(&std::fs::read_to_string(&enc_key).unwrap()).unwrap();
+    downgraded.as_object_mut().unwrap().remove("encryption");
+    downgraded["seed_hex"] = serde_json::json!("11".repeat(32));
+    let down_path = root.join("downgraded.json");
+    std::fs::write(
+        &down_path,
+        serde_json::to_string_pretty(&downgraded).unwrap(),
+    )
+    .unwrap();
+    let res_down = run_chough(
+        root,
+        &[
+            "attest",
+            "approve",
+            "--key",
+            down_path.to_str().unwrap(),
+            "--subject",
+            &orch_addr,
+            "--repo",
+            "CorvidLabs/chough",
+            "--quest",
+            "q-570",
+            "--action",
+            "read",
+            "--path",
+            "src/**",
+            "--intent",
+            "Should refuse downgrade",
+        ],
+    );
+    assert!(!res_down.status.success());
+    assert!(
+        String::from_utf8_lossy(&res_down.stderr).contains("refused:key-downgrade"),
+        "expected refused:key-downgrade, got: {}",
+        String::from_utf8_lossy(&res_down.stderr)
+    );
+}
+
+/// REQ-cli-092 (#570): `attach-sig --alg ed25519-mx` verifies Algorand `MX`-prefixed
+/// external wallet signatures (Pera `signData`) and `verify-chain` accepts them.
+#[test]
+fn attach_sig_and_verify_chain_support_algorand_mx_wallet_signatures() {
+    use ed25519_dalek::{Signer as _, SigningKey};
+
+    let dir = TempDir::new().unwrap();
+    let root = dir.path();
+    let wallet_key = root.join("sim-wallet.json");
+    let orch_key = root.join("orch.json");
+    let wallet_addr = keygen(root, &wallet_key, "human:pera");
+    let orch_addr = keygen(root, &orch_key, "agent:orch");
+
+    let prep = run_chough(
+        root,
+        &[
+            "attest",
+            "approve",
+            "--prepare",
+            "--issuer",
+            &wallet_addr,
+            "--subject",
+            &orch_addr,
+            "--repo",
+            "CorvidLabs/chough",
+            "--quest",
+            "q-mx",
+            "--action",
+            "read",
+            "--path",
+            "src/**",
+            "--intent",
+            "Sign from Pera wallet",
+            "--now",
+            "1800000000",
+        ],
+    );
+    assert!(prep.status.success());
+    let prep_json = json_stdout(&prep);
+    let prep_path = root.join("prep.json");
+    std::fs::write(
+        &prep_path,
+        serde_json::to_string_pretty(&prep_json).unwrap(),
+    )
+    .unwrap();
+
+    // Simulate Pera signData: Ed25519 sign over b"MX" || signable_bytes
+    let kf: serde_json::Value =
+        serde_json::from_str(&std::fs::read_to_string(&wallet_key).unwrap()).unwrap();
+    let seed_hex = kf["seed_hex"].as_str().unwrap();
+    let mut seed = [0u8; 32];
+    for (i, chunk) in seed_hex.as_bytes().chunks(2).enumerate() {
+        seed[i] = u8::from_str_radix(std::str::from_utf8(chunk).unwrap(), 16).unwrap();
+    }
+    let sk = SigningKey::from_bytes(&seed);
+    let signable_b64 = prep_json["signable_b64"].as_str().unwrap();
+    let signable_bytes = decode_base64url_test(signable_b64);
+    let mut mx_msg = Vec::with_capacity(2 + signable_bytes.len());
+    mx_msg.extend_from_slice(b"MX");
+    mx_msg.extend_from_slice(&signable_bytes);
+    let sig_b64 = encode_base64url_test(&sk.sign(&mx_msg).to_bytes());
+
+    let attached = run_chough(
+        root,
+        &[
+            "attest",
+            "attach-sig",
+            "--token",
+            prep_path.to_str().unwrap(),
+            "--alg",
+            "ed25519-mx",
+            "--sig",
+            &sig_b64,
+        ],
+    );
+    assert!(
+        attached.status.success(),
+        "attach-sig ed25519-mx failed: {}",
+        String::from_utf8_lossy(&attached.stderr)
+    );
+    let signed_tok = json_stdout(&attached);
+    let chain_path = root.join("chain-mx.json");
+    std::fs::write(
+        &chain_path,
+        serde_json::to_string_pretty(&serde_json::json!([signed_tok])).unwrap(),
+    )
+    .unwrap();
+
+    let verify = run_chough(
+        root,
+        &[
+            "attest",
+            "verify-chain",
+            "--chain",
+            chain_path.to_str().unwrap(),
+            "--trusted-human",
+            &wallet_addr,
+            "--repo",
+            "CorvidLabs/chough",
+            "--action",
+            "read",
+            "--path",
+            "src/attest.rs",
+            "--now",
+            "1800000100",
+        ],
+    );
+    assert!(
+        verify.status.success(),
+        "verify-chain on ed25519-mx failed: {}",
+        String::from_utf8_lossy(&verify.stderr)
+    );
+}
+
+fn encode_base64url_test(input: &[u8]) -> String {
+    const ALPHA: &[u8; 64] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+    let mut out = String::new();
+    for chunk in input.chunks(3) {
+        let b0 = chunk[0] as u32;
+        let b1 = if chunk.len() > 1 { chunk[1] as u32 } else { 0 };
+        let b2 = if chunk.len() > 2 { chunk[2] as u32 } else { 0 };
+        let triple = (b0 << 16) | (b1 << 8) | b2;
+        out.push(ALPHA[((triple >> 18) & 0x3f) as usize] as char);
+        out.push(ALPHA[((triple >> 12) & 0x3f) as usize] as char);
+        if chunk.len() > 1 {
+            out.push(ALPHA[((triple >> 6) & 0x3f) as usize] as char);
+        }
+        if chunk.len() > 2 {
+            out.push(ALPHA[(triple & 0x3f) as usize] as char);
+        }
+    }
+    out
+}
+
+fn decode_base64url_test(input: &str) -> Vec<u8> {
+    let mut buf: u32 = 0;
+    let mut bits: u8 = 0;
+    let mut out = Vec::new();
+    for b in input.bytes() {
+        let v: u32 = match b {
+            b'A'..=b'Z' => (b - b'A') as u32,
+            b'a'..=b'z' => (b - b'a' + 26) as u32,
+            b'0'..=b'9' => (b - b'0' + 52) as u32,
+            b'-' => 62,
+            b'_' => 63,
+            b'=' => continue,
+            _ => panic!("bad base64url byte"),
+        };
+        buf = (buf << 6) | v;
+        bits += 6;
+        if bits >= 8 {
+            bits -= 8;
+            out.push(((buf >> bits) & 0xff) as u8);
+        }
+    }
+    out
+}

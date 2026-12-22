@@ -1,0 +1,12 @@
+{
+  "schema_version": 2,
+  "change_id": "add-passphrase-encrypted-keys-and-algorand-mx-wallet-attach-sig-570",
+  "implementation_commit": "1488a3a421d5fe79d241bbd89749a6ce1cef7f27",
+  "implementation_tree": "40d3cfe46846c47b891e827a64e88d8f5e4e1a5e",
+  "contract_digest": "6488a5a2cc24f457ee9efef81d23159f4eafc2de1819ca02c4bca3ba264fa4f8",
+  "workspace_digest": "ae927b9b8715788899bfc448b9026430f33bd57068d388f2b19b60621e3fdce7",
+  "closing_digest": "8f5767dfa393078eddb3a22c2dace75fbace1ddee025e9e9cafe5ffa23e827a1",
+  "review_digest": "35c1b3e0ecd86e46bcba18150afcb7bb09bad08e651ed31a09516f0c624e98c3",
+  "finalization_digest": "5fd34adb65361caa5166ba669f8a970645e91caa081df76db077f2dbfbc5922b",
+  "timestamp": 1797896300
+}

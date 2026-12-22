@@ -2537,11 +2537,11 @@ records (REQ-cli-082).
 `chough attest` (`REQ-cli-091`, `REQ-records-018`) provides offline Ed25519
 cryptographic verification using canonical 58-character Algorand addresses:
 
-- `chough attest keygen --key <path> [--label <name>] [--alg ed25519|ed25519+ml-dsa-65]` — generates an Ed25519 (`corvid-key/v1`) or FIPS 204 hybrid (`corvid-key/v2`) keypair atomically at mode `0600` on Unix and prints its canonical 58-character Algorand address (and hybrid `key_id`). It refuses a path that already exists (`refused:key-exists`), so a key is never overwritten, and a path inside a Git worktree (`refused:key-in-repository`), where one `git add` would commit the private key.
+- `chough attest keygen --key <path> [--label <name>] [--alg ed25519|ed25519+ml-dsa-65] [--encrypt]` — generates an Ed25519 (`corvid-key/v1`) or FIPS 204 hybrid (`corvid-key/v2`) keypair atomically at mode `0600` on Unix and prints its canonical 58-character Algorand address (and hybrid `key_id`). Passing `--encrypt` encrypts private seed material at rest with Argon2id + ChaCha20-Poly1305 (`#570`, unlocked via `/dev/tty` or `CHOUGH_KEY_PASSPHRASE`). It refuses a path that already exists (`refused:key-exists`), so a key is never overwritten, and a path inside a Git worktree (`refused:key-in-repository`), where one `git add` would commit the private key.
 - `chough attest approve [--key <path> | --prepare --issuer <addr>] [--v2] --subject <addr> --repo <repo> --quest <id> --action <act>... --path <glob>... --intent <text> [--ttl 3600] [--can-delegate true] [--max-depth 3]`
   — signs a root `corvid-cap/v1` or `corvid-cap/v2` capability, or prepares an unsigned `corvid-cap/v2` token + `signable_sha256` for external/hardware-wallet signing.
-- `chough attest attach-sig --token <path> --alg ed25519|ml-dsa-65 --sig <base64url> [--pubkey <base64url>]`
-  — verifies and attaches a detached signature onto a prepared `corvid-cap/v2` token.
+- `chough attest attach-sig --token <path> --alg ed25519|ed25519-mx|ml-dsa-65 --sig <base64url> [--pubkey <base64url>]`
+  — verifies and attaches a detached signature (including Algorand `MX`-prefixed wallet `signData` signatures via `ed25519-mx`) onto a prepared `corvid-cap/v2` token.
 - `chough attest delegate --parent <path> --key <path> --subject <addr> --action <act>... --path <glob>... [--ttl 1800] [--can-delegate false]`
   — narrows and delegates a child capability (`corvid-cap/v1` or `corvid-cap/v2`) to a downstream agent.
 - `chough attest verify-chain --chain <path> --trusted-human <addr> [--policy classical|hybrid] [--repo <repo>] [--action <act>] [--path <path>] [--revoked <addr>]...`

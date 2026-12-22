@@ -1,0 +1,51 @@
+{
+  "approvals": [
+    {
+      "gate": "definition",
+      "actor": "0xLeif",
+      "timestamp": 1797896263,
+      "digest": "6488a5a2cc24f457ee9efef81d23159f4eafc2de1819ca02c4bca3ba264fa4f8",
+      "note": "relayed=antigravity; decided-by=0xLeif; words=Both: passphrase-encrypted local key + external wallet signer; where=Antigravity chat 2026-12-21; recorded-by=antigravity-lead",
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "add-passphrase-encrypted-keys-and-algorand-mx-wallet-attach-sig-570",
+        "title": "Add passphrase-encrypted keys and Algorand MX wallet attach-sig (#570)",
+        "description": "Add passphrase-encrypted keys and Algorand MX wallet attach-sig (#570)",
+        "kind": "feature",
+        "affected_specs": [
+          "cli"
+        ],
+        "affected_paths": [
+          "Cargo.lock",
+          "Cargo.toml",
+          "docs/cli.md",
+          "specs/cli/requirements.md",
+          "src/attest.rs",
+          "tests/attest.rs"
+        ],
+        "no_spec_change": true,
+        "no_spec_change_rationale": "REQ-cli-092 and docs/cli.md updated directly in branch for #570",
+        "acceptance_criteria": [
+          "keygen --encrypt encrypts seeds with Argon2id + ChaCha20-Poly1305 with zero plaintext seed on disk, and attach-sig --alg ed25519-mx verifies Algorand MX wallet signatures"
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "no",
+          "constraints": "none",
+          "public_contract": "no"
+        }
+      },
+      "approved_delta_digests": {},
+      "approved_delta_bases": {}
+    },
+    {
+      "gate": "finalization",
+      "actor": "specsync:finalization",
+      "timestamp": 1797896300,
+      "digest": "8f5767dfa393078eddb3a22c2dace75fbace1ddee025e9e9cafe5ffa23e827a1",
+      "note": "Same-PR finalization closing digest"
+    }
+  ],
+  "reopenings": []
+}

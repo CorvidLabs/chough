@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "workflow_version": 2,
+  "workflow_origin_version": 2,
+  "id": "harden-encrypted-key-version-downgrade-checks-and-codeql-kdf-init-570",
+  "slug": "harden-encrypted-key-version-downgrade-checks-and-codeql-kdf-init-570",
+  "title": "Harden encrypted key version/downgrade checks and CodeQL KDF init (#570)",
+  "description": "Harden encrypted key version/downgrade checks and CodeQL KDF init (#570)",
+  "kind": "bug_fix",
+  "state": "accepted",
+  "canonical_applied": true,
+  "base_commit": "00ccefab9046874b2418ea9023aa916a980e578c",
+  "created_at": 1797897142,
+  "updated_at": 1797897361,
+  "affected_specs": [
+    "cli"
+  ],
+  "affected_paths": [
+    "src/attest.rs",
+    "tests/attest.rs"
+  ],
+  "no_spec_change": true,
+  "no_spec_change_rationale": "Review and CodeQL hardening for #570; no CLI contract change",
+  "acceptance_criteria": [
+    "Mixed plaintext+encrypted keys refuse with refused:key-malformed, hybrid keys missing pq_seed_hex refuse with refused:key-downgrade, encrypted Ed25519 keeps corvid-key/v1, and CodeQL passes"
+  ],
+  "selected_artifacts": [
+    "context",
+    "testing",
+    "tasks"
+  ],
+  "dependencies": [],
+  "answers": {
+    "architecture_risk": "no",
+    "constraints": "none",
+    "public_contract": "no"
+  }
+}

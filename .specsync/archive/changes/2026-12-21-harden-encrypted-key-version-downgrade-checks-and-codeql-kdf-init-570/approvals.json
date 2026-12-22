@@ -1,0 +1,47 @@
+{
+  "approvals": [
+    {
+      "gate": "definition",
+      "actor": "0xLeif",
+      "timestamp": 1797897324,
+      "digest": "dad7ebbdb32268a790aa8b4fdca53f7c2fa0af9bd498e8dfdd7daa9ae1d8595f",
+      "note": "relayed=antigravity; decided-by=0xLeif; words=we need to make sure all the ci pass and everything is green; where=Antigravity chat 2026-12-21; recorded-by=antigravity-lead",
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "harden-encrypted-key-version-downgrade-checks-and-codeql-kdf-init-570",
+        "title": "Harden encrypted key version/downgrade checks and CodeQL KDF init (#570)",
+        "description": "Harden encrypted key version/downgrade checks and CodeQL KDF init (#570)",
+        "kind": "bug_fix",
+        "affected_specs": [
+          "cli"
+        ],
+        "affected_paths": [
+          "src/attest.rs",
+          "tests/attest.rs"
+        ],
+        "no_spec_change": true,
+        "no_spec_change_rationale": "Review and CodeQL hardening for #570; no CLI contract change",
+        "acceptance_criteria": [
+          "Mixed plaintext+encrypted keys refuse with refused:key-malformed, hybrid keys missing pq_seed_hex refuse with refused:key-downgrade, encrypted Ed25519 keeps corvid-key/v1, and CodeQL passes"
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "no",
+          "constraints": "none",
+          "public_contract": "no"
+        }
+      },
+      "approved_delta_digests": {},
+      "approved_delta_bases": {}
+    },
+    {
+      "gate": "finalization",
+      "actor": "specsync:finalization",
+      "timestamp": 1797897361,
+      "digest": "d02d2897982a8b8a84711d7212f6b3308b5e47e25ac1b2844cacc063e7aef13e",
+      "note": "Same-PR finalization closing digest"
+    }
+  ],
+  "reopenings": []
+}
