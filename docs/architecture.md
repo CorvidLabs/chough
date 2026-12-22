@@ -263,22 +263,27 @@ is archived. There is no roll-up and no count or age bound on the archive.
 Chough's cryptographic provenance layer (`REQ-cli-091`, `REQ-records-018`) uses
 Ed25519 keys with canonical 58-character Algorand addresses
 (`base32(pubkey || sha512_256(pubkey)[28..32])`). Humans can bind an optional
-`pubkey` in `chough/identity.toml`, sign root approvals (`corvid-cap/v1`), and let
+`pubkey` in `chough/identity.toml`, sign root approvals (`corvid-cap/v1`, or
+`corvid-cap/v2` for hybrid `ed25519+ml-dsa-65` keys and wallet signatures), and let
 orchestrators narrow capabilities to coordinators and workers without exposing the
-human's private key. Sub-agents verify chains offline in under a millisecond, compute
-a deterministic 81-byte Algorand MainNet anchor note (`corvid-attest/v1:<sha256>`),
-and verify signed commit notes in `refs/notes/attest` where any tampered signature
+human's private key. Closing a gate with `--attest-chain` checks the chain against that
+`pubkey` and records the decision as authenticated instead of relayed;
+`require_signed = true` refuses a close without one. Sub-agents verify chains offline
+in under a millisecond, compute a deterministic Algorand MainNet anchor note (81 bytes
+for `corvid-attest/v1:<sha256>`, 84 for `corvid-attest/v2:<suite>:<sha256>`), and
+verify signed commit notes in `refs/notes/attest` where any tampered signature
 always exits non-zero.
 
 ![Delegated human approvals and commit attestation](diagrams/attest.svg)
 
 ```mermaid
 flowchart LR
-    human["Human Wallet (58-char Algorand Ed25519)"] -->|"chough attest approve"| root["Root Capability (corvid-cap/v1)"]
-    root -->|"chough attest delegate (narrowed scope)"| child["Delegated Capability (Orch to Worker)"]
-    child -->|"chough attest verify-chain"| verify["Offline Verification (root, attenuation, TTL, revocations)"]
-    child -->|"chough attest anchor-note"| anchor["81-byte Algorand MainNet Note (corvid-attest/v1)"]
-    commit["Git Commit + refs/notes/attest"] -->|"chough attest sign / verify"| proof["Tamper-Checked Commit Provenance (non-zero on invalid sig)"]
+    human["Human key or wallet (58-char Algorand address)"] -->|"chough attest approve"| root["Root capability (corvid-cap/v1 or v2)"]
+    root -->|"chough attest delegate (narrowed scope)"| child["Delegated capability (orchestrator to worker)"]
+    child -->|"chough attest verify-chain"| verify["Offline verification (root, attenuation, TTL, revocations)"]
+    child -->|"chough attest anchor-note"| anchor["Algorand MainNet note (corvid-attest/v1 or v2)"]
+    root -->|"--close-gate --attest-chain"| gate["Gate decision recorded as authenticated"]
+    commit["Git commit + refs/notes/attest"] -->|"chough attest sign / verify"| proof["Tamper-checked commit provenance (non-zero on invalid signature)"]
 ```
 
 Rendered source: [docs/diagrams/attest.mmd](diagrams/attest.mmd) / [docs/diagrams/attest.svg](diagrams/attest.svg).

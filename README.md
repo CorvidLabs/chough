@@ -116,6 +116,10 @@ chough init --objective "Free shipping from fifty dollars" \
 chough next --environment local
 ```
 
+The project can be the top of its Git repository or a folder inside it, so one repository
+can hold several projects, each with its own records. Run Chough from the project's
+folder or pass `--root`.
+
 `init` never overwrites existing files. With `--objective` it creates the first
 session, `.chough/sessions/<date>-<slug>/session.md`, whose front matter is the
 checkpoint; it writes the reading guide `.chough/README.md`, creates the librarian's
@@ -270,10 +274,17 @@ introduced, which a Chough 0.5.x binary cannot read.
 When an orchestrator hands work to sub-agents, relayed text alone cannot prove what a
 human approved. `chough attest` adds an offline Ed25519 capability chain using canonical
 58-character Algorand addresses (`REQ-cli-091`, `REQ-records-018`): a human signs a root
-approval (`corvid-cap/v1`), orchestrators delegate narrowed scopes to workers without
-holding the human's private key, sub-agents verify the chain offline in milliseconds,
-and commits carry tamper-checked `refs/notes/attest` signatures plus deterministic
-81-byte Algorand MainNet anchor notes (`corvid-attest/v1`).
+approval (`corvid-cap/v1` or `corvid-cap/v2`), orchestrators delegate narrowed scopes to
+workers without holding the human's private key, sub-agents verify the chain offline in
+milliseconds, and commits carry tamper-checked `refs/notes/attest` signatures plus
+deterministic Algorand MainNet anchor notes (`corvid-attest/v1` or `corvid-attest/v2`).
+Hybrid `ed25519+ml-dsa-65` keys add post-quantum signatures, and `keygen --encrypt`
+protects a key file with a passphrase.
+
+With your `pubkey` in `chough/identity.toml`, closing a gate with `--attest-chain`
+records your decision as authenticated instead of relayed. Set `require_signed = true`
+there to refuse any close without a signed chain. The attest formats are experimental
+and may change before 1.0.
 
 ![Delegated human approvals and commit attestation](docs/diagrams/attest.svg)
 
@@ -311,7 +322,7 @@ from 6.0.
 |---|---|
 | Hosted CI: Ubuntu, macOS | `cargo test` and a release build |
 | Hosted CI: Ubuntu, Rust 1.88.0 | `cargo test` with the minimum Rust version |
-| Hosted CI: Ubuntu | An archive gate that runs first and blocks every other job while a SpecSync change is open; the Fledge `verify` lane (tool versions against the CI pins, format, lint, tests, HI and SpecSync checks, change audit, case definitions, the leak scan, the chough-first skill check, the feature and bug exercise, build); the native archive check and its fixtures |
+| Hosted CI: Ubuntu | An `Archive` gate that fails while a SpecSync change is open or a Chough session is unfinished, and holds back only the native archive check; the Fledge `verify` lane (tool versions against the CI pins, format, lint, tests, HI and SpecSync checks, change audit, case definitions, the leak scan, the chough-first skill check, the feature and bug exercise, build); the native archive check and its fixtures |
 | Local: macOS arm64 | Development, the exercises and lifecycle records |
 
 On Windows, install Rust, Chough, HI, SpecSync and Fledge inside Ubuntu on WSL 2, and
