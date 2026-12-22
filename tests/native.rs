@@ -495,6 +495,7 @@ if [ "$ENTRIES" = yes ]; then
 fi
 git add -A; git commit -qm seed
 id=free-shipping-at-the-threshold
+mkdir -p tests
 specsync change new "Free shipping at the threshold" --spec shipping --path src/lib.rs --path tests/ --json >/dev/null
 specsync change answer $id acceptance_criteria '["An order of exactly 5000 cents ships free"]' --json >/dev/null
 specsync change answer $id public_contract yes --json >/dev/null
@@ -780,6 +781,7 @@ fn a_refused_exclusion_list_names_the_overlapping_change() {
     sh_ok(
         &fixture,
         r##"set -eu
+mkdir -p .chough/bugs
 specsync change new "Bug records" --spec shipping --path .chough/bugs/ --json >/dev/null
 sed 's#"verification_commands": \[\]#"verification_ignored_paths": [".chough/archive/", ".chough/bugs/", ".chough/sessions/"],\n  "verification_commands": []#' .specsync/sdd.json >sdd.tmp
 mv sdd.tmp .specsync/sdd.json

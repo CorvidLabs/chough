@@ -1,0 +1,12 @@
+{
+  "schema_version": 2,
+  "change_id": "pin-specsync-6-6-0",
+  "implementation_commit": "84adb6b4b8f01e1b1e1ac0e60da6f4a2974d22e7",
+  "implementation_tree": "4448dba388814c0e7ea91096f8f6572a46ed2b13",
+  "contract_digest": "6a373ea86ffc1967ae89ad7d764f69f2ca3b1c5d98f7b00d7855d7e2c5ba9d15",
+  "workspace_digest": "841a78d23fd50447718a09cc67ec848cda22ba8f34db7d5da693ade1ce45f8b9",
+  "closing_digest": "ef19b1b06b6519e0e8333f1e63056a69def76c89f432522565b56de80245480f",
+  "review_digest": "b4cb0eccabb6eb2356dcb10b5a323418577d0a70aa84060d3cf0fc0f6a942845",
+  "finalization_digest": "541f165e9142107f812acc482c163b49177460d4a7bd8dcb815113b3343f0a76",
+  "timestamp": 1797972157
+}

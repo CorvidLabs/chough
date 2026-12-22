@@ -10,7 +10,7 @@ decides lifecycle gates.
 Before changing behavior, read [INTENT.md](INTENT.md), the relevant `hi/` criteria,
 [docs/FRD.md](docs/FRD.md) and the affected contract and companions under `specs/`.
 Use Fledge first: `fledge run fmt`, `fledge run test`, `fledge run lint`, `fledge
-lanes run verify`. Match tool versions to CI: hi 1.0.0, fledge 1.8.0, specsync 6.4.4.
+lanes run verify`. Match tool versions to CI: hi 1.0.0, fledge 1.8.0, specsync 6.6.0.
 On Linux, `fledge run linux-image` builds the test images from `tools/linux/` with those
 pins, and `fledge run linux-verify` runs the verify lane in them; rebuild the images
 with `linux-image` after a Docker reset.
@@ -43,7 +43,7 @@ template under `integrations/`:
 - Before any edit, run `chough session list`, then `chough next --environment local`, and do the `Run:` line.
 - For a bug fix or small feature in one module, read only the fast path in `skills/chough-workflow/references/stages.md` and the one reference `chough next` names.
 - The session key is `fix-<issue>`. The change description is `fix <issue>`, not a sentence. Use an existing HI id. Do not invent one. A `REQ-` id goes on `--requirement` only.
-- Use `chough change new`, `answer`, `check`, `status` and `ship`. Do not run `specsync change approve`, `review`, `reopen` or `send-back`. Declare every path, including tests, before the first product edit.
+- Use `chough change new`, `answer`, `check`, `status` and `ship`. Do not run `specsync change approve`, `review`, `reopen` or `send-back`. Declare every path, including tests, before the first product edit. SpecSync refuses a path that does not exist: for a new file, declare its folder.
 - Stop at intent, scope approval and implementation review. Open a gate with `chough checkpoint --awaiting-human`. Close it with `--close-gate` only with words the human gave you.
 - Before the review: `chough change check <id> --no-commit` when the delta changes requirements, `chough cases run`, open the review gate, commit the source with `.chough/`, then `chough change check <id>`, which commits the verification. Add the changelog fragment in that same work. End every file with a trailing newline.
 - A `refused:` message is the answer. Run the command it names, or stop and report it. Do not hand-edit a session, the Timeline, an archive or an approval. If `chough <command> --help` does not show a flag, it does not exist.

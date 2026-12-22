@@ -27,9 +27,9 @@ fault, each of which must fail on the check that names it. The real agent hosts 
 before each release, not in hosted CI ([tools/host-matrix/README.md](../tools/host-matrix/README.md)).
 
 The `SpecSync Archive`, `Fledge / HI / SpecSync`, `Host matrix self-test` and `CI gate fixtures` jobs use
-published SpecSync **6.4.4**, its pinned action commit, and the upstream action's
+published SpecSync **6.6.0**, its pinned action commit, and the upstream action's
 release archive/checksum verification. The action version input is explicit: the
-wrapper's default binary trails 6.4.4. The `Archive` job pins the same
+wrapper's default binary trails 6.6.0. The `Archive` job pins the same
 commit with `archive-gate-only: 'true'`; 6.1.2 was the first release with that input
 (#832). Fledge is 1.8.0, installed by the Fledge Action at its reviewed commit with
 `version: v1.8.0` (the GitHub release of the version published to crates.io), and HI
@@ -75,7 +75,7 @@ check, the version and protocol checks, authenticates every archive sorted by ID
 and walks the trusted base followed by `git rev-list --reverse base..HEAD` (#105).
 It refuses any change in them that was omitted instead of archived, and prints
 `walked R of T PR revision(s); A of B archive(s) authenticated` as its coverage.
-With SpecSync 6.4.4's check speedup (v6.4.3+), one job completes well within budget
+With SpecSync 6.6.0's check speedup (v6.4.3+), one job completes well within budget
 without skipping any check (DRIVE-10). Locally the default `--shard 1/1` does all
 of it in one run, with unchanged output.
 
@@ -88,7 +88,7 @@ merging; CI never performs those decisions.
 
 ## Local verification
 
-Use Python 3.11 or later and the published SpecSync 6.4.4 executable:
+Use Python 3.11 or later and the published SpecSync 6.6.0 executable:
 
 ```sh
 fledge run ci-archive-fixtures

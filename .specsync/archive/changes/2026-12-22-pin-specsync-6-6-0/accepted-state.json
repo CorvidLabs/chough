@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "workflow_version": 3,
+  "workflow_origin_version": 2,
+  "id": "pin-specsync-6-6-0",
+  "slug": "pin-specsync-6-6-0",
+  "title": "Pin-specsync-6-6-0",
+  "description": "pin-specsync-6-6-0",
+  "kind": "operations",
+  "state": "accepted",
+  "canonical_applied": true,
+  "base_commit": "3f1fd90d511562f29aa47f6496c876b604a4a586",
+  "created_at": 1797971511,
+  "updated_at": 1797972157,
+  "affected_specs": [
+    "cli"
+  ],
+  "affected_paths": [
+    ".agents/skills/chough-workflow/references/lifecycle.md",
+    ".agents/skills/chough-workflow/references/plan.md",
+    ".github/scripts/check-specsync-archive.py",
+    ".github/scripts/test-specsync-archive.py",
+    ".github/workflows/ci.yml",
+    ".specsync/config.toml",
+    "AGENTS.md",
+    "README.md",
+    "docs/ci.md",
+    "docs/cli.md",
+    "docs/exercises/feature-bug-loop.md",
+    "docs/integrations.md",
+    "docs/walkthrough.md",
+    "examples/feature-bug-loop.sh",
+    "skills/chough-workflow/references/lifecycle.md",
+    "skills/chough-workflow/references/plan.md",
+    "src/change.rs",
+    "src/ready.rs",
+    "src/skill.rs",
+    "tests/change.rs",
+    "tests/fixtures/skill-releases/manifest.json",
+    "tests/native.rs",
+    "tests/package.rs",
+    "tests/ready.rs",
+    "tests/skill_releases.rs",
+    "tests/stages.rs",
+    "changelog.d/2026-12-22-pin-specsync-6-6-0.md"
+  ],
+  "no_spec_change": true,
+  "no_spec_change_rationale": "Version pin, docs and test fixtures only; no Chough requirement or behavior changes.",
+  "acceptance_criteria": [
+    "Every SpecSync pin in CI, scripts, docs, install hints and tests names 6.6.0 and its action commit.",
+    "The full test suite passes with SpecSync 6.6.0.",
+    "An untouched install of the 0.9.0 skill updates cleanly."
+  ],
+  "selected_artifacts": [
+    "context",
+    "plan",
+    "testing",
+    "design",
+    "tasks"
+  ],
+  "dependencies": [],
+  "answers": {
+    "architecture_risk": "no",
+    "constraints": "none",
+    "public_contract": "no"
+  }
+}

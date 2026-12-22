@@ -117,6 +117,7 @@ capture $chough stage skip --json --reason "Fee calculation only; no visuals or 
 printf '%s' "$out" | jq -r '.applied | "\(.from) -> \(.to) (\(.kind))"'
 
 step "Plan: a native SpecSync change, and the scope gate before build"
+mkdir -p tests
 capture specsync change new "Free shipping at the threshold" --spec shipping \
     --path src/lib.rs --path tests/ --json
 id=$(printf '%s' "$out" | jq -r .change.id)

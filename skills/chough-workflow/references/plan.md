@@ -10,6 +10,7 @@ new` prints the lessons of the modules you declare.
 1. Create the change with installed help as the authority, for example
    `chough change new "<one outcome>" --spec <module> --path <path>`.
    Declare every path you expect to touch: scope freezes at approval.
+   SpecSync refuses a path that does not exist: for a new file, declare its folder.
 2. Answer the deterministic interview with `chough change answer <id> <question>
    "<answer>"`.
 3. Complete the selected artifacts: requirements, research, design, plan (approach,
