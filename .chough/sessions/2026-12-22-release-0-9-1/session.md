@@ -5,7 +5,7 @@ aliases: [release-0-9-1]
 objective: Prepare Chough 0.9.1
 intent_scope: ""
 modules: [cli]
-stage: test
+stage: accept
 stage_status: active
 iteration: 1
 callers: []
@@ -19,9 +19,13 @@ files: []
 observations: []
 bugs: []
 blockers: []
-waiting_on_human: []
+waiting_on_human:
+  - gate: Implementation review of release-prep-for-chough-0-9-1
+    holds: accept
+    drives: review
+    opened: 2026-12-22T21:56:59Z
 run_consents: []
-next: Continue test
+next: Continue accept
 ---
 # Prepare Chough 0.9.1
 
@@ -77,4 +81,15 @@ Prepare Chough 0.9.1
   - native_change: release-prep-for-chough-0-9-1
   - gate: native:approved
   - revision: 3be187138611fa63cca2f4bdbdd6ad37cabc8fd1
+  - by: claude-code (hc t2ht)
+- 2026-12-22T21:56:59Z · advance · test → accept · native:verifying ^t-2ba07b
+  - native_change: release-prep-for-chough-0-9-1
+  - gate: native:verifying
+  - revision: 84a4163dc9486ea121dfc5c0f334f25a108c5c2e
+  - by: claude-code (hc t2ht)
+- 2026-12-22T21:56:59Z · gate-opened · accept → accept · Implementation review of release-prep-for-chough-0-9-1 ^t-482c8a
+  - native_change: release-prep-for-chough-0-9-1
+  - revision: 84a4163dc9486ea121dfc5c0f334f25a108c5c2e
+  - holds: accept
+  - drives: review
   - by: claude-code (hc t2ht)
