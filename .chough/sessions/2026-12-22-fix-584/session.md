@@ -5,7 +5,7 @@ aliases: [fix-584]
 objective: Chough's commands work in a project that sits in a subfolder of its Git repository (#584)
 intent_scope: ""
 modules: []
-stage: accept
+stage: done
 stage_status: active
 iteration: 1
 callers: []
@@ -19,13 +19,9 @@ files: []
 observations: []
 bugs: []
 blockers: []
-waiting_on_human:
-  - gate: Implementation review of fix-584
-    holds: accept
-    drives: review
-    opened: 2026-12-22T20:16:24Z
+waiting_on_human: []
 run_consents: []
-next: Continue accept
+next: Continue done
 ---
 # Chough's commands work in a project that sits in a subfolder of its Git repository (#584)
 
@@ -38,6 +34,7 @@ Chough's commands work in a project that sits in a subfolder of its Git reposito
 ## Decisions and why
 
 - Leif (@0xLeif) asked for this fix in the Claude Code chat on 2026-12-22: "make a ticket for chough and fix that while we wait for spec-sync 6.6.0". Scope: issue #584. Limits: no merge, no release, and the implementation review stays with a person.
+- 0xLeif decided "Implementation review of fix-584": "Yes" (Claude Code chat, 2026-12-22; answering "Do you approve the implementation of the Chough fix for #584, and may I push that branch and the bird-game animals branch and open a draft PR for each?"); recorded by claude-code-t2ht; a relayed claim, not authenticated; ran specsync change review fix-584 as 0xLeif with verdict pass
 
 ## What was verified
 
@@ -87,4 +84,20 @@ Chough's commands work in a project that sits in a subfolder of its Git reposito
   - revision: 5ec77a2937c40d6724654f3b25437e43bcc5e20e
   - holds: accept
   - drives: review
+  - by: claude-code (hc t2ht)
+- 2026-12-22T20:29:53Z · gate-closed · accept → accept · Implementation review of fix-584 ^t-d084f9
+  - native_change: fix-584
+  - revision: 35d9d2170d9e149ffc4c784101302ae4835b5922
+  - relayed_by:
+    - decided_by: 0xLeif
+    - words: Yes
+    - where: Claude Code chat, 2026-12-22; answering "Do you approve the implementation of the Chough fix for #584, and may I push that branch and the bird-game animals branch and open a draft PR for each?"
+    - recorded_by: claude-code-t2ht
+    - native: specsync change review fix-584
+    - actor: 0xLeif
+  - by: claude-code (hc t2ht)
+- 2026-12-22T20:29:58Z · advance · accept → done · native:archived ^t-8a0173
+  - native_change: fix-584
+  - gate: native:archived
+  - revision: 35d9d2170d9e149ffc4c784101302ae4835b5922
   - by: claude-code (hc t2ht)
