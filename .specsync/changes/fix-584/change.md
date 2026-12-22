@@ -1,6 +1,6 @@
 ---
 id: fix-584
-state: approved
+state: verifying
 type: bug_fix
 base_commit: 3f1fd90d511562f29aa47f6496c876b604a4a586
 ---

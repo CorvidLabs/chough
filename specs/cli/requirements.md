@@ -1119,3 +1119,15 @@ Authenticated approvals, delegated capability chains, and commit attestations (`
 - `.chough/trust/revocations.json` revocations are enforced automatically by `chough attest verify-chain`.
 - `chough attest anchor-note` emits an 84-byte `corvid-attest/v2:h1:<sha256>` commitment for hybrid v2 chains while keeping 81-byte `corvid-attest/v1:<sha256>` for v1 chains.
 - #570: `chough attest keygen --encrypt` writes an Argon2id + ChaCha20-Poly1305 encrypted `corvid-key/v2` file with no plaintext `seed_hex` or `pq_seed_hex` on disk; unlocking requires a valid passphrase (wrong passphrase exits non-zero with `refused:key-decrypt-failed`), and `attach-sig --alg ed25519-mx` verifies Algorand `MX`-prefixed external wallet signatures for `verify-chain`.
+
+### REQ-cli-093
+
+Git paths in a subdirectory. In a project that lives in a subdirectory of its Git repository, every path Chough takes from Git SHALL be read as the project names it before it is compared with a declared path, one of Chough's records or a SpecSync folder, and every path Chough asks Git for at a commit SHALL be the project's own. A command there SHALL decide as it does for the same project at the top level of its repository, and at the top level nothing SHALL change. A file outside the project SHALL never be taken for one of the project's; where a command names such a file, it SHALL name it by a `../` path that works in a command run from the project. Trace: DRIVE-18.
+
+Acceptance Criteria
+- In a project in `app/`, `chough change ship` ships a change whose history is sound, and still refuses a change held both open and archived as `refused:corrupt-history`.
+- `chough change check` there does not refuse for the change's declared files, its materialized specs or Chough's records, and still refuses for an uncommitted file elsewhere in the repository, naming it by its `../` path.
+- `chough change ready` there does not name a file a declared path covers, and names one that none covers from the project. A file outside the project is not named.
+- `chough gate list` there leaves the same records out of what changed as at the top level.
+- `chough doctor` there reports a rewritten Timeline entry.
+- With no pointer, `chough next` there finds the one open session its branch touched.
