@@ -567,7 +567,7 @@ fn a_missing_specsync_names_the_install_command() {
             ),
             (
                 "specsync cannot be started, so the approval, interview questions and undocumented exports were not checked",
-                "cargo install --locked specsync@6.4.4",
+                "cargo install --locked specsync@6.6.0",
             ),
         ]),
         "stderr:\n{stderr}"
@@ -576,7 +576,7 @@ fn a_missing_specsync_names_the_install_command() {
     assert_eq!(output.status.code(), Some(1));
     assert_eq!(
         stdout
-            .matches("cargo install --locked specsync@6.4.4")
+            .matches("cargo install --locked specsync@6.6.0")
             .count(),
         1
     );
@@ -1005,7 +1005,7 @@ fn a_specsync_without_the_dry_run_names_the_install_command() {
     assert!(!stdout.contains("Nothing is missing."), "{stdout}");
     assert!(
         stdout.contains("the approval could not be checked")
-            && stdout.contains("Fix: `cargo install --locked specsync@6.4.4`"),
+            && stdout.contains("Fix: `cargo install --locked specsync@6.6.0`"),
         "{stdout}"
     );
 }
