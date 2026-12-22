@@ -2,9 +2,58 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
 <title>Project journal</title>
 <id>urn:chough:journal</id>
-<updated>2026-12-22T01:12:42Z</updated>
+<updated>2026-12-22T22:04:02Z</updated>
 <author><name>Chough</name></author>
 <link rel="self" href="feed.xml"/>
+  <entry>
+<title>Prepare Chough 0.9.1</title>
+<id>urn:chough:journal:2026-12-22-prepare-chough-0-9-1</id>
+<updated>2026-12-22T22:04:02Z</updated>
+<link href="2026-12-22-prepare-chough-0-9-1.md"/>
+<category term="shipped"/>
+</entry>
+  <entry>
+<title>Read file names Git would quote as they are on disk</title>
+<id>urn:chough:journal:2026-12-22-read-file-names-git-would-quote-as-they-are-on-disk</id>
+<updated>2026-12-22T21:42:16Z</updated>
+<link href="2026-12-22-read-file-names-git-would-quote-as-they-are-on-disk.md"/>
+<category term="shipped"/>
+</entry>
+  <entry>
+<title>CI refuses a pull request that still carries an unfinished Chough…</title>
+<id>urn:chough:journal:2026-12-22-ci-refuses-a-pull-request-that-still-carries-an-unfinished</id>
+<updated>2026-12-22T21:18:58Z</updated>
+<link href="2026-12-22-ci-refuses-a-pull-request-that-still-carries-an-unfinished.md"/>
+<category term="shipped"/>
+</entry>
+  <entry>
+<title>Cut chough 0.7.0</title>
+<id>urn:chough:journal:2026-12-22-cut-chough-0-7-0</id>
+<updated>2026-12-22T20:53:18Z</updated>
+<link href="2026-12-22-cut-chough-0-7-0.md"/>
+<category term="closed"/>
+</entry>
+  <entry>
+<title>Fix chough #539: archiving a session must not silently drop…</title>
+<id>urn:chough:journal:2026-12-22-fix-chough-539-archiving-a-session-must-not-silently-drop</id>
+<updated>2026-12-22T20:52:10Z</updated>
+<link href="2026-12-22-fix-chough-539-archiving-a-session-must-not-silently-drop.md"/>
+<category term="shipped"/>
+</entry>
+  <entry>
+<title>Pin SpecSync 6.6.0 across CI</title>
+<id>urn:chough:journal:2026-12-22-pin-specsync-6-6-0-across-ci</id>
+<updated>2026-12-22T20:44:39Z</updated>
+<link href="2026-12-22-pin-specsync-6-6-0-across-ci.md"/>
+<category term="shipped"/>
+</entry>
+  <entry>
+<title>Chough&apos;s commands work in a project that sits in a subfolder of its…</title>
+<id>urn:chough:journal:2026-12-22-chough-s-commands-work-in-a-project-that-sits-in-a-subfolder</id>
+<updated>2026-12-22T20:29:58Z</updated>
+<link href="2026-12-22-chough-s-commands-work-in-a-project-that-sits-in-a-subfolder.md"/>
+<category term="shipped"/>
+</entry>
   <entry>
 <title>chough 0.9.0 published: tag v0.9.0 at a41a356e, crates.io, GitHub release, isolated install verified</title>
 <id>urn:chough:journal:2026-12-22-chough-0-9-0-published-tag-v0-9-0-at-a41a356e-crates-io-github</id>
@@ -94,55 +143,6 @@
 <id>urn:chough:journal:2026-12-21-ci-specsync-6-4-4-test-pins</id>
 <updated>2026-12-21T18:50:56Z</updated>
 <link href="2026-12-21-ci-specsync-6-4-4-test-pins.md"/>
-<category term="shipped"/>
-</entry>
-  <entry>
-<title>Pin SpecSync 6.4.4 across CI/docs/pins and collapse SpecSync Archive…</title>
-<id>urn:chough:journal:2026-12-21-pin-specsync-6-4-4-across-ci-docs-pins-and-collapse-specsync</id>
-<updated>2026-12-21T18:32:42Z</updated>
-<link href="2026-12-21-pin-specsync-6-4-4-across-ci-docs-pins-and-collapse-specsync.md"/>
-<category term="shipped"/>
-</entry>
-  <entry>
-<title>Build Ed25519 Algorand-native authenticated approvals</title>
-<id>urn:chough:journal:2026-12-21-build-ed25519-algorand-native-authenticated-approvals</id>
-<updated>2026-12-21T17:37:11Z</updated>
-<link href="2026-12-21-build-ed25519-algorand-native-authenticated-approvals.md"/>
-<category term="shipped"/>
-</entry>
-  <entry>
-<title>chough 0.7.0 published: tag v0.7.0 at 1b5a509f, crates.io, GitHub release, isolated install verified (Leif &apos;Approve 0.7.0&apos; 21:39:37 MT via t1x6)</title>
-<id>urn:chough:journal:2026-12-21-chough-0-7-0-published-tag-v0-7-0-at-1b5a509f-crates-io-github</id>
-<updated>2026-12-21T06:08:07Z</updated>
-<link href="2026-12-21-chough-0-7-0-published-tag-v0-7-0-at-1b5a509f-crates-io-github.md"/>
-<category term="shipped"/>
-</entry>
-  <entry>
-<title>chough 0.7.0 release prep: version bump, changelog assembly, index rebuild (Leif &apos;Approve 0.7.0&apos; 21:39:37 MT via t1x6)</title>
-<id>urn:chough:journal:2026-12-21-chough-0-7-0-release-prep-version-bump-changelog-assembly</id>
-<updated>2026-12-21T04:41:41Z</updated>
-<link href="2026-12-21-chough-0-7-0-release-prep-version-bump-changelog-assembly.md"/>
-<category term="shipped"/>
-</entry>
-  <entry>
-<title>Fix chough #544: when a relayed approval&apos;s gate close drives the…</title>
-<id>urn:chough:journal:2026-12-20-fix-chough-544-when-a-relayed-approval-s-gate-close-drives-the</id>
-<updated>2026-12-20T17:30:58Z</updated>
-<link href="2026-12-20-fix-chough-544-when-a-relayed-approval-s-gate-close-drives-the.md"/>
-<category term="shipped"/>
-</entry>
-  <entry>
-<title>Fix #524: labeler must distinguish a PR with no Chough session from…</title>
-<id>urn:chough:journal:2026-12-20-fix-524-labeler-must-distinguish-a-pr-with-no-chough-session</id>
-<updated>2026-12-20T16:49:18Z</updated>
-<link href="2026-12-20-fix-524-labeler-must-distinguish-a-pr-with-no-chough-session.md"/>
-<category term="shipped"/>
-</entry>
-  <entry>
-<title>Fix chough #529 (Jackdaw process audit wave 1)</title>
-<id>urn:chough:journal:2026-12-20-fix-chough-529-jackdaw-process-audit-wave-1</id>
-<updated>2026-12-20T16:48:48Z</updated>
-<link href="2026-12-20-fix-chough-529-jackdaw-process-audit-wave-1.md"/>
 <category term="shipped"/>
 </entry>
 </feed>

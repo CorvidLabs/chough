@@ -1,0 +1,57 @@
+{
+  "approvals": [
+    {
+      "gate": "definition",
+      "actor": "0xLeif",
+      "timestamp": 1797976155,
+      "digest": "1054cd318d31513e3f59278c0ab4bfb05e411071640f18ae7bdf4b89fef5d266",
+      "note": "Approved by 0xLeif at the Chough gate \"Approve the scope of release-prep-for-chough-0-9-1\": \"Yes I approve all\" (Claude Code chat, 2026-12-22; answering a plan whose step 2 was \"open the 0.9.1 PR with the version bump, changelog and release checks\", after asking \"can we start doing a chough release?\"). Relayed and recorded by claude-code-t2ht at 2026-12-22T21:49:14Z through chough checkpoint --close-gate; a relayed claim, not authenticated.",
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "release-prep-for-chough-0-9-1",
+        "title": "Release prep for chough 0.9.1",
+        "description": "Release prep for chough 0.9.1",
+        "kind": "operations",
+        "affected_specs": [
+          "cli"
+        ],
+        "affected_paths": [
+          "CHANGELOG.md",
+          "Cargo.lock",
+          "Cargo.toml",
+          "README.md",
+          "changelog.d",
+          "knowledge"
+        ],
+        "no_spec_change": true,
+        "no_spec_change_rationale": "Release version bump and changelog assembly for chough 0.9.1; no contract change",
+        "acceptance_criteria": [
+          "Cargo.toml, Cargo.lock, README.md and CHANGELOG.md read 0.9.1, every changelog fragment is assembled, and the changelog, package and docs tests pass"
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "no",
+          "constraints": "docs/releasing.md: tagging, publishing and the GitHub release are separate human decisions",
+          "public_contract": "no"
+        }
+      },
+      "approved_delta_digests": {},
+      "approved_delta_bases": {},
+      "relayed_by": {
+        "decided_by": "0xLeif",
+        "words": "Yes I approve all",
+        "where": "Claude Code chat, 2026-12-22; answering a plan whose step 2 was \"open the 0.9.1 PR with the version bump, changelog and release checks\", after asking \"can we start doing a chough release?\"",
+        "recorded_by": "claude-code-t2ht"
+      }
+    },
+    {
+      "gate": "finalization",
+      "actor": "specsync:finalization",
+      "timestamp": 1797976896,
+      "digest": "8946b7ae24647343bae77e8e8067df8b5b7d455bba4d88880e15592411231eff",
+      "note": "Same-PR finalization closing digest"
+    }
+  ],
+  "reopenings": []
+}

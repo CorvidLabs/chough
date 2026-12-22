@@ -3,5 +3,5 @@ flowchart LR
     root -->|"chough attest delegate (narrowed scope + TTL)"| orch["Orchestrator Token (ephemeral hybrid key)"]
     orch -->|"chough attest delegate (repo + path subset)"| worker["Worker Token (short-lived, <= 24h)"]
     worker -->|"chough attest verify-chain --policy hybrid"| verify["Offline Verifier (checks BOTH classical + PQ sigs)"]
-    worker -->|"chough attest anchor-note"| anchor["Algorand MainNet Note (corvid-attest/v2:<suite>:<sha256>)"]
+    worker -->|"chough attest anchor-note"| anchor["Algorand MainNet Note (corvid-attest/v2, suite tag, SHA-256)"]
     commit["Git Commit + refs/notes/attest"] -->|"chough attest sign / verify"| proof["Multi-Sig Commit Provenance (Ed25519 + ML-DSA-65)"]

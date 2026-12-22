@@ -1,0 +1,3252 @@
+{
+  "timestamp": 1797976474,
+  "commit": "7cfd1518c9758f4ca0f518ecf189d54f6a406b2f",
+  "contract_digest": "1054cd318d31513e3f59278c0ab4bfb05e411071640f18ae7bdf4b89fef5d266",
+  "execution_digest": "0c28e4377bb348858cce59c78b60835692af23257e0ab7151c96aa54b8baa530",
+  "workspace_digest": "afb758b9d2dadb506b76a30fa4e66bdc11f92b48ff6f2ec1e540dc7187ac7da4",
+  "acceptance_input_digest": "b1381c0315d88eaa9aedcfb4439f4c5b1e130299285b8d682b14bfbc5d0898d4",
+  "acceptance_manifest": {
+    "schema_version": 1,
+    "entries": [
+      {
+        "path": "CHANGELOG.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "1e365034939f710b6e962781bef8f26009a50fac371c563965ad9e867bbae214",
+        "entry_digest": "00472efb075aef28df429e335e74c14a72bea041be075d9a3cecaea7e958100d",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "Cargo.lock",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "01e4560c04d1c6c4a235aa1b78d9c68b4f23311ce0a2f47335062e53d43bc53a",
+        "entry_digest": "0941b1cea4aa3e5ba25298aef8819cf72eb62097d292163a224077d081116e42",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "Cargo.toml",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "dd52d79cc6d43e63adbc5116b0c5ae48779931ac8e9a54982b9a7263382eb4f0",
+        "entry_digest": "3b698c9ba3e4f6dbd6f23715c76e52e48cbaf0044b707fc00d923a57a7750202",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "README.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "c0b7be16f69dc35b4bbd01fae7f6ffbdec7b9185e0772e371da38bb6d01ab8cd",
+        "entry_digest": "68bdacc785309e62f5ad86844d327808ca6b062df23eef156d174ef533bac153",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "changelog.d",
+        "kind": "non_file",
+        "mode": 0,
+        "payload_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "entry_digest": "6f56e328248bbc9dd161aeceecb04275f0a738de67e64ac9014a043d7415d0d3",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge",
+        "kind": "non_file",
+        "mode": 0,
+        "payload_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "entry_digest": "6bf774aa49b6a3dbca39ddea3b7294ff79676df917c98113909dfcffc3e3635f",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/index.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "67d128977f61ac5a8a8c2229ee2340b5dd98405d6b8969d861b0148b4df6c440",
+        "entry_digest": "3bffc433f256ebb7ef1605522b79015b6cff278b67584804b701d0e47e6be87f",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-05-adopting-event-history-and-per-change-sessions-in-chough-s-own.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "b99e5523ecf0c9e17c5e6392ff6b9e9a17b426f23a4f310c88d6ab08c155b5c0",
+        "entry_digest": "e880c59452dd3bb1c2633721ca28dd95667027cb539221f414c458d0f24898b7",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-05-bound-the-knowledge-index-and-move-the-full-list-to-a-monthly.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "dc54bba260b36ea16ada3491e51b8c0589845c8fc57bab0cb07a59868762e38e",
+        "entry_digest": "311edec417871edecf38fe26604c98f9e6e5dc166a6bfce141c6b8340c14045b",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-05-done-clears-file-and-design-refs-archived-sessions-protect.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "b558b926b92af6e30c9909e4c54c4e20dc62f257b5f2898a902675b3fa03bea5",
+        "entry_digest": "3dd8cebcebb93012906ad689c715679fda057b2fa276ae5383349f802e4f9b8c",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-05-keep-another-writer-s-vault-copies-when-a-refused-trim-rolls.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "9b3a809ce068bf0aad75be9caffbd059af971aa4d4ce7f368526969f61b958ec",
+        "entry_digest": "1581177ccdcc0a7a182b167f5215ac75e5b906938df8db6f226b0b3cbe8b6ed4",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-05-lessons-from-the-109-and-111-fixes-kept-for-cli-and-history.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "65b884b19574fc1a06a2020c9e2e277a9b80659c702c614d7202c498877fa3d3",
+        "entry_digest": "5a061802813c9ba18fed67fee523b25e18268f96a95cb04c3c8d54a329eb18c3",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-05-move-the-pinned-specsync-toolchain-to-6-2-0-114.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "c31f3bf0aa34549eb5792a703231cf1b49f41b22959a31b3cd591f48218001d1",
+        "entry_digest": "e886aa46196a9ce5bd8310d90aac71d5a158eea88bf994eedc66a92d8b5fa644",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-05-no-conflicting-files-per-change-cases-index-check-bug-merge.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "defd259dfce768bcc409cc6661bdad198e51c9b4061d171fb46c04875108c61e",
+        "entry_digest": "ba95234209152521caffa69e42d6fa067991057307f17fd0a3ad9e11fab41cc0",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-05-prepare-the-chough-0-4-0-release.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "0a15f00225ccbfe5140b0e8235d11f3a038676bd2912867d14d45f14489b935c",
+        "entry_digest": "9304d2e02e867828dd30b82d5cff27155e935f9464989319a81c820dc8ca131f",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-05-roadmap-marks-chough-0-4-0-as-published.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "7fa5d8a46f91ccfcb6a0347baade3190056b88106c4c6f9ed83a33bc79f146dd",
+        "entry_digest": "0012a2da9659b65261d7473bde0f809ac93751b68d47b47dc88938713838b223",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-05-split-the-archive-history-walk-across-the-ci-shards-105.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "37ec8d0596b98714c17e6b4351504590e8874229dac22b7befd81d64b0b4654e",
+        "entry_digest": "113e26fe69b07f1ed3376ef4fc94ffdc4840dc740f1e3a3e56edde2689e4f6e3",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-05-stage-vault-copies-privately-so-a-failed-copy-deletes-nothing.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "f7bbbe060dc999f01f9f2c13d654b814b21dcad575bcec872d4524804cf11819",
+        "entry_digest": "7200ffdd3bde9620e71f3b0cd0dc88a55a2b7bf17b59b37e6f4ea74a9a4dcda1",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-05-union-merge-only-the-generated-knowledge-notes-112-review.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "1eb214a3054fad190211308aad10431d0eb9cfa8d9cc3723d010e722011e4c16",
+        "entry_digest": "8f50d53bfbfad4641fad70434c7a96a0a75c7e056e1e6bba91fdacb85c0b37d7",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-06-a-session-archives-itself-when-it-moves-into-done-155.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "4b8731ca0b84b7dfae21e084b06905b9bf773fbad3c3e8954ddfb636adbb8622",
+        "entry_digest": "79b334757ad57246089b9e2c19069d8bb8fecd61569f82affa1076e59ca3f266",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-06-a-single-librarian-default-in-the-requirements-124.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "4a6d157fd78811f910228e3a65f115416da9720b746e5b6b6bac5e6ee36fb09c",
+        "entry_digest": "c001f43e720aa737472140cd84704352977693457a20a86e91513e4bd7815506",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-06-advance-several-stages-on-one-native-read-with-stage-advance.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "77370900f8f75a7d199247338238432a04382928e960d34518600dae2ea37d53",
+        "entry_digest": "5dd9da4c2cbf4bf1e2d406587b9b06d4b480e8e0b55b5fa1b7d649b9bc230677",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-06-an-empty-change-directory-is-not-an-open-change-148.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "108724e1a031c5e62d07a93b1e6f0ae71025442cee31c795b2c355fe40f6e32a",
+        "entry_digest": "d1965b05361e6e40dffdda910c1d9fa0160c600f506b276afead2bbc81d6d5ff",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-06-archived-change-means-a-finished-session-abandoned-work-needs.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "29b20ff7c889cedc2af557dbf508ff4488bda98a40775aac17390eb5da9fc533",
+        "entry_digest": "9f1e885ff31987f3a2964d3af09a6c972ff47ad87ec4b2d984199805bf15a152",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-06-assert-the-eight-reader-ceiling-for-archive-validity-reads-137.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "bf980f20eacf71d66b8e9d71227d3611a0fd001051a526230ad123ca52ab783d",
+        "entry_digest": "8b2bb2a54320f243a7da3f3d2a46aecec28d9b65c208b13c8893d5307c4afe4a",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-06-changelog-file-the-77-sessions-entry-and-111-fix-under-0-4-0.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "8dee241e049263cfa31d02fdff96dd8faadbb7240bb518f81846c74bd0571968",
+        "entry_digest": "93c273d5ec548a78ca07a1efde6b3dfe5db1fac55bce3f5f1bf8e1dcd6f578b9",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-06-chough-doctor-clear-the-debt-that-blocks-a-fresh-worktree.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "b7c00a7955efc00b46f5a9a8cb48e474cbc10e3c7f76991142c7342b88fb3f3f",
+        "entry_digest": "f846677ea94c18938ed0ebf0c4acb64921ad5d944fd628f1c600358ad97b588f",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-06-evidence-for-a-project-in-a-git-subdirectory-170.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "46a81351601f41280f6d5f346401d415d35197a6533eabb00b7147fedf2f05ab",
+        "entry_digest": "72930ddd9b83f0bbfcbb2b22bb0131aa2fdc11faa37b6cc1022b44150fb757ce",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-06-fast-warm-next-and-status-in-archive-heavy-repos-32.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "e01f87c81d24e707270e7ab59bffb2f954e257aaaa7ddc2d284ecfb7fb2111bd",
+        "entry_digest": "1d218dac14b9c8eea8379e111e42412596d3aa72b79308f5d7704d8d291083aa",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-06-install-test-scripts-as-fresh-files-so-they-never-go-busy-132.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "9a87e3df43a94a4c65fa016c3d1f65eb8f2fc6bbf4363602b88e773692b272fa",
+        "entry_digest": "55137b09b79e2b4bef773bbe2a7624fc9801123ea4c8ee0ca7c51621895caa09",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-06-keep-five-archived-sessions-roll-older-ones-into-the-vault.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "97394a1dfc8c3208b586e6af54d50423c89536b471b9f3e7bb6be537e0b26155",
+        "entry_digest": "42145fad7426bef3d33af14cb36451cce33b230bcdeec1f05242a0a6fa4f9f4d",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-06-keep-the-legacy-anchor-s-session-out-of-the-history-roll-up.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "ae8f1d6885467c5d3fd51a12b010267cb9e3b573eb7965f46ffc13a3e5afd10d",
+        "entry_digest": "a2882e32e65c5595b7d723b927133ddabcf9271f1327c6d267023260c18ae78d",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-06-let-generated-bug-notes-merge-by-union-128.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "da4f3f1ab896577ffcb5a53ab3fa30e2994452156cba3265ea65e8cc66d08e91",
+        "entry_digest": "9e28f58294b7c6435eb55ea8b2b728e5b40f1351afb2ca5ba7509c4cd9793384",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-06-make-the-readme-docs-skill-and-diagrams-match-main-flow-18.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "cec4613bd25ba7ed66aa25ad902129080064731aa380eb173366cafdddea9a87",
+        "entry_digest": "2e33246c4185e25b8dd9a480cce849f47eb4f2229887ad944705aef63d77f73c",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-06-move-a-closed-bug-s-key-proof-into-the-vault-know-22.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "8779844ad33fc09f507ad8c88a9a3692e52abc7ffc4fd210fda97af51ffb9e4e",
+        "entry_digest": "93aba4cd8d38a3975f9702bd39b47f154f3b1478f6f8cc386a40c8de2279de10",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-06-name-bug-merge-in-the-cli-reference-checked-against-help-173.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "a4d4581995558a7f1ed3c5d2016bcdc8dd0a72aaf9d27566a08cd0babf97380b",
+        "entry_digest": "275b21c6d110f81d0dae5d7c4ca1d876b33ab472c080d077720822059538aa82",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-06-native-check-note-clears-only-for-safe-verifying-readiness-126.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "2f456d2ad544d4d31f706d262f26ef1499fc800f457b4007ede034e73ba09416",
+        "entry_digest": "87cb77c9b0f5c643d8953adc6d327c238de1979e4f65bf95426f4580e069f31c",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-06-one-command-to-rebuild-the-linux-test-environment-177.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "4e06c89bdd9df6a8b8ed4734a976432918cb880f7f3e8d2c247470f0ddcc5062",
+        "entry_digest": "b5e4c3e5ef26713a49064778a91c7bbfb50b1b80a22c44d93168cb322c7b7ac7",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-06-per-fixture-stall-tokens-keep-concurrent-test-runs-apart-144.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "061c948e86cd66dd730de2c1bb979dee51f11b465535a409c951de826ecdf99f",
+        "entry_digest": "9a4e91873da816b564756a6884d5801cda0c2053dcb64ee83d4c2131d1263d77",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-06-pin-every-history-and-inbox-bound-at-its-exact-value-154.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "c2b4858928ebe205833ca71b00d948c8d69b5c115afb925f1d72cd90ad79667b",
+        "entry_digest": "7aaea1ea112d28e9a2b706e4dde32b628ac50dc9ec5e5a4a386b45763539addb",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-06-read-crlf-requirements-in-the-librarian-default-test-131.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "293230f6e28c1e726d8acc53ca263407c3e3fa59abd4f0dac2720d15e54ffc75",
+        "entry_digest": "d3186e834a1d782d62e63ab733773c75d0b14d7a354fd66561fe3161a14f673b",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-06-real-assertions-for-nine-criteria-that-had-none-138.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "244b715fb43db8fa109d5a823a6f5fe078ee001fb267a97d1108cc6258053546",
+        "entry_digest": "3d35218fe4045625be7fb12ae494c4053874e06f6233dae074edc3cb8c243885",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-06-record-relayed-human-decisions-as-claims-not-authentication.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "8c771104b68a812e91016fdcb36b169bf12470d5f00afad081e93e7779541e5b",
+        "entry_digest": "cd12e4190de50207953f54e20deb8964b432050b5ab5db9d3185cf199817d5e7",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-06-restore-a-test-brace-lost-merging-main-into-the-know-22-branch.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "e9fc20ab02c05d285cbc08aba423bf6769115f06cc333e0266e612a02dacf409",
+        "entry_digest": "98611d5d18ab4593ac52401d81f7403d8be22139783108875b99572919b07219",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-06-rotate-the-retention-ledger-to-its-newest-100-entries-know-23.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "ab7102b9f29595f17ab3a51753bbe037358a06a823238a01d5ddb49272b99b4e",
+        "entry_digest": "f2beb8e40d7f27f742b3a742707b0164376725b224aa9a83961a8afd98b4d3da",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-06-run-specsync-change-steps-through-chough-171.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "2dfdbb99c96b11b077350a69f89f2e8fddb30b8666f2aa5877c3f4caf0915f2a",
+        "entry_digest": "4db8fc1d593b46645318c5647adfa383b5afb24fca06e61161f5b77f2fd86828",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-06-sessions-still-write-after-the-anchor-holder-is-rolled-up-141.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "97a7dd3adb07991e4459d545e8a5f158fce64f13b6fd02d4a5a15f1c0f9aa8ef",
+        "entry_digest": "6896f689723c36e221b2232f7258b42f71965cae4fbdfed66b27b1cbd706c607",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-06-size-ledger-shards-by-the-16-mib-ledger-bound-127.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "a957cbf18e8ff63c49c3966f057ac72930c12fe3f2db4a59b5bb854b1cb0f0f8",
+        "entry_digest": "acc1e0e09be4fa4a5a117982945d7ad597e3c7f84209f10e9c5e00ec4152aaf2",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-06-size-the-checkpoint-from-measured-use-a-1-mib-cap-125.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "3d7340e8f30e27c5bfb425a8d79bfe59322ac41f845ac9e7dc9ab2bc2ea0186e",
+        "entry_digest": "4e4cb52da9caae2a8a7688e2007e81efd5d841bdaec251d2a4cf8ad88b5ba8ad",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-06-support-macos-and-linux-with-windows-through-wsl-flow-17.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "d7ac65f2b2ce8ea247e0de014c2ad39159e93adcc7ff1336db97e63ae47189b2",
+        "entry_digest": "cb8ba90d348af4770e749e7006d3ce93c6f313cbed5d06c61f2ac628e99010a7",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-06-teach-the-archive-first-closeout-order-122.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "b09cee7b06229a99360dbfc8b24c359243ae788b22171139c8372249a91d7fd9",
+        "entry_digest": "7bd90c58d4f33c9acbafce67000d3f98b5457590b28df85de8aed2b3a5e8a1a5",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-06-test-bug-classification-deduplication-and-reports-153.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "807659ac6f66266335f6e25751216f385e01f090484fc408dc093445abd77f50",
+        "entry_digest": "c60b1e1b1c844cd2c475f848edc6d20486d3b249c390067abd1d579c3879e31c",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-06-tests-that-a-dry-run-never-stands-in-for-a-delivery-152.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "376ac1caf724c09177f427ad41690c5baa332c46c38231dee90e0bea7849ad7e",
+        "entry_digest": "9a6c7badd3a2ab1bf5aebc13a38a8d98435cc58edba7df3cc72dd19fed727742",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-06-timing-trace-test-fails-only-when-tracing-changes-the-report.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "673cd77142128f185746c66cb1b6c0da996e36536f0590bf2e2ec1e106c7b340",
+        "entry_digest": "b9abb9e0efe77ec6d57bb9d0ae5903de625f70ef0afe5cff90b66484ff8593cc",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-06-workflow-skill-names-stage-advance-to-in-its-transition-table.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "60dd880443a95f1a8b8c08ba6da20b731f035fc4a724a4e54b21e31ea5cf6e87",
+        "entry_digest": "acf5f752e78d960b724953172f52249d8c3c574d7bd1d7ffe466dbc16bdc9a48",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-07-add-chough-change-ship-closing-the-review-gate-after-ship-179.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "e473338d8a5831676ba3f1e2bd2a0f921e36eb8c3528e6538a26d59217d4a0df",
+        "entry_digest": "2b506126524e217475a718c88ebfcc02cefaed27b7ced871554b426db0ad9422",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-07-add-chough-gate-list-one-screen-gate-summaries-with-digests.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "ed3a09e973928793644576f4a0a84d873d9d6c10c6f1a5d84eecdea04250cbd3",
+        "entry_digest": "93f081ed43d8396ebff39aa9bb84e76b9834ca8bbe7ffd17bedbea16ea6e2347",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-07-chough-timing-skips-direct-writes-without-a-partial-report-189.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "3adc05416dc6a9a15034a9949c191a27bbca4058f00f9caf5878c31f3ec0acf5",
+        "entry_digest": "dc9556361de66d30be8533d35e82b94797c8d2280f40b00c1bc77cbf5b7fa52c",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-07-evidence-prune-fails-closed-and-restores-partial-removals-65.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "2ae6dd679e2b5a72b9d72825e90d8a058415de06a00468600485a613a726610a",
+        "entry_digest": "74659a71a5cfba4cf2bea1848b65479a83b1b48db43d2f072626bb9931921d31",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-07-fix-pr-197-s-prune-capture-and-rollback-defects-issue-65.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "cb4d3a7c13ed12f4ddb91f0607ad5153f0d95cad9b200999a93ed94879afcfb2",
+        "entry_digest": "9d0fb1d92563cd094e610268a2a325ee35dec16eef7f2edc66a37333faa140c0",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-07-history-flags-direct-specsync-lifecycle-writes-183.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "9219b3e11dd115901f4d37afcdac88ae1264bd6182a63d2a9518e734ff47e7da",
+        "entry_digest": "6b1520adb436ec5866c140e2cecbc608c1af0aa3a38e542f783cea06e6e0dca7",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-07-library-index-check-passes-right-after-the-move-into-done-191.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "811c42cf3c2ec28f05f3e0c1498a7f3bf707fd60dbc8c0b8eae3d7c383604dde",
+        "entry_digest": "ff538727d4d6f84a79c63ed97141e968d2a9df224b50634c9948d43836d9a1f4",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-07-prepare-the-chough-0-5-0-release.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "db47af317da18d1e039f589f5fc349e3f737c30a400363526842730d4b89896f",
+        "entry_digest": "882e5983e69859fb41c758c53c1060248922bc5ad998ad00005fe9cfba510037",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-07-prototype-template-keeps-hidden-state-panels-hidden-58.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "71a0c01717869bb0bde573ec5d16b8f727871ba9affc2aa9a63a152db68510dc",
+        "entry_digest": "2bda94d6ea5f3395c5415ec15b6fbfeb66fa587dd1c33ab096e19515f9a16558",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-07-roadmap-marks-chough-0-5-0-as-published.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "482ba4317b8c363db406af9c892562efde5fcde0e771ee6853bdf370e1890329",
+        "entry_digest": "94a756c2b05e790a371f7dd84613be4c2b823ec3965b1d0fd8baf0b44043add5",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-07-zombie-aware-native-process-test-probes-187-132.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "67a6954473b8e1ac668e98949ef3e18b7c18009b7c2da97a6e3aacbb396be836",
+        "entry_digest": "6e642136d96e44c44d27975030a2f9fa441713912ce3e42878b5e7b165da6940",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-08-document-what-chough-automates-and-what-the-human-decides.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "43683dd6a46f4469848239e234e6a0bddcdd7d8b8f4f791979066fcaee634986",
+        "entry_digest": "763c34c50935559f0524674617c95fa202571154dd56f552862d633b7011bd16",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-09-read-diagnostic-input-inventories-without-touching-freshness.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "42144b587bcf86752d9d3934c64bf39cb65ae62511d4a023cd8a841521ff3e5a",
+        "entry_digest": "863504df1c2f79241cc28a5285c20a677cc3c3c39a3f55cfed73f476570d2b6f",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-09-recognize-pristine-skill-files-from-released-bundles-102.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "9127402d0f0b3b4e4baac72f314bc1f603cbd2f4e26e21fdc647a6a2509f36ca",
+        "entry_digest": "2af001b0a0ea4abc2f4e4edf151cff534b2cb6dc049c9ef9fe48cb923f29b798",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-10-keep-gated-finished-sessions-open-on-session-use-and-new-181.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "12b15b9f8eb204628c02ee0c49177c076db5cc498c1f7e2df389f24a0fd45ff6",
+        "entry_digest": "a5afe1a6a8631e8e3435b32d4811b0cbda5e05d8c29f12fb3a85c843abea95a5",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-10-keep-observations-current-across-knowledge-index-rebuilds-136.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "a69df5a8d1b57ab772affcb66d77d543bad924cac527a868344cf828cd4c3897",
+        "entry_digest": "9ba0bd1c8cda67a1e1fc9306958c471d6d9de843e9e3bd2c6a3e3a99fa5e2eb8",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-10-move-two-192-test-cases-into-their-own-files-196.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "8ae70977370b1a1303af1d9ae33d20a3f14f75a6d207f1e6c470c7e24a99933d",
+        "entry_digest": "b3e7f4657cf04bbaf5e00d558c1792a42686c79d6cf52c064ccb77d6738836fa",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-10-refuse-new-sessions-when-the-adopted-legacy-log-is-missing-113.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "8b96953410fbd7ce8305ad41e0b38410207dacbbe43c42dab084f78ce0cf5a10",
+        "entry_digest": "9cb22866ee46d93a96bcd622c4f80da231cc042beed1a2d8db4385c1699bec19",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-10-return-observation-and-case-ids-from-cases-record-and-evidence.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "f121f496eb3188591050df39c624749a865c39e2a45f5f2e0278decd5a0d6f69",
+        "entry_digest": "785f2411f74c1d32cb6e10d426e28fa6be652b46b36e1e6462e3b5861617b633",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-12-chough-0-6-0-human-first-records.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "1f52617c8d821ff7686e33f3bc6f71723e314bdb60408ac74e735ec7185fbeb1",
+        "entry_digest": "7d0d4342035d73b26eefa8d3a9205ff8608593f6ec54a252c98deb0938195c9c",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-12-turn-the-mvp-interview-into-intent-and-a-1-0-roadmap.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "7ac1383cd32df211fbe1c86715e10d319f3eaa64174e403aaef8e77b2d505f92",
+        "entry_digest": "35033c7ce3ac26d54d29f6d7619ca2d13840d6a3869b5185c1161fb2a44e2ee0",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-13-0-6-1-a-short-host-name-in-an-ordinary-word-is-not-a-leak.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "1d1da3cf9f5664e74b3ed95271a2fd9188e4c1171322d2460d24fb11e604360e",
+        "entry_digest": "27c1a544a68973490f30cce3e1549fdf20b8705a673eb49149b2f697caef3a87",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-13-0-6-1-at-the-observation-cap-writes-refuse-before-writing.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "b2a3678f9dca7f5b3bff550d22a8ddd6efbd3d74f166a7a5f3d8a400dd9b2e9b",
+        "entry_digest": "a62dcc1209326af1cd2c9f89d15bee48fff5496f08b0c6f3357b2ca5032233ba",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-13-0-6-1-chough-change-ship-prints-a-short-summary.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "184d059c72c88b4d4a38dd6160ef89df679958685378bb97508990c20b2208ad",
+        "entry_digest": "a8fa6bd96dae3161e8f1f3c502001e69b3f57fe49c14708d895aefc69c93d1a2",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-13-0-6-1-next-with-no-open-session-exits-0-and-timing-says.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "bf27eb379ecd02bd2bedf3ff0b3c5c2818bc2809a4502ebaaf24c9defd5dc606",
+        "entry_digest": "50ba2a6b2ab98d59169db21199441aa24ccf8b48f65682630da7fe5d5d75be6c",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-13-0-6-1-record-polish-a-bug-s-actual-line-migrated-names-a-fresh.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "e02f78bc7823d4f02aa0f75e56d53967c03b16e009bf9df25a85d744a1236e69",
+        "entry_digest": "d0168add454ba95a1b1445fe2c90b1dad0e0165198d7297c0a17ed730130cf8e",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-13-0-6-1-src-stage-rs-recorded-for-pr-4.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "5baa5b7fe84ec874e1e7b738b14b6f4c2b569a50af11eb780e590f0dc4b00f59",
+        "entry_digest": "0f878a1349d5b1377c56aadd8d4a62a14ade10425f4ba4b74588396e25b8c2eb",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-13-0-6-1-the-intent-gate-summary-shows-what-is-approved.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "33dde5e2d387b4be7809a2f8d1b25aa0f9a1ff7a0e5002a42462a3a01d0d83a4",
+        "entry_digest": "b0183d6557a8a2a86181d4265b0e0367404405839de53314861264c806be4709",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-13-217-ci-also-runs-once-a-day-on-main.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "d107cd3d09ce0caaaebc00d2706313414e4222cbf45d92d18396074242c73aee",
+        "entry_digest": "45cb047ba63c3f8c7c78006cbe26c9eceaac97dd2786811019cde0ac72b26075",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-13-217-seed-the-flake-tracker.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "a0c3efc891c7ed98d52b7f65b27897f8e589f63c71c7b4be95e9065fe560b7bc",
+        "entry_digest": "f0ad5bb55249b8a29c0411c0a6a5a2368710bdcad34514968532dab3c5656670",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-13-chough-0-6-0-marked-published-in-the-roadmap.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "fe0c55e588f18dcdc544667c32723fd4fe7fa01ed5f38688845bdb4bfc949bf4",
+        "entry_digest": "b03f9e70f63f1bdc82d38242cf453e8db9f0ddf9be0478be6762247679e963e1",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-13-chough-0-6-0-release-prep-the-dogfood-cycle-and-four-fresh.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "334bf6e34cc621d78feec00956488255e605c6a4e1aa055de2c15edc7f076c2b",
+        "entry_digest": "b6dc18e432414c075c1d67081205641d227b91e197b506dfd2cfc796892af01a",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-13-fix-246-migrate-s-preview-names-what-doctor-will-report.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "faec445f355661108f91415bf2b0d1f388f7d4c3177f612bca4e5e7c22c68f91",
+        "entry_digest": "62ab608aa44176c4fbc4241524667a1a6e593f6b5d4cc68b5b2ed7c4260d5046",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-13-fix-247-the-example-waits-past-the-failing-run-s-second.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "8aff06685aef1bbee1121b7fe740efc97df563306f13f7b251a1cab9f8b8cc55",
+        "entry_digest": "3948a916a5f242362b435bac33c343817c31208ae03da198ed825b589ef732ed",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-13-host-matrix-harness.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "fb36d8955de54ec79d1fe508e7a1129450866e5c0cb5b15d4ad9f0a05c4ff864",
+        "entry_digest": "e5d5890a58af5244afacfecd7570c070a605c99df7a4f4d792ec4b14fcfbb0bc",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-14-217-fledge-run-flake-window-computes-chough-s-two-week-clean.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "de49eed1c71a8be503063d67e0e0e7d94d518c12c4c85de946a4481193d06515",
+        "entry_digest": "b9bf368b32ee62d90fb7c3029f4b51bbffff0aca717b9c659da40c96ddecddc5",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-14-219-integrations-ships-versioned-example-hc-templates-for.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "6fef883b7bb5f47426fc90ee1f83bd274774c95d4225c1474e54de0dd4690d92",
+        "entry_digest": "47c89d1dc60780419e42d9a84ace6619cc1a987af6cb15e6ed18433c58307893",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-14-fix-245-the-index-links-no-source-git-ignores.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "914a91ca58bbafd600870a0b90bceed3b67c8fd0db1bfce819b3e6b8f6d983c2",
+        "entry_digest": "bc2082c7cf37094ff388d38dedeaf6cf0c1ab29fe98f42a485d9530a96464adf",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-14-fix-249-a-relayed-decision-reaches-specsync-s-approval-and.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "8eb36d0b430e390ac3f762791d33cda121726fc26f74570d1e3525d03fb7f213",
+        "entry_digest": "2036cf68a03b09364024dee093118aac850c85ce4fb6227e0436ec6c84f8c3a7",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-14-give-agents-local-models-included.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "d91fd28d46a9d2e132f867f8bbc99a6385969aafcff445ca8022fab7ee210a31",
+        "entry_digest": "ebef0bd26965be9d594ea8d71c405b27b98e83623e496601fafbef81268f132b",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-14-the-leak-check-reads-an-scp-style-host-path.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "45d600d39b9e068ca8d5f6f9b169c5c8f87d0a2f76259014d76a174e6a25b2e5",
+        "entry_digest": "c17649ed58ed894e01eb961f777c6dccb1609aea0e9366cae2316689b30f3edf",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-15-describe-the-current-objective-before-beginning-work.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "6ca3be81c0d2b639e84c99a0cbf8d6f20096244664e0a2940969b8db3460bd7c",
+        "entry_digest": "9d37eaf4c6cde3a0363f92d6d95a5d406e3129d9191624e735f92cd5a2b62b3a",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-15-fix-278-chough-s-records-join-a-receipt-s-claim-to-its.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "8113a98ac0ebbe86e2a5ca5c2aa4c2e969a012982ab6095f441eeb0d383e488d",
+        "entry_digest": "ca9cd1852189be23ce4c3fbfb2d30fc514a8f33b72cb11c0d30c3a5bde6fb773",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-15-fix-289-rebuild-the-knowledge-index-at-release.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "c773161c8d632962fcf871c00eaca8f32a548c0b1dea19cadc15404a061f2afd",
+        "entry_digest": "51894c59ac4f8f70a5e7320c5e5c49daa1b47c1d7d7b443dc5d94cc474d0c705",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-15-fix-290-each-change-adds-a-changelog-fragment.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "e2f5f527b3234224ed45f1d8a81842d49593c709be9ad69321dd5927d392fe09",
+        "entry_digest": "af94218633c2330fe1c74b562460d1453ebf72bdbbaf6ed3b2cf90d3ba8063fa",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-16-spec-files-use-specsync-s-merge-driver.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "0908dd37e92afbb5ad17dcbf39478378720f52457f8e3feedd045593e5ac9860",
+        "entry_digest": "8e14455e410b409c68066f8108a1e8f1a111bedeca146197eff26bec352a6e06",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-16-the-init-case-runs-the-real-preservation-test.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "3e62756add666d913625f81d4840a2cce8c26c50ae677ae6c96c8845f00381fc",
+        "entry_digest": "ccc14df787f6b5143ea814be0e023c9674bbb6dc3db369f72a2baa9d9d730348",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-17-docs-and-host-templates-match-current-main.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "ce93ea7b90c24d541efa43a38b14d04ec330c28d912cc778603dd1672b9c5cf0",
+        "entry_digest": "e65fbd83b79d946890f670aa0d56282b3d63668cd35144d06384297c8ce50ba2",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-17-previous-stages-digest-updates-session-reads-qualified.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "d975aca491871b4ca1d2fccb65d1fe780bb4bd22ae63c7bfc29ae5495f7b16f8",
+        "entry_digest": "64fd11451f8cac06df9264592ec93356f922d0bcbd63527d9b3abf64e9f8f146",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-17-skill-release-pin-matches-the-edited-fast-path.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "6c00d4acabb97492014bba0bb8ff15dd9262a09afb19809e0c5accd64f69a711",
+        "entry_digest": "7f3a3aa8cd60da10c5c9fd6eaa38476893341c478fb8aa309d4e3e595f091955",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-18-a-blocking-bug-stops-only-its-session.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "c1f6c276b5190ab1da9f8fb2fcead0e57b1fd4452bdc9824effa51404a0177b9",
+        "entry_digest": "288d9366e11b5ba872724314480fc7b317c5754e894d4302155b9f122cfcec1f",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-18-a-credential-glued-to-a-hyphen-is-a-leak.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "ff0ed2c7f09b0209f44b83e11be5d87ab18dd57cf96cc2755157e3180f57cde4",
+        "entry_digest": "22bb0594896aab42d291c5068c585c89a59c066440639e37e2425080d5173b34",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-18-a-fifo-in-a-record-s-place-blocks-no-reader.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "71ba3d40d6ecbb5719fa29cf2d252fba476f24af863d81c33d2e3df782fd5b9a",
+        "entry_digest": "7e1a6964030639092b545ef423daee3de7befbe5643b245246a38021273333bb",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-18-a-fifo-swapped-in-at-the-open-blocks-no-reader.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "0de7375e563f8d743c980c0f475ef880e3e0a3800622e42d06580a5b932d42e1",
+        "entry_digest": "6c541e56a779d60a0d8f2b885c31b1676e5ad6c9acfea949904b0b83d2c7d17e",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-18-a-leaking-id-reference-s-refusal-names-the-recovery.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "f765cb79bcb2ba908ba3de223e095be178947f36e2372a13d37811b49905df64",
+        "entry_digest": "31dc1478eeda6b4d542f15ee4be329a48be5936a03168aabf58a87a3e8f84e3e",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-18-a-migrated-bug-s-log-links-each-carried-observation.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "1a0a9ec1424c0ac45b25adea44b8d4a70e97fee918b24bd099999d8d9ea38fed",
+        "entry_digest": "143080b3fbbe5571d17a3b011b656e95cf4d1e4b9f7c939cbeeba58de9e828d2",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-18-a-new-record-whose-write-fails-is-not-left-behind.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "08aab2858e1810e3c0e7dd2e536ba2971b5b7767521f2ff2b0750c971714c60a",
+        "entry_digest": "ba66463491142371d73e50f2fdbe15f4ee715c0d34df0714515d6559dc271279",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-18-a-record-body-may-not-hold-git-conflict-markers.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "115171ac085b62b05078c9e3592258aa210054f4b82d815db7eb17011bee1bf8",
+        "entry_digest": "4847cd87403635faedde52b8f55247813981c2457a1336bbb6e2218893a8c882",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-18-a-refused-checkpoint-busy-evidence-add-leaves-nothing-behind.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "163c52704c837f5181074e1ed669663458a260ebc7e2c8f4d3f6434aab8d8076",
+        "entry_digest": "005434433930f27e38a65703bd325db90f9a7c51477653d2c3588774592b24c5",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-18-a-second-same-day-migration-names-its-own-receipt.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "0273ce5c47476da6da77c3bcdf8cd1dd9e8c550f25d19d6ee90f01acc0debda9",
+        "entry_digest": "6c98d6024ea821e72c873420eb60e406dde3dc4044bfde801542e3538519e9e4",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-18-a-session-that-needs-no-native-change-can-reach-done.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "6ba09effe534e5610dbb37d0a99982cd46445644ee7efb40aa4a34a3f8046cc1",
+        "entry_digest": "ed0629e1fa33ee540c0dcc6c346f4f5c6a968324faa4384413d8f83bdb14b0e8",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-18-a-slug-with-sk-is-not-a-model-provider-key-again.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "9227a9eee5ee2f6d2da3dadadc3d54010706100d504946ea9fde3d438ebe4e63",
+        "entry_digest": "ef5000aa602c91a4861b9a17158c5d43663538f98264cad4c6312a91c1d09ed7",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-18-a-stale-gate-that-doctor-withdraws-keeps-the-reason.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "56ea6784251c1ca619fe73a4612f068df6085221c74dbb25f662a032cfe7ded9",
+        "entry_digest": "96def77478b2f33ad4fe717bf80f81e19fdc1bfc0c4f408f505d1387db8771b7",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-18-a-test-asserts-the-gate-summary-s-change-line-separator.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "55bcae8b3f56a477ac2588466e26cfc4efec64fa26b837543de9e0006587bce4",
+        "entry_digest": "e3fe681dc2b1e66a1d33e6d56e7c2f1b0f192c373024590f70f2bf5ff485e64d",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-18-an-archived-story-s-receipts-keep-each-evidence-entry-s.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "ef1837d764875ce42b537be5c025888d0d72052eec7af877a0726c48b9ce2c7c",
+        "entry_digest": "4aa9ac44bdc8eebd9e2b22024c4b5bcbcf63422c31299bd8fc67f7a9980c742c",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-18-bug-add-checks-that-the-active-session-can-take-another-bug.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "5ed842a350096831e2f68714ec25bf4c39cfa4eeba472dac80ad9cd36b0c112f",
+        "entry_digest": "a9752895df041e435086bf6be3298d5aacd7b0a43b902e2234d2b31a6027ff46",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-18-cases-check-returns-early-for-a-retired-case-before-checking.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "f567366933ed88f5e013487d538e020e5fc89f3d99ac8da33b3dea90b001c3fc",
+        "entry_digest": "93660a9073da7cec3733564cbae386602279b7785ef18b48a258315712689af6",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-18-checkpoint-file-and-design-values-pass-the-write-time-leak.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "0942b5eec42bbe3f0197abbd26570c3d27ae3e1267dd5a350b8de5cf8013402e",
+        "entry_digest": "2b79fcfccbca92617f9616661355ad83231d152d4de0d23376f2fe1da95f88af",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-18-chough-0-6-1-release-preparation.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "4ae6a23bf38abd03914a5d8c88a0925fc544798387223a669a4d60030d4805e9",
+        "entry_digest": "a4a04589b7b556ea06a8208297dcb12d023d50ff04858b693f9d967dfbe12c53",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-18-chough-bug-add-while-a-session-is-active-relates-the-new-bug.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "4f0c3b2bd9238c5b3d6bc7bee5e9388a5ebfbc4f3fb72362afa2e38eaffaf12f",
+        "entry_digest": "d02a24a02b9e5919354ce65ebf21fcc68ba72e3625117006e79ceab43d4e9026",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-18-chough-change-ship-refuses-before-review-when-the-change-s.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "f5d564fba3be8259ee2e7dc964bab60e66c9bb3ad0a1851133e2c8a1b159bf05",
+        "entry_digest": "f1f659ccc318b6057a8bb9dcde6b75b7245ddf118db92de9a08ad64b5a306b42",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-18-chough-checkpoint-pr-number-or-url-sets-the-session-s-pr-field.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "b434bfa630991568f45ec5dc44c30d39e86241e35754d7286f8fdc5404c44949",
+        "entry_digest": "2646b713104e1fb2dcffbb508ff3db8335886b573a873918bae1fce5343c4786",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-18-docs-and-help-text-change-for-the-list-valued-checkpoint-flags.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "2c88b178eb13b35ff394c098ca2ebe985fd1462755c5adfdd0b1569883004469",
+        "entry_digest": "07ff8fb534878b72097b681442df7d4ccc9b2a83fbdf7676394194ac79b2b766",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-18-each-shell-pins-its-session-with-session-or-chough-session.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "befc0d09f8cf9c69f71f99510dac2d7621b1b315180cf56276af1ec55c20cddb",
+        "entry_digest": "20b513e6eab8d48318d152e7757c2250b7266e038a827fcdd4a11e765ca67996",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-18-evidence-add-cases-run-and-cases-record-re-read-session-md.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "e06ecda4e3f01fd540da1853d51631113ad2b70644485bea49131c2335fc3414",
+        "entry_digest": "f5551b79c7c5c7692ec06f3d934345836cb3a64c423721b3966045b5d872f366",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-18-journal-add-holds-the-writer-lock-with-no-chough-directory.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "5fe43d4fda86a8b30a923a2cfd683d2af8197a9834067514429fb6ecaf4648f4",
+        "entry_digest": "ad9fd6ed0fa9c7ddd3b6e1b675070682582715a257676c95d164d22d02047a2a",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-18-journal-add-holds-the-writer-lock.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "566ab843bdc3c56103836a80986d972d4afcc27cef00e787608f624bf89a4bfd",
+        "entry_digest": "8d98b53c90bdadd7d0756211f3aebe97649a9aa11dac26e6726be0c30c901130",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-18-migrate-apply-refuses-a-separate-case-colliding-target-before.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "cea05598139b1d65161812f02f996f6c6f647eaf5c4350a559f6e19f01bb83a0",
+        "entry_digest": "a9b360066375908c1231351df344507f57c30bf3b12e581b495338dba2319e70",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-18-next-status-and-doctor-warn-during-a-git-merge-or-rebase.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "6555558a221572bffd7f59df3155708b8583a67822c9a4d731db41600cbed60e",
+        "entry_digest": "c22dfbe0d818f8628d7edafd1dfebb5512690b876fd5f625f15fcba0e18f0af6",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-18-pref-set-and-pref-unset-take-the-writer-lock.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "75819fdd1788797df7a40d82d57506d7418d5d6c1918a2dbb5bb91e916545817",
+        "entry_digest": "1f6e06db35b0dec7517784231b132e30aa4798ab65a5a37947c19201a4574411",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-18-readers-in-chough-and-the-knowledge-directory.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "ca7abfc16035efe9be2e7be5ac29795462a6177195699490a7aaf8f687237b2c",
+        "entry_digest": "03e2d608898e20043d8891b438105322d959eccea4867de15dcc07ba6882df92",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-18-revert-306-s-new-record-writer-for-0-6-1.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "f7d1804b8daf0c9134a07f06d8bf915e95c8c5e97580c20ab2e79abaec73a2d6",
+        "entry_digest": "3ab4a9c90918d5acaaa0dcc32617da7640e7d42e37217516585323abc509e4ef",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-18-the-0-6-1-release-row-and-the-readme-release-sentence.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "6b223b3916f626e6d144a3a3559c6833f7ca8fb89c23b820bb0b128bd3002ec9",
+        "entry_digest": "00102360a97e42395ba5f9d08b2a476d66b1fd799c2948298626f8d82a3a9925",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-18-the-feature-bug-loop-example-stops-at-a-refused-chough-or.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "db7a504b1b6a25d4ae93f7bd9c226fdfebe9993b237dfed12edd3ddaa0e39098",
+        "entry_digest": "ed642e93e7950ce502201345bea868d1a2c73a3724aef469bcc7017ab99f8982",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-18-the-migration-neither-descends-into-nor-removes-a-folder.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "fa7a70678fe44077e917b4586d5e3cba200cc21ac76962343a17a536ed37974f",
+        "entry_digest": "8c454e65c6686704c872e6f208dd9ceb5a9f3d9ff89a2291c93610beffce95fb",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-19-a-bug-s-log-links-its-evidence-and-doctor-relinks-after.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "0fabc2439149edf649798cd103fb8180f9e811da11e1177065fb7741bc6ea55b",
+        "entry_digest": "21b59b0ef40bb107938efa1dd4fb6ffa53eef40647ea7033d0a22dab67101a83",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-19-a-closeout-s-journal-post-body-opens-with-the-current.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "752ce419b3b8a2833034f82c78d5cc3ff163cf74b48279e270dc98e9c7c317c3",
+        "entry_digest": "ab5457e1a506ca02f7286db2072087b8b10f055e26a44947c6c744b879ac3804",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-19-a-story-s-verified-line-shows-limitations-bounded.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "3a03586e1efcbffd603d7ab9e0564d98cd08f2762c7e7c38a13597040c09e8db",
+        "entry_digest": "d63e92eddd94e5069447bf799dfd39b9be79c3ff73e1f01c144ebbb33c971712",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-19-checkpoint-objective-fills-the-session-s-untouched-default.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "6434a4b68ff8a2b575be0513f140d769e7371392c4adf7579abcbbd98a995763",
+        "entry_digest": "9026231e74725376522b3a1b7abda2b91cffe2a3e86c897e5d48c762686faab5",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-19-chough-change-ready-a-read-only-report-before-approval.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "5e59cefded509be4869b862614626b3166765fde4b4adb319d8f619730e989d2",
+        "entry_digest": "7661a635b3b38fd818d3b595466df9a981380418ae6d09240ef1712e71b347a8",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-19-conflict-marker-follow-ups.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "013568ec0f0e36478c6a486e66e7a980c0b7e91631e90139f85ce0433dcaaac8",
+        "entry_digest": "920b3e1cd1abf2dd752a114a3a0a14f838ebcfd9157e82ea5aac0bdba6603263",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-19-doctor-and-next-name-skill-update-for-outdated-skill-files.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "24d8a507388484d991082bf65e3aa276a20a3566d7c952e7d3599f59feff9f48",
+        "entry_digest": "ad29a48e6039f706a8ece593b531a5d0a6ed3062c1571a62f4624bad9e057ddb",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-19-g1-gates-and-session-pins-fail-closed.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "517ed8c2cab733cdc62e9ccea08bf1e86bb01c6cd88d1c64e4bac96ccf5e34c8",
+        "entry_digest": "8af8cda141eef3bdd66eecef60c53ddd5a42155f4583c54a73baaf38628f1538",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-19-leak-and-output-batch.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "3cbbca0aa44cd84020f62bc10cf16feb7d20b43e56e5686a635d41a915e77eb9",
+        "entry_digest": "fe73f6a77adb344acbc5f6c62d874582ec8575fd6af414e327e0782c068b105f",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-19-next-and-the-skill-teach-no-native-change.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "2117f71c3735a0ab52bbe246a45136b95419fc01e1fa3749f39446ee41e29a79",
+        "entry_digest": "47e48d6a1f5f7c81fdaac1c1b86c1717ff1bb412942e45a49d7342ee1e79023c",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-19-the-code-fence-scan-visits-each-line-a-bounded-number-of-times.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "f4f76f536cce648cba135b3f76ba47c198ca66280553cdff38b65cf11cde0c68",
+        "entry_digest": "43a7626c639391c4b3bfbc77a5b006139fdf79bc9933a36c2926b95cb8b59e3d",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-19-when-specsync-s-source-dirs-or-meaningful-paths-covers-the.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "1113e95938e9f63a057be0a10108e7dcd2d2d1753aa98b0c451ffdd8b9781b92",
+        "entry_digest": "478d22b062d1fdfc8b77b3a25e73176abf32d97f8dfd283925d3bb38943abbd6",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-19-with-chough-session-or-session-set-and-no-session-open-yet.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "9e85461a4122df51a1f28cbbfd0d0d231fd88092d3ccae36d7c0860d674ecaee",
+        "entry_digest": "227984274eaf4bd72127f041bfb765ff377c1ce4642996eafbbf0fa7b64885f4",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-20-a-change-s-description.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "dfdf803edba79a0d31f8142ec727796fb7cce76023d38384b54e4417ff12cede",
+        "entry_digest": "259700baf137c9f35db696802703556b5e8b5d059fde5691203bd89cf73d295b",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-20-a-closed-standard-output-ends-a-command-quietly-with-its-own.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "fe034a292799a24f0ae8fe2defb8c0c7cecc6f739ed5d98c20a74a0843d5deff",
+        "entry_digest": "836c03c77aa0de7550149fc9d74007d16bd8330388c5b09dfccf4cfbee5e02cb",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-20-a-code-fence-that-never-closes-hides-no-section.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "3ab990ab037b3837be824b7d262d973b9ae1e93a14d4816038f5f8c8d91b016b",
+        "entry_digest": "01bd9b9ab4fc64ac4ed4210e17d474fed8d4c24d0d2426225fea19a4edc91594",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-20-a-new-record-is-written-whole-or-not-at-all.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "666e7bc784b57c42821c3f12eda6ea74362068080d3c5dbc4cdbd52346eee95e",
+        "entry_digest": "ca413e62e33f20279e3f5dbea10106b1aea4e08a5c06653e3570ba3c0643e62b",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-20-bug-add-records-the-session-on-the-new-bug-and-never-writes.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "d94277c5c7c21d6c4919b76220042d4d6513329f34b238d6bd95959e717ce100",
+        "entry_digest": "b71211312b520c808993a82e4dc6210c728b3d74cea18655e90a6c4fa4d0b5d0",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-20-change-ready-counts-only-a-change-s-own-work-after-a-rebase.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "e3ac4b6cb94b345deeef65e5c372710593a7594aa89e56ddcc042e909dccef8c",
+        "entry_digest": "3ed4121bedb8cb73c12d8ed7572c8e07e2f9bb3c9b505f2126118962b13cf572",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-20-chough-moves-to-specsync-6-4-0-and-change-ready-asks-its-dry.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "2aff7ebf9c79418cbd5702e9d398595a8c1239a74256cadd0045caa24a555eeb",
+        "entry_digest": "452cf0fe39c1f403991334f7d244109c6e43193cb14574af95d70a4cfa7d6f6b",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-20-control-and-echo-batch.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "9d7130cfb8f92ce0444f385f72bf21747e2a37693b9238c1e8293fc43ce130c1",
+        "entry_digest": "f9c8521c4b0ae769bf08d72a5b888ac4dc0afa3f6edf62fc030ef869e8afabdd",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-20-doctor-fix-never-destroys-or-hangs.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "12a734ef368d980072a1094d6054704b1f11c8be327e17351e287ea9eb48bab2",
+        "entry_digest": "5d4f00f3618df2943dacde5598383af2a646c4a1d4e1226491706ed279a38983",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-20-migration-refuses-before-it-writes-and-leaves-a-working-tree.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "1ffb963be991101b5b31e5e997ac2b9f6c4038db67dcb38d940572a365ef6b1c",
+        "entry_digest": "353033d60d23979a85479feb01761a57d559b88bf33be5e92c84bb57f30fc5d5",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-20-no-git-rewrites-of-a-worktree-while-another-agent-works-there.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "fa83ecd2820ab22ebf0a2a3a62e61e20ff98c24c699110a6baf06a654352c9a3",
+        "entry_digest": "466aeb83fbcde4154e9e76bfaa9051ca8d8fc7650c5d58db6633453c83d9e3f6",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-20-skill-and-create-new-batch.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "ee8c732fb9ad9dd8261123c3d5546cff72939069f908c1a2fe3a3298f148353d",
+        "entry_digest": "2fd06472e5b1dc3541ccd92fd8494c196f399e40e12b49b9b62ade2cff1f80e8",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-20-the-gate-summary-tells-the-truth-and-an-unattended-done-needs.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "53522bf1e31ad0fa47bee13ecaaf659b5ded6be8316a827cc0a14ffdb2de8bbd",
+        "entry_digest": "71bbcceceb74cd5973b625a69c2a7c94592399e9e651c6b4a62de46d259e2c9f",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-21-an-open-session-sets-the-stage-label.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "0392c2818a8ddc8b1e06815416a4aacf720bef41bbb97fa3fab5f3f341848646",
+        "entry_digest": "7f4f854d4e0b20c6a329fa20ccab4a7188ff3e9bf577e2cf7717fe050c160e6e",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-21-chough-0-6-2-release-preparation.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "5a614c0753677f8970730e6410c92bcd34a3e42d84ee7c39163fa9422ed344bd",
+        "entry_digest": "db8542721b7bc9ed5da9738aa5bbe6271aa3b18724d9f2c465daf64bed362a24",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-21-keep-an-applied-stage-label.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "ab9a4c2a414ca112ab711c435cec2c5f57af1ae5acac07ae93e902f85ec67c95",
+        "entry_digest": "ab86edc09b1c9e5bfc49d76b1e743fb88c916605e06314bde7f4ba4c9c1e75d4",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-21-optional-github-labels-for-the-seven-main-stages.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "172b73a3c5d9f027f001ad62f0b8b24e22f382adf794039790bc30356dbaad4e",
+        "entry_digest": "18b35c190485100b86d412dd421facbb8671c4e558ee12247f24ff125a000479",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-21-stage-labels-skip-forks-and-keep-matches.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "1aba035c7b7ac5eb4162b5ca9e2f0e3effcc8740eef18523dc4276fedf3252b5",
+        "entry_digest": "49ffaaf0dfd2acc20b7c3b8dcd0caa7978444db3d83bb03c051ead5f5cd25ef3",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-21-the-documentation-checked-against-chough-0-6-2.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "65affe026078255d85e67b495161860ddeb55b9be7109a17fc40ce412c6221fc",
+        "entry_digest": "2a4f7f7c429ff2f8a3dea6e8f518565d0e228c3c01bcb0b584b95b889b6b4220",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-22-prepare-the-chough-0-6-3-release.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "1e243ff06412e70f3574d5f056e869ad80e02c5a9290e1bda1efccd3133a9e25",
+        "entry_digest": "7ac0a6178cd280b4ad36f095189796d41a4490e8c8757568d1e518fb3fa5776d",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-22-the-roadmap-s-delivered-table-has-the-0-6-3-release-row.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "c5e1bab2d46c0fd1bc50b317c17499ade01343ca0b93dd9be5ad965bdff4b290",
+        "entry_digest": "603f0ab66a2d8ab2e77ece079007572451912795b45c5d0297ccb6ac61c3cdd2",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-22-write-the-agreed-plan-stage-execution-split-and-test-stage.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "0fa6926a71294277cea4a1d0c368db26c127ad9f9ed523063aa96e6b2ed9d1e1",
+        "entry_digest": "2b426f94165525a77a70953bdec1652d53aefa938b603c2f0d468ff2baa6ff05",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-24-fix-436-overnight.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "289388db263d5e31b1a9910542b18785ad428b5822207f3d3e4664daa6cafb2e",
+        "entry_digest": "70352d03fe445d2669bb861b63109f1a043c7306cdc59fc0ae0dc179e99a6e15",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-24-fix-439-overnight.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "41d491443064858f98422800885fd061b90e6b2ae27c25847c6b0f5e14890fb3",
+        "entry_digest": "d37967a6f33ac1fe33f9a88636c4f73157894ba2f61e05002ad1251677a5b47e",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-24-fix-chough-435-inbox-add-writes-its-entry-without-a-hard-link.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "36e303ec6cfc47352cefa46674c2610e0eb682c73062082057592bd6707b0c98",
+        "entry_digest": "4186cef35b931a442b08829e45f7e3e9a44538aae3e87119f0dd03ad0921f523",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-24-fix-chough-437-a-direct-write-entry-writes-before-state-and.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "1e88e14d2c784b664eb7e719d233e70e0821a96aaa38fdeec617f399f971a1c2",
+        "entry_digest": "ed853c548241b5589aff15d21d26d3ffeafdcb3a05f6eb6f0756c31ea1041c06",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-24-fix-chough-438-chough-gate-record-closes-all-the-named-gates.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "394196e662e1681d339d87b74cccafe69b0d10e30eaf3d3dd377add4b34bbfdd",
+        "entry_digest": "edf5c63b26b7198066a6fea871574c8a27c87b2765f582488aca8d9ad6acefeb",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-24-fix-chough-440-the-stage-advance-to-go-back-hint-must-name.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "30a9992813933f341844497e64be40ba7558cab3c41c09b898550186da983006",
+        "entry_digest": "77681611358cd6c7c540b1a67c7d17e3f2cbd640fc69e71022a9d4e069ea5a5e",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-25-chough-change-approve-relays-a-human-s-approval-of-a-change.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "ee5ba969ce9e6b84b47c1220a05b58ab3666af00459a8ace5cadfb08ba7e6069",
+        "entry_digest": "b69cb9c1d10d6a4d39710a0dad3889a75f4cf659470822f327745a503a8d5b75",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-25-describe-the-current-objective-before-beginning-work.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "f97867e484f88f3c49370d4ae50b7fe06875c4f705812c2d198f8ef0f31b5e25",
+        "entry_digest": "43a14f9cbc38fe7280273d6ba778237dd603961acc66fb95c7c2b1a7f5be3dcc",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-25-leif-accepts-the-phantom-affected-path-in-the-approve.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "c787088341b0e83e0c5d60e9e236df3869706c2b772e3ec4efecbfe4cb6e107c",
+        "entry_digest": "f29399792a3dcdb1dcab984d69a6d0681ceffef874e5a7f9456a9271f0abda66",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-25-leif-confirms-the-six-fix-provenance-and-authorizes-merge.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "91eea66328e29347daefa07bb1b0593f6ba7a3ac44ef458bf9b1ec8da5b16387",
+        "entry_digest": "8e0b05c37ec629c446994af25d11b7f6083e05550018218a28b6c1bd945b7a27",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-25-leif-rules-on-pr-448-449-blockers.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "d3fa190800903c70931eda8254db0cff22393281769f7efca16a6cf1fec9067f",
+        "entry_digest": "d34768e559a25b5f4b06734b7e8a5eaf5edd8fe42ae4d1c5aeb5fd46fbdc23d9",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-25-pr-448-449-records-repair.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "9e152bbf3b1fd3d099e16fc9ece9ef22999f436b93af988d34e7b86c39a58f57",
+        "entry_digest": "04332ced4c8b32edac4c9b6feed575b947295b42cbad47c139b72298d0a08c10",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-25-scope-deviation-on-req-cli-072-acknowledged.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "54782f713a4e9b6541d0b7cb1735e296352410dea602eb05620893c39f143230",
+        "entry_digest": "8d393772daaca919b1dc8106f415a9c290734dbd715e4aad14801347901f8bd5",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-11-25-the-chough-workflow-skill-routes-every-lifecycle-writer.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "74cb547641a0c5e07493f54a1aa367d4542635a24ef9ec3131bf0a897c026bce",
+        "entry_digest": "86b96b219e7f2901d58970431ed4690a6b030ea880259f76f4bb0746e7041b5e",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-12-05-describe-the-current-objective-before-beginning-work.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "99b7eac3824c99efb78fafbd7b5ad2621bd6f673b263aee7c4d75e721c712894",
+        "entry_digest": "6d259696653c2ddbbe57043fe17bdd3e2a629e42bc375db0f87875a7711a205c",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-12-05-fix-chough-s-delta-requirement-id-parser-to-accept-specsync-s.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "d0f35b53c72d4e8ee9fd0e6fa0f0ff62cc8e733307df970263776b0e004d33fc",
+        "entry_digest": "306afa2a7d24ba9c8116a96d1e29e5425eeb76fe27220c1fd2fce6592d0d4a65",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-12-05-prepare-chough-0-6-5.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "1512a35ec36f08609f2869a5318fc2cbfcd5348cc66a8a014539bc5278705f3c",
+        "entry_digest": "f601d7edee5609268ef5bdfaf9d07f21a376add723e8f19525e401ddc613277c",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-12-13-add-an-informational-chough-doctor-finding-that-surfaces.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "3f68a592e6925bc72f2ca8a8b0ef3a3c6a9b8afdd9f4ad251c089ce4daa72bf6",
+        "entry_digest": "b531909621098f70d0ac0ea5a8a9ecc69a079eea14dfac7d4b106554aec39ee7",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-12-14-chough-next-names-unfolded-inbox-entries-so-a-second-agent-s.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "68811e06c36ee04fdec016dd07a844cf03fc09af78e8e2b5a330f856be590a53",
+        "entry_digest": "5648af83debba6429a9c38c3fddefeacefc5fa1cbdd1f8f5554f98dd8e8d6fd6",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-12-14-dogfood-run-3-chough-on-chough.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "ad4b2892c9966bfb1870ff0295f9073104da5d8c7875ceb7c3e450d8bf5ac8a1",
+        "entry_digest": "703dcb7aae077c93a4d58f8358ba9934d4b018633270564939f2078535d8179d",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-12-14-fix-the-linux-verify-lane-leak-check-false-positive-by.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "9a6a428f60ec191f87a473bfe6cce385083236e9b3992c0721230c2d0d41b55c",
+        "entry_digest": "7b1399f6501f46a4385884cc876c8d8e467c57a961fc500cb049db466e965a47",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-12-14-make-chough-s-own-output-teach-the-lifecycle-to-any-newcomer.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "aad9fbe893c6a8809d37b3e6a4db0772374c95887b238fee6cf5bdbc7e24a1a3",
+        "entry_digest": "f0d5f87e94993a60a705b998b566179398fa3af581ff1d3adbcbc246e97556e7",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-12-15-plan-the-two-lane-batch.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "7fd5c5e91996ef099ea8eb5154fbaf9827991092075ec4829b82a6911728f85d",
+        "entry_digest": "161d4d26537b381f9130c06df8e8c48a9d322eade793a2fd74eab72410613764",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-12-15-self-ship-the-evidence-gate-change.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "a0cb2c1003cfa3019875b65bffb2d4e2f25e2264aa91d16ca621bd21c50715a3",
+        "entry_digest": "04dfa0bb18201ecf31271b70c556e68c99ef34fa4291f3de8ec8d5b697665464",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-12-15-stage-advance-test-accept-refuses.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "453f0287d9b18b91fd8c38dbf5d9237ea5fd0cb28ecdcd7cff483e18c15b2bb4",
+        "entry_digest": "a9ae8103bf59d635f969e9db73467a66e5048773baa0b54dd76d14efa9662a5a",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-12-16-doctor-advisory-checks-for-placeholder-objectives-and-temp.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "635d471ec730a778fbc91d43818f3700dd7d8d0c6ce96e8cdd5f90639d15c7df",
+        "entry_digest": "f8abbf7ff4ae25459b0cfbf77f806b1e09b38c66862072e57e7a2ba2a8cb9d14",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-12-16-inbox-fold-keeps-from-attribution-and-skips-unrecorded.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "7c01d7398d3f861c283ca415c4a2e71e12ccdb49bd21aca08e0a031c32e57b4f",
+        "entry_digest": "56ff2061557ff10983441745d883449617db63542234038783a9464b6cdbb98e",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-12-16-session-new-warns-on-stderr-and-reports-previous-on-pointer.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "077093036f5e5203e741a5fff5c0f8bfb5e884f90ba50dac4e498f1694a899ec",
+        "entry_digest": "1de7c2bd2642e8e3651e27a8716ea3210f7f629d8a621a22672e70baeac9aebb",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-12-16-surface-fork-seam-question-and-worker-report-command-on.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "bd919ed5b7c058eefe73a171fd6006a73711fa1150e1f470752844b3ef1ef135",
+        "entry_digest": "45ab941a9df90d7619818f09cfe1a61b204efe6124490f7b287aa9d15c174703",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-12-17-add-chough-session-finish-to-archive-stranded-sessions-and.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "43927d77eee92a3543e9659c1d5937dfe8a39a048a0f07b064682365ed4ab22b",
+        "entry_digest": "60ab4174283a45868af89e5350b5b95e0a4fe743bc6adaa08f6d1862e78ade6b",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-12-17-bound-the-relayed-approvals-doctor-list.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "7d73e3dbb482f6c7709164c9bd8bc9f9426f1315fa32b2c9e5e118a62e133a8c",
+        "entry_digest": "16ac6d5a5ea314f9e1a529d658000ec340e791a652d755358316a76fb54217c2",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-12-17-decouple-ci-product-and-check-jobs-from-archive-gate.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "781d95ad862005cf54adfb9747ee6aa328cdea0ea0f6d299b8ce27ff6d38e1ec",
+        "entry_digest": "ccf14682a491d1ff1937074bdf4fd87ebfc481ef0d0cd051ebfcd236b51c4593",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-12-17-describe-the-current-objective-before-beginning-work.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "33f0b0dc541135df8783480d73bbe7ed17737d8fedb26c02c457a0b6ab9ef445",
+        "entry_digest": "4a9873cd62cbaf915efe013a673b2f6e1511c629bfff134ce819765adc550c00",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-12-17-document-the-self-ship-recovery-at-accept.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "42b011028dba986f404226b7019ca5f9bc0a0cba270ed910f72993224a68f7bc",
+        "entry_digest": "1b37e27112ff7994f8e1c7ff3cfa2e258a7539fc59b76a586245aafe2d2b4dca",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-12-17-ephemeral-tmp-path-ignores-relative-tmp-folders.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "8987f7a3e0be4b4878c566b45b3b6ac16aee7f6e3f213b86cdffc32c8044c655",
+        "entry_digest": "bd8c77d76d0bf5553cb8a6064af0a37101da2b706a9edd004caa20f858d702c2",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-12-17-evidence-add-requirement-resolves-a-module-whose-spec-folder.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "f0cad33a5f0caf402d1d60728b74379f50b9282f6bc074903b8e23e262dabe56",
+        "entry_digest": "570452821a8403785c575e978457c55344e7a1e8b8e860e063e6f0e3f84bf75b",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-12-17-fall-back-to-session-slug-when-generating-journal-post-titles.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "2ac131ae31eae80d70cf2f956a90ffad6c58ba9c80513e73491913f178197401",
+        "entry_digest": "722e32f27cc178baaa22049474cbb5b5a3dd6cac3728f9dc059d69f9ffddfbbd",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-12-17-fix-session-close-hygiene-489-490-withdrawn-gates.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "9f99c2a74d7c039af957b3381cc0e74d74da49f6c740f13b2a50ae7edaf6fa80",
+        "entry_digest": "1c4152c9dc6258558c9b34dd3601b74dff16752b912e20916603b923843425bf",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-12-17-give-session-finish-full-journal-doctor-fix-parity-and-surface.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "daa66d48d317d7497d95649496698fb886ccb2184870b6f7076132751982306a",
+        "entry_digest": "5edcf0fd7d215ababfd5736ffffcfb0ef7d763a7b7c9588e565e37c3b89bc0f4",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-12-17-harden-v0-6-6-skill-upgrade-digests.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "b8959b089bceaced92f979bf2ea151e790d8257d441c445bef99d2d47b94cb29",
+        "entry_digest": "a3645c87d4120d1dd3d769befb411308e7178660c284e0fa282be7dd032d8a69",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-12-17-live-dogfood-ux-polish-for-journal-skill-status-and-done.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "68e0796aa9a5e79f256f805537e50a3db2b85c88267a4a42f38df824baf025d8",
+        "entry_digest": "2b8b30e590d0d351daedc0da64e6819c0d412281d116278e7bbb10257b77c849",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-12-17-never-drop-unheld-evidence-files-when-archiving-or-closing-a.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "26e93c94368fa200a882284e234f61ead07af7f1d7e1457b789204afba04376a",
+        "entry_digest": "9e414260893a6aff71caffd309a54ffe5b20292fd24e22e8fa99cfaee9a0b06b",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-12-17-release-prep-0-6-6.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "bcb7f9cce5511c67e5e474dfb85370a9cbff56abe4a4066c277a06f0b6dbe44f",
+        "entry_digest": "c10f42f8c82ee85f9d5b57d34b663611d2f7425caf34b47690de7242a3680276",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-12-17-report-empty-journal-posts.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "732bddb8858afc4b87bbe828203ec6f4599185749169f60554e30395658f16d2",
+        "entry_digest": "a6c6228c71c39f4660401816f2904efc89d8b2bf553f08ed1762e07b5cfe2dfd",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-12-17-resolve-case-requirement-owners-against-specs-folders.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "a81fc91362fc623f78ee14ede713eda72d7211720560cc1a51a6b7f391dcc631",
+        "entry_digest": "ed1ee04fd7718c45a5c27ca2635f46aa83222c775556052a336921a201cbabea",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-12-17-scope-chough-doctor-s-session-sweep-to-session.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "8e71e7ed640b07b0ad346b9dab7db47f52fcca55696771dd7365e8e18ba95115",
+        "entry_digest": "60c48e7a5f0ac63ef58ce40bebc323e43c99292d4e9c6d905d9891573225fc68",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-12-17-several-open-sessions-with-no-pointer-refuse-naming-session.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "93eddd74055a9316d5b8d27ab163eee953b76a52b3fd6072e2bd3a93a5c3ad61",
+        "entry_digest": "2692588d76f622508f80b0e47c7c461a35092b296215e55cfb95952c5fa7de8e",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-12-17-skip-uninspectable-symlinked-host-skill-folders-and-count-only.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "bdfc66ee14c276897136ed7065013cff649006e5f1123c29aa70e0e46d24c5f0",
+        "entry_digest": "eefb96c062e08ff285751922654ad5b9e6e46c59691517650e5c656f7c6d37f5",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-12-17-validate-required-lane-pref-and-surface-runnable-lane-command.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "5e06acf5e62f5f7b52bfd53aadbd617a49e98c4f443fb928b209e656b6bf3445",
+        "entry_digest": "3ffe72cf99d26edebc9ad6f611cbbf372d3ece9e0007d8df62b41654b03070be",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-12-18-add-branch-aware-session-pickup-in-chough-next-and-session.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "1a6bff400e2d6255e2e208a6166caacd46e79fa29a919a4bebb914d8f0fd0e55",
+        "entry_digest": "f83e01b956bbc0bbc4313c32ae32321a4487cac726a91b60eb75f7b87b8ddf5f",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-12-18-implement-reusable-ci-process-gate-chough-ci-check.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "813d93c7da37faaa461e382bd35066db04a96bcd44da75bea6ee8f17021351f1",
+        "entry_digest": "92ec52e2a24a792730a0ba2782a90333a2c68a10e86dcdfb93144b9183b5b18e",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-12-18-isolate-xdg-config-home-in-change-timing-test-harnesses-and.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "3f2e83d67874ed01d40b3770696fd1ac573f18d8cc7c2744af5c2337c2e82ce7",
+        "entry_digest": "92986b007874e3dd026f0a653b7aa77a9d18fdb1da53367d613db40bca5be183",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-12-18-keep-a-gate-opened-while-the-session-lags-at-intent-from.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "4ca559964fef708084db206b7868acd8d79866c2686120de3ba91d7499727f90",
+        "entry_digest": "265ad42510e21663a82dced38a20fa773dadebc984b6a3bd73178c56afc076ae",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-12-18-mark-gates-cleared-by-clear-awaiting-human-as-withdrawn-in.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "ab4745e73241277c316497e05cc5221001e54b5dbfa147fcc19e95d5aaefbea7",
+        "entry_digest": "04c94c85a2f36855710fd393f8ddac350c0e3b548b07f5192428167e4ab63cbf",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-12-18-name-actual-write-targets-on-busy-refusals.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "f2196bf269d8e8a0ac7d6a6c80d2980e01d4e41ca9a94c9318ef0fa482ad4bda",
+        "entry_digest": "63987db1ff6b32a7e0bdd3c4afdfd2c5207cd91c364dc517e248a251a6a938f9",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-12-18-prepare-chough-0-6-7-release.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "ba5879df6e57b8fb1131ada412b76b3d91fc0f23a6a0bfa130a9664786c06356",
+        "entry_digest": "d85c7a2351cc50a99257097b3dd71dad1dc49e8f6ed0fd89c2ea7b83fd527d71",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-12-18-rewrite-specsync-change-answer-in-change-ready-fixes.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "8d0f47659caec2982883dce3a342f923cbfc10dee238aa145476e46cbfed0e3e",
+        "entry_digest": "4392fc6414861aa8419dbc5826a634ca05f5a9b295b6116aaa934fb083ee7c7f",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-12-18-teach-the-workflow-skill-move-gate.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "ba2c0bcd821c901961c00b984ca265f076a9681db250104117d611ad1894b332",
+        "entry_digest": "86e22cc5f3afffe4036443a860b9d7d5169b12f04b142e2276368fd98acdf912",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-12-19-first-run-documentation.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "3db49c7cf37b58baf37e87cf379b6f9ac20329fd50bf307837892604fa616663",
+        "entry_digest": "3ecfea4e1812de4f251cbe91f6becb064419b7eb4dc6c0341ac083961e225b79",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-12-19-fix-chough-526-jackdaw-process-audit-wave-1.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "8bd75b56843fbac773e99d20580dcc34aff4db0dd7a6f137b5058a6451872c63",
+        "entry_digest": "e481c0428f6978878859626618cc3a44e3b346195109e7e6d402dfb493913f97",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-12-19-fix-chough-528-jackdaw-process-audit-wave-1.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "117d4dd48ea18a4ec2debca80472100286ced52876ffbb3a2b8bba6291ace7fd",
+        "entry_digest": "08f3cf5c68e23dc602c8e0ed400df75766242fa992ead2801fdb8e46edc4ca24",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-12-19-fix-chough-530-jackdaw-process-audit-wave-1.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "2f349b9ddcaff0f822e9dd0cf2e7e0048b4c103dbd3fd1c6f44b9a8032cf82b1",
+        "entry_digest": "f3f0747b0ef4f6ef443f8973d1568dfb2051b1ece6da258b7fd81553867b534c",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-12-19-fix-chough-531-jackdaw-process-audit-wave-1.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "adcf5cacda1def84c50b15bd163c0fdc46a406c4587fde1818af3bc4377648c6",
+        "entry_digest": "3611d9bbae17e423b8dc4e6383d2b188062f703a39988a0a4675d81e8d5fb4f1",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-12-19-fix-chough-532-jackdaw-process-audit-wave-1.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "7443544e299a757651701af222c7114c5eecdf329dc46b5aa4220ec3b734393f",
+        "entry_digest": "3ee27e6241b8ba98393df18df324afc392dd3e840f188a33f3ed602da39d1f1f",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-12-19-prepare-chough-0-6-8-release.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "8a7d2fdaeaebce75205d11f6d593bbe6bad76f7da911b88970219d222d6d23d3",
+        "entry_digest": "f123d268a836bd51de78c062c43f62c4adbe147e0b4019e9a70aa038743acdca",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-12-20-fix-524-labeler-must-distinguish-a-pr-with-no-chough-session.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "f1c00dd705ddd06c5f8a5a9faf56b9e50c90521b3d615bd85446f35f071e038f",
+        "entry_digest": "02b45c953d737b9ecb2818aeceebef3f06a8f128142964a948b278466808897e",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-12-20-fix-543-requirement-id-registry-across-open-changes-idempotent.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "460f254b631e273fe1214a1519fb197a3241f78a0da40c96a7efb1d5ffb50af7",
+        "entry_digest": "0f969244c0d9023e6cc513113dfd0864409de86abd1dd2b2b1c5343ca75ce29f",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-12-20-fix-544-ready-blocker-waiver-b1-delta-consequence-pins-b2.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "f4fbc71a6e4a19b49dc877279b994c77953d26740b2ce43b4fbeb97da88cf6bc",
+        "entry_digest": "331ba665683e4824d1456fc685dabc9e8bd7f0add5a8e4c586065d017ce839b6",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-12-20-fix-chough-528-s-linux-only-ci-test-failure-on.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "495bf86dedb5527b06ea1eab03e6db7df380783931399f4c2c878e8285d09757",
+        "entry_digest": "6a88a4754605ae42e243d4b108b194e43e359b792e11ea405c2de05498ca4125",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-12-20-fix-chough-529-jackdaw-process-audit-wave-1.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "0cf1445557f2c243e6ad9a939c0ff80086fda0a45b38015761ef326ecba3eb62",
+        "entry_digest": "0e45a9debbf52e6a6fd2f491d4dbd3ceb6f453fedd58dfd70bdbe83ee9702802",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-12-20-fix-chough-544-when-a-relayed-approval-s-gate-close-drives-the.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "87bcf13893478a202b2fea8b6b0c306e60ba200e58d08c6dd25d8a66629ba50b",
+        "entry_digest": "d7b57394f80054c0d2a680580fbc4c175b7a51adae01bd8dae31000ff4a22d25",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-12-20-leif-accepts-the-fix-543-history-fragment-finding-waiver.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "c62967b468cc996dd6d1288bd505a35097c19eadb017f5e500dfdf2995a87857",
+        "entry_digest": "535c0049d75d6a661b9e8a3c0870f7ce8dcdea1809355aca9c8049b84d5ef360",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-12-21-attest-keygen-refuses-a-key-path-inside-a-repository-or-over.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "95cc4a42818ca0c368461ff35fd8714fe6693d99469f619878855cb67bf63a28",
+        "entry_digest": "4096af5209e9f7f9660477340a2dd182e1405dedcccb8bf3d5f3b020b3fa7497",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-12-21-attest-v2-pq-agility.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "29382c081289b0fc7330fbd56b8a0787a1d3bc76ab237626eafdbe1a18036640",
+        "entry_digest": "6e6ff29ea8c5299625a302b3de9def10d5afb48c6d1d8667437fe63de1dae5bf",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-12-21-build-ed25519-algorand-native-authenticated-approvals.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "bc5e634c19f786e80045eb4dbab753d5dc0cd2c44f667080458d4bcf3dad5d4f",
+        "entry_digest": "8d7508443d5439127e42e0694c5fd3dff979d0e7245dd905769b006e0721a499",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-12-21-chough-0-7-0-published-tag-v0-7-0-at-1b5a509f-crates-io-github.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "c163dccefb2faf7ba2b985621e7642cb9ad79e4a437f811d8c7ccd1ff377fe88",
+        "entry_digest": "179c61107695b8f11adcc8fc94a4f8a7e137f8ab32f9374a268cc94761560713",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-12-21-chough-0-7-0-release-prep-version-bump-changelog-assembly.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "f8fcc2462d07818d7cca642ffb6cda1396dec41bddd613f6a12d98c527a4ef3b",
+        "entry_digest": "282e1ac7353de325ef199f48a95ce233feaf362e0f3ac01e75a1a41b738e0b1c",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-12-21-chough-works-without-specsync.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "dc11fa098694850228ee916dd9b066a5536d5c8dc74322c8b67d1982dbb7aa9a",
+        "entry_digest": "4b62ef684686faad26915f6b4730d8abeba9a36fd81965c4651feb09dd450871",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-12-21-ci-specsync-6-4-4-test-pins.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "af011daf10cb27901b0e4f4e2d79b8e0edf1de715b86eefcaa5989994953ffc5",
+        "entry_digest": "b36d473b2b827ebd03b97743cf15fdfb4f5f84c81c7d8cc56e89a8b5493c08df",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-12-21-fix-573-issuer-kid.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "a206c86e202f75efd6abe47444646d406bc395e8428e67d11435ad7b6b3fff9b",
+        "entry_digest": "91bcc1c1ffd445f527fa90d5d57abe6ee0b0d3732cb38ea17c9a7b515f944e1b",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-12-21-keep-cargo-test-from-writing-into-the-repository-root.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "bd7bad49e6724ae54661709e347a808ec12771b1c319c6d3c1c7614d2a238347",
+        "entry_digest": "eb2dd9e2e4f95d227836c733529ea32a326f3be66949591df0aaf59e3e3da7c9",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-12-21-mark-the-local-hc-template-supported-now-that-220-qualified.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "288f58dc541e979b1113fd1aca8c84656067b413db3be6c0febee03df69b2494",
+        "entry_digest": "e368380b64dd045ce46a0928cec9f55107ed55603a2aa613d61603e55d9b7829",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-12-21-narrow-change-ship-s-corrupt-history-check-to-the-shipping.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "f675906b02a8c84d81e95db66f5dec57afcbc842a179361047ceb601380d8762",
+        "entry_digest": "b0a339f4efb2dee7b03a7e76a6ae8de57bab43fa5345732cd6ea0e9b1de05163",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-12-21-one-rule-for-recording-a-request-for-changes.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "3f39ff1de86111bd7b2051176f56bc62ac045dd843495bb9bccb16dc72f0816a",
+        "entry_digest": "077609c9940d126ec3e49ffa3500551e7b24cdbd99abac8bfa4a0a112630bec7",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-12-21-pin-hi-1-0-0-across-ci.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "4b46176890610e18e0a746a896d40e3a3875469c3c9157598d2ec70b803772bd",
+        "entry_digest": "483ef3b2e06780e565037ae42c6aad96fc96aa2a85862b4d308365a57e98179d",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-12-21-pin-specsync-6-4-4-across-ci-docs-pins-and-collapse-specsync.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "22303b692edb1800624da5aa6882fa1b9620e8173561834ffbdcb5725d7d683c",
+        "entry_digest": "8f27a5a35f031623d690174f3a845cb5e595f693f2d21a2161322e4b48b4d7d7",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-12-21-release-prep-0-8-0.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "307842ec0b66e5f0e4de9c5ab16cbfa0394fce49face8c8409f94e6952a17e84",
+        "entry_digest": "45eca3faa6b794b8fcae0809dc2eb680f8bab3a65cd868e3b81116fd416a12d0",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-12-21-ship-integrations-coordination-md.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "10c526b5dc783432219ac67113829aea928084d3be0eb4656ebb52ed604960a3",
+        "entry_digest": "d346b8fc0b9d92f55dcb2326f9efce89c87dafa30da2f4eed3a8bf083a43d6e0",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-12-22-chough-0-9-0-published-tag-v0-9-0-at-a41a356e-crates-io-github.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "90be58ebc1e06a21d9de5a44f378ac978f0bb945effb6b18eccc7f90e99ce62a",
+        "entry_digest": "786b78f427a875217d300929b0a2f3c3969c1e532f1f8d68f8387d771af56357",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-12-22-chough-s-commands-work-in-a-project-that-sits-in-a-subfolder.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "495b468fdd6f52d4a2c7ee04f9da3eaff49fe479ab3ef123951f6deb92bb860e",
+        "entry_digest": "41134f2a09f488e26dca2e49f0df24ac5ac00851c25a521ce10b32d610250503",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-12-22-ci-refuses-a-pull-request-that-still-carries-an-unfinished.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "3c5670011dbc8ec753dd7006a90eb66b1bc2cc57678b2691b22fa7d9af2daf50",
+        "entry_digest": "e0ff0c8a213c26f4ba8b0b79f1161655dbb13738679db47d820bd2246de602e2",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-12-22-cut-chough-0-7-0.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "bcb94c4416764d92a8f7fe93bffe412e25f7d1d6e3ffafff86f45000bbe932c3",
+        "entry_digest": "b5ea0a210a928d53f66bff345917aab8fd32f1e10222067ef9a1844dbf441991",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-12-22-fix-chough-539-archiving-a-session-must-not-silently-drop.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "252d22d31f7cd1f3a253e13d9276d99cf5455cd037c95c8490fd1f640477de6b",
+        "entry_digest": "5a2643fa63b11ad89696683483eaafbebccc66b1f053ee49c0adf9a014eb3087",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-12-22-pin-specsync-6-6-0-across-ci.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "5ff38c6ad0fe34c8305cd6494b30b8d371dadbbd46edccc0165d6b2a43c722d2",
+        "entry_digest": "de31004a959a4958d8255cb1bed4f97ebc1fd61402b9542f86e296fcd3de594b",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/2026-12-22-read-file-names-git-would-quote-as-they-are-on-disk.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "17c52ba4158d7ceccb1524dbcfdfc8093fb00ccd2724bb6dc5afb4abc608facc",
+        "entry_digest": "ab4c8792769dbb7de1871529276148d82448b748b8863f5b9eac17aefb62b1b1",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/journal/feed.xml",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "4d6493d616ecaa325c2e31debb10902b607d8bd966b63606c06e852c148d3fd6",
+        "entry_digest": "17e78cc7c93c98cd98e0e9fe6acbf5174ab43f3210950d2d82492ee2570a18df",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/lessons/2026-11-12-build-test-targets-before-a-recorded-run.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "8a9f87d3bc43957ca5d75ea31d422a78504368fb983792bff14222cccd970c6a",
+        "entry_digest": "add176b83e222a55ba089bea055d5784b4689fb1b6f401737de90f382e99d983",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/lessons/2026-11-12-macos-checks-a-new-executable-on-its-first-run.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "f1114bd87f993f6eac9350658c6bcf4726fa1ae39bd8b6aa1c4c7c5d4ad3a5c2",
+        "entry_digest": "5f40f007a2efaa39a785aff407df00bb530ed446175e4b9a4695406cd253a9f2",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/lessons/2026-11-12-merge-main-back-with-ours-only-when-the-trees-match.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "8b770747a3d89ee86c3e189066d3c7e372082836fcaf7973ec00142f8a1ff590",
+        "entry_digest": "4e199f46d7d6343a9fd84025ba724e2a486178658ecacf0b4e302fe4dee4f941",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "knowledge/lessons/2026-11-12-re-scoping-a-specsync-change.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "7a2f2c24070a1754d52387f9175f4abda8e6367e8594d4687eb086716d98b963",
+        "entry_digest": "35435153a64b18173c6a7a120f77063228f102abd30dc66f2624f3c08d2bd5b8",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "specs/cli/cli.3md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "b216829d39f9510664e7aaaca91ac523b426396f6534d6bc0027d590035c5c21",
+        "entry_digest": "c85079b728908bff821cadc9c0b5428c00917830b6cb11327c3e753ebc27c71e",
+        "owners": [
+          "cli"
+        ]
+      },
+      {
+        "path": "specs/cli/cli.spec.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "43426e67afa727630142dfd6d07ebd7954d8a0092fab5a3d081699c809f167c8",
+        "entry_digest": "c315a48d2d263a9dfac3adf0e8ec0dafaa60292777245402c0e3d10934a76431",
+        "owners": [
+          "cli"
+        ]
+      },
+      {
+        "path": "specs/cli/context.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "8b46f365bff777029f5fdd15c4e1acbd5e21bc59020c42f5d7c3401641235588",
+        "entry_digest": "bdaff9b6032ceb643b10c08714e9b812e9d8ff9fa18b6f3317999e0afb112f0d",
+        "owners": [
+          "cli"
+        ]
+      },
+      {
+        "path": "specs/cli/history/a-fork-pull-request-does-not-fail-the-label-job-a-symlinked-session-is-not-read-and-a-matching-stage-label-is-not.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "5bd091fd0a63178389b4fa834323812516c1462aee2eb7c6a2e3c4268623c6a7",
+        "entry_digest": "79c24a12df12f178418cedf5e4117eccc8154490e544484b2e34def33c3ec9b6",
+        "owners": [
+          "cli"
+        ]
+      },
+      {
+        "path": "specs/cli/history/add-corvid-cap-v2-hybrid-ed25519-ml-dsa-65-pq-signing-and-detached-attach-sig-to-chough-attest.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "ba111e1a5c30513cf7fa54cf44c18cfa678edc36c4f9b562f16a3b882b96742e",
+        "entry_digest": "957510ba4b439d2f9d4bd2312a701d763f3a4f68dc4b21b4f80da2365c665079",
+        "owners": [
+          "cli"
+        ]
+      },
+      {
+        "path": "specs/cli/history/align-the-chough-workflow-skill-with-drive-20-route-every-lifecycle-writer-through-chough-subcommands-and-mark-direct.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "632188c955b755db552e4673e2d9770af0247a0584e0cf97ab829b2dc5603818",
+        "entry_digest": "f71da1552651d939cceac93d409f5048588ae719d32082852978ebacd6bf4647",
+        "owners": [
+          "cli"
+        ]
+      },
+      {
+        "path": "specs/cli/history/an-open-session-sets-the-stage-label-when-archived-sessions-are-also-on-the-pull-request.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "ca0c4a8e25c2a353e0286e98ec6d11dd67246d05a395685e7f7f89f4c51f5416",
+        "entry_digest": "e116eff5c94df0cea9e6b958b495cdbdf3308a25ac50c431ee902750721c23df",
+        "owners": [
+          "cli"
+        ]
+      },
+      {
+        "path": "specs/cli/history/auth-gates-attest.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "eb83dc9aedb8f190aa02b3dc41af92efbb58ec1cf99cdcd84eca4409e1ba8e2f",
+        "entry_digest": "d98eb512c6be3f24af1eb51c8fdbd9bf90daf3ff44105114fd93950d6101d4a6",
+        "owners": [
+          "cli"
+        ]
+      },
+      {
+        "path": "specs/cli/history/bound-the-relayed-approvals-doctor-finding.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "aa18657ecc9f705078a70c207a9d90ce16125bda7ee519132e0884d1ffca981e",
+        "entry_digest": "7643d902420ea3535b7ece5a8ade8379b0448a5abca9c9d9b0523157d8ac8bcc",
+        "owners": [
+          "cli"
+        ]
+      },
+      {
+        "path": "specs/cli/history/chough-change-approve-relays-a-human-s-approval-of-a-change-definition-to-specsync-with-a-required-citation-req-cli-071.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "97666bc2d32406eebde22c1fc9ce5352af8e22ad9c8662344091e7cb08ec6774",
+        "entry_digest": "a89e66fa145b2c174285d14de826a0046aa2dc047a909eeca7a1aba2d2e681b5",
+        "owners": [
+          "cli"
+        ]
+      },
+      {
+        "path": "specs/cli/history/chough-doctor-surfaces-recorded-relayed-gate-approvals-as-an-advisory-audit-finding-so-a-reviewer-can-check-their.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "8706ad12d47df4c801873d7556e8169764e4030ca029c30055e468796e20848b",
+        "entry_digest": "4d5132b2ab11b097812568220908355184ad1614d903a020a5be310baf998f67",
+        "owners": [
+          "cli"
+        ]
+      },
+      {
+        "path": "specs/cli/history/chough-owned-bootstrap-paths-are-exempt-from-the-affected-paths-outside-check-in-chough-change-ready.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "a69713d4ab244059327ff33f2176abc3d803e8c023889d4f54ab5a37c4d246cc",
+        "entry_digest": "625c145144ddd53321ed986a5abe0b0841c27a1b2c17569a7744191ffc991f6b",
+        "owners": [
+          "cli"
+        ]
+      },
+      {
+        "path": "specs/cli/history/chough-s-own-output-teaches-the-lifecycle-stage-aware-run-lines-passthrough-stderr-next-lines-wrapper-naming-ready-fix.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "91d4329345c6dd608691aba0c93b42d521c25efbe6db46f8f11946f99675ba7c",
+        "entry_digest": "8822879537bd5e45dcba578fca5a09958183ea1587498cf452efd667973fb636",
+        "owners": [
+          "cli"
+        ]
+      },
+      {
+        "path": "specs/cli/history/chough-s-plan-stage-and-next-output-surfaces-the-fork-seam-question-and-the-exact-worker-report-command-so-an-agent.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "00fbb643ba811cead54ca1339c6a792c7a7b38ba0a17c7f68981f736e3eb4ab7",
+        "entry_digest": "fcc671f424e5cc90f19348ce608be9a13cb6b739f4aa4350c8f0c310b50cd2f8",
+        "owners": [
+          "cli"
+        ]
+      },
+      {
+        "path": "specs/cli/history/ci-check-process-gate.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "075b57cea2cad91bfe1dee4bdcbdaf7138bbdf1f7455a24003a0ff3b80ae8bf3",
+        "entry_digest": "dffaa60b28f4a147f41b0581fdd73237dab367e3566f085646d2cfdbfd22787a",
+        "owners": [
+          "cli"
+        ]
+      },
+      {
+        "path": "specs/cli/history/delta-requirement-id-resolution-accepts-specsync-s-canonical-heading-case-chough-s-added-and-modified-parses-only-added.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "e638fa278c70a0e0a07c1994f2f530ffd19f2297f4b89cd82f7a403b0bbad53d",
+        "entry_digest": "9d302a5557fdcdf641437f252320b2a8e333184a09e953c687e5b88f9ea6bb9f",
+        "owners": [
+          "cli"
+        ]
+      },
+      {
+        "path": "specs/cli/history/doctor-reports-advisory-findings-for-placeholder-session-objectives-and-ephemeral-tmp-evidence-paths.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "ce893f6e2ceada1b5beef921faa2308477d7a46eeb8fe679d498ee140db7381b",
+        "entry_digest": "c486b02eb4a7e9b903bdbeb744a4092c2720c38fb26d8eb512aad55e147137eb",
+        "owners": [
+          "cli"
+        ]
+      },
+      {
+        "path": "specs/cli/history/fix-219.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "093d3ae346414ea55b55a50942a14abf0a69f0ea0757959c5d66e9f514c948fd",
+        "entry_digest": "dcb99b4fd9a32ca83797984f4f39013b2e545f9d8e01a266fb031f11b39c3a06",
+        "owners": [
+          "cli"
+        ]
+      },
+      {
+        "path": "specs/cli/history/fix-388.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "20dd9b77dd3ccad37fc70c056e532996f802bb6d82cd20e78d41d007cdefea5a",
+        "entry_digest": "82c5dcb616e840e960c32484440dc0b446f7f4414b3bc6d29855944d8ee3e946",
+        "owners": [
+          "cli"
+        ]
+      },
+      {
+        "path": "specs/cli/history/fix-397.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "5b30ccbbdef844c21e3bc9086f7bb5f89cb615d1a1b84a4268e89c7c48f3043d",
+        "entry_digest": "86adaa847b3edad9cd893116401fb7ed0b74a23641ecef4c065bc6f5b068fb41",
+        "owners": [
+          "cli"
+        ]
+      },
+      {
+        "path": "specs/cli/history/fix-411.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "f9fcc9c8e38310bb64ee76474ad74914526678ab9e19e7d1e82f02e1f9dd8902",
+        "entry_digest": "26f0a17114cc48f12c52df8aa5f501a9395f51095e22c2b84634d5217000f2d7",
+        "owners": [
+          "cli"
+        ]
+      },
+      {
+        "path": "specs/cli/history/fix-434.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "0e1032a246bc021e1a649db9febdaa8165f936cd649e900c02dba1e26e2d4d3c",
+        "entry_digest": "5a345563a0fa164779af1128ea61f0bfe129ccfb1a114753449215e1544fb33c",
+        "owners": [
+          "cli"
+        ]
+      },
+      {
+        "path": "specs/cli/history/fix-439.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "abd4df656014e833debca197c64b3880ea21e2bc1824d71f88062f289b3fb0e7",
+        "entry_digest": "797234ecf11f8beed05375da249dcd75fa92c9ba468f0dcd65addf04d026d07b",
+        "owners": [
+          "cli"
+        ]
+      },
+      {
+        "path": "specs/cli/history/fix-442-and-384.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "5dcb652d527e65f4c4942ab11624caf41c0a41588df58681cfc3c01584538e48",
+        "entry_digest": "643741ece2a807c7019988e7002e6442cc0785643a499bd41a141a10af122f6a",
+        "owners": [
+          "cli"
+        ]
+      },
+      {
+        "path": "specs/cli/history/fix-474.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "f7d8e87f7d0dcd01bc44a9074d258305f384f33f35a68a5d94ea348e2f1fcf1a",
+        "entry_digest": "15e94bc54c08323d28d342bd21c9cc849747fb1c20f99f7d60957102cf75af63",
+        "owners": [
+          "cli"
+        ]
+      },
+      {
+        "path": "specs/cli/history/fix-506.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "ad0c8e97ebdceee51f87718cf60fc111c2c3d82c4ff46726d9f8e8b1bca68133",
+        "entry_digest": "7d1cd6a7420463d6f6a642a22d8f096eef02d816f69afa829f0d870fa0369a47",
+        "owners": [
+          "cli"
+        ]
+      },
+      {
+        "path": "specs/cli/history/fix-524-labeler-no-session.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "cab167b8933adbfca76abc807697e391eb74c03378dee75af17276b6c4f034d3",
+        "entry_digest": "f9b95d034fa73f8da812109213aec8a2af07c74d909ac1c3f8b23eab10cc0d19",
+        "owners": [
+          "cli"
+        ]
+      },
+      {
+        "path": "specs/cli/history/fix-526.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "83ab9e796ddc1ee4ddb2114b8a9ec10da0c97914b2212653d66b166644e67082",
+        "entry_digest": "150ff5a60b2fa2fe065a81c26b5e811ebc90c693f53a7d7063ad181f707fc10f",
+        "owners": [
+          "cli"
+        ]
+      },
+      {
+        "path": "specs/cli/history/fix-528.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "1046a6c484f9bb04adeed0a6bc7d4a349a0c07679afffdbbf75949b7db5b560b",
+        "entry_digest": "4d3ae4594424c4422efe3f91957e7731b2b5e9d6aeadf1df6ac613e942719e45",
+        "owners": [
+          "cli"
+        ]
+      },
+      {
+        "path": "specs/cli/history/fix-529.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "84779574608755c047d81b4e1bd6471814da0a3bbd7af53f28fd6d67f13b181e",
+        "entry_digest": "66dd7a90221e0ecddbff0f5b6abd7c2a50ddf8bfcc71566fc30affe33bd12679",
+        "owners": [
+          "cli"
+        ]
+      },
+      {
+        "path": "specs/cli/history/fix-530-and-532.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "47c8aa00a98fbb5139c76872065475e386558f0f0c3727414914bd0211785986",
+        "entry_digest": "99c6ad94de7d58d313f5ff78af94d8456e35ed76678d1472c11b487522085acc",
+        "owners": [
+          "cli"
+        ]
+      },
+      {
+        "path": "specs/cli/history/fix-531.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "2f932f440e8af65175d0e9d2eaf8dc6806da8f4e5aedc8a31a4ea0158723f281",
+        "entry_digest": "790b29323d690e8349be62af12762b33368f77e71acfe238fc7d03c72fc1823a",
+        "owners": [
+          "cli"
+        ]
+      },
+      {
+        "path": "specs/cli/history/fix-539-archive-keeps-session-evidence-and-archives-itself-atomically.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "f51785c3630fd3d3cfefd9e1d5c5003246bdedb8ce23c1708d2cb1946be7732d",
+        "entry_digest": "92b3c449267c257e7b7bebd45d7aa79d5a6faa6f79573c2656351af9c153c1bf",
+        "owners": [
+          "cli"
+        ]
+      },
+      {
+        "path": "specs/cli/history/fix-543.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "ea400edf4a8657045da5f54a61bacaf0e59caf2908a6453cbacb1ebf10548f49",
+        "entry_digest": "b1973760025df566f4724fbac463335dd42911a9ed5a561e48c709f7f092307b",
+        "owners": [
+          "cli"
+        ]
+      },
+      {
+        "path": "specs/cli/history/fix-544-relayed-approval-decisions-read-as-passthrough-not-direct-approve.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "f7450f0db103b0b8848557db0bf97880ee07b527c72a8f05a42b15672d04db89",
+        "entry_digest": "082c2d986b3074e6a2a31bf69658eddb4e247c4c25a528bcd5c679fcc7762c54",
+        "owners": [
+          "cli"
+        ]
+      },
+      {
+        "path": "specs/cli/history/fix-561.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "d2930048f3ebe3aa16ea40f64ed3db99d163a1d7fffbea1aa13ac99aa7dcf867",
+        "entry_digest": "5878cede76894208fc9afff6b14f1312772ab2e0deced03dc7272a3c5953615b",
+        "owners": [
+          "cli"
+        ]
+      },
+      {
+        "path": "specs/cli/history/fix-568.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "cf9ab2db8ce7ee1c2f496f106bd3d65a510af85d2d1f57b8370122c733e9f416",
+        "entry_digest": "6fd03b5be4e7f34c881614c16bff7b90855aca983734658e0a7b34aed40fb7ac",
+        "owners": [
+          "cli"
+        ]
+      },
+      {
+        "path": "specs/cli/history/fix-584.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "9e3cecab91a27ae6cb4ddec658a6e9d761c1f8ab209853c8ad9834962f5bb012",
+        "entry_digest": "2f15575805cab467b6aef012cf9f82ace1eae05609c3e0022861591932fbb0db",
+        "owners": [
+          "cli"
+        ]
+      },
+      {
+        "path": "specs/cli/history/non-ascii-git-paths.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "cf72d075afab31fb046c89fd82c62dac789dde1903b6316f781a00d5804e3906",
+        "entry_digest": "33a67a8ecab4eb5fd6340aabf7bdbaf4393833e2d76009ce90778db7f85b1d0d",
+        "owners": [
+          "cli"
+        ]
+      },
+      {
+        "path": "specs/cli/history/optional-github-template-labels-a-pull-request-with-the-seven-main-chough-stages.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "9844978e2d347d81a80568f48ec480f801c3c1a4ba7314535267697ced464bb9",
+        "entry_digest": "89e74a0d5459c1df34547e4c5d92263fd041d4e610ca595100e7cbfec84a6ad6",
+        "owners": [
+          "cli"
+        ]
+      },
+      {
+        "path": "specs/cli/history/scope-doctor-session-sweep-to-the-named-session.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "5339fc2fb16211f889ad8f6a904f861b728c9779f88bcc135c09f89e4900e36d",
+        "entry_digest": "c27a3a81f6fa25fef686f215f70c9833116a2cb7ebee1275757f09ea6961ee72",
+        "owners": [
+          "cli"
+        ]
+      },
+      {
+        "path": "specs/cli/history/specsync-6-4-0-change-ready-asks-the-approval-dry-run-and-spec-history-is-recorded-in-fragments.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "c4460cf634bd6efb4b367086d41ab1c9d53843c91478b26200850d6c45912248",
+        "entry_digest": "f74cadc9c763c6b131c904047e64afa7f11d94822089460e9cabc27565305d8e",
+        "owners": [
+          "cli"
+        ]
+      },
+      {
+        "path": "specs/cli/history/stage-advance-test-accept-refuses-when-the-session-holds-no-verification-evidence-for-the-changes-requirements.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "9127d5ce3608ddbb239fed39e66fc4d8fbc9a1a77c2f4790bf3edacd382b0241",
+        "entry_digest": "8f1b2835f77aed0b008ae932773989d5eef74d97251acf2229573ddbbbc48dcf",
+        "owners": [
+          "cli"
+        ]
+      },
+      {
+        "path": "specs/cli/history/surface-fork-seam-question-and-worker-report-command-on-ungated-plan-sessions.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "163896f29ab78cd309e192a0ad5b4f83a6fd9f5946eba015c15a7153f53cb63a",
+        "entry_digest": "f89e2eefb7feff45c2c7602960220c92dac2369433f04aa1fab87c0d6aab9604",
+        "owners": [
+          "cli"
+        ]
+      },
+      {
+        "path": "specs/cli/history/the-linux-test-container-runs-as-a-user-that-does-not-collide-with-the-leak-tests-example-username-so-the-verify-lane-s.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "8497415b5ce5920b13a7584eee1ea86f49742e7bdc98bdec515eaf3663fbfe55",
+        "entry_digest": "cf157f3c4a69b6f6bf854025c5e5def84c188a1a15a0b1d8f42d1aa33e96dbb7",
+        "owners": [
+          "cli"
+        ]
+      },
+      {
+        "path": "specs/cli/requirements.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "5c54d46b505b57c9d80f64fe1ed3854609de33bd7fea8ce71ebafbeeb3e96b94",
+        "entry_digest": "7ace35ef80d317e9bfb57784b5b6d5fecd17e10015dc8bcaad50702bb2186f87",
+        "owners": [
+          "cli"
+        ]
+      },
+      {
+        "path": "specs/cli/tasks.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "06f3a8c0850c62325383f36e79273eb2fd9d355ce4d83a543f3c306c43294c3d",
+        "entry_digest": "8f5dc063d921267ddba11b030ed5d923c31baaedd8368d9816a654c8bf950e56",
+        "owners": [
+          "cli"
+        ]
+      },
+      {
+        "path": "specs/cli/testing.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "483933ab74792a113e55a1b3bf4ab1bc2e36578229a52a89c5dbee82d5375eec",
+        "entry_digest": "8ff2dbf45ad083bbcbd7ab754fb4bf49d644ee8baea9f02dc8dd4f4c313ce848",
+        "owners": [
+          "cli"
+        ]
+      }
+    ]
+  },
+  "passed": true,
+  "commands": [
+    {
+      "command": "specsync check --spec cli",
+      "success": true,
+      "exit_code": 0
+    }
+  ],
+  "requirement_ids": []
+}

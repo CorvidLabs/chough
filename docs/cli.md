@@ -2546,7 +2546,7 @@ cryptographic verification using canonical 58-character Algorand addresses:
   — narrows and delegates a child capability (`corvid-cap/v1` or `corvid-cap/v2`) to a downstream agent.
 - `chough attest verify-chain --chain <path> --trusted-human <addr> [--policy classical|hybrid] [--repo <repo>] [--action <act>] [--path <path>] [--revoked <addr>]...`
   — verifies every hop offline (root issuer, Ed25519 + optional/required ML-DSA-65 signatures, subject chaining, `parent_digest`, path-traversal-safe attenuation, TTL non-extension, `can_delegate`, `max_depth`, canonical Algorand addresses, CLI `--revoked`, and `.chough/trust/revocations.json`).
-- `chough attest anchor-note --chain <path>` — computes the deterministic Algorand MainNet commitment (`corvid-attest/v1:<sha256>` at 81 bytes, or `corvid-attest/v2:<suite>:<sha256>` at 85 bytes) ready for a 0-ALGO self-tx `note` field.
+- `chough attest anchor-note --chain <path>` — computes the deterministic Algorand MainNet commitment (`corvid-attest/v1:<sha256>` at 81 bytes, or `corvid-attest/v2:<suite>:<sha256>` at 84 bytes) ready for a 0-ALGO self-tx `note` field.
 - `chough attest sign --commit <rev> --key <path> --reviewer <id> [--verdict proceed|review|block] [--confidence 1.0] [--tests-passed] [--human-approved] [--chain-digest <hex>] [--note <text>]`
   — records an Ed25519 (or hybrid `ed25519+ml-dsa-65`) signed commit attestation in `refs/notes/attest`.
 - `chough attest verify [--commit HEAD] [--trusted-signer <addr>] [--policy classical|hybrid]` — verifies `refs/notes/attest` and exits non-zero whenever any signed note fails signature verification or violates `--policy hybrid`.
@@ -2557,9 +2557,10 @@ cryptographic verification using canonical 58-character Algorand addresses:
   `chough gate record` verifies the capability chain offline against the human's
   configured `pubkey` and records the gate decision as cryptographically authenticated.
 
-**Keep the key file safe.** The key file holds the private seed as plain hex, readable
-by your user account and so by any agent running as you; it is not encrypted and not
-in an OS keychain. Keep it outside every repository, for example under
+**Keep the key file safe.** Without `--encrypt`, the key file holds the private seed as
+plain hex, readable by your user account and so by any agent running as you. With
+`--encrypt`, the seed is encrypted and needs your passphrase; an agent that can read
+`CHOUGH_KEY_PASSPHRASE` can still unlock it. Neither is in an OS keychain. Keep it outside every repository, for example under
 `~/.config/chough/keys/`. The key is a new key that `keygen` makes, never your wallet's:
 Chough cannot import a wallet, mnemonic or seed and makes no network call. Do not fund
 its address or import its seed into a wallet that holds funds, since a plaintext file
