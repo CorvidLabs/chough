@@ -24,16 +24,16 @@ changes. Changes archived before the journal began are in [.specsync/archive/cha
 
 Newest posts:
 
-- [release prep 0 8 0](journal/2026-12-21-release-prep-0-8-0.md) (2026-12-21, shipped)
-- [ci specsync 6 4 4 test pins](journal/2026-12-21-ci-specsync-6-4-4-test-pins.md) (2026-12-21, shipped)
-- [Pin SpecSync 6.4.4 across CI/docs/pins and collapse SpecSync Archive…](journal/2026-12-21-pin-specsync-6-4-4-across-ci-docs-pins-and-collapse-specsync.md) (2026-12-21, shipped)
-- [Build Ed25519 Algorand-native authenticated approvals](journal/2026-12-21-build-ed25519-algorand-native-authenticated-approvals.md) (2026-12-21, shipped)
-- [chough 0.7.0 published: tag v0.7.0 at 1b5a509f, crates.io, GitHub release, isolated install verified (Leif 'Approve 0.7.0' 21:39:37 MT via t1x6)](journal/2026-12-21-chough-0-7-0-published-tag-v0-7-0-at-1b5a509f-crates-io-github.md) (2026-12-21, shipped)
-- [chough 0.7.0 release prep: version bump, changelog assembly, index rebuild (Leif 'Approve 0.7.0' 21:39:37 MT via t1x6)](journal/2026-12-21-chough-0-7-0-release-prep-version-bump-changelog-assembly.md) (2026-12-21, shipped)
-- [Fix chough #544: when a relayed approval's gate close drives the…](journal/2026-12-20-fix-chough-544-when-a-relayed-approval-s-gate-close-drives-the.md) (2026-12-20, shipped)
-- [Fix #524: labeler must distinguish a PR with no Chough session from…](journal/2026-12-20-fix-524-labeler-must-distinguish-a-pr-with-no-chough-session.md) (2026-12-20, shipped)
-- [Fix chough #529 (Jackdaw process audit wave 1)](journal/2026-12-20-fix-chough-529-jackdaw-process-audit-wave-1.md) (2026-12-20, shipped)
-- [fix-544 ready-blocker waiver: B1 delta-consequence pins + B2 materialization fragments (Leif, relayed)](journal/2026-12-20-fix-544-ready-blocker-waiver-b1-delta-consequence-pins-b2.md) (2026-12-20, learned)
+- [fix 573 issuer kid](journal/2026-12-21-fix-573-issuer-kid.md) (2026-12-21, shipped)
+- [attest keygen refuses a key path inside a repository or over an…](journal/2026-12-21-attest-keygen-refuses-a-key-path-inside-a-repository-or-over.md) (2026-12-21, shipped)
+- [Chough works without SpecSync](journal/2026-12-21-chough-works-without-specsync.md) (2026-12-21, shipped)
+- [attest v2 pq agility](journal/2026-12-21-attest-v2-pq-agility.md) (2026-12-21, shipped)
+- [Pin hi 1.0.0 across CI](journal/2026-12-21-pin-hi-1-0-0-across-ci.md) (2026-12-21, shipped)
+- [Mark the local hc template supported now that #220 qualified local…](journal/2026-12-21-mark-the-local-hc-template-supported-now-that-220-qualified.md) (2026-12-21, shipped)
+- [One rule for recording a request for changes](journal/2026-12-21-one-rule-for-recording-a-request-for-changes.md) (2026-12-21, shipped)
+- [Keep cargo test from writing into the repository root](journal/2026-12-21-keep-cargo-test-from-writing-into-the-repository-root.md) (2026-12-21, shipped)
+- [Narrow change ship's corrupt-history check to the shipping change's…](journal/2026-12-21-narrow-change-ship-s-corrupt-history-check-to-the-shipping.md) (2026-12-21, shipped)
+- [Ship integrations/coordination.md](journal/2026-12-21-ship-integrations-coordination-md.md) (2026-12-21, shipped)
 
 ## Where things live
 
@@ -91,9 +91,9 @@ Lessons that span projects:
 
 Lesson bundles of the newest 3 archived changes:
 
-- [release-prep-for-chough-0-8-0-version-bump-changelog-and-readme-docs](../.specsync/archive/changes/2026-12-21-release-prep-for-chough-0-8-0-version-bump-changelog-and-readme-docs/lesson-bundle.md), Release prep for chough 0.8.0 version bump changelog and README docs
-- [update-specsync-6-4-4-install-hint-assertions-in-tests](../.specsync/archive/changes/2026-12-21-update-specsync-6-4-4-install-hint-assertions-in-tests/lesson-bundle.md), Update specsync 6.4.4 install hint assertions in tests
-- [ci-specsync-6-4-4-single-shard](../.specsync/archive/changes/2026-12-21-ci-specsync-6-4-4-single-shard/lesson-bundle.md), Ci-specsync-6-4-4-single-shard
+- [release-prep-for-chough-0-9-0](../.specsync/archive/changes/2026-12-22-release-prep-for-chough-0-9-0/lesson-bundle.md), Release prep for chough 0.9.0
+- [harden-encrypted-key-version-downgrade-checks-and-codeql-kdf-init-570](../.specsync/archive/changes/2026-12-21-harden-encrypted-key-version-downgrade-checks-and-codeql-kdf-init-570/lesson-bundle.md), Harden encrypted key version/downgrade checks and CodeQL KDF init (#570)
+- [authenticate-gate-decisions-with-attest-chain-and-require-signed-571](../.specsync/archive/changes/2026-12-21-authenticate-gate-decisions-with-attest-chain-and-require-signed-571/lesson-bundle.md), Authenticate gate decisions with --attest-chain and require_signed (#571)
 
 ## Snapshots and briefs
 
