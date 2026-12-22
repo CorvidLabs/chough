@@ -50,6 +50,13 @@
         "where": "Claude Code chat, 2026-12-22; asking for a list of follow-ups that included \"Chough: check whether files with non-English names are misread in subfolder projects.\"",
         "recorded_by": "claude-code-t2ht"
       }
+    },
+    {
+      "gate": "finalization",
+      "actor": "specsync:finalization",
+      "timestamp": 1797975612,
+      "digest": "2a56145e9bcd132bf367596d3a381164280e7d473caf056b850ecfb299cb6dbd",
+      "note": "Same-PR finalization closing digest"
     }
   ],
   "reopenings": []

@@ -1,6 +1,6 @@
 ---
 id: non-ascii-git-paths
-state: verifying
+state: archived
 type: bug_fix
 base_commit: b67577051a54decb454618674819768c9aa6d931
 ---

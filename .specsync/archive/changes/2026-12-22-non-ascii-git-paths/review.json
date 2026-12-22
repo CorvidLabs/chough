@@ -1,0 +1,22 @@
+{
+  "schema_version": 2,
+  "change_id": "non-ascii-git-paths",
+  "reviewer": "0xLeif",
+  "provenance": {
+    "schema_version": 1,
+    "provider": "github_actions_check",
+    "required_check": "SpecSync scoped review"
+  },
+  "verdict": "pass",
+  "implementation_commit": "b165f857e71ccc4c368ce37abe4b9747c0d19217",
+  "contract_digest": "ff04305ba5201878f2f06e226b28b9a12842a0d34b7324398f086207bdfb002e",
+  "execution_digest": "517ed1f71934572ce87393f5ed5ad181259785210ba38fa57912b7fac9c0f6ad",
+  "workspace_digest": "e585faa3e387534aa777cd1d1677ef1c31f31e5e28af65f37207515e0e92f01f",
+  "timestamp": 1797975584,
+  "relayed_by": {
+    "decided_by": "0xLeif",
+    "words": "yes",
+    "where": "Claude Code chat, 2026-12-22; answering \"Do you approve the implementation of the Chough file-name fix and the Jackdaw Blender script fix, and may I push all three follow-up branches and open a PR for each once their checks pass, then prepare the Chough release as 0.9.1?\"",
+    "recorded_by": "claude-code-t2ht"
+  }
+}
