@@ -102,7 +102,7 @@ Chough prints its help with `--help` or `-h` on every command, and `chough -V` a
 | `doctor [--dry-run\|--fix] [--reason R] [--close KEY]... [--leaks]` | Finds and fixes the Chough debt that stops a fresh worktree from entering Chough. `--leaks` reports only the `leak` and `oversize` findings, changes nothing and exits 1 on any, for the verify lane's `leaks` step. See [Doctor](#doctor). |
 | `gate list\|record` | Numbers the open human gates, each with a one-screen summary and its digest, and records one relayed reply for listed gates only, with `--verdict` or `--no-native` for a gate that drives a native step. See [Gate lists](#gate-lists). |
 | `attest keygen\|approve\|attach-sig\|delegate\|verify-chain\|anchor-note\|sign\|verify` | Algorand-native Ed25519 and hybrid `ed25519+ml-dsa-65` (FIPS 204 PQ) keypairs (58-char canonical addresses, atomic `0600` key creation), offline delegated human-to-agent approval chains (`corvid-cap/v1` and `corvid-cap/v2` with strict path/action/TTL/depth attenuation, `--policy classical\|hybrid`, and `.chough/trust/revocations.json`), detached `--prepare`/`attach-sig` signing, deterministic Algorand MainNet anchor notes (`corvid-attest/v1` and `corvid-attest/v2`), and tamper-checked commit attestations in `refs/notes/attest` where any invalid signature always exits non-zero (REQ-cli-091, REQ-records-018). |
-| `change new\|answer\|check\|status\|ready\|approve\|ship\|audit` | Runs SpecSync's change new, answer, check (with `--commit`), status or audit step in `--root` and passes its output, refusals and exit code through unchanged, except `status`, which adds `summary.approval_basis` (`relayed` or `direct`) and `summary.approval_relayed_by` when the reply's `recorded_claims` include a definition approval, and except `audit`, which appends an attribution block after SpecSync's bytes when another change is open on the base and the audit has findings (REQ-cli-086, #531); `ready` lists everything still missing before approval and names each fix, writing nothing, and when a definition approval is recorded prints `Approved by <name>, relayed by <recorder>` or `Approved by <name> (direct)`; `approve` records a relayed human approval of the change definition, carrying who decided, their words, the citation and the recording agent in SpecSync's note, and refuses before SpecSync runs without them; `ship` checks first, runs the human's review when the gate drives one, ships, then closes the review gate with its relay and moves to done. See [SpecSync change steps](#specsync-change-steps). |
+| `change new\|answer\|check\|status\|ready\|approve\|send-back\|ship\|audit` | Runs SpecSync's change new, answer, check (with `--commit`), status or audit step in `--root` and passes its output, refusals and exit code through unchanged, except `status`, which adds `summary.approval_basis` (`relayed` or `direct`) and `summary.approval_relayed_by` when the reply's `recorded_claims` include a definition approval, and except `audit`, which appends an attribution block after SpecSync's bytes when another change is open on the base and the audit has findings (REQ-cli-086, #531); `ready` lists everything still missing before approval and names each fix, writing nothing, and when a definition approval is recorded prints `Approved by <name>, relayed by <recorder>` or `Approved by <name> (direct)`; `approve` records a relayed human approval of the change definition, carrying who decided, their words, the citation and the recording agent in SpecSync's note, and refuses before SpecSync runs without them; `send-back` records a relayed human send-back of an approved change, carrying the reason the scope is wrong plus who decided, their words, the citation and the recording agent in SpecSync's reason, and refuses before SpecSync runs without them (#511); `ship` checks first, runs the human's review when the gate drives one, ships, then closes the review gate with its relay and moves to done. See [SpecSync change steps](#specsync-change-steps). |
 | `ci check [--base REF] [--code-path PREFIX]... [--waived-by ACTOR --waiver-reason TEXT] [--json]` | Read-only CI process gate: verifies that a diff touching product code or configuration carries a Chough session, a SpecSync change (when `.specsync/` exists), and a cited existing HI criterion ID (when `hi/` or `INTENT.md` exists). Passes docs-only diffs and explicit waivers; exits 1 listing missing requirements on failure. See [CI process gate](#ci-process-gate). |
 
 ## Backfilled moves
@@ -1355,6 +1355,7 @@ through `chough` alone (REQ-cli-057, REQ-cli-059, DRIVE-20):
 | `chough change check <id> --no-commit` | `specsync change check <id>` |
 | `chough change status [<id>]` | `specsync change status [<id>] --json`, then `summary.approval_basis` and `summary.approval_relayed_by` when a definition approval is in `recorded_claims` |
 | `chough change approve <id> --actor <name> --words <text> --where <citation> [--recorded-by <agent>] [--via <channel>] [--note <extra>]` | SpecSync's approve for the change, with the approver as its actor and the relay note as its note: `relayed=<channel>; decided-by=<name>; words=<text>; where=<citation>; recorded-by=<agent>` (without `--via`, `relayed=yes`; without `--recorded-by`, `chough <version>`), and `--note` appended as `note=<extra>` |
+| `chough change send-back <id> --actor <name> --words <text> --where <citation> --reason <text> [--recorded-by <agent>] [--via <channel>] [--note <extra>]` | SpecSync's send-back for the change, with the human as its actor and the relay as its reason: `reason=<the reason>; relayed=<channel>; decided-by=<name>; words=<text>; where=<citation>; recorded-by=<agent>` (without `--via`, `relayed=yes`; without `--recorded-by`, `chough <version>`), and `--note` appended as `note=<extra>` |
 | `chough change audit` | `specsync change audit`, then — only when another change is open on the base beside the session's native change and the audit has findings — an attribution block (REQ-cli-086, #531): each finding labeled with the open change it belongs to; another change's finding carries its id and a `not yours` marker and advises waiting for or asking that change's owner instead of editing it from this session; the session's own finding is marked as this session's and names the chough wrapper command that fixes it; each path of a path-coverage finding is attributed to the open change that declares it, or marked unattributed when none does. A line that names no open change stays unattributed and is never rewritten |
 
 Each runs in the `--root` directory with the `specsync` on `PATH`, the one Chough's
@@ -1368,7 +1369,7 @@ except `chough change audit`, which appends an attribution block after SpecSync'
 bytes (REQ-cli-086) when another change is open on the base and the audit has
 findings, and leaves them byte for byte otherwise. Chough
 writes nothing under `.chough/` but the untracked direct-write baseline,
-`.chough/local/native-writes/<id>.json`, of `new`, `answer`, `check` and `approve`.
+`.chough/local/native-writes/<id>.json`, of `new`, `answer`, `check`, `approve` and `send-back`.
 
 `approve` records a relayed human approval of the change definition (REQ-cli-071), so
 an agent never needs a direct `specsync change approve` call. `--actor`, `--words` and
@@ -1378,6 +1379,16 @@ the command to run again, before SpecSync runs. Without `--recorded-by`, the not
 `chough <version>`, the running binary. The fields are joined with `; `, and no value
 is escaped: one holding `;` or `=` is recorded verbatim, and the note is not
 machine-parsed.
+
+`send-back` records a relayed human send-back of an approved change (REQ-cli-095,
+#511), so re-scoping an approved change follows the same relay path as approval and an
+agent never needs a direct `specsync change send-back` call. `--actor`, `--words`,
+`--where` and `--reason` are the relay: without them, or with one of them blank, or
+with a present but blank `--recorded-by` or `--via`, it refuses as
+`refused:incomplete-relay`, naming the flag and the command to run again, before
+SpecSync runs. The reason leads with `reason=<the human's reason>`, then carries the
+same relay fields as the approve note, in the same order and joining; the actor
+resolves through the configured identity files like a gate close (#475).
 
 SpecSync writes a change's description, its `--rationale` and each answer into the
 change's committed records, so Chough checks them before SpecSync runs, as it checks any
@@ -1391,7 +1402,7 @@ A control character is refused as `refused:control-character`, under `--redact` 
   `CHOUGH_NATIVE_TIMEOUT_SECONDS` sets 1 to 3600). Past the bound, SpecSync is stopped,
   nothing is recorded, and the refusal names the same command with a longer bound. An
   invalid bound is refused before SpecSync runs, naming the command with the default.
-- `new`, `answer`, `check` and `approve` write, so the read bound never stops them. A hung write
+- `new`, `answer`, `check`, `approve` and `send-back` write, so the read bound never stops them. A hung write
   waits until you stop Chough. Stopping Chough with SIGINT, SIGTERM or SIGHUP stops
   SpecSync and its descendants (FLOW-14).
 - When `specsync` cannot be started, the step refuses with exit 1 and runs nothing,

@@ -1,0 +1,131 @@
+profile = "chough-testing/1"
+module = "cli"
+
+# DRIVE-20, CLI-5: a relayed human send-back of an approved change goes through
+# chough (REQ-cli-095, #511), the same relay path as approval.
+
+[[case]]
+id = "TC-cli-send-back-gate-relay-reason"
+title = "change send-back runs specsync change send-back with the reason and the relay fields, in order"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["CLI-5", "DRIVE-20"]
+requirements = ["REQ-cli-095"]
+paths = ["src/change.rs", "tests/change.rs"]
+environments = ["local-macos-arm64", "ci-linux"]
+artifacts = ["test-log"]
+expected = ["tests/change.rs::send_back_runs_specsync_with_the_relay_in_the_reason passes"]
+
+[case.bind]
+adapter = "cargo-test"
+test_target = "change"
+test = "send_back_runs_specsync_with_the_relay_in_the_reason"
+
+[[case]]
+id = "TC-cli-send-back-gate-version-default"
+title = "without --recorded-by, the reason names the running Chough version"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["CLI-5", "DRIVE-20"]
+requirements = ["REQ-cli-095"]
+paths = ["src/change.rs", "tests/change.rs"]
+environments = ["local-macos-arm64", "ci-linux"]
+artifacts = ["test-log"]
+expected = ["tests/change.rs::send_back_defaults_the_recorder_to_the_chough_version passes"]
+
+[case.bind]
+adapter = "cargo-test"
+test_target = "change"
+test = "send_back_defaults_the_recorder_to_the_chough_version"
+
+[[case]]
+id = "TC-cli-send-back-gate-via-channel"
+title = "--via sets the relayed channel, and a blank --via refuses before specsync runs"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["CLI-5", "DRIVE-20"]
+requirements = ["REQ-cli-095"]
+paths = ["src/change.rs", "tests/change.rs"]
+environments = ["local-macos-arm64", "ci-linux"]
+artifacts = ["test-log"]
+expected = ["tests/change.rs::send_back_records_custom_via_channel_and_refuses_blank_via passes"]
+
+[case.bind]
+adapter = "cargo-test"
+test_target = "change"
+test = "send_back_records_custom_via_channel_and_refuses_blank_via"
+
+[[case]]
+id = "TC-cli-send-back-gate-refuses-without-relay"
+title = "a missing or blank relay field refuses before specsync runs, naming the flag"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["CLI-5", "DRIVE-20"]
+requirements = ["REQ-cli-095"]
+paths = ["src/change.rs", "tests/change.rs"]
+environments = ["local-macos-arm64", "ci-linux"]
+artifacts = ["test-log"]
+expected = ["tests/change.rs::send_back_refuses_before_running_without_the_relay passes"]
+
+[case.bind]
+adapter = "cargo-test"
+test_target = "change"
+test = "send_back_refuses_before_running_without_the_relay"
+
+[[case]]
+id = "TC-cli-send-back-gate-actor-resolution"
+title = "an unconfigured actor refuses before specsync runs; a configured one runs the native step as that human"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["CLI-5", "DRIVE-20"]
+requirements = ["REQ-cli-095"]
+paths = ["src/change.rs", "tests/change.rs"]
+environments = ["local-macos-arm64", "ci-linux"]
+artifacts = ["test-log"]
+expected = ["tests/change.rs::send_back_resolves_the_actor_like_a_gate_close_does passes"]
+
+[case.bind]
+adapter = "cargo-test"
+test_target = "change"
+test = "send_back_resolves_the_actor_like_a_gate_close_does"
+
+[[case]]
+id = "TC-cli-send-back-gate-pass-through"
+title = "specsync's output, standard error and exit code pass through unchanged"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["CLI-5", "DRIVE-20"]
+requirements = ["REQ-cli-095"]
+paths = ["src/change.rs", "tests/change.rs"]
+environments = ["local-macos-arm64", "ci-linux"]
+artifacts = ["test-log"]
+expected = ["tests/change.rs::send_back_passes_specsync_output_and_exit_code_through passes"]
+
+[case.bind]
+adapter = "cargo-test"
+test_target = "change"
+test = "send_back_passes_specsync_output_and_exit_code_through"
+
+[[case]]
+id = "TC-cli-send-back-gate-leak-checks"
+title = "a leaking or control-laden argument refuses before specsync runs, and --redact redacts a leak"
+status = "active"
+track = "functional"
+method = "automated"
+criteria = ["CLI-5", "DRIVE-20"]
+requirements = ["REQ-cli-095"]
+paths = ["src/change.rs", "tests/change.rs"]
+environments = ["local-macos-arm64", "ci-linux"]
+artifacts = ["test-log"]
+expected = ["tests/change.rs::send_back_refuses_a_leaking_argument_before_specsync_runs passes"]
+
+[case.bind]
+adapter = "cargo-test"
+test_target = "change"
+test = "send_back_refuses_a_leaking_argument_before_specsync_runs"

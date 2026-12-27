@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "workflow_version": 2,
+  "workflow_origin_version": 2,
+  "id": "fix-511",
+  "slug": "fix-511",
+  "title": "Fix 511",
+  "description": "fix 511",
+  "kind": "feature",
+  "state": "draft",
+  "base_commit": "b2db74c667323276ce1c127f25b98371f8da0a8c",
+  "created_at": 1798383664,
+  "updated_at": 1798385567,
+  "affected_specs": [
+    "cli"
+  ],
+  "affected_paths": [
+    "src/change.rs",
+    "tests/change.rs",
+    "docs/cli.md",
+    "hi/cli.md",
+    "changelog.d",
+    "README.md",
+    "INTENT.md"
+  ],
+  "no_spec_change": false,
+  "no_spec_change_rationale": null,
+  "acceptance_criteria": [
+    "chough change send-back runs specsync change send-back with the human as actor and a reason carrying the human's reason plus relayed, decided-by, words, where and recorded-by in order; it refuses before SpecSync runs without the actor, words, citation or reason; SpecSync's output and exit code pass through unchanged (#511)"
+  ],
+  "selected_artifacts": [
+    "context",
+    "requirements",
+    "plan",
+    "tasks",
+    "testing",
+    "docs",
+    "design"
+  ],
+  "dependencies": [],
+  "answers": {
+    "architecture_risk": "no",
+    "constraints": "The REQ-cli-071 relay pattern constrains this change: same required relay fields, same leak and unshowable-argument checks, same actor resolution and byte-for-byte passthrough; the change's delta is frozen at approval, so change check, not status, detects drift.",
+    "public_contract": "yes"
+  }
+}
