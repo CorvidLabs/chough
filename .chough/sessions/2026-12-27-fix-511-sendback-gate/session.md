@@ -19,6 +19,7 @@ files: []
 observations:
   - 2026-12-27-cargo-test-test-change-77-77-pass-including-the-7-new-send
   - 2026-12-27-fledge-lanes-run-verify-stops-at-step-4-test-after-toolchain
+  - 2026-12-27-chough-change-audit-and-chough-change-check-refuse-while-fix
 bugs: []
 blockers: []
 waiting_on_human:
@@ -48,6 +49,7 @@ Wrap specsync change send-back as a chough gate decision, so re-scoping an appro
 
 - [cargo test --test change: 77/77 pass, including the 7 new send_back tests: relay-in-reason argv, chough-version recorder default, custom/blank --via, missing-or-blank relay refusal, actor resolution, byte-for-byte output and exit passthrough, and leak/control-character refusal with --redact. chough change send-back runs specsync change send-back with the composed reason in --root.](evidence/2026-12-27-cargo-test-test-change-77-77-pass-including-the-7-new-send.md)
 - [fledge lanes run verify stops at step 4 (test) after toolchain, fmt and lint pass: the only failing test in the suite is tests/spec_split.rs every_active_case_links_a_requirement_the_specs_hold, because cli.send-back-gate.cases.toml links REQ-cli-095, which materializes into specs/cli/requirements.md only after the human's scope approval; chough cases check refuses the same link as refused:native-draft and names the human approval as the next action. The rest of the suite is green (cargo test --no-fail-fast: every target ok but this one test).](evidence/2026-12-27-fledge-lanes-run-verify-stops-at-step-4-test-after-toolchain.md)
+- [chough change audit and chough change check refuse while fix-511 is draft. The audit's path-coverage gate names src/change.rs and tests/change.rs as uncovered because SpecSync's record_owns_path_coverage counts only implementing, verifying, accepted and archived changes (spec-sync src/change/validate_loaded_change.rs), so a draft change owns no coverage even with its paths declared; change check refuses with 'cannot check the change while fix-511 is draft'. fmt, lint, intent, spec, leaks and skill-chough-first pass; both refusals clear when the human's scope approval moves the change out of draft.](evidence/2026-12-27-chough-change-audit-and-chough-change-check-refuse-while-fix.md)
 
 ## Open threads
 
