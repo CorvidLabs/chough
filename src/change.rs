@@ -7,7 +7,9 @@
 //! --native-change <id>`. `chough change approve` (REQ-cli-071)
 //! does the same for the change definition approval, carrying the relay of the
 //! human's decision — who decided, their words, the citation and the recording
-//! agent — in SpecSync's note. `chough change ready` (REQ-cli-067)
+//! agent — in SpecSync's note. `chough change send-back` (REQ-cli-095, #511)
+//! does the same for a send-back of an approved change, carrying the human's
+//! reason and the relay in SpecSync's reason. `chough change ready` (REQ-cli-067)
 //! is not one of those steps: it prints its own report and writes nothing.
 //! `chough change ship` (REQ-cli-059)
 //! checks the session, its stage, its open gates and the review relay first, ships,
@@ -76,6 +78,10 @@ pub(super) enum ChangeCommand {
     /// their words and the citation, and pass SpecSync's output and exit code through
     /// unchanged (REQ-cli-071).
     Approve(ApproveArgs),
+    /// Record a relayed human send-back of an approved change, with the human, their
+    /// words, the citation and the reason, and pass SpecSync's output and exit code
+    /// through unchanged (REQ-cli-095, #511).
+    SendBack(SendBackArgs),
     /// Check first, run `specsync change ship <id>`, then close the review gate with its
     /// relay and move the session to done (REQ-cli-059).
     Ship(Box<ShipArgs>),
@@ -123,6 +129,35 @@ pub(super) struct ApproveArgs {
     #[arg(long)]
     actor: Option<String>,
     /// The approver's exact words.
+    #[arg(long)]
+    words: Option<String>,
+    /// Where and when they said them, so the relay resolves against a real message.
+    #[arg(long = "where")]
+    place: Option<String>,
+    /// The agent recording the decision; `chough <version>` when omitted.
+    #[arg(long)]
+    recorded_by: Option<String>,
+    /// Channel that relayed the decision (e.g. `claude code`, `pi chat`); `yes` when omitted (#575).
+    #[arg(long)]
+    via: Option<String>,
+    /// An extra note appended to the relay note.
+    #[arg(long)]
+    note: Option<String>,
+}
+
+/// `chough change send-back` (REQ-cli-095, #511): the change, the relay of the
+/// human's send-back decision and its citation, the reason the approved scope is
+/// wrong, and the agent recording it.
+#[derive(clap::Args)]
+pub(super) struct SendBackArgs {
+    id: String,
+    /// The person the send-back records, as SpecSync's actor.
+    #[arg(long)]
+    actor: Option<String>,
+    /// The reason the approved scope is wrong, in the human's words.
+    #[arg(long)]
+    reason: Option<String>,
+    /// The human's exact words.
     #[arg(long)]
     words: Option<String>,
     /// Where and when they said them, so the relay resolves against a real message.
@@ -275,6 +310,7 @@ pub(super) fn run(root: &Path, command: ChangeCommand) -> Result<i32> {
         }
         ChangeCommand::Ship(args) => return ship(root, *args),
         ChangeCommand::Approve(args) => return approve(root, args),
+        ChangeCommand::SendBack(args) => return send_back(root, args),
         ChangeCommand::Audit => return audit(root),
         ChangeCommand::Ready { id } => return crate::ready::run(root, &id),
         ChangeCommand::Status { id } => {
@@ -1914,6 +1950,114 @@ fn approve(root: &Path, args: ApproveArgs) -> Result<i32> {
     Ok(code)
 }
 
+/// `chough change send-back` (REQ-cli-095, #511): every check first, with nothing run
+/// or written; then the send-back, whose output, refusals and exit code pass through
+/// unchanged, so re-scoping an approved change follows the same relay path as approval
+/// and never needs a direct `specsync change send-back` call.
+fn send_back(root: &Path, args: SendBackArgs) -> Result<i32> {
+    let SendBackArgs {
+        id,
+        actor,
+        reason,
+        words,
+        place,
+        recorded_by,
+        via,
+        note,
+    } = args;
+    // REQ-cli-057 (G1, #367): an argument SpecSync would echo back is checked
+    // before it runs.
+    refuse_unshowable(&[("id", &id)])?;
+    let id_shown = crate::leaks::shown("id", &id);
+    // REQ-cli-095: a send-back without the human, their words, the citation or the
+    // reason is not a relay, so a missing or blank relay field refuses before
+    // anything runs, as approve's incomplete relay does.
+    let mut missing: Vec<&str> = ["--actor", "--words", "--where", "--reason"]
+        .iter()
+        .zip([
+            actor.as_deref().unwrap_or_default(),
+            words.as_deref().unwrap_or_default(),
+            place.as_deref().unwrap_or_default(),
+            reason.as_deref().unwrap_or_default(),
+        ])
+        .filter(|(_, value)| value.trim().is_empty())
+        .map(|(name, _)| *name)
+        .collect();
+    if recorded_by
+        .as_deref()
+        .is_some_and(|value| value.trim().is_empty())
+    {
+        missing.push("--recorded-by");
+    }
+    if via.as_deref().is_some_and(|value| value.trim().is_empty()) {
+        missing.push("--via");
+    }
+    if !missing.is_empty() {
+        bail!(
+            "refused:incomplete-relay: the relay for {id_shown} needs who decided, their words, where they said them, the reason the scope is wrong and the recording agent; {} {} missing or blank, so nothing ran.\nRun `chough change send-back {id_shown} --actor \"<name>\" --words \"<their words>\" --where \"<citation>\" --reason \"<why the scope is wrong>\" [--recorded-by \"<agent>\"].",
+            missing.join(", "),
+            if missing.len() == 1 { "is" } else { "are" }
+        );
+    }
+    // REQ-cli-095: without --recorded-by, the reason names the running binary.
+    let recorded_by =
+        recorded_by.unwrap_or_else(|| format!("chough {}", env!("CARGO_PKG_VERSION")));
+    // REQ-cli-095 (#412): SpecSync writes the actor and the reason into the change's
+    // send-back record, so they are checked as any written value is, before it runs.
+    let mut actor = actor.unwrap_or_default();
+    let words = words.unwrap_or_default();
+    let place = place.unwrap_or_default();
+    let reason = reason.unwrap_or_default();
+    let spoken_actor = actor.clone();
+    let mut redacted = guard_text("actor", &mut actor)?;
+    let relayed = via.as_deref().unwrap_or("yes");
+    let mut composed = send_back_reason(
+        &reason,
+        relayed,
+        &actor,
+        &words,
+        &place,
+        &recorded_by,
+        note.as_deref(),
+    );
+    redacted += guard_text("reason", &mut composed)?;
+    say_redacted(redacted);
+    // #475: one identity rule for both. A relay names a configured human as every gate
+    // close does, and the native send-back runs as that human's SpecSync actor; an
+    // unknown or ambiguous actor value refuses before anything runs. An actor that
+    // --redact replaced is no longer a name, so nothing resolves for it and the
+    // redacted relay runs as before.
+    let native_actor = if actor == spoken_actor {
+        crate::humans::resolve(root, &actor)?
+            .native_actor()?
+            .to_string()
+    } else {
+        actor.clone()
+    };
+    // REQ-cli-060: a direct write before the send-back stays pending for the next
+    // stage move.
+    let before = crate::direct_writes::before_step(root, &id);
+    let mut command = Command::new(SPECSYNC);
+    command
+        .args([
+            "change",
+            "send-back",
+            &id,
+            "--actor",
+            &native_actor,
+            "--reason",
+            &composed,
+        ])
+        .current_dir(root);
+    let output =
+        records::run_owned(&mut command, None).map_err(|error| not_started("send-back", &error))?;
+    if let Some(before) = before {
+        let _ = crate::direct_writes::after_step(root, before);
+    }
+    pass_through(&output.stdout, &output.stderr)?;
+    Ok(exit_code(output.status.code(), signal(&output.status)))
+}
+
 /// REQ-cli-081 (#506): after `approve` or `check` succeeds, one stderr note when the
 /// session's stage lags behind the native change. Stdout stays SpecSync's bytes.
 fn say_lag(root: &Path, change: &str) {
@@ -1944,6 +2088,25 @@ fn relay_note(
         fields.push(format!("note={note}"));
     }
     fields.join("; ")
+}
+
+/// The reason a relayed send-back carries (REQ-cli-095): the human's reason first,
+/// then [`relay_note`]'s fields in the same order and joining, so SpecSync's
+/// send-back record keeps why the approved scope is wrong, who decided, their words,
+/// the citation and the recording agent together in one grammar.
+fn send_back_reason(
+    reason: &str,
+    via: &str,
+    actor: &str,
+    words: &str,
+    place: &str,
+    recorded_by: &str,
+    note: Option<&str>,
+) -> String {
+    format!(
+        "reason={reason}; {}",
+        relay_note(via, actor, words, place, recorded_by, note)
+    )
 }
 
 /// The short summary's text, at most [`SUMMARY_LINES`] lines (REQ-cli-059). When

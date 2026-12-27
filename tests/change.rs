@@ -186,6 +186,32 @@ fn steps() -> Vec<(Vec<&'static str>, Vec<&'static str>)> {
                 "relayed=yes; decided-by=SYNTHETIC-human; words=Yes, approved.; where=pi chat SYNTHETIC-session, message 2; recorded-by=probe t9",
             ],
         ),
+        (
+            vec![
+                "change",
+                "send-back",
+                "free-shipping",
+                "--actor",
+                "SYNTHETIC-human",
+                "--words",
+                "Yes, send it back.",
+                "--where",
+                "pi chat SYNTHETIC-session, message 2",
+                "--reason",
+                "The declaration missed one path.",
+                "--recorded-by",
+                "probe t9",
+            ],
+            vec![
+                "change",
+                "send-back",
+                "free-shipping",
+                "--actor",
+                "SYNTHETIC-actor",
+                "--reason",
+                "reason=The declaration missed one path.; relayed=yes; decided-by=SYNTHETIC-human; words=Yes, send it back.; where=pi chat SYNTHETIC-session, message 2; recorded-by=probe t9",
+            ],
+        ),
     ]
 }
 
@@ -227,8 +253,8 @@ fn specsync_output_and_exit_code_pass_through_byte_for_byte() {
     let next_answer = "Next: Answer remaining questions with `chough change answer free-shipping <question> \"<answer>\"` or run `chough change ready free-shipping`. For a human scope decision use `chough checkpoint --awaiting-human \"Approve the scope of free-shipping\" --drives approve`; on an authorized self-driven run, record your own actor.\n";
     // #530 (DRIVE-21): the wrapped-step annotation runs on every exit for check and
     // status, and on a refused new/answer; this stub's stderr names
-    // `specsync change answer`, so it fires there. approve is a chough-native flow
-    // and is never annotated.
+    // `specsync change answer`, so it fires there. approve and send-back are
+    // chough-native flows and are never annotated.
     let wrapped = "Next: the output above names `specsync change` commands; answer with `chough change answer <id> <question> \"<answer>\"` so the records land in Chough's gates.\n";
     for code in ["0", "1", "3"] {
         fixture.write(".stub-exit", code);
@@ -243,7 +269,9 @@ fn specsync_output_and_exit_code_pass_through_byte_for_byte() {
                     _ => {}
                 }
             }
-            if !(code == "0" && matches!(chough[1], "new" | "answer")) && chough[1] != "approve" {
+            if !(code == "0" && matches!(chough[1], "new" | "answer"))
+                && !matches!(chough[1], "approve" | "send-back")
+            {
                 expected.extend_from_slice(wrapped.as_bytes());
             }
             assert_eq!(output.stderr, expected, "{chough:?} stderr, exit {code}");
@@ -2977,6 +3005,457 @@ fn approve_refuses_a_leaking_argument_before_specsync_runs() {
                 escape,
                 "--where",
                 "pi chat SYNTHETIC-session, message 2",
+            ]),
+            "refused:control-character",
+            false,
+        ),
+    ];
+    for (mut args, named, redacts) in cases {
+        for redact in [false, true] {
+            let _ = fs::remove_file(fixture.root().join(".stub-argv"));
+            if redact {
+                args.insert(0, "--redact");
+            }
+            let output = run_env(&fixture, &args, &[]);
+            if redact && redacts {
+                // The leak is replaced, SpecSync runs, and the count is said first.
+                let stderr = String::from_utf8_lossy(&output.stderr);
+                assert!(output.status.success(), "{named} --redact: {stderr}");
+                let passed = argv(&fixture).join("\n");
+                assert!(
+                    passed.contains("<redacted:") && !passed.contains("ghp_"),
+                    "{named} --redact: {passed}"
+                );
+                assert!(stderr.contains("redacted 1"), "{named} --redact: {stderr}");
+            } else {
+                let said = format!(
+                    "{}{}",
+                    String::from_utf8_lossy(&output.stdout),
+                    String::from_utf8_lossy(&output.stderr)
+                );
+                assert!(!output.status.success(), "{named}: {said}");
+                assert!(said.contains(named), "{named}: {said}");
+                assert!(
+                    !said.contains("ghp_") && !said.contains('\u{1b}'),
+                    "{named}: {said}"
+                );
+                assert!(!fixture.exists(".stub-argv"), "{named}: SpecSync ran");
+            }
+            if redact {
+                args.remove(0);
+            }
+        }
+    }
+}
+
+/// REQ-cli-095 (#511, DRIVE-20): `chough change send-back` records a relayed human
+/// send-back of an approved change by running SpecSync's send-back with the human's
+/// reason and the relay's fields in its reason, in order, joined by `; `; `--note`
+/// is appended, and the step runs in `--root`.
+#[test]
+fn send_back_runs_specsync_with_the_relay_in_the_reason() {
+    let fixture = fixture();
+    configured_human(&fixture);
+    let output = run_env(
+        &fixture,
+        &[
+            "change",
+            "send-back",
+            "free-shipping",
+            "--actor",
+            "SYNTHETIC-human",
+            "--words",
+            "Yes, send it back.",
+            "--where",
+            "pi chat SYNTHETIC-session, message 2",
+            "--reason",
+            "The declaration missed one path.",
+            "--recorded-by",
+            "probe t9",
+            "--note",
+            "quest q-14-1",
+        ],
+        &[],
+    );
+    assert!(
+        output.status.success(),
+        "{}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    assert_eq!(
+        argv(&fixture),
+        vec![
+            "change",
+            "send-back",
+            "free-shipping",
+            "--actor",
+            "SYNTHETIC-actor",
+            "--reason",
+            "reason=The declaration missed one path.; relayed=yes; decided-by=SYNTHETIC-human; words=Yes, send it back.; where=pi chat SYNTHETIC-session, message 2; recorded-by=probe t9; note=quest q-14-1"
+        ]
+    );
+    assert_eq!(
+        fixture.read(".stub-cwd").trim_end(),
+        canonical(fixture.root()),
+        "send-back ran outside --root"
+    );
+}
+
+/// REQ-cli-095: without `--recorded-by`, the reason names the running binary, and
+/// without `--note` the reason holds no `note=` field.
+#[test]
+fn send_back_defaults_the_recorder_to_the_chough_version() {
+    let fixture = fixture();
+    configured_human(&fixture);
+    let output = run_env(
+        &fixture,
+        &[
+            "change",
+            "send-back",
+            "free-shipping",
+            "--actor",
+            "SYNTHETIC-human",
+            "--words",
+            "Yes.",
+            "--where",
+            "pi chat SYNTHETIC-session, message 2",
+            "--reason",
+            "The declaration missed one path.",
+        ],
+        &[],
+    );
+    assert!(
+        output.status.success(),
+        "{}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    let argv = argv(&fixture);
+    let reason = argv.last().unwrap();
+    assert_eq!(
+        reason,
+        &format!(
+            "reason=The declaration missed one path.; relayed=yes; decided-by=SYNTHETIC-human; words=Yes.; where=pi chat SYNTHETIC-session, message 2; recorded-by=chough {}",
+            env!("CARGO_PKG_VERSION")
+        )
+    );
+    assert!(!reason.contains("note="), "no --note given: {reason}");
+}
+
+/// REQ-cli-095 (#575): `--via <channel>` sets `relayed=<channel>`, and a blank
+/// `--via` refuses as `refused:incomplete-relay` before SpecSync runs.
+#[test]
+fn send_back_records_custom_via_channel_and_refuses_blank_via() {
+    let fixture = fixture();
+    configured_human(&fixture);
+    let output = run_env(
+        &fixture,
+        &[
+            "change",
+            "send-back",
+            "free-shipping",
+            "--actor",
+            "SYNTHETIC-human",
+            "--words",
+            "Yes.",
+            "--where",
+            "claude code session 42, message 3",
+            "--reason",
+            "The declaration missed one path.",
+            "--via",
+            "claude code",
+        ],
+        &[],
+    );
+    assert!(
+        output.status.success(),
+        "{}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    let argv = argv(&fixture);
+    let reason = argv.last().unwrap();
+    assert!(
+        reason.contains("; relayed=claude code; decided-by=SYNTHETIC-human;"),
+        "expected custom --via channel, got: {reason}"
+    );
+
+    let blank = run_env(
+        &fixture,
+        &[
+            "change",
+            "send-back",
+            "free-shipping",
+            "--actor",
+            "SYNTHETIC-human",
+            "--words",
+            "Yes.",
+            "--where",
+            "claude code session 42, message 3",
+            "--reason",
+            "The declaration missed one path.",
+            "--via",
+            "   ",
+        ],
+        &[],
+    );
+    assert!(!blank.status.success());
+    let stderr = String::from_utf8_lossy(&blank.stderr);
+    assert!(
+        stderr.contains("refused:incomplete-relay") && stderr.contains("--via"),
+        "expected blank --via refusal, got: {stderr}"
+    );
+}
+
+/// REQ-cli-095: a send-back without the human, their words, the citation or the
+/// reason is not a relay, so a missing or blank relay field, or a present but blank
+/// `--recorded-by`, refuses before SpecSync runs, naming the flag and the command
+/// to run again.
+#[test]
+fn send_back_refuses_before_running_without_the_relay() {
+    let fixture = fixture();
+    let full = [
+        "change",
+        "send-back",
+        "free-shipping",
+        "--actor",
+        "SYNTHETIC-human",
+        "--words",
+        "Yes.",
+        "--where",
+        "pi chat SYNTHETIC-session, message 2",
+        "--reason",
+        "The declaration missed one path.",
+    ];
+    // Every required flag absent at once, then each one at a time.
+    let mut cases: Vec<(Vec<&str>, &str)> = vec![(full[0..3].to_vec(), "--actor")];
+    for (position, named) in [
+        (3usize, "--actor"),
+        (5, "--words"),
+        (7, "--where"),
+        (9, "--reason"),
+    ] {
+        let mut args = full.to_vec();
+        args.remove(position);
+        args.remove(position);
+        cases.push((args, named));
+    }
+    // Each required value blank, and a present but blank recorder.
+    for (position, named) in [
+        (4usize, "--actor"),
+        (6, "--words"),
+        (8, "--where"),
+        (10, "--reason"),
+    ] {
+        let mut args = full.to_vec();
+        args[position] = "   ";
+        cases.push((args, named));
+    }
+    let mut args = full.to_vec();
+    args.extend(["--recorded-by", "  "]);
+    cases.push((args, "--recorded-by"));
+    for (args, named) in cases {
+        let _ = fs::remove_file(fixture.root().join(".stub-argv"));
+        let output = run_env(&fixture, &args, &[]);
+        let said = format!(
+            "{}{}",
+            String::from_utf8_lossy(&output.stdout),
+            String::from_utf8_lossy(&output.stderr)
+        );
+        assert!(!output.status.success(), "{named}: {said}");
+        assert!(
+            said.contains("refused:incomplete-relay") && said.contains(named),
+            "{named}: {said}"
+        );
+        assert!(
+            said.contains("chough change send-back"),
+            "{named} does not name the command to run again: {said}"
+        );
+        assert!(!fixture.exists(".stub-argv"), "{named}: SpecSync ran");
+    }
+}
+
+/// #475: one identity rule for both — `chough change send-back` refuses an
+/// unconfigured `--actor` before SpecSync runs, naming the identity files the way a
+/// gate close does, and a configured actor runs the native send-back as that human's
+/// SpecSync actor while the relay reason still records the name given.
+#[test]
+fn send_back_resolves_the_actor_like_a_gate_close_does() {
+    let fixture = fixture();
+    let relay = [
+        "change",
+        "send-back",
+        "free-shipping",
+        "--actor",
+        "SYNTHETIC-unconfigured",
+        "--words",
+        "Yes.",
+        "--where",
+        "pi chat SYNTHETIC-session, message 2",
+        "--reason",
+        "The declaration missed one path.",
+    ];
+    let output = run_env(&fixture, &relay, &[]);
+    assert!(
+        !output.status.success(),
+        "an unconfigured actor sent the change back"
+    );
+    let said = String::from_utf8_lossy(&output.stderr);
+    assert!(said.contains("refused:human-identity-unknown"), "{said}");
+    assert!(said.contains("identity.toml"), "{said}");
+    assert!(said.contains("worktree"), "{said}");
+    assert!(
+        !fixture.exists(".stub-argv"),
+        "SpecSync ran for an unknown actor"
+    );
+
+    configured_human(&fixture);
+    let relay = [
+        "change",
+        "send-back",
+        "free-shipping",
+        "--actor",
+        "SYNTHETIC-human",
+        "--words",
+        "Yes.",
+        "--where",
+        "pi chat SYNTHETIC-session, message 2",
+        "--reason",
+        "The declaration missed one path.",
+    ];
+    let output = run_env(&fixture, &relay, &[]);
+    assert!(
+        output.status.success(),
+        "{}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    let passed = argv(&fixture).join("\n");
+    assert!(
+        passed.contains("--actor\nSYNTHETIC-actor"),
+        "the native send-back did not run as the SpecSync actor: {passed}"
+    );
+    assert!(
+        passed.contains("decided-by=SYNTHETIC-human"),
+        "the relay reason lost the name given: {passed}"
+    );
+}
+
+/// REQ-cli-095: SpecSync's standard output, standard error and exit code pass
+/// through unchanged, as for every change step.
+#[test]
+fn send_back_passes_specsync_output_and_exit_code_through() {
+    let fixture = fixture();
+    configured_human(&fixture);
+    // Bytes no text handling would keep as they are: no final newline, a CR, a NUL
+    // and invalid UTF-8.
+    let stdout: &[u8] = b"{\"summary\":{\"state\":\"draft\"}}\r\nsecond line\0\xff";
+    let stderr: &[u8] = b"Error: refused: the change is not approved yet";
+    fs::write(fixture.root().join(".stub-out"), stdout).unwrap();
+    fs::write(fixture.root().join(".stub-err"), stderr).unwrap();
+    let relay = [
+        "change",
+        "send-back",
+        "free-shipping",
+        "--actor",
+        "SYNTHETIC-human",
+        "--words",
+        "Yes.",
+        "--where",
+        "pi chat SYNTHETIC-session, message 2",
+        "--reason",
+        "The declaration missed one path.",
+    ];
+    for code in ["0", "1", "3"] {
+        fixture.write(".stub-exit", code);
+        let output = run_env(&fixture, &relay, &[]);
+        assert_eq!(output.stdout, stdout, "stdout, exit {code}");
+        assert_eq!(output.stderr, stderr, "stderr, exit {code}");
+        assert_eq!(
+            output.status.code(),
+            Some(code.parse().unwrap()),
+            "exit code {code}"
+        );
+    }
+}
+
+/// REQ-cli-095 (REQ-cli-057, G1, #367, #412): before SpecSync runs, an id holding
+/// a credential is refused as `refused:unshowable-argument`, and an actor or relay
+/// field holding a control character is refused, with the value never shown, with
+/// or without `--redact`; a leak in the actor or a relay field that SpecSync writes
+/// is refused naming the field and the kind, or, under `--redact`, replaced, with
+/// the count said on standard error ahead of SpecSync's output.
+#[test]
+fn send_back_refuses_a_leaking_argument_before_specsync_runs() {
+    let fixture = fixture();
+    configured_human(&fixture);
+    let token = concat!("x ghp_", "abcdefghij0123456789", "abcdefghij0123 y");
+    let escape = "fix-\u{1b}[31m";
+    fn case(extra: &[&'static str]) -> Vec<&'static str> {
+        let mut args = vec!["change", "send-back", "free-shipping"];
+        args.extend_from_slice(extra);
+        args
+    }
+    // Each case: the arguments, the refusal it must reach without `--redact`, and
+    // whether `--redact` redacts instead of refusing. An id, checked with
+    // `refuse_unshowable`, and a control character are refused either way; a leak in
+    // a relay field that SpecSync writes is refused plain and redacted under
+    // --redact.
+    let cases: Vec<(Vec<&str>, &str, bool)> = vec![
+        (
+            vec!["change", "send-back", token],
+            "refused:unshowable-argument",
+            false,
+        ),
+        (
+            case(&[
+                "--actor",
+                token,
+                "--words",
+                "Yes.",
+                "--where",
+                "pi chat SYNTHETIC-session, message 2",
+                "--reason",
+                "The declaration missed one path.",
+            ]),
+            "refused:leak",
+            true,
+        ),
+        (
+            case(&[
+                "--actor",
+                "SYNTHETIC-human",
+                "--words",
+                token,
+                "--where",
+                "pi chat SYNTHETIC-session, message 2",
+                "--reason",
+                "The declaration missed one path.",
+            ]),
+            "refused:leak",
+            true,
+        ),
+        (
+            case(&[
+                "--actor",
+                "SYNTHETIC-human",
+                "--words",
+                "Yes.",
+                "--where",
+                "pi chat SYNTHETIC-session, message 2",
+                "--reason",
+                token,
+            ]),
+            "refused:leak",
+            true,
+        ),
+        (
+            case(&[
+                "--actor",
+                "SYNTHETIC-human",
+                "--words",
+                escape,
+                "--where",
+                "pi chat SYNTHETIC-session, message 2",
+                "--reason",
+                "The declaration missed one path.",
             ]),
             "refused:control-character",
             false,
